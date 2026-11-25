@@ -5571,8 +5571,8 @@ diff -ruN a/src/theme/mod.rs b/src/theme/mod.rs
              list: ListSettings::default(),
              colors: *colors,
 diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
---- a/src/title_bar.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/title_bar.rs	2026-11-24 17:08:26.841415193 +0100
+--- a/src/title_bar.rs
++++ b/src/title_bar.rs
 @@ -1,3 +1,7 @@
 +// Modified for SparkCommander (Apache-2.0, section 4b): the window's buttons
 +// are those the desktop's layout names, and may be the icon theme's pictures
@@ -5679,7 +5679,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
              .when(is_windows, |this| {
                  this.window_control_area(self.window_control_area())
              })
-@@ -242,7 +289,29 @@
+@@ -242,7 +289,30 @@
                      }
                  })
              })
@@ -5701,16 +5701,17 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
 +                        .bg(fg.opacity(normal))
 +                        .group_hover("window-button", |style| style.bg(fg.opacity(hover)))
 +                        .group_active("window-button", |style| style.bg(fg.opacity(pressed)))
-+                        .child(svg().external_path(path).size_4().text_color(fg));
++                        // SparkCommander patch: GTK's 16 px picture, whatever the font's size (rem follows it).
++                        .child(svg().external_path(path).size(px(16.)).text_color(fg));
 +                    this.child(fill)
 +                }
-+                (Some(path), None) => this.child(svg().external_path(path).size_4().text_color(fg)),
++                (Some(path), None) => this.child(svg().external_path(path).size(px(16.)).text_color(fg)),
 +                (None, _) => this.child(Icon::new(self.icon()).small()),
 +            })
      }
  }
  
-@@ -252,7 +321,7 @@
+@@ -252,7 +322,7 @@
  }
  
  impl RenderOnce for WindowControls {
@@ -5719,7 +5720,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
          if cfg!(target_os = "macos") || cfg!(target_family = "wasm") {
              return div().id("window-controls").test_support();
          }
-@@ -274,7 +343,14 @@
+@@ -274,7 +344,14 @@
          // The window manager declares which controls it can honor; a tiling
          // compositor may support neither minimize nor maximize. Close is
          // always ours to offer.

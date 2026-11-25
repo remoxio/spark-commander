@@ -306,10 +306,11 @@ impl RenderOnce for ControlIcon {
                         .bg(fg.opacity(normal))
                         .group_hover("window-button", |style| style.bg(fg.opacity(hover)))
                         .group_active("window-button", |style| style.bg(fg.opacity(pressed)))
-                        .child(svg().external_path(path).size_4().text_color(fg));
+                        // SparkCommander patch: GTK's 16 px picture, whatever the font's size (rem follows it).
+                        .child(svg().external_path(path).size(px(16.)).text_color(fg));
                     this.child(fill)
                 }
-                (Some(path), None) => this.child(svg().external_path(path).size_4().text_color(fg)),
+                (Some(path), None) => this.child(svg().external_path(path).size(px(16.)).text_color(fg)),
                 (None, _) => this.child(Icon::new(self.icon()).small()),
             })
     }
