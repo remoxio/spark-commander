@@ -1,5 +1,6 @@
 // Modified for Spark Commander (Apache-2.0, section 4b): a track's border is
-// a line on the view's side, a thumb may have an outline, as GTK draws them.
+// a line on the view's side, a thumb may have an outline, as GTK draws them;
+// `reveal_on_motion`, GTK 4's overlay indicator.
 // Changes are marked "SparkCommander patch".
 use std::{cell::Cell, ops::Deref, panic::Location, rc::Rc};
 
@@ -837,6 +838,7 @@ pub struct Scrollbar {
     /// being dragged for some complex interactions for reducing CPU usage.
     max_fps: usize,
     styles: ScrollbarStyles,
+    reveal_on_motion: bool,
 }
 
 impl Scrollbar {
@@ -856,7 +858,14 @@ impl Scrollbar {
             viewport_bounds: None,
             use_layout_bounds: false,
             styles: ScrollbarStyles::default(),
+            reveal_on_motion: false,
         }
+    }
+
+    /// SparkCommander patch: shown also while the pointer moves over the view, fading as after a scroll (GTK 4's overlay indicator).
+    pub fn reveal_on_motion(mut self) -> Self {
+        self.reveal_on_motion = true;
+        self
     }
 
     /// Create with horizontal scrollbar.
@@ -1591,6 +1600,7 @@ impl Element for Scrollbar {
         let view_id = window.current_view();
         let hitbox_bounds = prepaint.hitbox.bounds;
         let is_hover_to_show = mode.is_hover();
+        let idle = theme.scrollbar.motion().idle();
 
         window.with_content_mask(
             Some(ContentMask {
@@ -1664,6 +1674,23 @@ impl Element for Scrollbar {
                             }
                         }
                     });
+
+                    // SparkCommander patch: the pointer moving over the view shows it, as a scroll does.
+                    if self.reveal_on_motion {
+                        window.on_mouse_event({
+                            let state = scrollbar_state.clone();
+                            move |event: &MouseMoveEvent, phase, _, cx| {
+                                if phase.bubble() && hitbox_bounds.contains(&event.position) {
+                                    let (inner, now) = (state.get(), Instant::now());
+                                    let shown = inner.last_scroll_time.is_some_and(|last| now.saturating_duration_since(last) < idle);
+                                    state.set(inner.with_last_scroll(inner.last_scroll_offset, Some(now)));
+                                    if !shown {
+                                        cx.notify(view_id);
+                                    }
+                                }
+                            }
+                        });
+                    }
 
                     // A thumb follows the finger, unlike content panning. Claim
                     // this touch before the window turns it into wheel deltas.

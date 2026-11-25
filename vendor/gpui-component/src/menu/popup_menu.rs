@@ -1,7 +1,7 @@
 // Modified for Spark Commander (Apache-2.0, section 4b): a long menu's
 // scrollbar shows while it scrolls. Changes are marked "SparkCommander patch".
 // Modified for SparkCommander: menus take the window's height, scroll only
-// past it and show no scrollbar; `with_menu_items` is public; a submenu may
+// past it and show no scrollbar but GNOME's overlay one; `with_menu_items` is public; a submenu may
 // run an action of its own when clicked; app menus' items take icons from a
 // `MenuIcons` global; icons are 16 px; app menus' items have letters to press
 // (underlined), from a `MenuMnemonics` global; GNOME's menus (`NativeControls::popover_menus`)
@@ -1983,6 +1983,14 @@ impl Render for PopupMenu {
                     )
                     .on_prepaint(move |bounds, _, cx| view.update(cx, |r, _| r.bounds = bounds)),
             ))
+            // SparkCommander patch: GNOME's long menu shows GTK 4's overlay scrollbar while it scrolls or the pointer moves over it.
+            .when(gnome && !showing_submenu, |this| {
+                this.child(div().absolute().inset_0().child(
+                    crate::scroll::Scrollbar::vertical(&self.scroll_handle)
+                        .mode(crate::scroll::ScrollbarMode::Scrolling)
+                        .reveal_on_motion(),
+                ))
+            })
     }
 }
 
