@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Vertaa: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-yhteydet tarvitsevat lisäosan, jota ei ole asennettu: {addon}. Ladataanko se kohdassa Asetukset > Lisäosat?"
+  },
   "connections.connect": {
     "message": "Yhdistä"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "kuten ~/.ssh/config määrää, tai anonyymi"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (lisäosa)"
   },
   "connections.save_failed": {
     "message": "Yhteyksiä ei voitu tallentaa: {err}"

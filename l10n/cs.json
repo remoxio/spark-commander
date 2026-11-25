@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Porovnání: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Připojení {protocol} vyžadují doplněk, který není nainstalován: {addon}. Stáhnout ho v Nastavení > Doplňky?"
+  },
   "connections.connect": {
     "message": "Připojit"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "podle ~/.ssh/config, nebo anonymně"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (doplněk)"
   },
   "connections.save_failed": {
     "message": "Připojení se nepodařilo uložit: {err}"

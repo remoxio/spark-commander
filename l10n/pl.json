@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Porównanie: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Połączenia {protocol} wymagają dodatku, który nie jest zainstalowany: {addon}. Pobrać go (Ustawienia > Dodatki)?"
+  },
   "connections.connect": {
     "message": "Połącz"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "jak w ~/.ssh/config lub anonimowo"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (dodatek)"
   },
   "connections.save_failed": {
     "message": "Nie udało się zapisać połączeń: {err}"

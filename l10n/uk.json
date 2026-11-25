@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Порівняння: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Для підключень {protocol} потрібне доповнення, яке не встановлено: {addon}. Завантажити його в розділі «Параметри > Доповнення»?"
+  },
   "connections.connect": {
     "message": "Підключитися"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "як у ~/.ssh/config або анонімно"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (доповнення)"
   },
   "connections.save_failed": {
     "message": "Не вдалося зберегти підключення: {err}"

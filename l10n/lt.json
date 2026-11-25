@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Lyginimas: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} ryšiams reikia priedo, kuris neįdiegtas: {addon}. Atsisiųsti jį skiltyje Nustatymai > Priedai?"
+  },
   "connections.connect": {
     "message": "Prisijungti"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "kaip nurodyta ~/.ssh/config, arba anoniminis"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (priedas)"
   },
   "connections.save_failed": {
     "message": "Nepavyko įrašyti ryšių: {err}"

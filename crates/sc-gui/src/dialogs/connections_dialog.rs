@@ -13,12 +13,28 @@ use gpui_kit::assets::IconName as Lucide;
 use gpui_kit::component::{ActiveTheme, Icon, IndexPath, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+use sc_core::addons::{Addon, Presence};
 use sc_core::remote::connections::Connection;
 use sc_core::remote::{self, Scheme};
 use sc_core::remote::secrets;
 use sc_core::t;
 
-type Protocols = SelectState<Vec<&'static str>>;
+type Protocols = SelectState<Vec<SharedString>>;
+
+/// The add-on `scheme` goes through, while it is not installed.
+fn missing(scheme: Scheme, cx: &App) -> Option<Addon> {
+    let addons = crate::addons::entity(cx).read(cx);
+    scheme.addon().filter(|addon| matches!(addons.presence.get(addon), Some(Presence::Missing)))
+}
+
+/// The protocols as the list shows them: one whose add-on is missing says so.
+fn protocols(cx: &App) -> Vec<SharedString> {
+    let label = |scheme: Scheme| match missing(scheme, cx) {
+        Some(_) => t!("connections.protocol.addon", protocol = scheme.label()).into(),
+        None => scheme.label().into(),
+    };
+    Scheme::ALL.map(label).to_vec()
+}
 
 type Saved = Rc<dyn Fn(Connection, &mut Window, &mut App)>;
 
@@ -61,14 +77,20 @@ pub(crate) fn open_edit(
         })
     });
     let at = Scheme::ALL.iter().position(|scheme| *scheme == connection.scheme);
-    let labels = Scheme::ALL.map(Scheme::label).to_vec();
-    let protocol = cx.new(|cx| SelectState::new(labels, at.map(IndexPath::new), window, cx));
+    let protocol = cx.new(|cx| SelectState::new(protocols(cx), at.map(IndexPath::new), window, cx));
     let view = cx.new(|cx| EditConnection {
         scheme: connection.scheme,
-        _picked: cx.subscribe_in(&protocol, window, |this: &mut EditConnection, _, event: &SelectEvent<Vec<&'static str>>, window, cx| {
+        _picked: cx.subscribe_in(&protocol, window, |this: &mut EditConnection, _, event: &SelectEvent<Vec<SharedString>>, window, cx| {
             let SelectEvent::Confirm(Some(label)) = event else { return };
-            if let Some(scheme) = Scheme::ALL.into_iter().find(|scheme| scheme.label() == *label) {
+            if let Some(scheme) = protocols(cx).iter().position(|shown| shown == label).map(|at| Scheme::ALL[at]) {
                 this.scheme = scheme;
+                // Without its add-on, the download offered: Settings > Add-ons over the main window.
+                if let Some(addon) = missing(scheme, cx) {
+                    let text = t!("connections.addon.offer", protocol = scheme.label(), addon = addon.name());
+                    crate::dialogs::dialog_window::question(t!("addons.offer.title"), text, t!("addons.offer.yes"), false, window, cx, |_, cx| {
+                        crate::configure_page("Add-ons", cx)
+                    });
+                }
                 // The service's own sign-in server, unless one is typed.
                 let server = match scheme {
                     Scheme::B2 => "api.backblazeb2.com",
@@ -81,6 +103,11 @@ pub(crate) fn open_edit(
                 }
                 cx.notify();
             }
+        }),
+        // Installed or removed meanwhile: the list says so.
+        _addons: cx.observe_in(&crate::addons::entity(cx), window, |this: &mut EditConnection, _, window, cx| {
+            let items = protocols(cx);
+            this.protocol.update(cx, |list, cx| list.set_items(items, window, cx));
         }),
         protocol,
         fields: [name.clone(), host, port, user, path],
@@ -107,6 +134,7 @@ struct EditConnection {
     scheme: Scheme,
     protocol: Entity<Protocols>,
     _picked: Subscription,
+    _addons: Subscription,
     /// Name, host, port, user, path.
     fields: [Entity<InputState>; 5],
     /// S3's alone.

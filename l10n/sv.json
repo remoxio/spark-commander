@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Jämför: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-anslutningar behöver ett tillägg som inte är installerat: {addon}. Vill du hämta det under Inställningar > Tillägg?"
+  },
   "connections.connect": {
     "message": "Anslut"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "enligt ~/.ssh/config, eller anonym"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (tillägg)"
   },
   "connections.save_failed": {
     "message": "Det gick inte att spara anslutningarna: {err}"

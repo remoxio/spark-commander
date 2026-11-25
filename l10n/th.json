@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "เปรียบเทียบ: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "การเชื่อมต่อ {protocol} ต้องใช้ส่วนเสริมที่ยังไม่ได้ติดตั้ง: {addon} ต้องการดาวน์โหลดใน การตั้งค่า > ส่วนเสริม หรือไม่"
+  },
   "connections.connect": {
     "message": "เชื่อมต่อ"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "ตาม ~/.ssh/config หรือแบบไม่ระบุตัวตน"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (ส่วนเสริม)"
   },
   "connections.save_failed": {
     "message": "บันทึกการเชื่อมต่อไม่ได้: {err}"

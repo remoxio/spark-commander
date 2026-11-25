@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "比較：{left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} 接続には、インストールされていないアドオン {addon} が必要です。「設定 > アドオン」でダウンロードしますか？"
+  },
   "connections.connect": {
     "message": "接続"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "~/.ssh/config の設定、または匿名"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol}（アドオン）"
   },
   "connections.save_failed": {
     "message": "接続を保存できませんでした：{err}"

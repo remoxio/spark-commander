@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Comparar: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "As ligações {protocol} precisam de um suplemento que não está instalado: {addon}. Transferi-lo em Definições > Suplementos?"
+  },
   "connections.connect": {
     "message": "Ligar"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "como indica ~/.ssh/config, ou anónimo"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (suplemento)"
   },
   "connections.save_failed": {
     "message": "Não foi possível guardar as ligações: {err}"

@@ -44,12 +44,12 @@ GPL.
   instead.
 
 **Servers and the terminal**
-- SFTP and FTP/FTPS; SMB, WebDAV and NFS shares through the system's own
-  bridge (kio-fuse on KDE, gvfs on GNOME, the system's clients on Windows and
-  macOS).
-- With the rclone add-on, S3-compatible storage, Backblaze B2 and OpenStack
-  Swift. Google Drive, OneDrive, Dropbox and other services are on the way:
-  each needs the app registered with the provider first.
+- SFTP and FTP/FTPS; SMB and NFS shares through the system's own bridge
+  (kio-fuse on KDE, gvfs on GNOME, the system's clients on Windows and macOS).
+- With the rclone add-on, WebDAV, S3-compatible storage, Backblaze B2 and
+  OpenStack Swift, alike on every system. Google Drive, OneDrive, Dropbox and
+  other services are on the way: each needs the app registered with the
+  provider first.
 - Passwords are kept in the system's keychain.
 - A terminal inside the window, with tabs, and a command line under the
   panels.

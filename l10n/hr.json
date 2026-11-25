@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Usporedba: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Veze {protocol} trebaju dodatak koji nije instaliran: {addon}. Želite li ga preuzeti u Postavke > Dodaci?"
+  },
   "connections.connect": {
     "message": "Poveži se"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "prema ~/.ssh/config ili anonimno"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (dodatak)"
   },
   "connections.save_failed": {
     "message": "Veze nije moguće spremiti: {err}"

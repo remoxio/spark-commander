@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Salīdzināt: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} savienojumiem nepieciešams papildinājums, kas nav instalēts: {addon}. Vai lejupielādēt to sadaļā Iestatījumi > Papildinājumi?"
+  },
   "connections.connect": {
     "message": "Savienoties"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "kā norādīts ~/.ssh/config, vai anonīmi"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (papildinājums)"
   },
   "connections.save_failed": {
     "message": "Neizdevās saglabāt savienojumus: {err}"

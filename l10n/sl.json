@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Primerjava: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Povezave {protocol} potrebujejo dodatek, ki ni nameščen: {addon}. Ga želite prenesti v razdelku Nastavitve > Dodatki?"
+  },
   "connections.connect": {
     "message": "Poveži"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "kot pravi ~/.ssh/config ali anonimno"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (dodatek)"
   },
   "connections.save_failed": {
     "message": "Povezav ni bilo mogoče shraniti: {err}"

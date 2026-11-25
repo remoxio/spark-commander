@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Sammenlign: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-forbindelser kræver en tilføjelse, der ikke er installeret: {addon}. Vil du hente den under Indstillinger > Tilføjelser?"
+  },
   "connections.connect": {
     "message": "Opret forbindelse"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "som i ~/.ssh/config, eller anonym"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (tilføjelse)"
   },
   "connections.save_failed": {
     "message": "Kunne ikke gemme forbindelserne: {err}"

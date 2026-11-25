@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Karşılaştır: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} bağlantıları yüklü olmayan bir eklenti gerektirir: {addon}. Ayarlar > Eklentiler bölümünden indirilsin mi?"
+  },
   "connections.connect": {
     "message": "Bağlan"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "~/.ssh/config dosyasına göre ya da anonim"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (eklenti)"
   },
   "connections.save_failed": {
     "message": "Bağlantılar kaydedilemedi: {err}"

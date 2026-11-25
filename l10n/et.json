@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Võrdlus: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-ühendused vajavad lisamoodulit, mis pole installitud: {addon}. Kas laadida see alla jaotises Seaded > Lisamoodulid?"
+  },
   "connections.connect": {
     "message": "Ühenda"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "nagu failis ~/.ssh/config või anonüümne"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (lisamoodul)"
   },
   "connections.save_failed": {
     "message": "Ühendusi ei õnnestunud salvestada: {err}"

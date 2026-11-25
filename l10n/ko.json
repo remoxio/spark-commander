@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "비교: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} 연결에는 설치되지 않은 추가 기능이 필요합니다: {addon}. 설정 > 추가 기능에서 다운로드하시겠습니까?"
+  },
   "connections.connect": {
     "message": "연결"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "~/.ssh/config 설정 또는 익명"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (추가 기능)"
   },
   "connections.save_failed": {
     "message": "연결을 저장하지 못했습니다: {err}"

@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Σύγκριση: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Οι συνδέσεις {protocol} χρειάζονται ένα πρόσθετο που δεν είναι εγκατεστημένο: {addon}. Να γίνει λήψη του στις Ρυθμίσεις > Πρόσθετα;"
+  },
   "connections.connect": {
     "message": "Σύνδεση"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "όπως ορίζει το ~/.ssh/config ή ανώνυμος"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (πρόσθετο)"
   },
   "connections.save_failed": {
     "message": "Δεν ήταν δυνατή η αποθήκευση των συνδέσεων: {err}"

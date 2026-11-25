@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Поређење: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Везе {protocol} захтевају додатак који није инсталиран: {addon}. Да ли желите да га преузмете у Подешавања > Додаци?"
+  },
   "connections.connect": {
     "message": "Повежи се"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "према ~/.ssh/config или анонимно"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (додатак)"
   },
   "connections.save_failed": {
     "message": "Није могуће сачувати везе: {err}"

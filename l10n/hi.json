@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "तुलना: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} कनेक्शन के लिए एक ऐड-ऑन चाहिए जो इंस्टॉल नहीं है: {addon}। इसे सेटिंग > ऐड-ऑन में डाउनलोड करें?"
+  },
   "connections.connect": {
     "message": "कनेक्ट करें"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "जैसा ~/.ssh/config में है, या अनाम"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (ऐड-ऑन)"
   },
   "connections.save_failed": {
     "message": "कनेक्शन सेव नहीं हो सके: {err}"

@@ -479,10 +479,13 @@ fn to_main_window(action: Box<dyn Action>, cx: &mut App) -> bool {
 
 /// Settings on its Edit/View page, over the main window.
 fn configure_viewer(cx: &mut App) {
-    let page = settings::PAGES
-        .iter()
-        .position(|&name| name == "Edit/View");
-    configure(Some(page.unwrap_or(0)), cx);
+    configure_page("Edit/View", cx);
+}
+
+/// Settings on the page named `page` (`settings::PAGES`), over the main window.
+pub(crate) fn configure_page(page: &str, cx: &mut App) {
+    let at = settings::PAGES.iter().position(|&name| name == page);
+    configure(Some(at.unwrap_or(0)), cx);
 }
 
 /// Settings on `page`, or Shortcuts, over the main window.

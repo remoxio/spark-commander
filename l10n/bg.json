@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Сравняване: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Връзките {protocol} изискват добавка, която не е инсталирана: {addon}. Да се изтегли ли от Настройки > Добавки?"
+  },
   "connections.connect": {
     "message": "Свързване"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "според ~/.ssh/config или анонимен"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (добавка)"
   },
   "connections.save_failed": {
     "message": "Връзките не можаха да се запазят: {err}"

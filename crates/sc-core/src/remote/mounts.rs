@@ -237,15 +237,9 @@ mod gvfs {
     use super::Login;
 
     pub fn mount(url: &str, login: Option<&Login>) -> io::Result<PathBuf> {
-        // gvfs names WebDAV dav.
-        let url = match url.split_once("://") {
-            Some(("webdav", rest)) => format!("dav://{rest}"),
-            Some(("webdavs", rest)) => format!("davs://{rest}"),
-            _ => url.to_owned(),
-        };
         let url = match login {
-            Some(login) => super::with_user(&url, &login.user, None),
-            None => url,
+            Some(login) => super::with_user(url, &login.user, None),
+            None => url.to_owned(),
         };
         let mut gio = Command::new("gio");
         // Its prompts are read, in English.

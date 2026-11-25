@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Comparare: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Conexiunile {protocol} au nevoie de un supliment care nu este instalat: {addon}. Îl descărcați din Setări > Suplimente?"
+  },
   "connections.connect": {
     "message": "Conectați"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "conform ~/.ssh/config sau anonim"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (supliment)"
   },
   "connections.save_failed": {
     "message": "Conexiunile nu au putut fi salvate: {err}"

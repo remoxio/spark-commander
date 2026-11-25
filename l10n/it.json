@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Confronto: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Le connessioni {protocol} richiedono un componente aggiuntivo non installato: {addon}. Vuoi scaricarlo in Impostazioni > Componenti aggiuntivi?"
+  },
   "connections.connect": {
     "message": "Connetti"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "come indicato in ~/.ssh/config, o anonimo"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (componente aggiuntivo)"
   },
   "connections.save_failed": {
     "message": "Impossibile salvare le connessioni: {err}"

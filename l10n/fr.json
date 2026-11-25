@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Comparer : {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Les connexions {protocol} nécessitent un module complémentaire qui n’est pas installé : {addon}. Le télécharger dans Réglages > Modules complémentaires ?"
+  },
   "connections.connect": {
     "message": "Se connecter"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "selon ~/.ssh/config, ou anonyme"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (module complémentaire)"
   },
   "connections.save_failed": {
     "message": "Impossible d’enregistrer les connexions : {err}"

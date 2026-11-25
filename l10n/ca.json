@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Compara: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Les connexions {protocol} necessiten un complement que no està instal·lat: {addon}. Vols baixar-lo a Configuració > Complements?"
+  },
   "connections.connect": {
     "message": "Connecta"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "el que digui ~/.ssh/config, o anònim"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (complement)"
   },
   "connections.save_failed": {
     "message": "No s’han pogut desar les connexions: {err}"

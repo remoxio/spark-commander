@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "比較：{left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol} 連線需要一個尚未安裝的附加元件：{addon}。要在「設定 > 附加元件」中下載嗎？"
+  },
   "connections.connect": {
     "message": "連線"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "依 ~/.ssh/config 設定，或匿名"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol}（附加元件）"
   },
   "connections.save_failed": {
     "message": "無法儲存連線：{err}"

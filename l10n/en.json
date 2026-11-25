@@ -1379,6 +1379,10 @@
     "description": "Compare By Content window's title; left and right = the two files' names, e.g. old.txt and new.txt.",
     "message": "Compare: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "description": "Connection dialog: asked when a protocol is chosen whose add-on is not installed; protocol = e.g. S3, addon = the add-on's name (rclone). Settings > Add-ons is the page that downloads it.",
+    "message": "{protocol} connections need an add-on that is not installed: {addon}. Download it in Settings > Add-ons?"
+  },
   "connections.connect": {
     "description": "Sidebar › Connections: right-click menu of a saved server. Opens the server in the active panel.",
     "message": "Connect"
@@ -1598,6 +1602,10 @@
   "connections.placeholder.user": {
     "description": "Grey hint inside the empty field of the Connection dialog, saying what an empty field means; lower case. User field: empty, SSH's configuration names the user, and FTP logs in anonymously. Keep ~/.ssh/config as it is.",
     "message": "as ~/.ssh/config says, or anonymous"
+  },
+  "connections.protocol.addon": {
+    "description": "Connection dialog: a protocol in the Protocol list while the add-on it goes through is not installed; protocol = its name, e.g. S3.",
+    "message": "{protocol} (add-on)"
   },
   "connections.save_failed": {
     "description": "Error writing the saved servers to the settings folder. {err} is the system's own error text.",

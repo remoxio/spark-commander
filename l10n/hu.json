@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Összehasonlítás: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Ehhez a kapcsolattípushoz ({protocol}) egy bővítmény kell, amely nincs telepítve: {addon}. Letöltöd a Beállítások > Bővítmények oldalon?"
+  },
   "connections.connect": {
     "message": "Csatlakozás"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "a ~/.ssh/config szerint, vagy névtelen"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (bővítmény)"
   },
   "connections.save_failed": {
     "message": "Nem sikerült menteni a kapcsolatokat: {err}"

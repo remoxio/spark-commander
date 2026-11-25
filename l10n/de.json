@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Vergleich: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-Verbindungen brauchen ein Add-on, das nicht installiert ist: {addon}. In Einstellungen > Add-ons herunterladen?"
+  },
   "connections.connect": {
     "message": "Verbinden"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "wie in ~/.ssh/config oder anonym"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (Add-on)"
   },
   "connections.save_failed": {
     "message": "Die Verbindungen konnten nicht gespeichert werden: {err}"

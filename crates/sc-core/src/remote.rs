@@ -24,8 +24,9 @@ pub enum Scheme {
     Ftp,
     /// FTP over TLS, explicit (AUTH TLS) on the FTP port.
     Ftps,
-    // The desktop mounts these: see `mounts`.
+    /// The desktop mounts it, as NFS: see `mounts`.
     Smb,
+    /// Through rclone (`cloud`) on every system, as online storage.
     Webdav,
     Webdavs,
     Nfs,
@@ -95,10 +96,14 @@ impl Scheme {
     }
 
     /// Not ours: the system mounts it as a folder (KDE's or GNOME's on Linux).
-    /// WebDAV on Windows and macOS goes through rclone: theirs are slow and limited.
     pub fn mounted(self) -> bool {
-        let desktop = cfg!(any(target_os = "linux", target_os = "freebsd"));
-        matches!(self, Scheme::Smb | Scheme::Nfs) || desktop && matches!(self, Scheme::Webdav | Scheme::Webdavs)
+        matches!(self, Scheme::Smb | Scheme::Nfs)
+    }
+
+    /// The add-on it goes through: rclone for online storage and WebDAV, alike on every system
+    /// (the systems' own WebDAV is slow and limited on Windows and macOS).
+    pub fn addon(self) -> Option<crate::addons::Addon> {
+        matches!(self, Scheme::S3 | Scheme::B2 | Scheme::Swift | Scheme::Webdav | Scheme::Webdavs).then_some(crate::addons::Addon::Cloud)
     }
 
     /// Whether it logs in with a user and password; NFS trusts the computer.
@@ -245,7 +250,7 @@ pub fn connect(address: &Address, ask: Ask) -> io::Result<(Arc<dyn Remote>, Path
             let start = ftp.start(address);
             Ok((ftp, start))
         }
-        // `mounts` takes SMB and NFS, and WebDAV on Linux; scmd gets WebDAV here.
+        // `mounts` takes them.
         Scheme::Smb | Scheme::Nfs => Err(io::Error::from(io::ErrorKind::Unsupported)),
         Scheme::S3 | Scheme::B2 | Scheme::Swift | Scheme::Webdav | Scheme::Webdavs => {
             let store = crate::remote::cloud::connect(address, &ask)?;

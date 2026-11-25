@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Bandingkan: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Koneksi {protocol} memerlukan pengaya yang belum terinstal: {addon}. Unduh di Pengaturan > Pengaya?"
+  },
   "connections.connect": {
     "message": "Hubungkan"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "sesuai ~/.ssh/config, atau anonim"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (pengaya)"
   },
   "connections.save_failed": {
     "message": "Tidak dapat menyimpan koneksi: {err}"

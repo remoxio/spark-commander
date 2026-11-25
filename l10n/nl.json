@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "Vergelijken: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "{protocol}-verbindingen hebben een add-on nodig die niet is geïnstalleerd: {addon}. Downloaden via Instellingen > Add-ons?"
+  },
   "connections.connect": {
     "message": "Verbinden"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "zoals in ~/.ssh/config, of anoniem"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (add-on)"
   },
   "connections.save_failed": {
     "message": "Kan de verbindingen niet opslaan: {err}"

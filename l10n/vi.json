@@ -1034,6 +1034,9 @@
   "compare.window.title": {
     "message": "So sánh: {left} — {right}"
   },
+  "connections.addon.offer": {
+    "message": "Kết nối {protocol} cần một tiện ích bổ sung chưa được cài đặt: {addon}. Tải về trong Cài đặt > Tiện ích bổ sung?"
+  },
   "connections.connect": {
     "message": "Kết nối"
   },
@@ -1198,6 +1201,9 @@
   },
   "connections.placeholder.user": {
     "message": "theo ~/.ssh/config, hoặc ẩn danh"
+  },
+  "connections.protocol.addon": {
+    "message": "{protocol} (tiện ích bổ sung)"
   },
   "connections.save_failed": {
     "message": "Không lưu được các kết nối: {err}"
