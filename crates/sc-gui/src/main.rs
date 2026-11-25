@@ -335,7 +335,7 @@ fn main() {
         let saved = Session::load().ok().and_then(|session| session.window).and_then(|place| placed(place, cx));
         let display_id = saved.as_ref().and_then(|(_, display)| *display);
         let options = WindowOptions {
-            window_bounds: Some(saved.map_or_else(|| WindowBounds::centered(size(px(1200.), px(800.)), cx), |(bounds, _)| bounds)),
+            window_bounds: Some(with_shadow(saved.map_or_else(|| WindowBounds::centered(size(px(1200.), px(800.)), cx), |(bounds, _)| bounds), cx)),
             display_id,
             titlebar: Some(TitlebarOptions {
                 title: Some("Spark Commander".into()),
@@ -344,7 +344,7 @@ fn main() {
                 traffic_light_position: cfg!(target_os = "macos").then_some(header::MAC_LIGHTS),
             }),
             app_owns_titlebar_drag: cfg!(target_os = "macos"),
-            // Our own frame from the start: asked for once mapped, GNOME's X11 grows the window by its title and our shadow.
+            // Our own frame from the start.
             window_decorations: Some(match settings::menu_button() {
                 true => WindowDecorations::Client,
                 false => WindowDecorations::Server,
@@ -3318,6 +3318,20 @@ fn kept_bounds(window: &Window, cx: &App) -> WindowBounds {
     match cx.compositor_name() {
         "X11" => window.inner_window_bounds(),
         _ => window.window_bounds(),
+    }
+}
+
+/// The main window's place as saved (its frame, `kept_bounds`) with the shadow of the frame it draws
+/// around it: GNOME on X11, where the window names its shadow before it shows (gpui-pre-linux patch).
+fn with_shadow(bounds: WindowBounds, cx: &App) -> WindowBounds {
+    if !settings::menu_button() || cx.compositor_name() != "X11" {
+        return bounds;
+    }
+    let grow = |inner: Bounds<Pixels>| Bounds { origin: inner.origin - point(px(20.), px(20.)), size: inner.size + size(px(40.), px(40.)) };
+    match bounds {
+        WindowBounds::Windowed(inner) => WindowBounds::Windowed(grow(inner)),
+        WindowBounds::Maximized(inner) => WindowBounds::Maximized(grow(inner)),
+        WindowBounds::Fullscreen(inner) => WindowBounds::Fullscreen(grow(inner)),
     }
 }
 

@@ -2028,6 +2028,13 @@ impl PlatformWindow for X11Window {
         }
 
         drop(state);
+        // SparkCommander patch: a window drawing its own frame names its shadow (GPUI Kit's 20 px, as
+        // `set_client_inset` does with its first frame) before it is mapped: a window manager that manages
+        // it before that frame (GNOME's, opened as a dialog closes) took the shadow for the frame, and
+        // grew the window by it once named.
+        if matches!(decorations, WindowDecorations::Client) {
+            self.set_client_inset(px(20.));
+        }
         let mut callbacks = self.0.callbacks.borrow_mut();
         if let Some(appearance_changed) = callbacks.appearance_changed.as_mut() {
             appearance_changed();

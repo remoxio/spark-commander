@@ -690,19 +690,21 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
      protocol::{
          sync,
          xinput::{self, ConnectionExt as _},
-@@ -292,6 +292,11 @@
+@@ -292,6 +292,13 @@
      pub handle: AnyWindowHandle,
      last_insets: [u32; 4],
      accesskit_adapter: Option<accesskit_unix::Adapter>,
 +    /// SparkCommander patch: not resizable: as small and as large as it is, so the
 +    /// window manager offers no maximize; kept so as the app resizes it.
 +    fixed_size: bool,
++    /// SparkCommander patch: the size a fixed-size window was last asked to take, device pixels (`resize`).
++    asked_size: Option<(u32, u32)>,
 +    /// SparkCommander patch: false: the window manager offers no minimize (a dialog's, as Qt's).
 +    minimizable: bool,
  }
  
  impl X11WindowState {
-@@ -533,6 +538,11 @@
+@@ -533,6 +540,11 @@
              bounds.size.height = 600.into();
          }
  
@@ -714,7 +716,7 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
          check_reply(
              || {
                  format!(
-@@ -540,7 +550,7 @@
+@@ -540,7 +552,7 @@
                      visual.depth,
                      x_window,
                      visual_set.root,
@@ -723,7 +725,7 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
                      bounds.origin.y.0,
                      bounds.size.width.0,
                      bounds.size.height.0
-@@ -550,7 +560,7 @@
+@@ -550,7 +562,7 @@
                  visual.depth,
                  x_window,
                  visual_set.root,
@@ -732,7 +734,7 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
                  bounds.origin.y.0 as i16,
                  bounds.size.width.0 as u16,
                  bounds.size.height.0 as u16,
-@@ -671,17 +681,19 @@
+@@ -671,17 +683,19 @@
  
                  // We set the modal state for dialog windows, so that the window manager
                  // can handle it appropriately (e.g., prevent interaction with the parent window
@@ -763,7 +765,7 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
              }
  
              check_reply(
-@@ -790,6 +802,18 @@
+@@ -790,6 +804,18 @@
                      Some((f32::from(size.width) as i32, f32::from(size.height) as i32));
              }
              size_hints.max_size = Some((max_texture_size as i32, max_texture_size as i32));
@@ -782,7 +784,7 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
              check_reply(
                  || {
                      format!(
-@@ -802,14 +826,18 @@
+@@ -802,14 +828,18 @@
  
              if let Some(image) = params.icon {
                  // https://specifications.freedesktop.org/wm-spec/1.4/ar01s05.html#id-1.6.13
@@ -809,16 +811,17 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
  
                  check_reply(
                      || "X11 ChangeProperty32 for _NET_ICON_NAME failed.",
-@@ -856,6 +884,8 @@
+@@ -856,6 +886,9 @@
                  last_insets: [0, 0, 0, 0],
                  edge_constraints: None,
                  accesskit_adapter: None,
 +                fixed_size: !params.is_resizable,
++                asked_size: None,
 +                minimizable: params.is_minimizable,
                  counter_id: sync_request_counter,
                  last_sync_counter: None,
              })
-@@ -1298,13 +1328,20 @@
+@@ -1298,13 +1331,20 @@
              let is_resize = bounds.size.width != state.bounds.size.width
                  || bounds.size.height != state.bounds.size.height;
  
@@ -846,23 +849,58 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
  
              let gpu_size = query_render_extent(&self.xcb, self.x_window)?;
              if let Some(renderer) = &mut state.renderer {
-@@ -1441,6 +1478,15 @@
+@@ -1437,10 +1477,35 @@
+     }
+ 
+     fn resize(&mut self, size: Size<Pixels>) {
+-        let state = self.0.state.borrow();
++        let mut state = self.0.state.borrow_mut();
          let size = size.to_device_pixels(state.scale_factor);
          let width = size.width.0 as u32;
          let height = size.height.0 as u32;
-+        // SparkCommander patch: see `fixed_size`; resized as it fits what it shows (a dialog), the window
-+        // manager keeps its centre where it was, as it was centred over its owner at its first size.
++        let mut changes = xproto::ConfigureWindowAux::new().width(width).height(height);
++        // SparkCommander patch: see `fixed_size`. Resized as it fits what it shows (a dialog), it keeps its
++        // centre where it was (it was centred over its owner at its first size): moved by half the change,
++        // the window itself placed (static gravity), as window managers leave a resize's own gravity aside.
 +        if state.fixed_size {
++            // Asked again before the server has it: nothing new, and not moved twice.
++            if state.asked_size == Some((width, height)) {
++                return;
++            }
++            let was = state.bounds.size.to_device_pixels(state.scale_factor);
++            let (was_width, was_height) = state.asked_size.unwrap_or((was.width.0 as u32, was.height.0 as u32));
++            state.asked_size = Some((width, height));
 +            let mut size_hints = WmSizeHints::new();
 +            let size = (width as i32, height as i32);
 +            (size_hints.min_size, size_hints.max_size) = (Some(size), Some(size));
-+            size_hints.win_gravity = Some(xproto::Gravity::CENTER);
++            let at = self.0.xcb.translate_coordinates(self.0.x_window, state.x_root_window, 0, 0).ok().and_then(|cookie| cookie.reply().ok());
++            if let Some(at) = at {
++                let x = i32::from(at.dst_x) + (was_width as i32 - width as i32) / 2;
++                let y = i32::from(at.dst_y) + (was_height as i32 - height as i32) / 2;
++                size_hints.position = Some((WmSizeHintsSpecification::UserSpecified, x, y));
++                size_hints.win_gravity = Some(xproto::Gravity::STATIC);
++                changes = changes.x(x).y(y);
++            }
 +            check_reply(|| "X11 change of WM_SIZE_HINTS failed.", size_hints.set_normal_hints(&self.0.xcb, self.0.x_window)).log_err();
 +        }
  
          check_reply(
              || {
-@@ -1928,10 +1974,15 @@
+@@ -1449,12 +1514,7 @@
+                     width, height
+                 )
+             },
+-            self.0.xcb.configure_window(
+-                self.0.x_window,
+-                &xproto::ConfigureWindowAux::new()
+-                    .width(width)
+-                    .height(height),
+-            ),
++            self.0.xcb.configure_window(self.0.x_window, &changes),
+         )
+         .log_err();
+         xcb_flush(&self.0.xcb);
+@@ -1928,10 +1988,15 @@
          }
  
          // https://github.com/rust-windowing/winit/blob/master/src/platform_impl/linux/x11/util/hint.rs#L53-L87
@@ -879,6 +917,20 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
  
          let success = check_reply(
              || "X11 ChangeProperty for _MOTIF_WM_HINTS failed.",
+@@ -1963,6 +2028,13 @@
+         }
+ 
+         drop(state);
++        // SparkCommander patch: a window drawing its own frame names its shadow (GPUI Kit's 20 px, as
++        // `set_client_inset` does with its first frame) before it is mapped: a window manager that manages
++        // it before that frame (GNOME's, opened as a dialog closes) took the shadow for the frame, and
++        // grew the window by it once named.
++        if matches!(decorations, WindowDecorations::Client) {
++            self.set_client_inset(px(20.));
++        }
+         let mut callbacks = self.0.callbacks.borrow_mut();
+         if let Some(appearance_changed) = callbacks.appearance_changed.as_mut() {
+             appearance_changed();
 diff -ruN -x .cargo-ok a/src/linux.rs b/src/linux.rs
 --- a/src/linux.rs	2006-07-24 03:21:28.000000000 +0200
 +++ b/src/linux.rs	2026-11-24 15:06:44.260177168 +0100
