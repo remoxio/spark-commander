@@ -1814,8 +1814,8 @@ diff -ruN a/src/kbd.rs b/src/kbd.rs
      }
  }
 diff -ruN a/src/lib.rs b/src/lib.rs
---- a/src/lib.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/lib.rs	2026-11-25 04:46:18.560236136 +0100
+--- a/src/lib.rs
++++ b/src/lib.rs
 @@ -20,6 +20,15 @@
  mod touch_selection;
  mod virtual_list;
@@ -1837,7 +1837,7 @@ diff -ruN a/src/lib.rs b/src/lib.rs
  pub use title_bar::*;
  pub use virtual_list::{VirtualList, VirtualListScrollHandle, h_virtual_list, v_virtual_list};
 -pub use window_border::{WindowBorder, window_border, window_paddings};
-+pub use window_border::{WindowBorder, WindowCornerRadius, bottom_corners, top_corners, window_border, window_paddings};
++pub use window_border::{CompositorFrame, WindowBorder, WindowCornerRadius, bottom_corners, top_corners, window_border, window_paddings};
 +// SparkCommander patch: see `Veil`.
 +pub use root::Veil;
  pub use window_ext::WindowExt;
@@ -1958,14 +1958,14 @@ diff -ruN a/src/mac.rs b/src/mac.rs
 +/// The check box's mark, bolder than GPUI Kit's, as AppKit's.
 +pub(crate) const CHECK_MARK: &[u8] = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M2.4 6.4 4.9 8.9 9.7 3.2" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>"#;
 diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
---- a/src/menu/app_menu_bar.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/menu/app_menu_bar.rs	2026-11-25 04:49:30.068919841 +0100
+--- a/src/menu/app_menu_bar.rs
++++ b/src/menu/app_menu_bar.rs
 @@ -1,10 +1,18 @@
 +// Modified for Spark Commander (Apache-2.0, section 4b): menu-bar menus may
 +// use the window's height. Changes are marked "SparkCommander patch".
 +// Modified for SparkCommander: a bar of a window's own menus, each built as
-+// it opens; the menus' letters underlined, Alt+letter opening one (`open_by_key`).
-+// Changes are marked "SparkCommander patch".
++// it opens; the menus' letters underlined, Alt+letter opening one (`open_by_key`);
++// COSMIC's names (`MenuShape`). Changes are marked "SparkCommander patch".
 +
  use crate::{
      InteractiveElementExt as _, Selectable, Sizable,
@@ -2173,7 +2173,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
              let new_ix = if is_open { None } else { Some(self.ix) };
              state.set_selected_index(new_ix, window, cx);
          });
-@@ -258,17 +350,54 @@
+@@ -258,17 +350,58 @@
  impl Render for AppMenu {
      fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
          let is_open = self.is_open(cx);
@@ -2189,6 +2189,8 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
 +        let fluent = cx.try_global::<crate::NativeControls>().is_some_and(|native| native.card.is_some());
 +        // SparkCommander patch: GTK's open title as the theme draws it, see `ToolkitControls::menus`.
 +        let gtk = crate::toolkit::menus(cx);
++        // SparkCommander patch: see `MenuShape`.
++        let pill = gtk.is_none() && super::popup_menu::menu_shape(cx).is_some();
 +        // SparkCommander patch: the name with its letter underlined.
 +        let hot = self.menu_bar.read(cx).hot(cx).into_iter().nth(self.ix);
 +        let shown = letters_shown(self.menu_bar.read(cx).keyed, window, cx);
@@ -2199,6 +2201,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
 +                .foreground(if is_open { menus.open_text } else { theme.foreground })
 +                .hover(theme.transparent)
 +                .active(theme.transparent),
++            None if pill => ButtonCustomVariant::new(cx).color(theme.transparent).foreground(theme.primary).hover(theme.accent).active(theme.accent),
 +            None => ButtonCustomVariant::new(cx)
 +                .color(theme.transparent)
 +                .foreground(match is_open && !fluent {
@@ -2223,6 +2226,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
 -                    .ghost()
 -                    .label(self.name.clone())
 +                    .with_variant(ButtonVariant::Custom(colors))
++                    .when(pill, |button| button.rounded(cx.theme().radius_full()))
 +                    .map(|button| match hot {
 +                        Some((name, at)) => button.child(hot_text(name.into(), at.filter(|_| shown))),
 +                        None => button.label(self.name.clone()),
@@ -2230,7 +2234,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
                      .open(is_open)
                      .on_mouse_down(
                          MouseButton::Left,
-@@ -330,8 +459,10 @@
+@@ -330,8 +463,10 @@
              TestRoot {
                  menu_bar: cx.new(|_| AppMenuBar {
                      menus: Vec::new(),
@@ -2500,8 +2504,8 @@ diff -ruN a/src/menu/menu_item.rs b/src/menu/menu_item.rs
                  .when_some(self.on_click, |this, on_click| {
                      this.on_mouse_down(MouseButton::Left, move |_, _, cx| {
 diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
---- a/src/menu/mod.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/menu/mod.rs	2026-11-25 04:49:26.142597073 +0100
+--- a/src/menu/mod.rs
++++ b/src/menu/mod.rs
 @@ -1,3 +1,6 @@
 +// Modified for SparkCommander: exports MenuBuilder. Changes are marked
 +// "SparkCommander patch".
@@ -2519,13 +2523,14 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  pub use context_menu::{ContextMenu, ContextMenuExt, ContextMenuState};
  pub use dropdown_menu::DropdownMenu;
 -pub use popup_menu::{PopupMenu, PopupMenuItem};
-+pub use popup_menu::{MenuIcons, MenuMnemonics, MnemonicsOnAlt, PopupMenu, PopupMenuItem};
++pub use popup_menu::{MenuIcons, MenuMnemonics, MenuShape, MnemonicsOnAlt, PopupMenu, PopupMenuItem};
  
  pub(crate) fn init(cx: &mut App) {
      app_menu_bar::init(cx);
---- a/src/menu/popup_menu.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/menu/popup_menu.rs	2026-11-25 18:57:58.913434561 +0100
-@@ -1,8 +1,16 @@
+diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
+--- a/src/menu/popup_menu.rs
++++ b/src/menu/popup_menu.rs
+@@ -1,8 +1,17 @@
 +// Modified for Spark Commander (Apache-2.0, section 4b): a long menu's
 +// scrollbar shows while it scrolls. Changes are marked "SparkCommander patch".
 +// Modified for SparkCommander: menus take the window's height, scroll only
@@ -2533,7 +2538,8 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 +// run an action of its own when clicked; app menus' items take icons from a
 +// `MenuIcons` global; icons are 16 px; app menus' items have letters to press
 +// (underlined), from a `MenuMnemonics` global; GNOME's menus (`NativeControls::popover_menus`)
-+// open a submenu in their place, in libadwaita's sizes. Changes are marked "SparkCommander patch".
++// open a submenu in their place, in libadwaita's sizes; COSMIC's (`MenuShape`) in its rows and corners.
++// Changes are marked "SparkCommander patch".
 +
  use crate::ThemeStyled as _;
  use crate::actions::{Cancel, Confirm, SelectDown, SelectUp};
@@ -2543,13 +2549,33 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  use crate::{ActiveTheme, ElementExt, Icon, IconName, Sizable as _, h_flex, v_flex};
  use crate::{Side, Size, kbd::Kbd};
  use gpui::{
-@@ -18,6 +26,58 @@
+@@ -18,6 +27,78 @@
  
  const CONTEXT: &str = "PopupMenu";
  
 +/// SparkCommander patch: GNOME's menus, see `NativeControls::popover_menus`.
 +fn popover_menus(cx: &App) -> bool {
 +    cx.try_global::<crate::NativeControls>().is_some_and(|native| native.popover_menus)
++}
++
++/// SparkCommander patch: a desktop's own menus where neither GNOME's nor a toolkit's apply
++/// (COSMIC's): rows `row_height` high and touching, as wide as the menu, their label
++/// `row_inset` in; separators `separator_inset` in; the menu's corners and its frame. The menu
++/// bar's names in the accent, the open one on a pill.
++#[derive(Clone, Copy)]
++pub struct MenuShape {
++    pub row_height: Pixels,
++    pub row_inset: Pixels,
++    pub separator_inset: Pixels,
++    pub radius: Pixels,
++    pub border: gpui::Hsla,
++}
++
++impl gpui::Global for MenuShape {}
++
++/// SparkCommander patch: see `MenuShape`.
++pub(crate) fn menu_shape(cx: &App) -> Option<MenuShape> {
++    cx.try_global::<MenuShape>().copied()
 +}
 +
 +/// SparkCommander patch: the icon of an app menu's action, as the app chooses.
@@ -2602,7 +2628,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  pub fn init(cx: &mut App) {
      cx.bind_keys([
          KeyBinding::new("enter", Confirm { secondary: false }, Some(CONTEXT)),
-@@ -61,6 +121,8 @@
+@@ -61,6 +142,8 @@
          label: SharedString,
          disabled: bool,
          menu: Entity<PopupMenu>,
@@ -2611,7 +2637,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      },
  }
  
-@@ -105,6 +167,7 @@
+@@ -105,6 +188,7 @@
              label: label.into(),
              disabled: false,
              menu,
@@ -2619,7 +2645,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          }
      }
  
-@@ -293,6 +356,8 @@
+@@ -293,6 +377,8 @@
      /// the very frame the menu opens. GPUI looks a handle up in the previously
      /// rendered frame, and the trigger was in it when the menu was not yet.
      pub(crate) trigger_focus_handle: Option<FocusHandle>,
@@ -2628,7 +2654,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      selected_index: Option<usize>,
      min_width: Option<Pixels>,
      max_width: Option<Pixels>,
-@@ -303,7 +368,6 @@
+@@ -303,7 +389,6 @@
  
      /// The parent menu of this menu, if this is a submenu
      parent_menu: Option<WeakEntity<Self>>,
@@ -2636,7 +2662,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      external_link_icon: bool,
      scroll_handle: ScrollHandle,
      // This will update on render
-@@ -327,6 +391,19 @@
+@@ -327,6 +412,19 @@
      /// reaches it, while the scroll offset is still baked into its anchor.
      priority: usize,
  
@@ -2656,7 +2682,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      _subscriptions: Vec<Subscription>,
  }
  
-@@ -337,6 +414,7 @@
+@@ -337,6 +435,7 @@
              action_context: None,
              previous_focus_handle: None,
              trigger_focus_handle: None,
@@ -2664,7 +2690,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
              parent_menu: None,
              menu_items: Vec::new(),
              selected_index: None,
-@@ -345,12 +423,17 @@
+@@ -345,12 +444,17 @@
              max_height: None,
              check_side: Side::Left,
              bounds: Bounds::default(),
@@ -2683,7 +2709,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
              _subscriptions: vec![],
          }
      }
-@@ -360,7 +443,53 @@
+@@ -360,7 +464,53 @@
          cx: &mut App,
          f: impl FnOnce(Self, &mut Window, &mut Context<PopupMenu>) -> Self,
      ) -> Entity<Self> {
@@ -2738,7 +2764,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      }
  
      /// Set the focus handle of Entity to handle actions.
-@@ -445,9 +574,8 @@
+@@ -445,9 +595,8 @@
          self
      }
  
@@ -2750,7 +2776,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          self
      }
  
-@@ -783,7 +911,8 @@
+@@ -783,7 +932,8 @@
          self
      }
  
@@ -2760,7 +2786,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          mut self,
          items: impl IntoIterator<Item = I>,
          window: &mut Window,
-@@ -801,29 +930,42 @@
+@@ -801,29 +951,42 @@
                      disabled,
                      ..
                  } => {
@@ -2816,7 +2842,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          self
      }
  
-@@ -884,6 +1026,18 @@
+@@ -884,6 +1047,18 @@
                          }
                          self.dismiss(&Cancel, window, cx)
                      }
@@ -2835,7 +2861,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                      _ => {}
                  }
              }
-@@ -904,6 +1058,94 @@
+@@ -904,6 +1079,94 @@
          window.dispatch_action(action.boxed_clone(), cx);
      }
  
@@ -2930,7 +2956,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      fn resolved_action_context(&self, cx: &App) -> Option<FocusHandle> {
          self.action_context.clone().or_else(|| {
              let parent = self.parent_menu.as_ref()?.upgrade()?;
-@@ -919,6 +1161,22 @@
+@@ -919,6 +1182,22 @@
          }
      }
  
@@ -2953,7 +2979,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      fn select_up(&mut self, _: &SelectUp, _: &mut Window, cx: &mut Context<Self>) {
          cx.stop_propagation();
          let ix = self.selected_index.unwrap_or(0);
-@@ -959,6 +1217,13 @@
+@@ -959,6 +1238,13 @@
      }
  
      fn select_left(&mut self, _: &SelectLeft, window: &mut Window, cx: &mut Context<Self>) {
@@ -2967,7 +2993,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          let handled = if matches!(self.submenu_anchor.0, Anchor::TopLeft | Anchor::BottomLeft) {
              self._unselect_submenu(window, cx)
          } else {
-@@ -980,6 +1245,12 @@
+@@ -980,6 +1266,12 @@
      }
  
      fn select_right(&mut self, _: &SelectRight, window: &mut Window, cx: &mut Context<Self>) {
@@ -2980,7 +3006,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          let handled = if matches!(self.submenu_anchor.0, Anchor::TopLeft | Anchor::BottomLeft) {
              self._select_submenu(window, cx)
          } else {
-@@ -1002,9 +1273,23 @@
+@@ -1002,9 +1294,23 @@
  
      fn _select_submenu(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
          if let Some(active_submenu) = self.active_submenu() {
@@ -3005,7 +3031,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                  view.focus_handle.focus(window, cx);
              });
              cx.notify();
-@@ -1026,6 +1311,23 @@
+@@ -1026,6 +1332,23 @@
          return false;
      }
  
@@ -3029,7 +3055,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      fn _focus_parent_menu(&mut self, window: &mut Window, cx: &mut Context<Self>) {
          let Some(parent) = self.parent_menu.as_ref() else {
              return;
-@@ -1063,6 +1365,7 @@
+@@ -1063,6 +1386,7 @@
      /// The submenu is closed together with its parent, same as macOS menus.
      fn dismiss(&mut self, _: &Cancel, window: &mut Window, cx: &mut Context<Self>) {
          self.selected_index = None;
@@ -3037,7 +3063,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          cx.emit(DismissEvent);
  
          // Focus back to the previous focused handle, unless the item's click
-@@ -1109,7 +1412,8 @@
+@@ -1109,7 +1433,8 @@
          // inside the submenu, let the submenu to handle it.
          //
          // Otherwise the submenu will be dismissed before its item's `on_click`.
@@ -3047,7 +3073,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
              return;
          }
  
-@@ -1179,7 +1483,8 @@
+@@ -1179,7 +1504,8 @@
              Icon::empty()
          };
  
@@ -3057,7 +3083,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      }
  
      #[inline]
-@@ -1205,6 +1510,14 @@
+@@ -1205,6 +1531,14 @@
          };
      }
  
@@ -3072,7 +3098,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
      fn render_item(
          &self,
          ix: usize,
-@@ -1222,21 +1535,38 @@
+@@ -1222,22 +1556,46 @@
          };
  
          let selected = self.selected_index == Some(ix);
@@ -3087,20 +3113,27 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 +        // GTK's as the theme's, see `ToolkitControls::menus`.
 +        let gnome = popover_menus(cx);
 +        let gtk = crate::toolkit::menus(cx).map(|(_, menus)| menus);
++        // SparkCommander patch: see `MenuShape`.
++        let shape = menu_shape(cx).filter(|_| gtk.is_none() && !gnome);
 +        let inner_padding = match &gtk {
 +            Some(menus) => menus.row_inset,
 +            None if gnome => px(12.),
-+            None => px(8.),
++            None => shape.map_or(px(8.), |shape| shape.row_inset),
 +        };
  
          let is_submenu = matches!(item, PopupMenuItem::Submenu { .. });
  
-         let (item_height, radius) = match self.size {
-             Size::Small => (px(20.), options.radius.half()),
+-        let (item_height, radius) = match self.size {
+-            Size::Small => (px(20.), options.radius.half()),
++        let (item_height, radius) = match (self.size, shape) {
++            (Size::Small, _) => (px(20.), options.radius.half()),
 +            _ if gnome => (px(30.), px(6.)),
 +            _ if gtk.is_some() => (gtk.as_ref().map_or(px(26.), |menus| menus.row_height), px(0.)),
++            (_, Some(shape)) => (shape.row_height, px(0.)),
              _ => (px(26.), options.radius),
          };
++        // The first and last rows' highlight round as the menu's corners.
++        let (first, last) = (ix == 0, ix + 1 == self.menu_items.len());
  
          let this = MenuItemElement::new(ix)
 +            // SparkCommander patch: a row keeps its height; a list taller than the room scrolls.
@@ -3111,9 +3144,12 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 -            .px(INNER_PADDING)
 +            .px(inner_padding)
              .rounded(radius)
++            .when_some(shape.filter(|_| first), |this, shape| this.rounded_t(shape.radius))
++            .when_some(shape.filter(|_| last), |this, shape| this.rounded_b(shape.radius))
              .items_center()
              .selected(selected)
-@@ -1267,12 +1597,16 @@
+             .on_hover(cx.listener(move |this, hovered, window, cx| {
+@@ -1267,12 +1625,17 @@
              .when_some(item.a11y_label(), |this, label| this.aria_label(label));
  
          match item {
@@ -3126,6 +3162,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 -                .border_b(px(2.))
 +                .when(gnome, |this| this.my_1())
 +                .when(!gnome, |this| this.my_0p5().mx_neg_1())
++                .when_some(shape, |this, shape| this.my_0().mx(shape.separator_inset))
 +                // SparkCommander patch: without the item's frame, which drew a second line over it.
 +                .border_0()
 +                .rounded_none()
@@ -3133,7 +3170,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                  .border_color(cx.theme().border)
                  .disabled(true),
              PopupMenuItem::Label(label) => this.disabled(true).cursor_default().child(
-@@ -1322,6 +1656,10 @@
+@@ -1322,6 +1685,10 @@
                  let show_link_icon = *is_link && self.external_link_icon;
                  let action = action.as_ref().map(|action| action.boxed_clone());
                  let key = self.render_key_binding(action, window, cx);
@@ -3144,7 +3181,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  
                  this.when(!disabled, |this| {
                      this.on_click(
-@@ -1344,7 +1682,7 @@
+@@ -1344,7 +1711,7 @@
                          .gap_3()
                          .items_center()
                          .justify_between()
@@ -3153,7 +3190,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                          .children(right_check_icon)
                          .when(show_link_icon, |this| {
                              this.child(
-@@ -1368,9 +1706,28 @@
+@@ -1368,9 +1735,28 @@
                  label,
                  menu,
                  disabled,
@@ -3183,7 +3220,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                  .items_start()
                  .child(
                      h_flex()
-@@ -1391,15 +1748,21 @@
+@@ -1391,15 +1777,21 @@
                                  .gap_2()
                                  .items_center()
                                  .justify_between()
@@ -3210,7 +3247,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                      this.child({
                          let (anchor, left) = self.submenu_anchor;
                          let is_bottom_pos =
-@@ -1421,7 +1784,8 @@
+@@ -1421,7 +1813,8 @@
                          )
                          .with_priority(self.priority + 1)
                      })
@@ -3220,7 +3257,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          }
      }
  }
-@@ -1466,10 +1830,24 @@
+@@ -1466,10 +1859,24 @@
          let view = cx.entity().clone();
          let items_count = self.menu_items.len();
  
@@ -3249,13 +3286,14 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  
          let has_left_icon = self
              .menu_items
-@@ -1477,6 +1855,14 @@
+@@ -1477,6 +1884,15 @@
              .any(|item| item.has_left_icon(self.check_side));
  
          let max_width = self.max_width();
 +        // SparkCommander patch: GNOME's submenu shown in this menu's place, its name over it.
 +        let gnome = popover_menus(cx);
 +        let gtk = crate::toolkit::menus(cx).map(|(_, menus)| menus);
++        let shape = menu_shape(cx).filter(|_| gtk.is_none() && !gnome);
 +        let in_place = match self.selected_index.and_then(|ix| self.menu_items.get(ix)) {
 +            Some(PopupMenuItem::Submenu { label, menu, .. }) if gnome && self.in_place => Some((label.clone(), menu.clone())),
 +            _ => None,
@@ -3264,7 +3302,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
          let options = RenderOptions {
              has_left_icon,
              check_side: self.check_side,
-@@ -1495,24 +1881,98 @@
+@@ -1495,24 +1911,103 @@
              .on_action(cx.listener(Self::select_right))
              .on_action(cx.listener(Self::confirm))
              .on_action(cx.listener(Self::dismiss))
@@ -3280,6 +3318,10 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 +                this.bg(menus.fill)
 +                    .shadow(crate::styled::popover_shadow(menus.border, 1.))
 +                    .rounded(if self.mnemonics_on(cx) { menus.radius } else { menus.context_radius })
++            })
++            // SparkCommander patch: see `MenuShape`.
++            .when_some(shape.filter(|_| !self.embedded), |this, shape| {
++                this.shadow(crate::styled::popover_shadow(shape.border, 1.)).rounded(shape.radius)
 +            })
 +            // SparkCommander patch: Windows 11's flyout shadow, as WinUI's (Fluent's shadow16).
 +            .when(cx.try_global::<crate::NativeControls>().is_some_and(|native| native.card.is_some()), |this| {
@@ -3353,10 +3395,11 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
 +                    .when(gnome, |this| this.p(px(6.)))
 +                    .when(!gnome, |this| this.p_1())
 +                    .when_some(gtk.as_ref(), |this, menus| this.px_0().py(menus.padding))
++                    .when(shape.is_some(), |this| this.p_0())
 +                    // GTK's rows touch, as the theme's.
-+                    .map(|this| match gtk {
-+                        Some(_) => this.gap_y_0(),
-+                        None => this.gap_y_0p5(),
++                    .map(|this| match gtk.is_some() || shape.is_some() {
++                        true => this.gap_y_0(),
++                        false => this.gap_y_0p5(),
 +                    })
                      .min_w(rems(8.))
                      .when_some(self.min_width, |this, min_width| this.min_w(min_width))
@@ -3372,7 +3415,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
                      .children(
                          self.menu_items
                              .iter()
-@@ -1522,9 +1982,14 @@
+@@ -1522,9 +2017,14 @@
                              .map(|(ix, item)| self.render_item(ix, item, options, window, cx)),
                      )
                      .on_prepaint(move |bounds, _, cx| view.update(cx, |r, _| r.bounds = bounds)),
@@ -5575,18 +5618,19 @@ diff -ruN a/src/theme/mod.rs b/src/theme/mod.rs
              notification: NotificationSettings::default(),
              list: ListSettings::default(),
              colors: *colors,
-diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
+diff -ruN a/src/title_bar.rs b/src/title_bar.rs
 --- a/src/title_bar.rs
 +++ b/src/title_bar.rs
-@@ -1,3 +1,7 @@
+@@ -1,3 +1,8 @@
 +// Modified for SparkCommander (Apache-2.0, section 4b): the window's buttons
 +// are those the desktop's layout names, and may be the icon theme's pictures
-+// in round buttons, as GTK draws them. Changes are marked "SparkCommander patch".
++// in round buttons, as GTK draws them, in the desktop's tint (`WindowButtonTint`). Changes are
++// marked "SparkCommander patch".
 +
  use std::rc::Rc;
  
  use crate::{
-@@ -6,9 +10,9 @@
+@@ -6,9 +11,9 @@
  use gpui::{
      AnyElement, App, Background, ClickEvent, Context, Decorations, Hsla, InteractiveElement,
      IntoElement, MouseButton, ParentElement, Pixels, Render, RenderOnce, Rgba,
@@ -5599,7 +5643,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
  };
  use gpui_base::TestSupportExt as _;
  use smallvec::SmallVec;
-@@ -104,6 +108,24 @@
+@@ -104,6 +109,30 @@
      }
  }
  
@@ -5621,10 +5665,16 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
 +
 +impl gpui::Global for WindowButtonLook {}
 +
++/// SparkCommander patch: the pictures' colour where the desktop's is not the text's (COSMIC's accent).
++#[derive(Clone, Copy)]
++pub struct WindowButtonTint(pub Hsla);
++
++impl gpui::Global for WindowButtonTint {}
++
  // The Windows control buttons have a fixed width of 35px.
  //
  // We don't need implementation the click event for the control buttons.
-@@ -153,6 +175,16 @@
+@@ -153,6 +182,16 @@
          }
      }
  
@@ -5641,17 +5691,17 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
      fn window_control_area(&self) -> WindowControlArea {
          match self {
              Self::Minimize => WindowControlArea::Min,
-@@ -201,6 +233,9 @@
+@@ -201,6 +240,9 @@
          let hover_bg = self.hover_bg(cx);
          let active_bg = self.active_bg(cx);
          let icon = self.clone();
 +        let picture = self.picture(cx);
 +        let look = cx.try_global::<WindowButtonLook>().copied().filter(|_| picture.is_some());
-+        let fg = cx.theme().foreground;
++        let fg = cx.try_global::<WindowButtonTint>().filter(|_| picture.is_some()).map_or(cx.theme().foreground, |tint| tint.0);
          let on_close_window = match &self {
              ControlIcon::Close { on_close_window } => on_close_window.clone(),
              _ => None,
-@@ -210,15 +245,27 @@
+@@ -210,15 +252,27 @@
              .id(self.id())
              .test_support()
              .flex()
@@ -5684,7 +5734,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
              .when(is_windows, |this| {
                  this.window_control_area(self.window_control_area())
              })
-@@ -242,7 +289,30 @@
+@@ -242,7 +296,30 @@
                      }
                  })
              })
@@ -5716,7 +5766,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
      }
  }
  
-@@ -252,7 +322,7 @@
+@@ -252,7 +329,7 @@
  }
  
  impl RenderOnce for WindowControls {
@@ -5725,7 +5775,7 @@ diff -ruN -x .cargo-ok a/src/title_bar.rs b/src/title_bar.rs
          if cfg!(target_os = "macos") || cfg!(target_family = "wasm") {
              return div().id("window-controls").test_support();
          }
-@@ -274,7 +344,14 @@
+@@ -274,7 +351,14 @@
          // The window manager declares which controls it can honor; a tiling
          // compositor may support neither minimize nor maximize. Close is
          // always ours to offer.
@@ -6099,10 +6149,17 @@ diff -ruN a/src/tree.rs b/src/tree.rs
                              })
                              .into_any_element()
                      })
-diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
---- a/src/window_border.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/window_border.rs	2026-11-24 16:37:32.473391889 +0100
-@@ -21,6 +21,35 @@
+diff -ruN a/src/window_border.rs b/src/window_border.rs
+--- a/src/window_border.rs
++++ b/src/window_border.rs
+@@ -1,3 +1,6 @@
++// Modified for SparkCommander (Apache-2.0, section 4b): the desktop's window corners;
++// none of its own where the compositor frames the window (`CompositorFrame`). Changes are
++// marked "SparkCommander patch".
+ // From:
+ // https://github.com/zed-industries/zed/blob/56daba28d40301ee4c05546fadb691d070b7b2b6/crates/gpui/examples/window_shadow.rs
+ use gpui::{
+@@ -21,6 +24,49 @@
  /// corners, so keep the generic window wrapper square until rounded content masks exist.
  pub(crate) const BORDER_RADIUS: Pixels = px(0.0);
  
@@ -6113,12 +6170,22 @@ diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
 +
 +impl gpui::Global for WindowCornerRadius {}
 +
++/// SparkCommander patch: the compositor frames, rounds and shadows a window drawing its own
++/// title bar (COSMIC's): no border or shadow of its own, its whole surface the window.
++pub struct CompositorFrame;
++
++impl gpui::Global for CompositorFrame {}
++
 +/// SparkCommander patch: the window's top-left and top-right radius now; none
 +/// on a side tiled or maximized, or framed by the system.
 +pub fn top_corners(window: &Window, cx: &App) -> (Pixels, Pixels) {
 +    let Decorations::Client { tiling } = window.window_decorations() else {
 +        return (px(0.0), px(0.0));
 +    };
++    // SparkCommander patch: see `CompositorFrame`.
++    if cx.has_global::<CompositorFrame>() {
++        return (px(0.0), px(0.0));
++    }
 +    let radius = cx.try_global::<WindowCornerRadius>().map_or(BORDER_RADIUS, |radius| radius.0);
 +    let round = |tiled: bool| if tiling.top || tiled { px(0.0) } else { radius };
 +    (round(tiling.left), round(tiling.right))
@@ -6130,6 +6197,10 @@ diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
 +    let Decorations::Client { tiling } = window.window_decorations() else {
 +        return (px(0.0), px(0.0));
 +    };
++    // SparkCommander patch: see `CompositorFrame`.
++    if cx.has_global::<CompositorFrame>() {
++        return (px(0.0), px(0.0));
++    }
 +    let radius = cx.try_global::<WindowCornerRadius>().map_or(BORDER_RADIUS, |radius| radius.0);
 +    let round = |tiled: bool| if tiling.bottom || tiled { px(0.0) } else { radius };
 +    (round(tiling.left), round(tiling.right))
@@ -6138,7 +6209,21 @@ diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
  /// Create a new window border.
  pub fn window_border() -> WindowBorder {
      WindowBorder::new()
-@@ -155,6 +184,8 @@
+@@ -131,7 +177,12 @@
+     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+         let decorations = window.window_decorations();
+         let mut children = self.children;
+-        if !uses_client_border(decorations) {
++        // SparkCommander patch: see `CompositorFrame`.
++        let framed = uses_client_border(decorations) && cx.has_global::<CompositorFrame>();
++        if framed {
++            window.set_client_inset(px(0.0));
++        }
++        if !uses_client_border(decorations) || framed {
+             return match children.len() {
+                 1 => children.pop().unwrap(),
+                 _ => div().size_full().children(children).into_any_element(),
+@@ -155,6 +206,8 @@
          window.set_client_inset(platform_inset);
          let window_size = window.window_bounds().get_bounds().size;
          let is_window_active = window.is_window_active();
@@ -6147,7 +6232,7 @@ diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
          let border_color = if cx.theme().is_dark() {
              Hsla {
                  h: 0.,
-@@ -177,12 +208,10 @@
+@@ -177,12 +230,10 @@
              .flex()
              .flex_col()
              .overflow_hidden()
@@ -6164,7 +6249,7 @@ diff -ruN -x .cargo-ok a/src/window_border.rs b/src/window_border.rs
              .when(!tiling.top, |div| div.pt(visual_shadow))
              .when(!tiling.bottom, |div| div.pb(visual_shadow))
              .when(!tiling.left, |div| div.pl(visual_shadow))
-@@ -211,12 +240,10 @@
+@@ -211,12 +262,10 @@
                      .min_h_0()
                      .min_w_0()
                      .overflow_hidden()

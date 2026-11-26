@@ -305,8 +305,9 @@ fn open_now<V: Render>(
         is_resizable: false,
         // Windows: it minimizes the app (`native_dialog`).
         is_minimizable: cfg!(windows),
-        // GNOME: its own frame, without a title bar, as libadwaita's dialogs; elsewhere the desktop's.
-        window_decorations: sc_core::settings::menu_button().then_some(WindowDecorations::Client),
+        // GNOME: its own frame, without a title bar, as libadwaita's dialogs; COSMIC: its own title bar,
+        // close alone, as COSMIC's puts minimize and maximize on every one it draws; elsewhere the desktop's.
+        window_decorations: (sc_core::settings::menu_button() || sc_core::system::theme::on_cosmic()).then_some(WindowDecorations::Client),
         // Linux: the desktop's own title bar untitled, the title a heading in the window.
         ..crate::over_main_window(if cfg!(target_os = "linux") { String::new() } else { title.clone() }, over, cx)
     };

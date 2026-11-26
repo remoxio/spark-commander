@@ -1,3 +1,6 @@
+// Modified for SparkCommander (Apache-2.0, section 4b): the desktop's window corners;
+// none of its own where the compositor frames the window (`CompositorFrame`). Changes are
+// marked "SparkCommander patch".
 // From:
 // https://github.com/zed-industries/zed/blob/56daba28d40301ee4c05546fadb691d070b7b2b6/crates/gpui/examples/window_shadow.rs
 use gpui::{
@@ -28,12 +31,22 @@ pub struct WindowCornerRadius(pub Pixels);
 
 impl gpui::Global for WindowCornerRadius {}
 
+/// SparkCommander patch: the compositor frames, rounds and shadows a window drawing its own
+/// title bar (COSMIC's): no border or shadow of its own, its whole surface the window.
+pub struct CompositorFrame;
+
+impl gpui::Global for CompositorFrame {}
+
 /// SparkCommander patch: the window's top-left and top-right radius now; none
 /// on a side tiled or maximized, or framed by the system.
 pub fn top_corners(window: &Window, cx: &App) -> (Pixels, Pixels) {
     let Decorations::Client { tiling } = window.window_decorations() else {
         return (px(0.0), px(0.0));
     };
+    // SparkCommander patch: see `CompositorFrame`.
+    if cx.has_global::<CompositorFrame>() {
+        return (px(0.0), px(0.0));
+    }
     let radius = cx.try_global::<WindowCornerRadius>().map_or(BORDER_RADIUS, |radius| radius.0);
     let round = |tiled: bool| if tiling.top || tiled { px(0.0) } else { radius };
     (round(tiling.left), round(tiling.right))
@@ -45,6 +58,10 @@ pub fn bottom_corners(window: &Window, cx: &App) -> (Pixels, Pixels) {
     let Decorations::Client { tiling } = window.window_decorations() else {
         return (px(0.0), px(0.0));
     };
+    // SparkCommander patch: see `CompositorFrame`.
+    if cx.has_global::<CompositorFrame>() {
+        return (px(0.0), px(0.0));
+    }
     let radius = cx.try_global::<WindowCornerRadius>().map_or(BORDER_RADIUS, |radius| radius.0);
     let round = |tiled: bool| if tiling.bottom || tiled { px(0.0) } else { radius };
     (round(tiling.left), round(tiling.right))
@@ -160,7 +177,12 @@ impl RenderOnce for WindowBorder {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let decorations = window.window_decorations();
         let mut children = self.children;
-        if !uses_client_border(decorations) {
+        // SparkCommander patch: see `CompositorFrame`.
+        let framed = uses_client_border(decorations) && cx.has_global::<CompositorFrame>();
+        if framed {
+            window.set_client_inset(px(0.0));
+        }
+        if !uses_client_border(decorations) || framed {
             return match children.len() {
                 1 => children.pop().unwrap(),
                 _ => div().size_full().children(children).into_any_element(),

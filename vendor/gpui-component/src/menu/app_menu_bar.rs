@@ -1,8 +1,8 @@
 // Modified for Spark Commander (Apache-2.0, section 4b): menu-bar menus may
 // use the window's height. Changes are marked "SparkCommander patch".
 // Modified for SparkCommander: a bar of a window's own menus, each built as
-// it opens; the menus' letters underlined, Alt+letter opening one (`open_by_key`).
-// Changes are marked "SparkCommander patch".
+// it opens; the menus' letters underlined, Alt+letter opening one (`open_by_key`);
+// COSMIC's names (`MenuShape`). Changes are marked "SparkCommander patch".
 
 use crate::{
     InteractiveElementExt as _, Selectable, Sizable,
@@ -362,6 +362,8 @@ impl Render for AppMenu {
         let fluent = cx.try_global::<crate::NativeControls>().is_some_and(|native| native.card.is_some());
         // SparkCommander patch: GTK's open title as the theme draws it, see `ToolkitControls::menus`.
         let gtk = crate::toolkit::menus(cx);
+        // SparkCommander patch: see `MenuShape`.
+        let pill = gtk.is_none() && super::popup_menu::menu_shape(cx).is_some();
         // SparkCommander patch: the name with its letter underlined.
         let hot = self.menu_bar.read(cx).hot(cx).into_iter().nth(self.ix);
         let shown = letters_shown(self.menu_bar.read(cx).keyed, window, cx);
@@ -372,6 +374,7 @@ impl Render for AppMenu {
                 .foreground(if is_open { menus.open_text } else { theme.foreground })
                 .hover(theme.transparent)
                 .active(theme.transparent),
+            None if pill => ButtonCustomVariant::new(cx).color(theme.transparent).foreground(theme.primary).hover(theme.accent).active(theme.accent),
             None => ButtonCustomVariant::new(cx)
                 .color(theme.transparent)
                 .foreground(match is_open && !fluent {
@@ -394,6 +397,7 @@ impl Render for AppMenu {
                     .py_0p5()
                     .compact()
                     .with_variant(ButtonVariant::Custom(colors))
+                    .when(pill, |button| button.rounded(cx.theme().radius_full()))
                     .map(|button| match hot {
                         Some((name, at)) => button.child(hot_text(name.into(), at.filter(|_| shown))),
                         None => button.label(self.name.clone()),

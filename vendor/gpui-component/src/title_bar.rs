@@ -1,6 +1,7 @@
 // Modified for SparkCommander (Apache-2.0, section 4b): the window's buttons
 // are those the desktop's layout names, and may be the icon theme's pictures
-// in round buttons, as GTK draws them. Changes are marked "SparkCommander patch".
+// in round buttons, as GTK draws them, in the desktop's tint (`WindowButtonTint`). Changes are
+// marked "SparkCommander patch".
 
 use std::rc::Rc;
 
@@ -126,6 +127,12 @@ pub struct WindowButtonLook {
 
 impl gpui::Global for WindowButtonLook {}
 
+/// SparkCommander patch: the pictures' colour where the desktop's is not the text's (COSMIC's accent).
+#[derive(Clone, Copy)]
+pub struct WindowButtonTint(pub Hsla);
+
+impl gpui::Global for WindowButtonTint {}
+
 // The Windows control buttons have a fixed width of 35px.
 //
 // We don't need implementation the click event for the control buttons.
@@ -235,7 +242,7 @@ impl RenderOnce for ControlIcon {
         let icon = self.clone();
         let picture = self.picture(cx);
         let look = cx.try_global::<WindowButtonLook>().copied().filter(|_| picture.is_some());
-        let fg = cx.theme().foreground;
+        let fg = cx.try_global::<WindowButtonTint>().filter(|_| picture.is_some()).map_or(cx.theme().foreground, |tint| tint.0);
         let on_close_window = match &self {
             ControlIcon::Close { on_close_window } => on_close_window.clone(),
             _ => None,

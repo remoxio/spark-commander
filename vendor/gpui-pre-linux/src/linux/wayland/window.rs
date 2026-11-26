@@ -272,6 +272,8 @@ impl WaylandSurfaceState {
         if params.kind == WindowKind::Floating || params.kind == WindowKind::Dialog {
             toplevel.set_parent(xdg_parent.as_ref());
         }
+        // SparkCommander patch: see `placed_as_modal`.
+        let placing = params.kind == WindowKind::Floating && xdg_parent.is_some() && crate::linux::placed_as_modal();
 
         let dialog = if params.kind == WindowKind::Dialog {
             let dialog = globals.dialog.as_ref().map(|dialog| {
@@ -288,6 +290,12 @@ impl WaylandSurfaceState {
             }
 
             dialog
+        } else if placing {
+            globals.dialog.as_ref().map(|dialog| {
+                let xdg_dialog = dialog.get_xdg_dialog(&toplevel, &globals.qh, ());
+                xdg_dialog.set_modal();
+                xdg_dialog
+            })
         } else {
             None
         };
@@ -309,6 +317,7 @@ impl WaylandSurfaceState {
             toplevel,
             decoration,
             dialog,
+            placing,
         }))
     }
 }
@@ -318,6 +327,8 @@ pub struct WaylandXdgSurfaceState {
     toplevel: xdg_toplevel::XdgToplevel,
     decoration: Option<zxdg_toplevel_decoration_v1::ZxdgToplevelDecorationV1>,
     dialog: Option<XdgDialogV1>,
+    /// SparkCommander patch: modal until first shown, see `placed_as_modal`.
+    placing: bool,
 }
 
 pub struct WaylandLayerSurfaceState {
@@ -527,6 +538,7 @@ impl WaylandSurfaceState {
                 toplevel,
                 decoration: _decoration,
                 dialog,
+                placing: _,
             }) => {
                 // drop the dialog before toplevel so compositor can explicitly unapply it's effects
                 if let Some(dialog) = dialog {
@@ -1040,6 +1052,14 @@ impl WaylandWindowStatePtr {
         // Another wl_surface commit may have carried this callback while a retry
         // timer owned the render-loop wakeup.
         self.state.borrow_mut().pending_frame_callback = None;
+        // SparkCommander patch: shown, so placed: no longer modal, see `placed_as_modal`.
+        if let WaylandSurfaceState::Xdg(xdg) = &mut self.state.borrow_mut().surface_state {
+            if std::mem::take(&mut xdg.placing) {
+                if let Some(dialog) = &xdg.dialog {
+                    dialog.unset_modal();
+                }
+            }
+        }
         if self.frame_loop.get() == FrameLoop::AwaitingCallback {
             self.frame(signal_at, FrameRequestSource::NativeCallback);
         }

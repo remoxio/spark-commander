@@ -1,3 +1,47 @@
+diff -ruN a/src/linux.rs b/src/linux.rs
+--- a/src/linux.rs
++++ b/src/linux.rs
+@@ -1,3 +1,9 @@
++// Modified for SparkCommander (Apache-2.0, section 4b): files on the clipboard; dialog
++// windows not modal to GNOME Shell; COSMIC's child windows placed over their parent.
++// Changes are marked "SparkCommander patch".
++
++// SparkCommander patch: files on the clipboard.
++mod clipboard_files;
+ mod dispatcher;
+ mod display_connection;
+ mod headless;
+@@ -8,6 +14,9 @@
+ mod text_system;
+ #[cfg(feature = "wayland")]
+ mod wayland;
++// SparkCommander patch: a window's icon in several sizes.
++#[cfg(any(feature = "wayland", feature = "x11"))]
++mod window_icon;
+ #[cfg(feature = "x11")]
+ mod x11;
+ 
+@@ -50,3 +59,20 @@
+ pub fn linux_platform(allowed_modes: WindowingModes) -> Rc<dyn gpui::Platform> {
+     Rc::new(LinuxPlatform::new(allowed_modes))
+ }
++
++/// SparkCommander patch: whether a dialog window is marked modal for the
++/// compositor. GNOME Shell attaches a modal one under its parent's title bar
++/// and darkens the parent to 70%, which GNOME's own apps' dialogs do not; the
++/// parent's input is blocked here all the same (`is_blocked`).
++#[cfg(any(feature = "wayland", feature = "x11"))]
++pub(crate) fn modal_for_compositor() -> bool {
++    !std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().split(':').any(|desktop| desktop == "GNOME")
++}
++
++/// SparkCommander patch: COSMIC centres a new window over its parent only if it is a
++/// modal dialog, and leaves it where it first showed it: a child window (the viewer) is
++/// a modal dialog until shown, so it opens over its parent and does not block it.
++#[cfg(feature = "wayland")]
++pub(crate) fn placed_as_modal() -> bool {
++    std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().split(':').any(|desktop| desktop == "COSMIC")
++}
 diff -ruN a/src/linux/clipboard_files.rs b/src/linux/clipboard_files.rs
 --- a/src/linux/clipboard_files.rs	1970-01-01 01:00:00.000000000 +0100
 +++ b/src/linux/clipboard_files.rs	2026-11-19 07:46:00.618754402 +0100
@@ -247,9 +291,9 @@ diff -ruN a/src/linux/wayland/clipboard.rs b/src/linux/wayland/clipboard.rs
              .or_else(|| offer.read_image(&self.connection))?;
  
          self.cached_read = Some(item.clone());
-diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.rs
---- a/src/linux/wayland/window.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/linux/wayland/window.rs	2026-11-24 15:06:44.260890894 +0100
+diff -ruN a/src/linux/wayland/window.rs b/src/linux/wayland/window.rs
+--- a/src/linux/wayland/window.rs
++++ b/src/linux/wayland/window.rs
 @@ -29,6 +29,8 @@
      xdg::dialog::v1::client::xdg_dialog_v1::XdgDialogV1,
  };
@@ -280,7 +324,13 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
  }
  
  pub enum WaylandSurfaceState {
-@@ -267,7 +276,10 @@
+@@ -263,11 +272,16 @@
+         if params.kind == WindowKind::Floating || params.kind == WindowKind::Dialog {
+             toplevel.set_parent(xdg_parent.as_ref());
+         }
++        // SparkCommander patch: see `placed_as_modal`.
++        let placing = params.kind == WindowKind::Floating && xdg_parent.is_some() && crate::linux::placed_as_modal();
+ 
          let dialog = if params.kind == WindowKind::Dialog {
              let dialog = globals.dialog.as_ref().map(|dialog| {
                  let xdg_dialog = dialog.get_xdg_dialog(&toplevel, &globals.qh, ());
@@ -292,7 +342,45 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
                  xdg_dialog
              });
  
-@@ -596,12 +608,23 @@
+@@ -276,6 +290,12 @@
+             }
+ 
+             dialog
++        } else if placing {
++            globals.dialog.as_ref().map(|dialog| {
++                let xdg_dialog = dialog.get_xdg_dialog(&toplevel, &globals.qh, ());
++                xdg_dialog.set_modal();
++                xdg_dialog
++            })
+         } else {
+             None
+         };
+@@ -297,6 +317,7 @@
+             toplevel,
+             decoration,
+             dialog,
++            placing,
+         }))
+     }
+ }
+@@ -306,6 +327,8 @@
+     toplevel: xdg_toplevel::XdgToplevel,
+     decoration: Option<zxdg_toplevel_decoration_v1::ZxdgToplevelDecorationV1>,
+     dialog: Option<XdgDialogV1>,
++    /// SparkCommander patch: modal until first shown, see `placed_as_modal`.
++    placing: bool,
+ }
+ 
+ pub struct WaylandLayerSurfaceState {
+@@ -515,6 +538,7 @@
+                 toplevel,
+                 decoration: _decoration,
+                 dialog,
++                placing: _,
+             }) => {
+                 // drop the dialog before toplevel so compositor can explicitly unapply it's effects
+                 if let Some(dialog) = dialog {
+@@ -596,12 +620,23 @@
                  xdg_state.toplevel.set_app_id(app_id.clone());
              }
  
@@ -319,7 +407,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
          }
  
          Ok(Self {
-@@ -611,6 +634,7 @@
+@@ -611,6 +646,7 @@
              surface,
              app_id: options.app_id,
              blur: None,
@@ -327,7 +415,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
              viewport,
              globals,
              outputs: HashMap::default(),
-@@ -640,6 +664,8 @@
+@@ -640,6 +676,8 @@
              window_controls: WindowControls::default(),
              client_inset: None,
              accesskit_adapter: None,
@@ -336,7 +424,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
          })
      }
  
-@@ -786,6 +812,10 @@
+@@ -786,6 +824,10 @@
          if let Some(blur) = &state.blur {
              blur.release();
          }
@@ -347,7 +435,22 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
  
          // Decorations must be destroyed before the xdg state.
          // See https://wayland.app/protocols/xdg-decoration-unstable-v1#zxdg_toplevel_decoration_v1
-@@ -1518,6 +1548,8 @@
+@@ -1010,6 +1052,14 @@
+         // Another wl_surface commit may have carried this callback while a retry
+         // timer owned the render-loop wakeup.
+         self.state.borrow_mut().pending_frame_callback = None;
++        // SparkCommander patch: shown, so placed: no longer modal, see `placed_as_modal`.
++        if let WaylandSurfaceState::Xdg(xdg) = &mut self.state.borrow_mut().surface_state {
++            if std::mem::take(&mut xdg.placing) {
++                if let Some(dialog) = &xdg.dialog {
++                    dialog.unset_modal();
++                }
++            }
++        }
+         if self.frame_loop.get() == FrameLoop::AwaitingCallback {
+             self.frame(signal_at, FrameRequestSource::NativeCallback);
+         }
+@@ -1518,6 +1568,8 @@
              if let Some(scale) = scale {
                  state.scale = scale;
              }
@@ -356,7 +459,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
              let device_bounds = state.bounds.to_device_pixels(state.scale);
              if let Some(renderer) = &mut state.renderer {
                  renderer.update_drawable_size(device_bounds.size);
-@@ -1789,6 +1821,14 @@
+@@ -1789,6 +1841,14 @@
              window_geometry.size.width,
              window_geometry.size.height,
          );
@@ -371,7 +474,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
  
          state
              .globals
-@@ -2195,7 +2235,12 @@
+@@ -2195,7 +2255,12 @@
      }
  
      fn window_controls(&self) -> WindowControls {
@@ -385,7 +488,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
      }
  
      fn set_client_inset(&self, inset: Pixels) {
-@@ -2335,6 +2380,34 @@
+@@ -2335,6 +2400,34 @@
          }
      }
  
@@ -420,7 +523,7 @@ diff -ruN -x .cargo-ok a/src/linux/wayland/window.rs b/src/linux/wayland/window.
      region.destroy();
  }
  
-@@ -2414,3 +2487,53 @@
+@@ -2414,3 +2507,53 @@
  
      bounds
  }
@@ -931,39 +1034,3 @@ diff -ruN -x .cargo-ok a/src/linux/x11/window.rs b/src/linux/x11/window.rs
          let mut callbacks = self.0.callbacks.borrow_mut();
          if let Some(appearance_changed) = callbacks.appearance_changed.as_mut() {
              appearance_changed();
-diff -ruN -x .cargo-ok a/src/linux.rs b/src/linux.rs
---- a/src/linux.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/linux.rs	2026-11-24 15:06:44.260177168 +0100
-@@ -1,3 +1,9 @@
-+// Modified for SparkCommander (Apache-2.0, section 4b): files on the clipboard; dialog
-+// windows not modal to GNOME Shell.
-+// Changes are marked "SparkCommander patch".
-+
-+// SparkCommander patch: files on the clipboard.
-+mod clipboard_files;
- mod dispatcher;
- mod display_connection;
- mod headless;
-@@ -8,6 +14,9 @@
- mod text_system;
- #[cfg(feature = "wayland")]
- mod wayland;
-+// SparkCommander patch: a window's icon in several sizes.
-+#[cfg(any(feature = "wayland", feature = "x11"))]
-+mod window_icon;
- #[cfg(feature = "x11")]
- mod x11;
- 
-@@ -50,3 +59,12 @@
- pub fn linux_platform(allowed_modes: WindowingModes) -> Rc<dyn gpui::Platform> {
-     Rc::new(LinuxPlatform::new(allowed_modes))
- }
-+
-+/// SparkCommander patch: whether a dialog window is marked modal for the
-+/// compositor. GNOME Shell attaches a modal one under its parent's title bar
-+/// and darkens the parent to 70%, which GNOME's own apps' dialogs do not; the
-+/// parent's input is blocked here all the same (`is_blocked`).
-+#[cfg(any(feature = "wayland", feature = "x11"))]
-+pub(crate) fn modal_for_compositor() -> bool {
-+    !std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().split(':').any(|desktop| desktop == "GNOME")
-+}

@@ -190,15 +190,19 @@ pub(crate) fn title_bar(title: impl Into<SharedString>, window: &Window, cx: &mu
     {
         let pictures = pictures.clone().map(|path| path.to_string_lossy().into_owned().into());
         cx.set_global(WindowButtonPictures(pictures));
-        // Their fill as GNOME's apps draw it: the installed libadwaita's stylesheet, else none.
+        // Their fill as GNOME's apps draw it: the installed libadwaita's stylesheet, else none; COSMIC's none.
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        if let Some(look) = sc_core::system::adwaita::window_buttons() {
+        if let Some(look) = sc_core::system::adwaita::window_buttons().filter(|_| !sc_core::system::theme::on_cosmic()) {
             cx.set_global(gpui_kit::component::WindowButtonLook { fill: look.fill, radius: look.radius.map(px), padding: px(look.padding) });
         }
     }
     let title = div().min_w_0().truncate().font_weight(FontWeight::BOLD).child(title.into());
     let title = div().absolute().inset_0().px(px(140.)).flex().items_center().justify_center().child(title);
     let mut bar = TitleBar::new().child(title);
+    // COSMIC's: as tall as its own, on the window's fill, close 24 px from the edge.
+    if sc_core::system::theme::on_cosmic() {
+        return Some(bar.h(px(36.)).pr(px(7.)).border_b_0().bg(gpui_kit::transparent_black()));
+    }
     // As tall as GTK's, its top corners the window's.
     if let Some(header) = sc_core::system::theme::header_bar() {
         let (top_left, top_right) = top_corners(window, cx);

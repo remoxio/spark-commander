@@ -71,7 +71,8 @@ pub fn adwaita_colors() -> Option<&'static Drawn> {
 
 /// Calls `changed`, from a thread of its own, each time the desktop's look changes (theme, icons,
 /// fonts, colours): on Xfce, MATE, Cinnamon and GNOME as GTK's apps learn it (`sc-gtkstyle watch`);
-/// on KDE when Plasma writes `kdeglobals`, looked at every 2 s. Elsewhere never.
+/// on KDE when Plasma writes `kdeglobals`, on COSMIC when it writes its colours for GTK's apps,
+/// looked at every 2 s. Elsewhere never.
 pub fn watch(changed: impl Fn() + Send + 'static) {
     if ["XFCE", "MATE", "X-Cinnamon", "GNOME"].into_iter().any(on_desktop) {
         let spawned = std::env::current_exe().and_then(|exe| {
@@ -93,8 +94,9 @@ pub fn watch(changed: impl Fn() + Send + 'static) {
             }
             let _ = child.wait();
         });
-    } else if on_desktop("KDE") {
-        let Some(path) = dirs::config_dir().map(|dir| dir.join("kdeglobals")) else {
+    } else if on_desktop("KDE") || on_desktop("COSMIC") {
+        let file = if on_desktop("KDE") { "kdeglobals" } else { "gtk-4.0/gtk.css" };
+        let Some(path) = dirs::config_dir().map(|dir| dir.join(file)) else {
             return;
         };
         std::thread::spawn(move || {

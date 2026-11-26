@@ -5,7 +5,8 @@
 // run an action of its own when clicked; app menus' items take icons from a
 // `MenuIcons` global; icons are 16 px; app menus' items have letters to press
 // (underlined), from a `MenuMnemonics` global; GNOME's menus (`NativeControls::popover_menus`)
-// open a submenu in their place, in libadwaita's sizes. Changes are marked "SparkCommander patch".
+// open a submenu in their place, in libadwaita's sizes; COSMIC's (`MenuShape`) in its rows and corners.
+// Changes are marked "SparkCommander patch".
 
 use crate::ThemeStyled as _;
 use crate::actions::{Cancel, Confirm, SelectDown, SelectUp};
@@ -29,6 +30,26 @@ const CONTEXT: &str = "PopupMenu";
 /// SparkCommander patch: GNOME's menus, see `NativeControls::popover_menus`.
 fn popover_menus(cx: &App) -> bool {
     cx.try_global::<crate::NativeControls>().is_some_and(|native| native.popover_menus)
+}
+
+/// SparkCommander patch: a desktop's own menus where neither GNOME's nor a toolkit's apply
+/// (COSMIC's): rows `row_height` high and touching, as wide as the menu, their label
+/// `row_inset` in; separators `separator_inset` in; the menu's corners and its frame. The menu
+/// bar's names in the accent, the open one on a pill.
+#[derive(Clone, Copy)]
+pub struct MenuShape {
+    pub row_height: Pixels,
+    pub row_inset: Pixels,
+    pub separator_inset: Pixels,
+    pub radius: Pixels,
+    pub border: gpui::Hsla,
+}
+
+impl gpui::Global for MenuShape {}
+
+/// SparkCommander patch: see `MenuShape`.
+pub(crate) fn menu_shape(cx: &App) -> Option<MenuShape> {
+    cx.try_global::<MenuShape>().copied()
 }
 
 /// SparkCommander patch: the icon of an app menu's action, as the app chooses.
@@ -1545,20 +1566,25 @@ impl PopupMenu {
         // GTK's as the theme's, see `ToolkitControls::menus`.
         let gnome = popover_menus(cx);
         let gtk = crate::toolkit::menus(cx).map(|(_, menus)| menus);
+        // SparkCommander patch: see `MenuShape`.
+        let shape = menu_shape(cx).filter(|_| gtk.is_none() && !gnome);
         let inner_padding = match &gtk {
             Some(menus) => menus.row_inset,
             None if gnome => px(12.),
-            None => px(8.),
+            None => shape.map_or(px(8.), |shape| shape.row_inset),
         };
 
         let is_submenu = matches!(item, PopupMenuItem::Submenu { .. });
 
-        let (item_height, radius) = match self.size {
-            Size::Small => (px(20.), options.radius.half()),
+        let (item_height, radius) = match (self.size, shape) {
+            (Size::Small, _) => (px(20.), options.radius.half()),
             _ if gnome => (px(30.), px(6.)),
             _ if gtk.is_some() => (gtk.as_ref().map_or(px(26.), |menus| menus.row_height), px(0.)),
+            (_, Some(shape)) => (shape.row_height, px(0.)),
             _ => (px(26.), options.radius),
         };
+        // The first and last rows' highlight round as the menu's corners.
+        let (first, last) = (ix == 0, ix + 1 == self.menu_items.len());
 
         let this = MenuItemElement::new(ix)
             // SparkCommander patch: a row keeps its height; a list taller than the room scrolls.
@@ -1568,6 +1594,8 @@ impl PopupMenu {
             .py_0()
             .px(inner_padding)
             .rounded(radius)
+            .when_some(shape.filter(|_| first), |this, shape| this.rounded_t(shape.radius))
+            .when_some(shape.filter(|_| last), |this, shape| this.rounded_b(shape.radius))
             .items_center()
             .selected(selected)
             .on_hover(cx.listener(move |this, hovered, window, cx| {
@@ -1603,6 +1631,7 @@ impl PopupMenu {
                 .p_0()
                 .when(gnome, |this| this.my_1())
                 .when(!gnome, |this| this.my_0p5().mx_neg_1())
+                .when_some(shape, |this, shape| this.my_0().mx(shape.separator_inset))
                 // SparkCommander patch: without the item's frame, which drew a second line over it.
                 .border_0()
                 .rounded_none()
@@ -1858,6 +1887,7 @@ impl Render for PopupMenu {
         // SparkCommander patch: GNOME's submenu shown in this menu's place, its name over it.
         let gnome = popover_menus(cx);
         let gtk = crate::toolkit::menus(cx).map(|(_, menus)| menus);
+        let shape = menu_shape(cx).filter(|_| gtk.is_none() && !gnome);
         let in_place = match self.selected_index.and_then(|ix| self.menu_items.get(ix)) {
             Some(PopupMenuItem::Submenu { label, menu, .. }) if gnome && self.in_place => Some((label.clone(), menu.clone())),
             _ => None,
@@ -1892,6 +1922,10 @@ impl Render for PopupMenu {
                 this.bg(menus.fill)
                     .shadow(crate::styled::popover_shadow(menus.border, 1.))
                     .rounded(if self.mnemonics_on(cx) { menus.radius } else { menus.context_radius })
+            })
+            // SparkCommander patch: see `MenuShape`.
+            .when_some(shape.filter(|_| !self.embedded), |this, shape| {
+                this.shadow(crate::styled::popover_shadow(shape.border, 1.)).rounded(shape.radius)
             })
             // SparkCommander patch: Windows 11's flyout shadow, as WinUI's (Fluent's shadow16).
             .when(cx.try_global::<crate::NativeControls>().is_some_and(|native| native.card.is_some()), |this| {
@@ -1962,10 +1996,11 @@ impl Render for PopupMenu {
                     .when(gnome, |this| this.p(px(6.)))
                     .when(!gnome, |this| this.p_1())
                     .when_some(gtk.as_ref(), |this, menus| this.px_0().py(menus.padding))
+                    .when(shape.is_some(), |this| this.p_0())
                     // GTK's rows touch, as the theme's.
-                    .map(|this| match gtk {
-                        Some(_) => this.gap_y_0(),
-                        None => this.gap_y_0p5(),
+                    .map(|this| match gtk.is_some() || shape.is_some() {
+                        true => this.gap_y_0(),
+                        false => this.gap_y_0p5(),
                     })
                     .min_w(rems(8.))
                     .when_some(self.min_width, |this, min_width| this.min_w(min_width))

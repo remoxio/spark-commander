@@ -1148,7 +1148,7 @@ pub fn icon(name: &str) -> Option<PathBuf> {
     path
 }
 
-/// KDE's icon theme, Xfce's, GNOME's, Cinnamon's, MATE's; hicolor where none is set.
+/// KDE's icon theme, Xfce's, COSMIC's, GNOME's, Cinnamon's, MATE's; hicolor where none is set.
 fn icon_theme() -> String {
     static THEME: crate::system::theme::LookCache<String> = crate::system::theme::LookCache::new();
     THEME
@@ -1158,6 +1158,7 @@ fn icon_theme() -> String {
             let found = match () {
                 _ if on("kde") => Some(kde_setting("Icons", "Theme").unwrap_or_else(|| "breeze".into())),
                 _ if on("xfce") => xfce_setting("IconThemeName"),
+                _ if on("cosmic") => Some(crate::system::theme::cosmic_icon_theme()),
                 _ => crate::system::theme::interface_setting("icon-theme"),
             };
             found.unwrap_or_else(|| "hicolor".into())

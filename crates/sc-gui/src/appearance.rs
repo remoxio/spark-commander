@@ -1,10 +1,11 @@
+use gpui_kit::component::menu::MenuShape;
 use gpui_kit::component::scroll::ScrollbarMode;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use std::sync::Arc;
 
 #[cfg(target_os = "macos")]
 use gpui_kit::component::MacControls;
-use gpui_kit::component::{DialogFrame, NativeControls, Theme as KitTheme, ThemeMode, WindowClose};
+use gpui_kit::component::{CompositorFrame, DialogFrame, NativeControls, Theme as KitTheme, ThemeMode, WindowButtonTint, WindowClose};
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use gpui_kit::component::{ActiveTheme, StateImages, ToolkitControls};
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
@@ -66,6 +67,22 @@ pub fn apply(palette: &Palette, cx: &mut App) -> PanelColors {
             let popover = sc_core::system::theme::adwaita_color(palette.dark, "popover_bg_color");
             menu.popup = popover.unwrap_or(if palette.dark { 0x36363a } else { 0xffffff });
             menu.hover = sc_core::system::theme::mix(menu.popup, palette.text, 0.1);
+        }
+        // COSMIC's: its popover fill, the row under the pointer lighter and unframed.
+        _ if sc_core::system::theme::on_cosmic() => {
+            menu.popup = sc_core::system::theme::cosmic_color(palette.dark, "popover_bg_color").unwrap_or(menu.popup);
+            menu.hover = sc_core::system::theme::mix(menu.popup, palette.text, 0.08);
+            menu.hover_frame = menu.hover;
+            cx.set_global(MenuShape {
+                row_height: px(36.),
+                row_inset: px(16.),
+                separator_inset: px(8.),
+                radius: px(8.),
+                border: color(sc_core::system::theme::mix(menu.popup, palette.text, 0.23)),
+            });
+            // Its frame, corners and shadow round a window drawing its own title bar; the buttons in the accent.
+            cx.set_global(CompositorFrame);
+            cx.set_global(WindowButtonTint(color(palette.selection)));
         }
         _ => {}
     }
