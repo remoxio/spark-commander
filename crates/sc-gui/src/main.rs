@@ -547,9 +547,11 @@ struct Typing {
     side: usize,
     typed: String,
     row: usize,
-    /// The quick filter's (Ctrl+I), open while the panel stays here: what is
+    /// The folder it was typed in.
+    place: String,
+    /// The quick filter (Ctrl+I), open while the panel stays here: what is
     /// typed hides the names without it, arrows move among the rest.
-    filter: Option<String>,
+    filter: bool,
 }
 
 struct Commander {
@@ -890,16 +892,13 @@ impl Commander {
     fn typed(&self, ix: usize) -> Option<&str> {
         let typing = self.typing.as_ref().filter(|t| t.side == ix && ix == self.active)?;
         let panel = self.panels[ix].tabs.current();
-        let here = match &typing.filter {
-            Some(place) => panel.location() == *place,
-            None => panel.cursor() == typing.row,
-        };
+        let here = panel.location() == typing.place && (typing.filter || panel.cursor() == typing.row);
         here.then_some(typing.typed.as_str())
     }
 
     /// The quick filter is open in panel `ix`.
     fn filtering(&self, ix: usize) -> bool {
-        self.typed(ix).is_some() && self.typing.as_ref().is_some_and(|typing| typing.filter.is_some())
+        self.typed(ix).is_some() && self.typing.as_ref().is_some_and(|typing| typing.filter)
     }
 
     /// Ctrl+I: the quick filter, on what it had if it is on.
@@ -910,7 +909,7 @@ impl Commander {
             FileFilter::Quick(text) => text.clone(),
             _ => String::new(),
         };
-        self.typing = Some(Typing { side, typed, row: panel.cursor(), filter: Some(panel.location()) });
+        self.typing = Some(Typing { side, typed, row: panel.cursor(), place: panel.location(), filter: true });
         cx.notify();
     }
 
@@ -979,7 +978,8 @@ impl Commander {
             let found = &mut self.panels[side];
             found.tabs.current_mut().set_cursor(row);
             found.scroll_to_cursor();
-            self.typing = Some(Typing { side, typed: wanted, row, filter: None });
+            let place = found.tabs.current().location();
+            self.typing = Some(Typing { side, typed: wanted, row, place, filter: false });
         }
         cx.stop_propagation();
         cx.notify();
@@ -989,7 +989,7 @@ impl Commander {
     fn quick_back(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(typing) = self.typing.as_mut() {
             typing.typed.pop();
-            if typing.filter.is_some() {
+            if typing.filter {
                 let text = typing.typed.clone();
                 return self.filter_by(text, window, cx);
             }
@@ -2738,6 +2738,14 @@ impl Commander {
 impl Render for Commander {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_quick_view(window, cx);
+        // A search whose folder, row or panel was left is over: going back does not bring it back.
+        if let Some(typing) = &self.typing {
+            let panel = self.panels[typing.side].tabs.current();
+            let left = panel.cursor() != typing.row || typing.side != self.active;
+            if panel.location() != typing.place || (!typing.filter && left) {
+                self.typing = None;
+            }
+        }
         // Go > Back and Forward list the active tab's places, wherever it went; Branch View's tick
         // follows its tab too, however the branch view came (walked in the background) or went.
         let history = menus::set_history(&self.panels[self.active].tabs.current().history);
