@@ -337,46 +337,6 @@ pub const MENUS: &[Menu] = &[
         ],
     },
     Menu {
-        label: "Go",
-        items: &[
-            Item::History { label: "Back", command: GoBack },
-            Item::History { label: "Forward", command: GoForward },
-            cmd("Folder History...", FolderHistory),
-            cmd("Home", GoHome),
-            cmd("Root Folder", GoToRoot),
-            cmd("Drives (Left Panel)", LeftDrives),
-            cmd("Drives (Right Panel)", RightDrives),
-            SEP,
-            cmd("Bookmarks", Bookmarks),
-            cmd("Bookmark This Folder", BookmarkFolder),
-            cmd("Manage Bookmarks...", ManageBookmarks),
-            SEP,
-            cmd("Quick Open...", QuickOpen),
-        ],
-    },
-    Menu {
-        label: "Commands",
-        items: &[
-            cmd("Search...", Search),
-            cmd("Search in Separate Window...", SearchInSeparateProcess),
-            cmd("Synchronize Dirs...", SynchronizeDirs),
-            SEP,
-            cmd("Undo", Undo),
-            cmd("Redo", Redo),
-            cmd("Operation Queue...", OperationQueue),
-            cmd("Activity Log...", ActivityLog),
-            SEP,
-            cmd("Open Terminal Here", OpenTerminal),
-            cmd("Branch View (With Subdirs)", BranchView),
-            cmd("Branch View of Selected Folders", BranchViewSelected),
-            SEP,
-            cmd("Swap Panels", SwapPanels),
-            cmd("Swap Panels With Their Tabs", SwapPanelsAndTabs),
-            cmd("Target = Source", TargetEqualsSource),
-            cmd("Synchronized Browsing", SyncBrowsing),
-        ],
-    },
-    Menu {
         label: "View",
         items: &[
             cmd("Brief", Brief),
@@ -452,6 +412,46 @@ pub const MENUS: &[Menu] = &[
             },
             SEP,
             cmd("Reread Source", RereadSource),
+        ],
+    },
+    Menu {
+        label: "Go",
+        items: &[
+            Item::History { label: "Back", command: GoBack },
+            Item::History { label: "Forward", command: GoForward },
+            cmd("Folder History...", FolderHistory),
+            cmd("Home", GoHome),
+            cmd("Root Folder", GoToRoot),
+            cmd("Drives (Left Panel)", LeftDrives),
+            cmd("Drives (Right Panel)", RightDrives),
+            SEP,
+            cmd("Bookmarks", Bookmarks),
+            cmd("Bookmark This Folder", BookmarkFolder),
+            cmd("Manage Bookmarks...", ManageBookmarks),
+            SEP,
+            cmd("Quick Open...", QuickOpen),
+        ],
+    },
+    Menu {
+        label: "Commands",
+        items: &[
+            cmd("Search...", Search),
+            cmd("Search in Separate Window...", SearchInSeparateProcess),
+            cmd("Synchronize Dirs...", SynchronizeDirs),
+            SEP,
+            cmd("Undo", Undo),
+            cmd("Redo", Redo),
+            cmd("Operation Queue...", OperationQueue),
+            cmd("Activity Log...", ActivityLog),
+            SEP,
+            cmd("Open Terminal Here", OpenTerminal),
+            cmd("Branch View (With Subdirs)", BranchView),
+            cmd("Branch View of Selected Folders", BranchViewSelected),
+            SEP,
+            cmd("Swap Panels", SwapPanels),
+            cmd("Swap Panels With Their Tabs", SwapPanelsAndTabs),
+            cmd("Target = Source", TargetEqualsSource),
+            cmd("Synchronized Browsing", SyncBrowsing),
         ],
     },
     Menu {
@@ -844,8 +844,8 @@ mod tests {
         let letters = |labels: &[&str], taken: &[char]| -> Vec<String> {
             mnemonics(labels, taken).into_iter().map(|(shown, at)| at.map_or("-".into(), |at| shown.chars().nth(at).unwrap().to_string())).collect()
         };
-        let menus = ["Files", "Mark", "Go", "Commands", "View", "Tools", "Configuration", "Help"];
-        assert_eq!(letters(&menus, &['h']), ["F", "M", "G", "C", "V", "T", "o", "e"]);
+        let menus = ["Files", "Mark", "View", "Go", "Commands", "Tools", "Configuration", "Help"];
+        assert_eq!(letters(&menus, &['h']), ["F", "M", "V", "G", "C", "T", "o", "e"]);
         assert_eq!(letters(&["Copy Files", "Cut Files", "*.*"], &[]), ["C", "F", "-"]);
         let (shown, at) = mnemonics(&["検索...", "ファイル"], &['a']).remove(0);
         assert_eq!((shown.as_str(), shown.chars().nth(at.unwrap())), ("検索(B)...", Some('B')));
