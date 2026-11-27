@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "skjuler det, der ikke passer; Escape viser alt"
   },
-  "panel.quick_filter.label": {
-    "message": "Filter:"
-  },
-  "panel.quick_search.label": {
-    "message": "Søg:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

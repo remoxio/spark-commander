@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "ซ่อนรายการที่ไม่ตรงกัน Escape เพื่อแสดงทั้งหมด"
   },
-  "panel.quick_filter.label": {
-    "message": "กรอง:"
-  },
-  "panel.quick_search.label": {
-    "message": "ค้นหา:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

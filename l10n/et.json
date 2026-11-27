@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "peidab mittesobivad; Escape näitab kõiki"
   },
-  "panel.quick_filter.label": {
-    "message": "Filter:"
-  },
-  "panel.quick_search.label": {
-    "message": "Otsing:"
-  },
   "panel.size.app": {
     "message": "<RAKENDUS>"
   },

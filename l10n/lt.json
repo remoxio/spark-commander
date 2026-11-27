@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "slepia tai, kas neatitinka; Escape rodo viską"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtras:"
-  },
-  "panel.quick_search.label": {
-    "message": "Ieškoti:"
-  },
   "panel.size.app": {
     "message": "<PROG>"
   },

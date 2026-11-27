@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "paslēpj neatbilstošos; Escape rāda visus"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtrs:"
-  },
-  "panel.quick_search.label": {
-    "message": "Meklēt:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

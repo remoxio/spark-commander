@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "skryje, co neodpovídá; Escape zobrazí vše"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtr:"
-  },
-  "panel.quick_search.label": {
-    "message": "Hledat:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

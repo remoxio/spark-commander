@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "ẩn những gì không khớp; Escape để hiện tất cả"
   },
-  "panel.quick_filter.label": {
-    "message": "Lọc:"
-  },
-  "panel.quick_search.label": {
-    "message": "Tìm:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

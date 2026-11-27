@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "जो मेल नहीं खाता, उसे छिपाता है; Escape सब दिखाता है"
   },
-  "panel.quick_filter.label": {
-    "message": "फ़िल्टर:"
-  },
-  "panel.quick_search.label": {
-    "message": "खोजें:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

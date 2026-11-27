@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "일치하지 않는 항목 숨기기, Escape를 누르면 모두 표시"
   },
-  "panel.quick_filter.label": {
-    "message": "필터:"
-  },
-  "panel.quick_search.label": {
-    "message": "검색:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

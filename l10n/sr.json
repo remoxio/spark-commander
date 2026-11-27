@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "скрива оно што се не подудара; Escape приказује све"
   },
-  "panel.quick_filter.label": {
-    "message": "Филтер:"
-  },
-  "panel.quick_search.label": {
-    "message": "Претрага:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

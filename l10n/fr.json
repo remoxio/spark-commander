@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "masque ce qui ne correspond pas ; Escape affiche tout"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtre :"
-  },
-  "panel.quick_search.label": {
-    "message": "Recherche :"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

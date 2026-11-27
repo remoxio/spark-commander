@@ -3599,14 +3599,6 @@
     "description": "Hint in the empty quick filter field under a panel. Escape is the key's name. Lowercase, short.",
     "message": "hides what does not match; Escape shows all"
   },
-  "panel.quick_filter.label": {
-    "description": "Label under a panel while letters typed hide the files that do not match (quick filter). Keep it short.",
-    "message": "Filter:"
-  },
-  "panel.quick_search.label": {
-    "description": "Label under a panel while letters typed find a file by its name, as Total Commander's quick search. Keep it short.",
-    "message": "Search:"
-  },
   "panel.size.app": {
     "description": "Size column of a macOS application bundle, in place of a size, as Total Commander's <DIR>. Keep it short; the angle brackets may stay.",
     "message": "<APP>"

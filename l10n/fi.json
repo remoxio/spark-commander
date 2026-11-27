@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "piilottaa muut kuin vastaavat; Escape näyttää kaikki"
   },
-  "panel.quick_filter.label": {
-    "message": "Suodatin:"
-  },
-  "panel.quick_search.label": {
-    "message": "Haku:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

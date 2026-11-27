@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "скрива несъвпадащите; Escape показва всички"
   },
-  "panel.quick_filter.label": {
-    "message": "Филтър:"
-  },
-  "panel.quick_search.label": {
-    "message": "Търсене:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

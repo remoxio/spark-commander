@@ -2537,36 +2537,19 @@ impl Commander {
                     .text_color(theme.muted_foreground)
                     .truncate()
                     .child(match self.typed(ix) {
-                        // Quick search, or the quick filter: a field where the status was, as
-                        // Total Commander's "Search:", in the accent's colour to be seen.
+                        // Quick search, or the quick filter, where the status was: its icon and
+                        // what was typed, as Water Data Studio's.
                         Some(typed) => {
                             let filter = self.filtering(ix);
-                            let (icon, label) = match filter {
-                                true => (Icon::new(gpui_kit::assets::IconName::Funnel), sc_core::t!("panel.quick_filter.label")),
-                                false => (Icon::new(IconName::Search), sc_core::t!("panel.quick_search.label")),
+                            let icon = match filter {
+                                true => Icon::new(gpui_kit::assets::IconName::Funnel),
+                                false => Icon::new(IconName::Search),
                             };
-                            let field = h_flex()
-                                .flex_1()
-                                .min_w_0()
-                                .h(px(18.))
-                                .px_1p5()
-                                .rounded(theme.radius)
-                                .border_1()
-                                .border_color(theme.primary)
-                                .bg(theme.background)
-                                .text_color(theme.foreground)
-                                .child(typed.to_owned())
-                                // The caret.
-                                .child(div().flex_none().w(px(1.5)).h(px(13.)).bg(theme.primary))
-                                .when(filter && typed.is_empty(), |el| {
-                                    el.child(div().pl_1p5().truncate().text_color(theme.muted_foreground).child(sc_core::t!("panel.quick_filter.hint")))
-                                });
-                            h_flex()
-                                .gap_1p5()
-                                .child(icon.small().text_color(theme.primary))
-                                .child(div().flex_none().font_weight(FontWeight::MEDIUM).text_color(theme.foreground).child(label))
-                                .child(field)
-                                .into_any_element()
+                            let text = match typed.is_empty() && filter {
+                                true => div().truncate().child(sc_core::t!("panel.quick_filter.hint")),
+                                false => div().truncate().text_color(theme.foreground).child(typed.to_owned()),
+                            };
+                            h_flex().gap_1p5().child(icon.small().text_color(theme.muted_foreground)).child(text).into_any_element()
                         }
                         None => div().truncate().child(match panel.view() {
                         // Names only: the line tells the rest, as Total Commander's.

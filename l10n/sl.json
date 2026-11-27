@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "skrije, kar se ne ujema; Escape pokaže vse"
   },
-  "panel.quick_filter.label": {
-    "message": "Filter:"
-  },
-  "panel.quick_search.label": {
-    "message": "Iskanje:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

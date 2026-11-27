@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "приховує невідповідне; Escape показує все"
   },
-  "panel.quick_filter.label": {
-    "message": "Фільтр:"
-  },
-  "panel.quick_search.label": {
-    "message": "Пошук:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

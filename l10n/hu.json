@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "elrejti, ami nem illeszkedik; az Escape mindent mutat"
   },
-  "panel.quick_filter.label": {
-    "message": "Szűrő:"
-  },
-  "panel.quick_search.label": {
-    "message": "Keresés:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

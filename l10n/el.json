@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "κρύβει ό,τι δεν ταιριάζει· το Escape εμφανίζει όλα"
   },
-  "panel.quick_filter.label": {
-    "message": "Φίλτρο:"
-  },
-  "panel.quick_search.label": {
-    "message": "Αναζήτηση:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

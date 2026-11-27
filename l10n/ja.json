@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "一致しない項目を非表示。Escape ですべて表示"
   },
-  "panel.quick_filter.label": {
-    "message": "フィルター："
-  },
-  "panel.quick_search.label": {
-    "message": "検索："
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

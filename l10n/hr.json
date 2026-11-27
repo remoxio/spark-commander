@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "skriva ono što se ne podudara; Escape prikazuje sve"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtar:"
-  },
-  "panel.quick_search.label": {
-    "message": "Traži:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

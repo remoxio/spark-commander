@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "隐藏不匹配的项；按 Escape 显示全部"
   },
-  "panel.quick_filter.label": {
-    "message": "筛选："
-  },
-  "panel.quick_search.label": {
-    "message": "搜索："
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

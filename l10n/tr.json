@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "eşleşmeyenleri gizler; Escape tümünü gösterir"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtre:"
-  },
-  "panel.quick_search.label": {
-    "message": "Ara:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },

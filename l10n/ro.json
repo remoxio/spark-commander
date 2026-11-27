@@ -2699,12 +2699,6 @@
   "panel.quick_filter.hint": {
     "message": "ascunde ce nu se potrivește; Escape afișează tot"
   },
-  "panel.quick_filter.label": {
-    "message": "Filtru:"
-  },
-  "panel.quick_search.label": {
-    "message": "Căutare:"
-  },
   "panel.size.app": {
     "message": "<APP>"
   },
