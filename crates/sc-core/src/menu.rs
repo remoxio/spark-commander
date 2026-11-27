@@ -125,6 +125,8 @@ pub enum Command {
     /// Another tab of the built-in terminal, in the active panel's folder; shown if hidden.
     NewTerminal,
     VerticalArrangement,
+    /// The button bar (F3 View … Exit) shown or hidden.
+    FunctionKeys,
     DuplicateTab,
     AllFiles,
     Programs,
@@ -398,6 +400,7 @@ pub const MENUS: &[Menu] = &[
             cmd("Terminal", TerminalPanel),
             cmd("New Terminal Tab", NewTerminal),
             cmd("Vertical Arrangement", VerticalArrangement),
+            cmd("Function Key Buttons", FunctionKeys),
             SEP,
             Item::Submenu {
                 label: "Filter",
@@ -578,6 +581,7 @@ const FULL_NAMES: &[(Command, &str)] = &[
     (SidebarPlaces, "Sidebar: Places"),
     (SidebarOperations, "Sidebar: Operations"),
     (ToggleSidebar, "Sidebar: show or hide"),
+    (FunctionKeys, "Function key buttons: show or hide"),
     (AllFiles, "Show All Files"),
     (Programs, "Show Programs"),
     (AllWithExtension, "Show *.*"),

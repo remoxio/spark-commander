@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Повний"
   },
+  "command.function_keys": {
+    "message": "Кнопки функціональних клавіш"
+  },
   "command.go_back": {
     "message": "Назад"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Повний вигляд"
+  },
+  "command_name.function_keys": {
+    "message": "Кнопки функціональних клавіш: показати або приховати"
   },
   "command_name.go_back": {
     "message": "Перейти назад"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Прозорість"
-  },
-  "settings.button_bar.shown": {
-    "message": "Показувати кнопки функціональних клавіш під командним рядком"
   },
   "settings.cancel": {
     "message": "Скасувати"

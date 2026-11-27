@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Täydellinen"
   },
+  "command.function_keys": {
+    "message": "Toimintonäppäinpainikkeet"
+  },
   "command.go_back": {
     "message": "Takaisin"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Täydellinen näkymä"
+  },
+  "command_name.function_keys": {
+    "message": "Toimintonäppäinpainikkeet: näytä tai piilota"
   },
   "command_name.go_back": {
     "message": "Siirry takaisin"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Läpinäkyvyys"
-  },
-  "settings.button_bar.shown": {
-    "message": "Näytä toimintonäppäinten painikkeet komentorivin alla"
   },
   "settings.cancel": {
     "message": "Peruuta"

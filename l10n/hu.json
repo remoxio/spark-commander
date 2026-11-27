@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Részletes"
   },
+  "command.function_keys": {
+    "message": "Funkcióbillentyűk gombsora"
+  },
   "command.go_back": {
     "message": "Vissza"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Részletes nézet"
+  },
+  "command_name.function_keys": {
+    "message": "Funkcióbillentyűk gombsorának megjelenítése vagy elrejtése"
   },
   "command_name.go_back": {
     "message": "Visszalépés"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Átlátszóság"
-  },
-  "settings.button_bar.shown": {
-    "message": "A funkcióbillentyűk gombsora látszik a parancssor alatt"
   },
   "settings.cancel": {
     "message": "Mégse"

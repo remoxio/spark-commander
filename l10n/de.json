@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Ausführlich"
   },
+  "command.function_keys": {
+    "message": "Funktionstastenleiste"
+  },
   "command.go_back": {
     "message": "Zurück"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Ausführliche Ansicht"
+  },
+  "command_name.function_keys": {
+    "message": "Funktionstastenleiste: ein- oder ausblenden"
   },
   "command_name.go_back": {
     "message": "Zurück"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparenz"
-  },
-  "settings.button_bar.shown": {
-    "message": "Funktionstastenleiste unter der Befehlszeile anzeigen"
   },
   "settings.cancel": {
     "message": "Abbrechen"

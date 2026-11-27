@@ -827,6 +827,10 @@
     "description": "Menu item: Show. \"...\" means a dialog opens.",
     "message": "Full"
   },
+  "command.function_keys": {
+    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "message": "Function Key Buttons"
+  },
   "command.go_back": {
     "description": "Menu item: Go. \"...\" means a dialog opens.",
     "message": "Back"
@@ -1242,6 +1246,10 @@
   "command_name.full": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
     "message": "Full View"
+  },
+  "command_name.function_keys": {
+    "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
+    "message": "Function key buttons: show or hide"
   },
   "command_name.go_back": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
@@ -5086,10 +5094,6 @@
   "settings.backdrop.transparency": {
     "description": "Settings › Terminal: the box's title over how much the terminal lets the desktop show through, and its blur.",
     "message": "Transparency"
-  },
-  "settings.button_bar.shown": {
-    "description": "Settings › Layout › Button bar: a check box; the function key buttons are F3 View … F8 Delete at the bottom of the main window.",
-    "message": "Show the function key buttons under the command line"
   },
   "settings.cancel": {
     "description": "Settings: the button that closes the dialog without applying; keep it short.",

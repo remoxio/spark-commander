@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Détaillé"
   },
+  "command.function_keys": {
+    "message": "Boutons des touches de fonction"
+  },
   "command.go_back": {
     "message": "Précédent"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Affichage détaillé"
+  },
+  "command_name.function_keys": {
+    "message": "Boutons des touches de fonction : afficher ou masquer"
   },
   "command_name.go_back": {
     "message": "Revenir en arrière"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparence"
-  },
-  "settings.button_bar.shown": {
-    "message": "Afficher les boutons des touches de fonction sous la ligne de commande"
   },
   "settings.cancel": {
     "message": "Annuler"

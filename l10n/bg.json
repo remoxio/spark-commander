@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Подробен"
   },
+  "command.function_keys": {
+    "message": "Бутони на функционалните клавиши"
+  },
   "command.go_back": {
     "message": "Назад"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Подробен изглед"
+  },
+  "command_name.function_keys": {
+    "message": "Бутони на функционалните клавиши: показване или скриване"
   },
   "command_name.go_back": {
     "message": "Назад"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Прозрачност"
-  },
-  "settings.button_bar.shown": {
-    "message": "Показване на бутоните на функционалните клавиши под командния ред"
   },
   "settings.cancel": {
     "message": "Отказ"

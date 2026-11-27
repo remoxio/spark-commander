@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Completa"
   },
+  "command.function_keys": {
+    "message": "Pulsanti dei tasti funzione"
+  },
   "command.go_back": {
     "message": "Indietro"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Vista completa"
+  },
+  "command_name.function_keys": {
+    "message": "Pulsanti dei tasti funzione: mostra o nascondi"
   },
   "command_name.go_back": {
     "message": "Vai indietro"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Trasparenza"
-  },
-  "settings.button_bar.shown": {
-    "message": "Mostra i pulsanti dei tasti funzione sotto la riga di comando"
   },
   "settings.cancel": {
     "message": "Annulla"

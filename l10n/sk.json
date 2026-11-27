@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Úplné"
   },
+  "command.function_keys": {
+    "message": "Tlačidlá funkčných klávesov"
+  },
   "command.go_back": {
     "message": "Späť"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Úplné zobrazenie"
+  },
+  "command_name.function_keys": {
+    "message": "Tlačidlá funkčných klávesov: zobraziť alebo skryť"
   },
   "command_name.go_back": {
     "message": "Prejsť späť"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Priehľadnosť"
-  },
-  "settings.button_bar.shown": {
-    "message": "Zobraziť tlačidlá funkčných klávesov pod príkazovým riadkom"
   },
   "settings.cancel": {
     "message": "Zrušiť"

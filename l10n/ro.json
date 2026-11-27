@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Complet"
   },
+  "command.function_keys": {
+    "message": "Butoanele tastelor funcționale"
+  },
   "command.go_back": {
     "message": "Înapoi"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Vizualizare completă"
+  },
+  "command_name.function_keys": {
+    "message": "Butoanele tastelor funcționale: afișați sau ascundeți"
   },
   "command_name.go_back": {
     "message": "Mergeți înapoi"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparență"
-  },
-  "settings.button_bar.shown": {
-    "message": "Afișează butoanele tastelor funcționale sub linia de comandă"
   },
   "settings.cancel": {
     "message": "Anulați"

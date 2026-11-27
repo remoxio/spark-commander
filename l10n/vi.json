@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Đầy đủ"
   },
+  "command.function_keys": {
+    "message": "Nút phím chức năng"
+  },
   "command.go_back": {
     "message": "Quay lại"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Chế độ xem đầy đủ"
+  },
+  "command_name.function_keys": {
+    "message": "Nút phím chức năng: hiện hoặc ẩn"
   },
   "command_name.go_back": {
     "message": "Quay lại"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Độ trong suốt"
-  },
-  "settings.button_bar.shown": {
-    "message": "Hiện các nút phím chức năng bên dưới dòng lệnh"
   },
   "settings.cancel": {
     "message": "Hủy"

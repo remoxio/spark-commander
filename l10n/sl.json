@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Podrobno"
   },
+  "command.function_keys": {
+    "message": "Gumbi funkcijskih tipk"
+  },
   "command.go_back": {
     "message": "Nazaj"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Podroben pogled"
+  },
+  "command_name.function_keys": {
+    "message": "Gumbi funkcijskih tipk: pokaži ali skrij"
   },
   "command_name.go_back": {
     "message": "Pojdi nazaj"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Prosojnost"
-  },
-  "settings.button_bar.shown": {
-    "message": "Pokaži gumbe funkcijskih tipk pod ukazno vrstico"
   },
   "settings.cancel": {
     "message": "Prekliči"

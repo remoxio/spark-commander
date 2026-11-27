@@ -126,6 +126,7 @@ pub fn toolbar_icon(command: Command) -> Option<Lucide> {
         QuickViewPanel => Lucide::PanelRight,
         TerminalPanel => Lucide::SquareTerminal,
         VerticalArrangement => Lucide::Rows2,
+        FunctionKeys => Lucide::PanelBottom,
         Brief => Lucide::Columns3,
         Full => Lucide::List,
         ThumbnailView => Lucide::LayoutGrid,

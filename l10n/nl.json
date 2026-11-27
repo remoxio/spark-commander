@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Volledig"
   },
+  "command.function_keys": {
+    "message": "Functietoetsknoppen"
+  },
   "command.go_back": {
     "message": "Terug"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Volledige weergave"
+  },
+  "command_name.function_keys": {
+    "message": "Functietoetsknoppen: tonen of verbergen"
   },
   "command_name.go_back": {
     "message": "Teruggaan"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparantie"
-  },
-  "settings.button_bar.shown": {
-    "message": "De knoppen van de functietoetsen onder de opdrachtregel tonen"
   },
   "settings.cancel": {
     "message": "Annuleren"

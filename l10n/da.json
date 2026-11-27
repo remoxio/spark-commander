@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Fuld"
   },
+  "command.function_keys": {
+    "message": "Funktionstastknapper"
+  },
   "command.go_back": {
     "message": "Tilbage"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Fuld visning"
+  },
+  "command_name.function_keys": {
+    "message": "Funktionstastknapper: vis eller skjul"
   },
   "command_name.go_back": {
     "message": "Gå tilbage"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Gennemsigtighed"
-  },
-  "settings.button_bar.shown": {
-    "message": "Vis funktionstasternes knapper under kommandolinjen"
   },
   "settings.cancel": {
     "message": "Annuller"

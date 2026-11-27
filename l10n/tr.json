@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Ayrıntılı"
   },
+  "command.function_keys": {
+    "message": "İşlev tuşu düğmeleri"
+  },
   "command.go_back": {
     "message": "Geri"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Ayrıntılı görünüm"
+  },
+  "command_name.function_keys": {
+    "message": "İşlev tuşu düğmeleri: göster veya gizle"
   },
   "command_name.go_back": {
     "message": "Geri git"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Saydamlık"
-  },
-  "settings.button_bar.shown": {
-    "message": "Komut satırının altında işlev tuşu düğmelerini göster"
   },
   "settings.cancel": {
     "message": "İptal"

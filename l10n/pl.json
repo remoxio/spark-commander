@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Pełny"
   },
+  "command.function_keys": {
+    "message": "Przyciski klawiszy funkcyjnych"
+  },
   "command.go_back": {
     "message": "Wstecz"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Widok pełny"
+  },
+  "command_name.function_keys": {
+    "message": "Przyciski klawiszy funkcyjnych: pokaż lub ukryj"
   },
   "command_name.go_back": {
     "message": "Przejdź wstecz"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Przezroczystość"
-  },
-  "settings.button_bar.shown": {
-    "message": "Pokazuj przyciski klawiszy funkcyjnych pod wierszem poleceń"
   },
   "settings.cancel": {
     "message": "Anuluj"

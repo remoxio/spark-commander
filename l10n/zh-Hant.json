@@ -620,6 +620,9 @@
   "command.full": {
     "message": "詳細"
   },
+  "command.function_keys": {
+    "message": "功能鍵按鈕"
+  },
   "command.go_back": {
     "message": "返回"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "詳細檢視"
+  },
+  "command_name.function_keys": {
+    "message": "功能鍵按鈕：顯示或隱藏"
   },
   "command_name.go_back": {
     "message": "返回"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "透明度"
-  },
-  "settings.button_bar.shown": {
-    "message": "在命令列下方顯示功能鍵按鈕"
   },
   "settings.cancel": {
     "message": "取消"

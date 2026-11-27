@@ -620,6 +620,9 @@
   "command.full": {
     "message": "विस्तृत"
   },
+  "command.function_keys": {
+    "message": "फ़ंक्शन कुंजी बटन"
+  },
   "command.go_back": {
     "message": "पीछे"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "विस्तृत व्यू"
+  },
+  "command_name.function_keys": {
+    "message": "फ़ंक्शन कुंजी बटन: दिखाएं या छिपाएं"
   },
   "command_name.go_back": {
     "message": "पीछे जाएं"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "पारदर्शिता"
-  },
-  "settings.button_bar.shown": {
-    "message": "कमांड लाइन के नीचे फ़ंक्शन कुंजियों के बटन दिखाएं"
   },
   "settings.cancel": {
     "message": "रद्द करें"

@@ -883,6 +883,7 @@ impl Commander {
             || (command == Command::QuickViewPanel && self.quick.is_some())
             || (command == Command::TerminalPanel && self.terminal_shown)
             || (command == Command::HiddenFiles && self.settings.show_hidden)
+            || (command == Command::FunctionKeys && self.settings.button_bar.0)
             || (command == Command::SyncBrowsing && self.sync_browsing)
             || (command == Command::BranchView && self.panels[self.active].tabs.current().found_label() == Some("Branch view:"))
             || self.filter_checked(command)
@@ -2945,6 +2946,12 @@ impl Render for Commander {
                         let mut settings = this.settings.clone();
                         settings.show_hidden = !settings.show_hidden;
                         settings.show_system = settings.show_hidden;
+                        this.apply_settings(settings, window, cx);
+                        this.reload_menus(cx);
+                    }
+                    Command::FunctionKeys => {
+                        let mut settings = this.settings.clone();
+                        settings.button_bar.0 = !settings.button_bar.0;
                         this.apply_settings(settings, window, cx);
                         this.reload_menus(cx);
                     }

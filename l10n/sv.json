@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Fullständig"
   },
+  "command.function_keys": {
+    "message": "Funktionstangentknappar"
+  },
   "command.go_back": {
     "message": "Bakåt"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Fullständig vy"
+  },
+  "command_name.function_keys": {
+    "message": "Funktionstangentknappar: visa eller dölj"
   },
   "command_name.go_back": {
     "message": "Gå bakåt"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Genomskinlighet"
-  },
-  "settings.button_bar.shown": {
-    "message": "Visa funktionstangenternas knappar under kommandoraden"
   },
   "settings.cancel": {
     "message": "Avbryt"

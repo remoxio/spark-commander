@@ -620,6 +620,9 @@
   "command.full": {
     "message": "詳細表示"
   },
+  "command.function_keys": {
+    "message": "ファンクションキーボタン"
+  },
   "command.go_back": {
     "message": "戻る"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "詳細表示"
+  },
+  "command_name.function_keys": {
+    "message": "ファンクションキーボタンの表示/非表示"
   },
   "command_name.go_back": {
     "message": "戻る"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "透明度"
-  },
-  "settings.button_bar.shown": {
-    "message": "コマンドラインの下にファンクションキーのボタンを表示"
   },
   "settings.cancel": {
     "message": "キャンセル"

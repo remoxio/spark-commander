@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Täielik"
   },
+  "command.function_keys": {
+    "message": "Funktsiooniklahvide nupud"
+  },
   "command.go_back": {
     "message": "Tagasi"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Täisvaade"
+  },
+  "command_name.function_keys": {
+    "message": "Funktsiooniklahvide nupud: näita või peida"
   },
   "command_name.go_back": {
     "message": "Mine tagasi"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Läbipaistvus"
-  },
-  "settings.button_bar.shown": {
-    "message": "Näita funktsiooniklahvide nuppe käsurea all"
   },
   "settings.cancel": {
     "message": "Tühista"

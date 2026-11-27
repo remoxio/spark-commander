@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Детаљно"
   },
+  "command.function_keys": {
+    "message": "Дугмад функцијских тастера"
+  },
   "command.go_back": {
     "message": "Назад"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Детаљан приказ"
+  },
+  "command_name.function_keys": {
+    "message": "Дугмад функцијских тастера: прикажи или сакриј"
   },
   "command_name.go_back": {
     "message": "Иди назад"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Провидност"
-  },
-  "settings.button_bar.shown": {
-    "message": "Прикажи дугмад функцијских тастера испод командне линије"
   },
   "settings.cancel": {
     "message": "Откажи"

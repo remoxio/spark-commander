@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Completa"
   },
+  "command.function_keys": {
+    "message": "Botons de les tecles de funció"
+  },
   "command.go_back": {
     "message": "Enrere"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Vista completa"
+  },
+  "command_name.function_keys": {
+    "message": "Botons de les tecles de funció: mostra o amaga"
   },
   "command_name.go_back": {
     "message": "Vés enrere"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparència"
-  },
-  "settings.button_bar.shown": {
-    "message": "Mostra els botons de les tecles de funció sota la línia d’ordres"
   },
   "settings.cancel": {
     "message": "Cancel·la"

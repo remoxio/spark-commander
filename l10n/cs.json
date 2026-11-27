@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Podrobně"
   },
+  "command.function_keys": {
+    "message": "Tlačítka funkčních kláves"
+  },
   "command.go_back": {
     "message": "Zpět"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Podrobné zobrazení"
+  },
+  "command_name.function_keys": {
+    "message": "Tlačítka funkčních kláves: zobrazit nebo skrýt"
   },
   "command_name.go_back": {
     "message": "Přejít zpět"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Průhlednost"
-  },
-  "settings.button_bar.shown": {
-    "message": "Zobrazit tlačítka funkčních kláves pod příkazovým řádkem"
   },
   "settings.cancel": {
     "message": "Zrušit"

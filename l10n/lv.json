@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Pilns"
   },
+  "command.function_keys": {
+    "message": "Funkciju taustiņu pogas"
+  },
   "command.go_back": {
     "message": "Atpakaļ"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Pilnais skats"
+  },
+  "command_name.function_keys": {
+    "message": "Funkciju taustiņu pogas: rādīt vai paslēpt"
   },
   "command_name.go_back": {
     "message": "Doties atpakaļ"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Caurspīdīgums"
-  },
-  "settings.button_bar.shown": {
-    "message": "Rādīt funkciju taustiņu pogas zem komandrindas"
   },
   "settings.cancel": {
     "message": "Atcelt"

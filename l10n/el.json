@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Πλήρης"
   },
+  "command.function_keys": {
+    "message": "Κουμπιά πλήκτρων λειτουργιών"
+  },
   "command.go_back": {
     "message": "Πίσω"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Πλήρης προβολή"
+  },
+  "command_name.function_keys": {
+    "message": "Κουμπιά πλήκτρων λειτουργιών: εμφάνιση ή απόκρυψη"
   },
   "command_name.go_back": {
     "message": "Μετάβαση πίσω"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Διαφάνεια"
-  },
-  "settings.button_bar.shown": {
-    "message": "Εμφάνιση των κουμπιών των πλήκτρων λειτουργιών κάτω από τη γραμμή εντολών"
   },
   "settings.cancel": {
     "message": "Ακύρωση"

@@ -620,6 +620,9 @@
   "command.full": {
     "message": "자세히"
   },
+  "command.function_keys": {
+    "message": "기능 키 버튼"
+  },
   "command.go_back": {
     "message": "뒤로"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "자세히 보기"
+  },
+  "command_name.function_keys": {
+    "message": "기능 키 버튼: 표시/숨기기"
   },
   "command_name.go_back": {
     "message": "뒤로 이동"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "투명도"
-  },
-  "settings.button_bar.shown": {
-    "message": "명령줄 아래에 기능 키 버튼 표시"
   },
   "settings.cancel": {
     "message": "취소"

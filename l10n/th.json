@@ -620,6 +620,9 @@
   "command.full": {
     "message": "แบบเต็ม"
   },
+  "command.function_keys": {
+    "message": "แถบปุ่มฟังก์ชัน"
+  },
   "command.go_back": {
     "message": "ย้อนกลับ"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "มุมมองแบบเต็ม"
+  },
+  "command_name.function_keys": {
+    "message": "แถบปุ่มฟังก์ชัน: แสดงหรือซ่อน"
   },
   "command_name.go_back": {
     "message": "ย้อนกลับ"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "ความโปร่งใส"
-  },
-  "settings.button_bar.shown": {
-    "message": "แสดงแถบปุ่มฟังก์ชันใต้บรรทัดคำสั่ง"
   },
   "settings.cancel": {
     "message": "ยกเลิก"

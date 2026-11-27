@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Completa"
   },
+  "command.function_keys": {
+    "message": "Botões das teclas de função"
+  },
   "command.go_back": {
     "message": "Retroceder"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Vista completa"
+  },
+  "command_name.function_keys": {
+    "message": "Botões das teclas de função: mostrar ou ocultar"
   },
   "command_name.go_back": {
     "message": "Retroceder"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparência"
-  },
-  "settings.button_bar.shown": {
-    "message": "Mostrar os botões das teclas de função por baixo da linha de comandos"
   },
   "settings.cancel": {
     "message": "Cancelar"

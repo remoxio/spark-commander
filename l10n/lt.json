@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Išsamus"
   },
+  "command.function_keys": {
+    "message": "Funkcinių klavišų mygtukai"
+  },
   "command.go_back": {
     "message": "Atgal"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Išsamus rodinys"
+  },
+  "command_name.function_keys": {
+    "message": "Funkcinių klavišų mygtukai: rodyti arba slėpti"
   },
   "command_name.go_back": {
     "message": "Grįžti atgal"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Skaidrumas"
-  },
-  "settings.button_bar.shown": {
-    "message": "Rodyti funkcinių klavišų mygtukus po komandų eilute"
   },
   "settings.cancel": {
     "message": "Atšaukti"

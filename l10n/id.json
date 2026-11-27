@@ -620,6 +620,9 @@
   "command.full": {
     "message": "Lengkap"
   },
+  "command.function_keys": {
+    "message": "Bilah Tombol Fungsi"
+  },
   "command.go_back": {
     "message": "Kembali"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "Tampilan lengkap"
+  },
+  "command_name.function_keys": {
+    "message": "Bilah tombol fungsi: tampilkan atau sembunyikan"
   },
   "command_name.go_back": {
     "message": "Kembali"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparansi"
-  },
-  "settings.button_bar.shown": {
-    "message": "Tampilkan bilah tombol fungsi di bawah baris perintah"
   },
   "settings.cancel": {
     "message": "Batal"

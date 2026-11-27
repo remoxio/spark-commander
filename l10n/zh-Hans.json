@@ -620,6 +620,9 @@
   "command.full": {
     "message": "详细"
   },
+  "command.function_keys": {
+    "message": "功能键按钮"
+  },
   "command.go_back": {
     "message": "后退"
   },
@@ -931,6 +934,9 @@
   },
   "command_name.full": {
     "message": "详细视图"
+  },
+  "command_name.function_keys": {
+    "message": "功能键按钮：显示或隐藏"
   },
   "command_name.go_back": {
     "message": "后退"
@@ -3814,9 +3820,6 @@
   },
   "settings.backdrop.transparency": {
     "message": "透明度"
-  },
-  "settings.button_bar.shown": {
-    "message": "在命令行下方显示功能键按钮"
   },
   "settings.cancel": {
     "message": "取消"
