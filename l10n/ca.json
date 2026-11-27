@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Transparència"
   },
+  "settings.button_bar.shown": {
+    "message": "Mostra els botons de les tecles de funció sota la línia d’ordres"
+  },
   "settings.cancel": {
     "message": "Cancel·la"
   },

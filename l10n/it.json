@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Trasparenza"
   },
+  "settings.button_bar.shown": {
+    "message": "Mostra i pulsanti dei tasti funzione sotto la riga di comando"
+  },
   "settings.cancel": {
     "message": "Annulla"
   },

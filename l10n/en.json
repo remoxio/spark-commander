@@ -1081,7 +1081,7 @@
   },
   "command.sort_by_time": {
     "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
-    "message": "Time"
+    "message": "Date"
   },
   "command.split_file": {
     "description": "Menu item: Files › Split and Combine. \"...\" means a dialog opens.",
@@ -1305,7 +1305,7 @@
   },
   "command_name.sort_by_time": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
-    "message": "Sort by Time"
+    "message": "Sort by Date"
   },
   "command_name.toggle_sidebar": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
@@ -5086,6 +5086,10 @@
   "settings.backdrop.transparency": {
     "description": "Settings › Terminal: the box's title over how much the terminal lets the desktop show through, and its blur.",
     "message": "Transparency"
+  },
+  "settings.button_bar.shown": {
+    "description": "Settings › Layout › Button bar: a check box; the function key buttons are F3 View … F8 Delete at the bottom of the main window.",
+    "message": "Show the function key buttons under the command line"
   },
   "settings.cancel": {
     "description": "Settings: the button that closes the dialog without applying; keep it short.",

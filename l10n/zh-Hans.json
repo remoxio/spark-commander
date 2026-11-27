@@ -810,7 +810,7 @@
     "message": "大小"
   },
   "command.sort_by_time": {
-    "message": "时间"
+    "message": "日期"
   },
   "command.split_file": {
     "message": "分割文件..."
@@ -978,7 +978,7 @@
     "message": "按大小排序"
   },
   "command_name.sort_by_time": {
-    "message": "按时间排序"
+    "message": "按日期排序"
   },
   "command_name.toggle_sidebar": {
     "message": "侧边栏：显示或隐藏"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "透明度"
+  },
+  "settings.button_bar.shown": {
+    "message": "在命令行下方显示功能键按钮"
   },
   "settings.cancel": {
     "message": "取消"

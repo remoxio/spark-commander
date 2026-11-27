@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Transparence"
   },
+  "settings.button_bar.shown": {
+    "message": "Afficher les boutons des touches de fonction sous la ligne de commande"
+  },
   "settings.cancel": {
     "message": "Annuler"
   },

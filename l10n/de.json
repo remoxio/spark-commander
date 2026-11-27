@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Transparenz"
   },
+  "settings.button_bar.shown": {
+    "message": "Funktionstastenleiste unter der Befehlszeile anzeigen"
+  },
   "settings.cancel": {
     "message": "Abbrechen"
   },

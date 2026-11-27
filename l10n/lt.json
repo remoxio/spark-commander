@@ -810,7 +810,7 @@
     "message": "Dydis"
   },
   "command.sort_by_time": {
-    "message": "Laikas"
+    "message": "Data"
   },
   "command.split_file": {
     "message": "Skaidyti failą..."
@@ -978,7 +978,7 @@
     "message": "Rūšiuoti pagal dydį"
   },
   "command_name.sort_by_time": {
-    "message": "Rūšiuoti pagal laiką"
+    "message": "Rūšiuoti pagal datą"
   },
   "command_name.toggle_sidebar": {
     "message": "Šoninė juosta: rodyti arba slėpti"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Skaidrumas"
+  },
+  "settings.button_bar.shown": {
+    "message": "Rodyti funkcinių klavišų mygtukus po komandų eilute"
   },
   "settings.cancel": {
     "message": "Atšaukti"

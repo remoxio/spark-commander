@@ -810,7 +810,7 @@
     "message": "Koko"
   },
   "command.sort_by_time": {
-    "message": "Aika"
+    "message": "Päiväys"
   },
   "command.split_file": {
     "message": "Jaa tiedosto..."
@@ -978,7 +978,7 @@
     "message": "Lajittele koon mukaan"
   },
   "command_name.sort_by_time": {
-    "message": "Lajittele ajan mukaan"
+    "message": "Lajittele päiväyksen mukaan"
   },
   "command_name.toggle_sidebar": {
     "message": "Sivupaneeli: näytä tai piilota"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Läpinäkyvyys"
+  },
+  "settings.button_bar.shown": {
+    "message": "Näytä toimintonäppäinten painikkeet komentorivin alla"
   },
   "settings.cancel": {
     "message": "Peruuta"

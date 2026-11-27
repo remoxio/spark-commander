@@ -89,6 +89,17 @@ impl Default for TabHeaderAlways {
     }
 }
 
+/// The F-key buttons under the command line shown, as Total Commander's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct ButtonBar(pub bool);
+
+impl Default for ButtonBar {
+    fn default() -> Self {
+        ButtonBar(true)
+    }
+}
+
 /// Look for add-ons' updates at start and daily.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AddonUpdates(pub bool);
@@ -105,6 +116,7 @@ pub struct Settings {
     pub appearance: crate::system::theme::Appearance,
     /// Show the tab header also when there is only one tab.
     pub tab_header_always: TabHeaderAlways,
+    pub button_bar: ButtonBar,
     pub show_hidden: bool,
     pub show_system: bool,
     pub sidebar_layout: SidebarLayout,

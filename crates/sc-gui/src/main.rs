@@ -3056,7 +3056,7 @@ impl Render for Commander {
                     .when(!sidebar_drawn, |el| el.rounded_bl(foot_left))
                     .children(self.render_transfers(cx))
                     .child(self.render_command_line(cx))
-                    .child(self.render_button_bar(cx)),
+                    .when(self.settings.button_bar.0, |el| el.child(self.render_button_bar(cx))),
             );
         // macOS shows the menus on the system's menu bar.
         let menu_bar = !cfg!(target_os = "macos") && !self.menus_behind_button(window);

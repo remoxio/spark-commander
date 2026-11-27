@@ -810,7 +810,7 @@
     "message": "Ukuran"
   },
   "command.sort_by_time": {
-    "message": "Waktu"
+    "message": "Tanggal"
   },
   "command.split_file": {
     "message": "Pisahkan berkas..."
@@ -978,7 +978,7 @@
     "message": "Urutkan berdasarkan ukuran"
   },
   "command_name.sort_by_time": {
-    "message": "Urutkan berdasarkan waktu"
+    "message": "Urutkan berdasarkan tanggal"
   },
   "command_name.toggle_sidebar": {
     "message": "Bilah sisi: tampilkan atau sembunyikan"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparansi"
+  },
+  "settings.button_bar.shown": {
+    "message": "Tampilkan bilah tombol fungsi di bawah baris perintah"
   },
   "settings.cancel": {
     "message": "Batal"

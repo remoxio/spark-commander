@@ -810,7 +810,7 @@
     "message": "Kích thước"
   },
   "command.sort_by_time": {
-    "message": "Thời gian"
+    "message": "Ngày"
   },
   "command.split_file": {
     "message": "Chia tệp..."
@@ -978,7 +978,7 @@
     "message": "Sắp xếp theo kích thước"
   },
   "command_name.sort_by_time": {
-    "message": "Sắp xếp theo thời gian"
+    "message": "Sắp xếp theo ngày"
   },
   "command_name.toggle_sidebar": {
     "message": "Thanh bên: hiện hoặc ẩn"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Độ trong suốt"
+  },
+  "settings.button_bar.shown": {
+    "message": "Hiện các nút phím chức năng bên dưới dòng lệnh"
   },
   "settings.cancel": {
     "message": "Hủy"

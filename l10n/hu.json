@@ -810,7 +810,7 @@
     "message": "Méret"
   },
   "command.sort_by_time": {
-    "message": "Idő"
+    "message": "Dátum"
   },
   "command.split_file": {
     "message": "Fájl darabolása..."
@@ -978,7 +978,7 @@
     "message": "Rendezés méret szerint"
   },
   "command_name.sort_by_time": {
-    "message": "Rendezés idő szerint"
+    "message": "Rendezés dátum szerint"
   },
   "command_name.toggle_sidebar": {
     "message": "Oldalsáv megjelenítése vagy elrejtése"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Átlátszóság"
+  },
+  "settings.button_bar.shown": {
+    "message": "A funkcióbillentyűk gombsora látszik a parancssor alatt"
   },
   "settings.cancel": {
     "message": "Mégse"

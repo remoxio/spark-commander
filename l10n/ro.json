@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Transparență"
   },
+  "settings.button_bar.shown": {
+    "message": "Afișează butoanele tastelor funcționale sub linia de comandă"
+  },
   "settings.cancel": {
     "message": "Anulați"
   },

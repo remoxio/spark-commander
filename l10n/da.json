@@ -810,7 +810,7 @@
     "message": "Størrelse"
   },
   "command.sort_by_time": {
-    "message": "Tid"
+    "message": "Dato"
   },
   "command.split_file": {
     "message": "Opdel fil..."
@@ -978,7 +978,7 @@
     "message": "Sortér efter størrelse"
   },
   "command_name.sort_by_time": {
-    "message": "Sortér efter tid"
+    "message": "Sortér efter dato"
   },
   "command_name.toggle_sidebar": {
     "message": "Sidebjælke: vis eller skjul"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Gennemsigtighed"
+  },
+  "settings.button_bar.shown": {
+    "message": "Vis funktionstasternes knapper under kommandolinjen"
   },
   "settings.cancel": {
     "message": "Annuller"

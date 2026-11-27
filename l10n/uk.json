@@ -810,7 +810,7 @@
     "message": "Розмір"
   },
   "command.sort_by_time": {
-    "message": "Час"
+    "message": "Дата"
   },
   "command.split_file": {
     "message": "Розділити файл..."
@@ -978,7 +978,7 @@
     "message": "Сортувати за розміром"
   },
   "command_name.sort_by_time": {
-    "message": "Сортувати за часом"
+    "message": "Сортувати за датою"
   },
   "command_name.toggle_sidebar": {
     "message": "Бічна панель: показати або приховати"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Прозорість"
+  },
+  "settings.button_bar.shown": {
+    "message": "Показувати кнопки функціональних клавіш під командним рядком"
   },
   "settings.cancel": {
     "message": "Скасувати"

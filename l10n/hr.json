@@ -810,7 +810,7 @@
     "message": "Veličina"
   },
   "command.sort_by_time": {
-    "message": "Vrijeme"
+    "message": "Datum"
   },
   "command.split_file": {
     "message": "Podijeli datoteku..."
@@ -978,7 +978,7 @@
     "message": "Razvrstaj po veličini"
   },
   "command_name.sort_by_time": {
-    "message": "Razvrstaj po vremenu"
+    "message": "Razvrstaj po datumu"
   },
   "command_name.toggle_sidebar": {
     "message": "Bočna traka: prikaži ili sakrij"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Prozirnost"
+  },
+  "settings.button_bar.shown": {
+    "message": "Prikaži gumbe funkcijskih tipki ispod naredbenog retka"
   },
   "settings.cancel": {
     "message": "Odustani"

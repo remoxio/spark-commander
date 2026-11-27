@@ -810,7 +810,7 @@
     "message": "Rozmiar"
   },
   "command.sort_by_time": {
-    "message": "Czas"
+    "message": "Data"
   },
   "command.split_file": {
     "message": "Podziel plik..."
@@ -978,7 +978,7 @@
     "message": "Sortuj według rozmiaru"
   },
   "command_name.sort_by_time": {
-    "message": "Sortuj według czasu"
+    "message": "Sortuj według daty"
   },
   "command_name.toggle_sidebar": {
     "message": "Panel boczny: pokaż lub ukryj"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Przezroczystość"
+  },
+  "settings.button_bar.shown": {
+    "message": "Pokazuj przyciski klawiszy funkcyjnych pod wierszem poleceń"
   },
   "settings.cancel": {
     "message": "Anuluj"

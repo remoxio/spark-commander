@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "Διαφάνεια"
   },
+  "settings.button_bar.shown": {
+    "message": "Εμφάνιση των κουμπιών των πλήκτρων λειτουργιών κάτω από τη γραμμή εντολών"
+  },
   "settings.cancel": {
     "message": "Ακύρωση"
   },

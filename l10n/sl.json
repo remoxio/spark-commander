@@ -810,7 +810,7 @@
     "message": "Velikost"
   },
   "command.sort_by_time": {
-    "message": "Čas"
+    "message": "Datum"
   },
   "command.split_file": {
     "message": "Razdeli datoteko..."
@@ -978,7 +978,7 @@
     "message": "Razvrsti po velikosti"
   },
   "command_name.sort_by_time": {
-    "message": "Razvrsti po času"
+    "message": "Razvrsti po datumu"
   },
   "command_name.toggle_sidebar": {
     "message": "Stranska vrstica: pokaži ali skrij"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Prosojnost"
+  },
+  "settings.button_bar.shown": {
+    "message": "Pokaži gumbe funkcijskih tipk pod ukazno vrstico"
   },
   "settings.cancel": {
     "message": "Prekliči"

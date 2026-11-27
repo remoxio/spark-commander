@@ -810,7 +810,7 @@
     "message": "Размер"
   },
   "command.sort_by_time": {
-    "message": "Време"
+    "message": "Дата"
   },
   "command.split_file": {
     "message": "Разделяне на файл..."
@@ -978,7 +978,7 @@
     "message": "Сортиране по размер"
   },
   "command_name.sort_by_time": {
-    "message": "Сортиране по време"
+    "message": "Сортиране по дата"
   },
   "command_name.toggle_sidebar": {
     "message": "Странична лента: показване или скриване"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Прозрачност"
+  },
+  "settings.button_bar.shown": {
+    "message": "Показване на бутоните на функционалните клавиши под командния ред"
   },
   "settings.cancel": {
     "message": "Отказ"

@@ -810,7 +810,7 @@
     "message": "Lielums"
   },
   "command.sort_by_time": {
-    "message": "Laiks"
+    "message": "Datums"
   },
   "command.split_file": {
     "message": "Sadalīt failu..."
@@ -978,7 +978,7 @@
     "message": "Kārtot pēc lieluma"
   },
   "command_name.sort_by_time": {
-    "message": "Kārtot pēc laika"
+    "message": "Kārtot pēc datuma"
   },
   "command_name.toggle_sidebar": {
     "message": "Sānjosla: rādīt vai paslēpt"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Caurspīdīgums"
+  },
+  "settings.button_bar.shown": {
+    "message": "Rādīt funkciju taustiņu pogas zem komandrindas"
   },
   "settings.cancel": {
     "message": "Atcelt"

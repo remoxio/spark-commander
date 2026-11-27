@@ -810,7 +810,7 @@
     "message": "Boyut"
   },
   "command.sort_by_time": {
-    "message": "Zaman"
+    "message": "Tarih"
   },
   "command.split_file": {
     "message": "Dosyayı böl..."
@@ -978,7 +978,7 @@
     "message": "Boyuta göre sırala"
   },
   "command_name.sort_by_time": {
-    "message": "Zamana göre sırala"
+    "message": "Tarihe göre sırala"
   },
   "command_name.toggle_sidebar": {
     "message": "Kenar çubuğu: göster veya gizle"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Saydamlık"
+  },
+  "settings.button_bar.shown": {
+    "message": "Komut satırının altında işlev tuşu düğmelerini göster"
   },
   "settings.cancel": {
     "message": "İptal"

@@ -810,7 +810,7 @@
     "message": "Grootte"
   },
   "command.sort_by_time": {
-    "message": "Tijd"
+    "message": "Datum"
   },
   "command.split_file": {
     "message": "Bestand splitsen..."
@@ -978,7 +978,7 @@
     "message": "Sorteren op grootte"
   },
   "command_name.sort_by_time": {
-    "message": "Sorteren op tijd"
+    "message": "Sorteren op datum"
   },
   "command_name.toggle_sidebar": {
     "message": "Zijbalk: tonen of verbergen"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Transparantie"
+  },
+  "settings.button_bar.shown": {
+    "message": "De knoppen van de functietoetsen onder de opdrachtregel tonen"
   },
   "settings.cancel": {
     "message": "Annuleren"

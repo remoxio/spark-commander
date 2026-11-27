@@ -810,7 +810,7 @@
     "message": "ขนาด"
   },
   "command.sort_by_time": {
-    "message": "เวลา"
+    "message": "วันที่"
   },
   "command.split_file": {
     "message": "แยกไฟล์..."
@@ -978,7 +978,7 @@
     "message": "เรียงตามขนาด"
   },
   "command_name.sort_by_time": {
-    "message": "เรียงตามเวลา"
+    "message": "เรียงตามวันที่"
   },
   "command_name.toggle_sidebar": {
     "message": "แถบด้านข้าง: แสดงหรือซ่อน"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "ความโปร่งใส"
+  },
+  "settings.button_bar.shown": {
+    "message": "แสดงแถบปุ่มฟังก์ชันใต้บรรทัดคำสั่ง"
   },
   "settings.cancel": {
     "message": "ยกเลิก"

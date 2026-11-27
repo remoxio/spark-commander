@@ -416,7 +416,7 @@ pub const MENUS: &[Menu] = &[
                 items: &[
                     cmd("Name", SortByName),
                     cmd("Extension", SortByExtension),
-                    cmd("Time", SortByTime),
+                    cmd("Date", SortByTime),
                     cmd("Size", SortBySize),
                     cmd("Unsorted", Unsorted),
                     SEP,
@@ -587,7 +587,7 @@ const FULL_NAMES: &[(Command, &str)] = &[
     (OnlySelectedFiles, "Show Only Selected Files"),
     (SortByName, "Sort by Name"),
     (SortByExtension, "Sort by Extension"),
-    (SortByTime, "Sort by Time"),
+    (SortByTime, "Sort by Date"),
     (SortBySize, "Sort by Size"),
     (Unsorted, "Sort Unsorted"),
     (RenameInPlace, "Rename in place"),

@@ -810,7 +810,7 @@
     "message": "크기"
   },
   "command.sort_by_time": {
-    "message": "시간"
+    "message": "날짜"
   },
   "command.split_file": {
     "message": "파일 분할..."
@@ -978,7 +978,7 @@
     "message": "크기순 정렬"
   },
   "command_name.sort_by_time": {
-    "message": "시간순 정렬"
+    "message": "날짜순 정렬"
   },
   "command_name.toggle_sidebar": {
     "message": "사이드바: 표시/숨기기"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "투명도"
+  },
+  "settings.button_bar.shown": {
+    "message": "명령줄 아래에 기능 키 버튼 표시"
   },
   "settings.cancel": {
     "message": "취소"

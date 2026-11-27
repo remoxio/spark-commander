@@ -810,7 +810,7 @@
     "message": "आकार"
   },
   "command.sort_by_time": {
-    "message": "समय"
+    "message": "तारीख"
   },
   "command.split_file": {
     "message": "फ़ाइल विभाजित करें..."
@@ -978,7 +978,7 @@
     "message": "आकार के क्रम में लगाएं"
   },
   "command_name.sort_by_time": {
-    "message": "समय के क्रम में लगाएं"
+    "message": "तारीख के क्रम में लगाएं"
   },
   "command_name.toggle_sidebar": {
     "message": "साइडबार: दिखाएं या छिपाएं"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "पारदर्शिता"
+  },
+  "settings.button_bar.shown": {
+    "message": "कमांड लाइन के नीचे फ़ंक्शन कुंजियों के बटन दिखाएं"
   },
   "settings.cancel": {
     "message": "रद्द करें"

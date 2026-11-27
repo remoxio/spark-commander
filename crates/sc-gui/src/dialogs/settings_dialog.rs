@@ -584,6 +584,18 @@ impl SettingsDialog {
         )
     }
 
+    fn render_button_bar(&self, cx: &mut Context<Self>) -> GroupBox {
+        GroupBox::new().outline().title(t!("menu.button_bar")).child(
+            Checkbox::new("button-bar")
+                .label(t!("settings.button_bar.shown"))
+                .checked(self.draft.button_bar.0)
+                .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                    this.draft.button_bar = sc_core::settings::ButtonBar(*checked);
+                    cx.notify();
+                })),
+        )
+    }
+
     fn render_files(&self, cx: &mut Context<Self>) -> Vec<GroupBox> {
         let folders = [t!("settings.sort_folders.by_name"), t!("settings.sort_folders.like_files")];
         vec![
@@ -1288,6 +1300,7 @@ impl SettingsDialog {
                 let mut groups: Vec<GroupBox> = self.render_appearance(cx).into_iter().collect();
                 groups.push(self.render_sidebar(cx));
                 groups.push(self.render_tabs(cx));
+                groups.push(self.render_button_bar(cx));
                 groups
             }
             "Display" => self.render_files(cx),

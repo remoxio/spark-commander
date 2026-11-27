@@ -810,7 +810,7 @@
     "message": "Величина"
   },
   "command.sort_by_time": {
-    "message": "Време"
+    "message": "Датум"
   },
   "command.split_file": {
     "message": "Подели датотеку..."
@@ -978,7 +978,7 @@
     "message": "Сортирај по величини"
   },
   "command_name.sort_by_time": {
-    "message": "Сортирај по времену"
+    "message": "Сортирај по датуму"
   },
   "command_name.toggle_sidebar": {
     "message": "Бочна трака: прикажи или сакриј"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Провидност"
+  },
+  "settings.button_bar.shown": {
+    "message": "Прикажи дугмад функцијских тастера испод командне линије"
   },
   "settings.cancel": {
     "message": "Откажи"

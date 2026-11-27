@@ -810,7 +810,7 @@
     "message": "Velikost"
   },
   "command.sort_by_time": {
-    "message": "Čas"
+    "message": "Datum"
   },
   "command.split_file": {
     "message": "Rozdělit soubor..."
@@ -978,7 +978,7 @@
     "message": "Seřadit podle velikosti"
   },
   "command_name.sort_by_time": {
-    "message": "Seřadit podle času"
+    "message": "Seřadit podle data"
   },
   "command_name.toggle_sidebar": {
     "message": "Postranní panel: zobrazit nebo skrýt"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Průhlednost"
+  },
+  "settings.button_bar.shown": {
+    "message": "Zobrazit tlačítka funkčních kláves pod příkazovým řádkem"
   },
   "settings.cancel": {
     "message": "Zrušit"

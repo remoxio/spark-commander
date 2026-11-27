@@ -3815,6 +3815,9 @@
   "settings.backdrop.transparency": {
     "message": "透明度"
   },
+  "settings.button_bar.shown": {
+    "message": "コマンドラインの下にファンクションキーのボタンを表示"
+  },
   "settings.cancel": {
     "message": "キャンセル"
   },

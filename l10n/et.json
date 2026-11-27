@@ -810,7 +810,7 @@
     "message": "Suurus"
   },
   "command.sort_by_time": {
-    "message": "Aeg"
+    "message": "Kuupäev"
   },
   "command.split_file": {
     "message": "Tükelda fail..."
@@ -978,7 +978,7 @@
     "message": "Sordi suuruse järgi"
   },
   "command_name.sort_by_time": {
-    "message": "Sordi aja järgi"
+    "message": "Sordi kuupäeva järgi"
   },
   "command_name.toggle_sidebar": {
     "message": "Külgriba: näita või peida"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Läbipaistvus"
+  },
+  "settings.button_bar.shown": {
+    "message": "Näita funktsiooniklahvide nuppe käsurea all"
   },
   "settings.cancel": {
     "message": "Tühista"

@@ -810,7 +810,7 @@
     "message": "Storlek"
   },
   "command.sort_by_time": {
-    "message": "Tid"
+    "message": "Datum"
   },
   "command.split_file": {
     "message": "Dela upp fil..."
@@ -978,7 +978,7 @@
     "message": "Sortera efter storlek"
   },
   "command_name.sort_by_time": {
-    "message": "Sortera efter tid"
+    "message": "Sortera efter datum"
   },
   "command_name.toggle_sidebar": {
     "message": "Sidopanel: visa eller dölj"
@@ -3814,6 +3814,9 @@
   },
   "settings.backdrop.transparency": {
     "message": "Genomskinlighet"
+  },
+  "settings.button_bar.shown": {
+    "message": "Visa funktionstangenternas knappar under kommandoraden"
   },
   "settings.cancel": {
     "message": "Avbryt"
