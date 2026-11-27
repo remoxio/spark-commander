@@ -241,7 +241,7 @@ impl Commander {
         Ok(cell.into_any_element())
     }
 
-    /// The Show menu's filters: the active panel lists only these files.
+    /// The View menu's filters: the active panel lists only these files.
     pub(crate) fn show_files(&mut self, filter: FileFilter, window: &mut Window, cx: &mut Context<Self>) {
         let remote = self.panels[self.active].tabs.current().remote().is_some();
         self.navigate_on(self.active, remote, move |panel| panel.set_file_filter(filter), window, cx);
@@ -266,7 +266,7 @@ impl Commander {
         });
     }
 
-    /// The Show menu's check mark: the active panel's filter.
+    /// The View menu's check mark: the active panel's filter.
     pub(crate) fn filter_checked(&self, command: Command) -> bool {
         let filter = self.panels[self.active].tabs.current().file_filter();
         match (command, filter) {

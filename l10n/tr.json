@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Seçim"
   },
-  "menu.show": {
-    "message": "Göster"
-  },
   "menu.sidebar": {
     "message": "Kenar çubuğu"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Araçlar"
+  },
+  "menu.view": {
+    "message": "Görünüm"
   },
   "menu.workspaces": {
     "message": "Çalışma alanları"

@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "選択内容"
   },
-  "menu.show": {
-    "message": "表示"
-  },
   "menu.sidebar": {
     "message": "サイドバー"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "ツール"
+  },
+  "menu.view": {
+    "message": "表示"
   },
   "menu.workspaces": {
     "message": "ワークスペース"

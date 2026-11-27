@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Selecție"
   },
-  "menu.show": {
-    "message": "Afișare"
-  },
   "menu.sidebar": {
     "message": "Bară laterală"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Instrumente"
+  },
+  "menu.view": {
+    "message": "Vizualizare"
   },
   "menu.workspaces": {
     "message": "Spații de lucru"

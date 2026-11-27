@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Valinta"
   },
-  "menu.show": {
-    "message": "Näytä"
-  },
   "menu.sidebar": {
     "message": "Sivupaneeli"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Työkalut"
+  },
+  "menu.view": {
+    "message": "Näytä"
   },
   "menu.workspaces": {
     "message": "Työtilat"

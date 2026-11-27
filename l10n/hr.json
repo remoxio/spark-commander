@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Odabir"
   },
-  "menu.show": {
-    "message": "Prikaz"
-  },
   "menu.sidebar": {
     "message": "Bočna traka"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Alati"
+  },
+  "menu.view": {
+    "message": "Prikaz"
   },
   "menu.workspaces": {
     "message": "Radni prostori"

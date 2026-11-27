@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Izbor"
   },
-  "menu.show": {
-    "message": "Prikaz"
-  },
   "menu.sidebar": {
     "message": "Stranska vrstica"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Orodja"
+  },
+  "menu.view": {
+    "message": "Prikaz"
   },
   "menu.workspaces": {
     "message": "Delovni prostori"

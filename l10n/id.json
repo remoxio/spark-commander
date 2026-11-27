@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Pilihan"
   },
-  "menu.show": {
-    "message": "Tampilan"
-  },
   "menu.sidebar": {
     "message": "Bilah sisi"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Alat"
+  },
+  "menu.view": {
+    "message": "Tampilan"
   },
   "menu.workspaces": {
     "message": "Ruang kerja"

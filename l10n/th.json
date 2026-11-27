@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "การเลือก"
   },
-  "menu.show": {
-    "message": "แสดง"
-  },
   "menu.sidebar": {
     "message": "แถบด้านข้าง"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "เครื่องมือ"
+  },
+  "menu.view": {
+    "message": "มุมมอง"
   },
   "menu.workspaces": {
     "message": "พื้นที่ทำงาน"

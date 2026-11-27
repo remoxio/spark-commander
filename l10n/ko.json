@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "선택 항목"
   },
-  "menu.show": {
-    "message": "표시"
-  },
   "menu.sidebar": {
     "message": "사이드바"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "도구"
+  },
+  "menu.view": {
+    "message": "보기"
   },
   "menu.workspaces": {
     "message": "작업 공간"

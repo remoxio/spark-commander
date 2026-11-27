@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Vùng chọn"
   },
-  "menu.show": {
-    "message": "Hiển thị"
-  },
   "menu.sidebar": {
     "message": "Thanh bên"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Công cụ"
+  },
+  "menu.view": {
+    "message": "Xem"
   },
   "menu.workspaces": {
     "message": "Không gian làm việc"

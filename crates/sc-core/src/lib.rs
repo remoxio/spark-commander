@@ -68,7 +68,7 @@ impl Filter {
     }
 }
 
-/// The Show menu's file filter, as Total Commander's: the files a panel
+/// The View menu's file filter, as Total Commander's: the files a panel
 /// lists, its folders always (but with Only Selected Files); it stays as the
 /// panel moves, Only Selected Files to the next folder.
 #[derive(Clone, Debug, Default, PartialEq)]

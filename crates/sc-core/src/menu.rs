@@ -377,7 +377,7 @@ pub const MENUS: &[Menu] = &[
         ],
     },
     Menu {
-        label: "Show",
+        label: "View",
         items: &[
             cmd("Brief", Brief),
             cmd("Full", Full),
@@ -844,8 +844,8 @@ mod tests {
         let letters = |labels: &[&str], taken: &[char]| -> Vec<String> {
             mnemonics(labels, taken).into_iter().map(|(shown, at)| at.map_or("-".into(), |at| shown.chars().nth(at).unwrap().to_string())).collect()
         };
-        let menus = ["Files", "Mark", "Go", "Commands", "Show", "Tools", "Configuration", "Help"];
-        assert_eq!(letters(&menus, &['h']), ["F", "M", "G", "C", "S", "T", "o", "e"]);
+        let menus = ["Files", "Mark", "Go", "Commands", "View", "Tools", "Configuration", "Help"];
+        assert_eq!(letters(&menus, &['h']), ["F", "M", "G", "C", "V", "T", "o", "e"]);
         assert_eq!(letters(&["Copy Files", "Cut Files", "*.*"], &[]), ["C", "F", "-"]);
         let (shown, at) = mnemonics(&["検索...", "ファイル"], &['a']).remove(0);
         assert_eq!((shown.as_str(), shown.chars().nth(at.unwrap())), ("検索(B)...", Some('B')));

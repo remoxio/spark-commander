@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Merking"
   },
-  "menu.show": {
-    "message": "Vis"
-  },
   "menu.sidebar": {
     "message": "Sidepanel"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Verktøy"
+  },
+  "menu.view": {
+    "message": "Vis"
   },
   "menu.workspaces": {
     "message": "Arbeidsområder"

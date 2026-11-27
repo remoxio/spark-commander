@@ -117,7 +117,7 @@ impl Session {
     }
 }
 
-/// Show > Workspaces: named sets of open tabs; changes go to the open one.
+/// View > Workspaces: named sets of open tabs; changes go to the open one.
 /// There is always one.
 #[derive(Serialize, Deserialize)]
 #[serde(default)]

@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Избор"
   },
-  "menu.show": {
-    "message": "Приказ"
-  },
   "menu.sidebar": {
     "message": "Бочна трака"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Алати"
+  },
+  "menu.view": {
+    "message": "Приказ"
   },
   "menu.workspaces": {
     "message": "Радни простори"

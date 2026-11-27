@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Markering"
   },
-  "menu.show": {
-    "message": "Visa"
-  },
   "menu.sidebar": {
     "message": "Sidopanel"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Verktyg"
+  },
+  "menu.view": {
+    "message": "Visa"
   },
   "menu.workspaces": {
     "message": "Arbetsytor"

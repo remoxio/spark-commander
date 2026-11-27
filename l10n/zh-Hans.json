@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "选择"
   },
-  "menu.show": {
-    "message": "显示"
-  },
   "menu.sidebar": {
     "message": "侧边栏"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "工具"
+  },
+  "menu.view": {
+    "message": "查看"
   },
   "menu.workspaces": {
     "message": "工作区"

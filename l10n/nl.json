@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Selectie"
   },
-  "menu.show": {
-    "message": "Weergave"
-  },
   "menu.sidebar": {
     "message": "Zijbalk"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Hulpmiddelen"
+  },
+  "menu.view": {
+    "message": "Weergave"
   },
   "menu.workspaces": {
     "message": "Werkruimten"

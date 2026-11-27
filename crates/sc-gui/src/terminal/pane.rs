@@ -65,7 +65,7 @@ impl Commander {
         cx.defer_in(window, move |_, window, cx| window.focus(&handle, cx));
     }
 
-    /// Shown or hidden: the backdrop, and the menus' check on Show > Terminal.
+    /// Shown or hidden: the backdrop, and the menus' check on View > Terminal.
     pub(crate) fn terminal_changed(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.set_backdrop(window, cx);
         self.reload_menus(cx);

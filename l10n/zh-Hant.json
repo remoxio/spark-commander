@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "選取"
   },
-  "menu.show": {
-    "message": "顯示"
-  },
   "menu.sidebar": {
     "message": "側邊欄"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "工具"
+  },
+  "menu.view": {
+    "message": "檢視"
   },
   "menu.workspaces": {
     "message": "工作區"

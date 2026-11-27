@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Επιλογή"
   },
-  "menu.show": {
-    "message": "Εμφάνιση"
-  },
   "menu.sidebar": {
     "message": "Πλευρική στήλη"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Εργαλεία"
+  },
+  "menu.view": {
+    "message": "Προβολή"
   },
   "menu.workspaces": {
     "message": "Χώροι εργασίας"

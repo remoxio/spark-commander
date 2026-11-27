@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Збереження виділення"
   },
-  "menu.show": {
-    "message": "Вигляд"
-  },
   "menu.sidebar": {
     "message": "Бічна панель"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Інструменти"
+  },
+  "menu.view": {
+    "message": "Вигляд"
   },
   "menu.workspaces": {
     "message": "Робочі простори"

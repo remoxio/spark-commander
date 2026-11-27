@@ -140,7 +140,7 @@ pub struct Settings {
     pub font: Option<FontChoice>,
     /// The viewer's, the editor's and comparison's fixed-width font; the desktop's when none.
     pub fixed_font: Option<FontChoice>,
-    /// The Show menu's last custom filter, which it offers again ("*.*" before one).
+    /// The View menu's last custom filter, which it offers again ("*.*" before one).
     pub last_filter: String,
     /// The sidebar's Places > Bookmarks: folders dropped there or bookmarked, in their order.
     pub bookmarks: Vec<PathBuf>,

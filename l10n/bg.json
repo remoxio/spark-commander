@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Избор"
   },
-  "menu.show": {
-    "message": "Изглед"
-  },
   "menu.sidebar": {
     "message": "Странична лента"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Инструменти"
+  },
+  "menu.view": {
+    "message": "Изглед"
   },
   "menu.workspaces": {
     "message": "Работни пространства"

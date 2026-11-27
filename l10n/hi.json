@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "चयन"
   },
-  "menu.show": {
-    "message": "दिखाएं"
-  },
   "menu.sidebar": {
     "message": "साइडबार"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "टूल"
+  },
+  "menu.view": {
+    "message": "दृश्य"
   },
   "menu.workspaces": {
     "message": "वर्कस्पेस"

@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Selezione"
   },
-  "menu.show": {
-    "message": "Mostra"
-  },
   "menu.sidebar": {
     "message": "Barra laterale"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Strumenti"
+  },
+  "menu.view": {
+    "message": "Visualizza"
   },
   "menu.workspaces": {
     "message": "Aree di lavoro"

@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Výber"
   },
-  "menu.show": {
-    "message": "Zobrazenie"
-  },
   "menu.sidebar": {
     "message": "Bočný panel"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Nástroje"
+  },
+  "menu.view": {
+    "message": "Zobrazenie"
   },
   "menu.workspaces": {
     "message": "Pracovné priestory"

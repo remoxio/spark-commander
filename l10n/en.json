@@ -212,15 +212,15 @@
     "message": "Cancel"
   },
   "appearance.dark": {
-    "description": "Show › Appearance: the dark look.",
+    "description": "View › Appearance: the dark look.",
     "message": "Dark"
   },
   "appearance.light": {
-    "description": "Show › Appearance: the light look.",
+    "description": "View › Appearance: the light look.",
     "message": "Light"
   },
   "appearance.system": {
-    "description": "Show › Appearance: follow the system's light or dark look.",
+    "description": "View › Appearance: follow the system's light or dark look.",
     "message": "As the system"
   },
   "archive.cannot_read": {
@@ -540,7 +540,7 @@
     "message": "Duplicate"
   },
   "button.filter": {
-    "description": "Button of Show › Custom Filter: shows the files the masks typed match. Keep it short.",
+    "description": "Button of View › Custom Filter: shows the files the masks typed match. Keep it short.",
     "message": "Filter"
   },
   "button.find": {
@@ -680,7 +680,7 @@
     "message": "Activity Log..."
   },
   "command.all_files": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "All Files"
   },
   "command.all_folder_sizes": {
@@ -688,7 +688,7 @@
     "message": "Calculate All Folder Sizes"
   },
   "command.all_with_extension": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "*.*"
   },
   "command.associate_with": {
@@ -712,7 +712,7 @@
     "message": "Branch View of Selected Folders"
   },
   "command.brief": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Brief"
   },
   "command.calculate_occupied_space": {
@@ -724,15 +724,15 @@
     "message": "Change Attributes..."
   },
   "command.close_all_tabs": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Close All Tabs"
   },
   "command.close_duplicate_tabs": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Close Duplicate Tabs"
   },
   "command.close_tab": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Close Tab"
   },
   "command.combine_files": {
@@ -780,7 +780,7 @@
     "message": "Create Link..."
   },
   "command.custom_filter": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "Custom..."
   },
   "command.cut_to_clipboard": {
@@ -804,11 +804,11 @@
     "message": "Download from Link..."
   },
   "command.duplicate_tab": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "New Tab"
   },
   "command.duplicate_workspace": {
-    "description": "Menu item: Show › Workspaces. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Workspaces. \"...\" means a dialog opens.",
     "message": "Duplicate Workspace..."
   },
   "command.edit": {
@@ -824,11 +824,11 @@
     "message": "Folder History..."
   },
   "command.full": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Full"
   },
   "command.function_keys": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Function Key Buttons"
   },
   "command.go_back": {
@@ -848,7 +848,7 @@
     "message": "Root Folder"
   },
   "command.hidden_files": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Hidden Files"
   },
   "command.internal_associations": {
@@ -864,7 +864,7 @@
     "message": "Drives (Left Panel)"
   },
   "command.list_tabs": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "List of Tabs"
   },
   "command.load_selection_from_file": {
@@ -880,7 +880,7 @@
     "message": "Manage Tools..."
   },
   "command.manage_workspaces": {
-    "description": "Menu item: Show › Workspaces. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Workspaces. \"...\" means a dialog opens.",
     "message": "Manage Workspaces..."
   },
   "command.mark_in_place": {
@@ -908,7 +908,7 @@
     "message": "New Folder..."
   },
   "command.new_terminal": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "New Terminal Tab"
   },
   "command.new_text_file": {
@@ -916,15 +916,15 @@
     "message": "New File..."
   },
   "command.new_workspace": {
-    "description": "Menu item: Show › Workspaces. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Workspaces. \"...\" means a dialog opens.",
     "message": "New Workspace..."
   },
   "command.next_tab": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Next Tab"
   },
   "command.only_selected_files": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "Only Selected Files"
   },
   "command.open_in_left_panel": {
@@ -932,7 +932,7 @@
     "message": "Show in the left panel"
   },
   "command.open_in_new_tab": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Open Folder in New Tab"
   },
   "command.open_in_other_new_tab": {
@@ -968,11 +968,11 @@
     "message": "Path to the command line"
   },
   "command.previous_tab": {
-    "description": "Menu item: Show › Tabs. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Previous Tab"
   },
   "command.programs": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "Programs"
   },
   "command.properties": {
@@ -980,7 +980,7 @@
     "message": "Properties..."
   },
   "command.quick_filter": {
-    "description": "Menu item: Show › Filter. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Filter. \"...\" means a dialog opens.",
     "message": "Quick Filter"
   },
   "command.quick_open": {
@@ -988,7 +988,7 @@
     "message": "Quick Open..."
   },
   "command.quick_view_panel": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Quick View Panel"
   },
   "command.quit": {
@@ -1004,7 +1004,7 @@
     "message": "Rename"
   },
   "command.reread_source": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Reread Source"
   },
   "command.restore_selection": {
@@ -1012,7 +1012,7 @@
     "message": "Restore Selection"
   },
   "command.reversed_order": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Reversed Order"
   },
   "command.right_drives": {
@@ -1056,35 +1056,35 @@
     "message": "Shortcuts..."
   },
   "command.sidebar_connections": {
-    "description": "Menu item: Show › Sidebar. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sidebar. \"...\" means a dialog opens.",
     "message": "Connections"
   },
   "command.sidebar_operations": {
-    "description": "Menu item: Show › Sidebar. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sidebar. \"...\" means a dialog opens.",
     "message": "Operations"
   },
   "command.sidebar_places": {
-    "description": "Menu item: Show › Sidebar. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sidebar. \"...\" means a dialog opens.",
     "message": "Places"
   },
   "command.sidebar_tree": {
-    "description": "Menu item: Show › Sidebar. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sidebar. \"...\" means a dialog opens.",
     "message": "Folders"
   },
   "command.sort_by_extension": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Extension"
   },
   "command.sort_by_name": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Name"
   },
   "command.sort_by_size": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Size"
   },
   "command.sort_by_time": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Date"
   },
   "command.split_file": {
@@ -1112,7 +1112,7 @@
     "message": "Target = Source"
   },
   "command.terminal_panel": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Terminal"
   },
   "command.test_archives": {
@@ -1120,7 +1120,7 @@
     "message": "Test Archive(s)"
   },
   "command.thumbnail_view": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Thumbnail View"
   },
   "command.toggle_mark": {
@@ -1128,7 +1128,7 @@
     "message": "Mark / Unmark"
   },
   "command.toggle_sidebar": {
-    "description": "Menu item: Show › Sidebar. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sidebar. \"...\" means a dialog opens.",
     "message": "Show Sidebar"
   },
   "command.undo": {
@@ -1148,7 +1148,7 @@
     "message": "Unselect Group..."
   },
   "command.unsorted": {
-    "description": "Menu item: Show › Sort. \"...\" means a dialog opens.",
+    "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Unsorted"
   },
   "command.verify_checksums": {
@@ -1156,7 +1156,7 @@
     "message": "Verify Checksums (from checksum files)"
   },
   "command.vertical_arrangement": {
-    "description": "Menu item: Show. \"...\" means a dialog opens.",
+    "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Vertical Arrangement"
   },
   "command.view": {
@@ -3004,7 +3004,7 @@
     "message": "Files"
   },
   "menu.filter": {
-    "description": "Submenu of Show.",
+    "description": "Submenu of View.",
     "message": "Filter"
   },
   "menu.go": {
@@ -3031,16 +3031,12 @@
     "description": "Submenu of Mark.",
     "message": "Selection"
   },
-  "menu.show": {
-    "description": "A menu of the menu bar.",
-    "message": "Show"
-  },
   "menu.sidebar": {
-    "description": "Submenu of Show.",
+    "description": "Submenu of View.",
     "message": "Sidebar"
   },
   "menu.sort": {
-    "description": "Submenu of Show.",
+    "description": "Submenu of View.",
     "message": "Sort"
   },
   "menu.split_and_combine": {
@@ -3048,15 +3044,19 @@
     "message": "Split and Combine"
   },
   "menu.tabs": {
-    "description": "Submenu of Show.",
+    "description": "Submenu of View.",
     "message": "Tabs"
   },
   "menu.tools": {
     "description": "A menu of the menu bar.",
     "message": "Tools"
   },
+  "menu.view": {
+    "description": "A menu of the menu bar.",
+    "message": "View"
+  },
   "menu.workspaces": {
-    "description": "Submenu of Show.",
+    "description": "Submenu of View.",
     "message": "Workspaces"
   },
   "menus.hide_app": {
@@ -3564,15 +3564,15 @@
     "message": "File types, e.g. *.txt *.md (after |, those left out):"
   },
   "panel.filter.custom.title": {
-    "description": "Title of the dialog asking which file types the panel shows (Show › Custom…).",
+    "description": "Title of the dialog asking which file types the panel shows (View › Custom…).",
     "message": "Show files"
   },
   "panel.filter.programs": {
-    "description": "Path bar, in brackets after the folder: the panel shows only programs (Show › Programs), as \"/home/me  (programs)\". Lowercase, short.",
+    "description": "Path bar, in brackets after the folder: the panel shows only programs (View › Programs), as \"/home/me  (programs)\". Lowercase, short.",
     "message": "programs"
   },
   "panel.filter.selected_files": {
-    "description": "Path bar, in brackets after the folder: the panel shows only the files selected before (Show › Only Selected Files), as \"/home/me  (selected files)\". Lowercase, short.",
+    "description": "Path bar, in brackets after the folder: the panel shows only the files selected before (View › Only Selected Files), as \"/home/me  (selected files)\". Lowercase, short.",
     "message": "selected files"
   },
   "panel.found.branch_view": {

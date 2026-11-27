@@ -1,4 +1,4 @@
-//! Show > Workspaces: named sets of both panels' tabs and the terminal's. What
+//! View > Workspaces: named sets of both panels' tabs and the terminal's. What
 //! changes goes into the open one; there is nothing to save. There is always one.
 
 use std::mem;
@@ -91,7 +91,7 @@ impl Commander {
         self.open_workspace(at, window, cx);
     }
 
-    /// Show > Workspaces > one: the open tabs and shells put aside as they are,
+    /// View > Workspaces > one: the open tabs and shells put aside as they are,
     /// its own back as they were left, or as saved.
     pub(crate) fn open_workspace(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
         if ix >= self.workspaces.list.len() || self.workspaces.current == ix {

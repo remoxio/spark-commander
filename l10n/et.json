@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Valik"
   },
-  "menu.show": {
-    "message": "Kuva"
-  },
   "menu.sidebar": {
     "message": "Külgriba"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Tööriistad"
+  },
+  "menu.view": {
+    "message": "Vaade"
   },
   "menu.workspaces": {
     "message": "Tööruumid"

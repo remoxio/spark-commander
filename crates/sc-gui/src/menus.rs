@@ -46,7 +46,7 @@ pub struct GoToHistory(pub usize);
 #[action(namespace = sc, no_json)]
 pub struct ReopenTab(pub usize);
 
-/// Show > Workspaces: one, by its place in the list.
+/// View > Workspaces: one, by its place in the list.
 #[derive(Action, Clone, PartialEq)]
 #[action(namespace = sc, no_json)]
 pub struct OpenWorkspace(pub usize);
@@ -184,7 +184,7 @@ pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
     // The terminal takes every other key, and keeps its own (Ctrl+Shift+T opens a tab there);
     // the terminal's keys hide it or open another tab there, the tab keys go round its tabs.
     let targets = |command: Command, key: &str| {
-        // Workspace 1 to 9 open it wherever the keys are, their keys shown in Show > Workspaces.
+        // Workspace 1 to 9 open it wherever the keys are, their keys shown in View > Workspaces.
         let own: Box<dyn Action> = match command.workspace() {
             Some(ix) => Box::new(OpenWorkspace(ix)),
             None => Box::new(Run(command)),
@@ -361,7 +361,7 @@ fn on_active_window(cx: &mut App, act: fn(&Window)) {
     }
 }
 
-/// The Show menu's last custom filter, the name of the filter item after
+/// The View menu's last custom filter, the name of the filter item after
 /// Programs, as Total Commander's; "*.*" before one.
 static LAST_FILTER: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 
@@ -430,7 +430,7 @@ pub fn bind_tools(tools: &[sc_core::tools::Tool], before: &[sc_core::tools::Tool
     cx.bind_keys(keyed.filter_map(|(ix, tool)| binding(&tool.key, Box::new(RunTool(ix)))).collect::<Vec<_>>());
 }
 
-/// Show > Workspaces' names, and which is open.
+/// View > Workspaces' names, and which is open.
 static WORKSPACES: std::sync::Mutex<(Vec<String>, usize)> = std::sync::Mutex::new((Vec::new(), 0));
 
 /// Call `set` after.

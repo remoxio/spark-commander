@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Žymėjimas"
   },
-  "menu.show": {
-    "message": "Rodyti"
-  },
   "menu.sidebar": {
     "message": "Šoninė juosta"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Įrankiai"
+  },
+  "menu.view": {
+    "message": "Rodinys"
   },
   "menu.workspaces": {
     "message": "Darbo sritys"

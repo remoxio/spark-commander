@@ -159,7 +159,7 @@ impl Sidebar {
         }
     }
 
-    /// Show > Sidebar's check marks.
+    /// View > Sidebar's check marks.
     /// macOS: the title bar's and the bottom bars' colour: the sidebar's, as
     /// see-through as it.
     pub(crate) fn chrome(&self, window: Hsla) -> Hsla {
@@ -217,7 +217,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Show > Sidebar: that tab, or hidden when it shows it already.
+    /// View > Sidebar: that tab, or hidden when it shows it already.
     pub(crate) fn toggle_sidebar(&mut self, tab: SidebarTab, window: &mut Window, cx: &mut Context<Self>) {
         let was = self.sidebar.tab;
         if was.is_some_and(|was| was != tab) {

@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Mentett kijelölés"
   },
-  "menu.show": {
-    "message": "Nézet"
-  },
   "menu.sidebar": {
     "message": "Oldalsáv"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Eszközök"
+  },
+  "menu.view": {
+    "message": "Nézet"
   },
   "menu.workspaces": {
     "message": "Munkaterületek"

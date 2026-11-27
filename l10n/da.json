@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Markering"
   },
-  "menu.show": {
-    "message": "Vis"
-  },
   "menu.sidebar": {
     "message": "Sidebjælke"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Værktøjer"
+  },
+  "menu.view": {
+    "message": "Vis"
   },
   "menu.workspaces": {
     "message": "Arbejdsområder"

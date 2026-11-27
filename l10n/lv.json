@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Atlase"
   },
-  "menu.show": {
-    "message": "Rādīt"
-  },
   "menu.sidebar": {
     "message": "Sānjosla"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Rīki"
+  },
+  "menu.view": {
+    "message": "Skats"
   },
   "menu.workspaces": {
     "message": "Darbvietas"

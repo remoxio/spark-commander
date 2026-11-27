@@ -2273,9 +2273,6 @@
   "menu.selection": {
     "message": "Zaznaczenie"
   },
-  "menu.show": {
-    "message": "Widok"
-  },
   "menu.sidebar": {
     "message": "Panel boczny"
   },
@@ -2290,6 +2287,9 @@
   },
   "menu.tools": {
     "message": "Narzędzia"
+  },
+  "menu.view": {
+    "message": "Widok"
   },
   "menu.workspaces": {
     "message": "Obszary robocze"
