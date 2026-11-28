@@ -57,6 +57,11 @@ pub struct MenuIcons(pub Rc<dyn Fn(&dyn Action) -> Option<Icon>>);
 
 impl gpui::Global for MenuIcons {}
 
+/// SparkCommander patch: the icon of an app menu's submenu, by its name, as the app chooses.
+pub struct SubmenuIcons(pub Rc<dyn Fn(&str) -> Option<Icon>>);
+
+impl gpui::Global for SubmenuIcons {}
+
 /// SparkCommander patch: the letters of a menu's labels, as the app chooses (`true`:
 /// the menu bar's): each label as shown and its letter's char index.
 pub struct MenuMnemonics(pub Rc<dyn Fn(&[&str], bool) -> Vec<(String, Option<usize>)>>);
@@ -951,12 +956,9 @@ impl PopupMenu {
                     disabled,
                     ..
                 } => {
-                    // SparkCommander patch: an icon where the app gives one; a checked item shows its check.
-                    let icon = cx.try_global::<MenuIcons>().filter(|_| !checked).and_then(|icons| (icons.0)(action.as_ref()));
-                    self = match icon {
-                        Some(icon) => self.menu_with_icon_and_disabled(name, icon, action.boxed_clone(), disabled),
-                        None => self.menu_with_check_and_disabled(name, checked, action.boxed_clone(), disabled),
-                    }
+                    // SparkCommander patch: an icon where the app gives one, a checked item's beside its check.
+                    let icon = cx.try_global::<MenuIcons>().and_then(|icons| (icons.0)(action.as_ref()));
+                    self.add_menu_item(name, icon, action.boxed_clone(), disabled, checked);
                 }
                 OwnedMenuItem::Separator => {
                     self = self.separator();
@@ -974,8 +976,9 @@ impl PopupMenu {
                         let skip = if matches!(items.get(1), Some(OwnedMenuItem::Separator)) { 2 } else { 1 };
                         items.drain(..skip);
                     }
-                    // Its own action's icon, as the item would have alone.
+                    // Its own action's icon, as the item would have alone; else the app's for its name.
                     let icon = own.as_ref().and_then(|own| cx.try_global::<MenuIcons>().and_then(|icons| (icons.0)(own.as_ref())));
+                    let icon = icon.or_else(|| cx.try_global::<SubmenuIcons>().and_then(|icons| (icons.0)(&submenu.name)));
                     self = self.submenu_with_icon(icon, submenu.name, window, cx, move |menu, window, cx| {
                         menu.with_menu_items(items.clone(), window, cx)
                     });
@@ -1487,13 +1490,22 @@ impl PopupMenu {
 
     fn render_icon(
         has_icon: bool,
+        check_column: bool,
         checked: bool,
         icon: Option<Icon>,
         _: &mut Window,
         _: &mut Context<Self>,
-    ) -> Option<impl IntoElement> {
+    ) -> Option<AnyElement> {
         if !has_icon {
             return None;
+        }
+
+        // SparkCommander patch: where a checked item has an icon, the checks in a column of
+        // their own before the icons, as Breeze's and Windows 11's menus.
+        if check_column {
+            let check = if checked { Icon::new(IconName::Check) } else { Icon::empty() };
+            let icon = icon.unwrap_or_else(Icon::empty);
+            return Some(h_flex().flex_none().gap_1().mr_1().child(check.size_4()).child(icon.size_4()).into_any_element());
         }
 
         let icon = if let Some(icon) = icon {
@@ -1505,7 +1517,7 @@ impl PopupMenu {
         };
 
         // SparkCommander patch: 16 px and 8 px from the label, as Breeze's and Windows 11's menus.
-        Some(icon.size_4().mr_1())
+        Some(icon.size_4().mr_1().into_any_element())
     }
 
     #[inline]
@@ -1548,6 +1560,7 @@ impl PopupMenu {
         cx: &mut Context<Self>,
     ) -> MenuItemElement {
         let has_left_icon = options.has_left_icon;
+        let check_column = options.check_column;
         let is_left_check = options.check_side.is_left() && item.is_checked();
         let right_check_icon = if options.check_side.is_right() && item.is_checked() {
             Some(Icon::new(IconName::Check).xsmall())
@@ -1643,7 +1656,7 @@ impl PopupMenu {
                     .cursor_default()
                     .items_center()
                     .gap_x_1()
-                    .children(Self::render_icon(has_left_icon, false, None, window, cx))
+                    .children(Self::render_icon(has_left_icon, check_column, false, None, window, cx))
                     .child(div().flex_1().child(label.clone())),
             ),
             PopupMenuItem::ElementItem {
@@ -1666,6 +1679,7 @@ impl PopupMenu {
                         .gap_x_1()
                         .children(Self::render_icon(
                             has_left_icon,
+                            check_column,
                             is_left_check,
                             icon.clone(),
                             window,
@@ -1700,6 +1714,7 @@ impl PopupMenu {
                 .gap_x_1()
                 .children(Self::render_icon(
                     has_left_icon,
+                    check_column,
                     is_left_check,
                     icon.clone(),
                     window,
@@ -1766,6 +1781,7 @@ impl PopupMenu {
                         .gap_x_1()
                         .children(Self::render_icon(
                             has_left_icon,
+                            check_column,
                             false,
                             icon.clone(),
                             window,
@@ -1830,6 +1846,8 @@ impl Focusable for PopupMenu {
 #[derive(Clone, Copy)]
 struct RenderOptions {
     has_left_icon: bool,
+    /// SparkCommander patch: a checked item has an icon (`render_icon`).
+    check_column: bool,
     check_side: Side,
     radius: Pixels,
 }
@@ -1893,8 +1911,13 @@ impl Render for PopupMenu {
             _ => None,
         };
         let showing_submenu = in_place.is_some();
+        let check_column = self.check_side.is_left() && self.menu_items.iter().any(|item| match item {
+            PopupMenuItem::Item { icon, checked, .. } | PopupMenuItem::ElementItem { icon, checked, .. } => *checked && icon.is_some(),
+            _ => false,
+        });
         let options = RenderOptions {
             has_left_icon,
+            check_column,
             check_side: self.check_side,
             radius: cx.theme().radius.min(px(8.)),
         };

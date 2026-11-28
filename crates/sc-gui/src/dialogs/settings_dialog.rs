@@ -250,19 +250,18 @@ pub fn open(
     });
 }
 
-/// The commands a toolbar button can be, by menu, its submenus after them (a
-/// button with their items), to put at `at` (none: added last); those on the
+/// What a toolbar button can be, by menu as the menu bar has them (a submenu
+/// a button with its items), to put at `at` (none: added last); those on the
 /// toolbar already greyed.
 fn choices(dialog: WeakEntity<SettingsDialog>, shown: Vec<ToolbarItem>, at: Option<usize>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
     move |menu, window, cx| {
-        let submenus = menu::submenus();
-        menu::groups().into_iter().fold(menu, |menu, (group, commands)| {
-            let commands = commands.into_iter().filter_map(|(label, command)| Some((label, ToolbarItem::Button(command), toolbar_icon(command)?)));
-            let mut buttons: Vec<_> = commands.map(Some).collect();
-            if let Some((_, labels)) = submenus.iter().find(|(menu, _)| *menu == group) {
-                buttons.push(None);
-                buttons.extend(labels.iter().filter_map(|label| Some(Some((menu::menu_label(label), ToolbarItem::Menu(label), submenu_icon(label)?)))));
-            }
+        menu::toolbar_choices().into_iter().fold(menu, |menu, (group, items)| {
+            let buttons: Vec<_> = items.into_iter().filter_map(|item| match item {
+                None => Some(None),
+                Some(ToolbarItem::Button(command)) => Some(Some((menu::name(command), ToolbarItem::Button(command), toolbar_icon(command)?))),
+                Some(ToolbarItem::Menu(label)) => Some(Some((menu::menu_label(label), ToolbarItem::Menu(label), submenu_icon(label)?))),
+                Some(ToolbarItem::Separator) => None,
+            }).collect();
             if buttons.iter().all(Option::is_none) {
                 return menu;
             }

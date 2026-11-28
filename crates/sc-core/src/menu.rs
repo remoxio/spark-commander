@@ -533,9 +533,18 @@ impl Serialize for ToolbarItem {
 
 /// A submenu of the menu bar by its English label: that label and the submenu.
 pub fn submenu(wanted: &str) -> Option<(&'static str, &'static Item)> {
-    fn find(items: &'static [Item], wanted: &str) -> Option<(&'static str, &'static Item)> {
+    find_submenu(&|label| label == wanted)
+}
+
+/// A submenu's English label, from its name in the app's language.
+pub fn submenu_named(name: &str) -> Option<&'static str> {
+    find_submenu(&|label| menu_label(label) == name).map(|(label, _)| label)
+}
+
+fn find_submenu(wanted: &dyn Fn(&str) -> bool) -> Option<(&'static str, &'static Item)> {
+    fn find(items: &'static [Item], wanted: &dyn Fn(&str) -> bool) -> Option<(&'static str, &'static Item)> {
         items.iter().find_map(|item| match item {
-            Item::Submenu { label, items } | Item::Workspaces { label, items } => match *label == wanted {
+            Item::Submenu { label, items } | Item::Workspaces { label, items } => match wanted(label) {
                 true => Some((*label, item)),
                 false => find(items, wanted),
             },
@@ -543,24 +552,6 @@ pub fn submenu(wanted: &str) -> Option<(&'static str, &'static Item)> {
         })
     }
     MENUS.iter().find_map(|menu| find(menu.items, wanted))
-}
-
-/// Each menu's submenus, by English label, for toolbar buttons: the menu's name in the app's language, and theirs.
-pub fn submenus() -> Vec<(String, Vec<&'static str>)> {
-    fn walk(items: &'static [Item], out: &mut Vec<&'static str>) {
-        for item in items {
-            if let Item::Submenu { label, items } | Item::Workspaces { label, items } = item {
-                out.push(label);
-                walk(items, out);
-            }
-        }
-    }
-    let each = MENUS.iter().map(|menu| {
-        let mut labels = Vec::new();
-        walk(menu.items, &mut labels);
-        (menu_label(menu.label), labels)
-    });
-    each.filter(|(_, labels)| !labels.is_empty()).collect()
 }
 
 /// A toolbar's items; the commands this version does not know left out.
@@ -740,6 +731,36 @@ pub fn groups() -> Vec<(String, Vec<(String, Command)>)> {
     groups
 }
 
+/// What a toolbar button can be, by menu as the menu bar has them: each menu's
+/// commands and submenus (a button with their items), `None` a separator; then
+/// the commands on no menu, as `groups`. A submenu's items are its button's.
+pub fn toolbar_choices() -> Vec<(String, Vec<Option<ToolbarItem>>)> {
+    let mut choices = Vec::new();
+    for menu in MENUS {
+        let mut items: Vec<Option<ToolbarItem>> = Vec::new();
+        for item in menu.items {
+            let choice = match *item {
+                Item::Command { command, .. } | Item::History { command, .. } => ToolbarItem::Button(command),
+                Item::Submenu { label, .. } | Item::Workspaces { label, .. } => ToolbarItem::Menu(label),
+                Item::Separator if items.last().is_some_and(Option::is_some) => {
+                    items.push(None);
+                    continue;
+                }
+                _ => continue,
+            };
+            items.push(Some(choice));
+        }
+        if items.last() == Some(&None) {
+            items.pop();
+        }
+        choices.push((menu_label(menu.label), items));
+    }
+    let named: Vec<String> = MENUS.iter().map(|menu| menu_label(menu.label)).collect();
+    let others = groups().into_iter().filter(|(group, _)| !named.contains(group));
+    choices.extend(others.map(|(group, commands)| (group, commands.into_iter().map(|(_, command)| Some(ToolbarItem::Button(command))).collect())));
+    choices
+}
+
 /// The menus' words as `l10n/en.json` holds them: each key, its English and
 /// a note for the translators.
 pub fn english_entries() -> Vec<(String, String, String)> {
@@ -893,6 +914,22 @@ mod tests {
         assert_eq!(letters(&["Файлы", "Фильтр"], &[]), ["Ф", "и"]);
         // "Ab" gives up its A for "A", which has no other.
         assert_eq!(letters(&["Ab", "A"], &[]), ["b", "A"]);
+    }
+
+    #[test]
+    fn toolbar_choices_are_the_menus_items() {
+        let choices = toolbar_choices();
+        let view = &choices[2].1;
+        for wanted in [ToolbarItem::Menu("Sidebar"), ToolbarItem::Menu("Workspaces"), ToolbarItem::Button(TerminalPanel)] {
+            assert!(view.contains(&Some(wanted)), "{wanted:?}");
+        }
+        let all: Vec<_> = choices.iter().flat_map(|(_, items)| items.iter().flatten()).collect();
+        assert!(!all.contains(&&ToolbarItem::Button(SortByName)), "a submenu's item is its button's");
+        assert!(all.contains(&&ToolbarItem::Button(Disconnect)), "on no menu");
+        for (group, items) in &choices {
+            assert!(items.first().is_some_and(Option::is_some) && items.last().is_some_and(Option::is_some), "{group}");
+            assert!(!items.windows(2).any(|pair| pair[0].is_none() && pair[1].is_none()), "{group}");
+        }
     }
 
     #[test]

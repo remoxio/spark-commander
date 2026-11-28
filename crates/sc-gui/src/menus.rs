@@ -8,7 +8,7 @@ pub mod mark_menu;
 use gpui_kit::component::GlobalState;
 use gpui_kit::assets::IconName as Lucide;
 use gpui_kit::component::Icon;
-use gpui_kit::component::menu::{AppMenuBar, MenuIcons, PopupMenu};
+use gpui_kit::component::menu::{AppMenuBar, MenuIcons, PopupMenu, SubmenuIcons};
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::OnceLock;
@@ -234,10 +234,15 @@ pub fn submenu_items(label: &str, chosen: Appearance, checked: &dyn Fn(Command) 
     }
 }
 
-/// A command's icon in a menu, where the desktop's own apps show them.
-pub fn menu_icon(command: Command) -> Option<Lucide> {
+/// The desktop's own apps' menus show icons.
+fn menu_icons_shown() -> bool {
     static SHOWN: OnceLock<bool> = OnceLock::new();
-    SHOWN.get_or_init(sc_core::system::theme::menu_icons).then(|| icon(command)).flatten()
+    *SHOWN.get_or_init(sc_core::system::theme::menu_icons)
+}
+
+/// A command's icon in a menu, where the desktop's own apps show them; a toggle's beside its check.
+pub fn menu_icon(command: Command) -> Option<Lucide> {
+    menu_icons_shown().then(|| toolbar_icon(command)).flatten()
 }
 
 /// A popup's item running a command, with its icon.
@@ -354,6 +359,8 @@ pub fn alt_changed(event: &gpui_kit::ModifiersChangedEvent, window: &mut Window,
 pub fn init(cx: &mut App) {
     let icons = |action: &dyn Action| action.as_any().downcast_ref::<Run>().and_then(|Run(command)| menu_icon(*command)).map(Icon::new);
     cx.set_global(MenuIcons(Rc::new(icons)));
+    let submenus = |name: &str| sc_core::menu::submenu_named(name).and_then(submenu_icon).filter(|_| menu_icons_shown()).map(Icon::new);
+    cx.set_global(SubmenuIcons(Rc::new(submenus)));
     // macOS's menus have no letters to press.
     #[cfg(not(target_os = "macos"))]
     // GTK's desktops underline them only while Alt is held, KDE's always.
@@ -789,10 +796,12 @@ mod tests {
                 check(super::toolbar_icon(command).unwrap_or_else(|| panic!("{label}: no icon")));
             }
         }
-        for (_, labels) in sc_core::menu::submenus() {
-            for label in labels {
-                check(super::submenu_icon(label).unwrap_or_else(|| panic!("{label}: no icon")));
-                assert!(!super::submenu_items(label, Default::default(), &|_| false).is_empty(), "{label}: no items");
+        for (_, items) in sc_core::menu::toolbar_choices() {
+            for item in items.into_iter().flatten() {
+                if let sc_core::menu::ToolbarItem::Menu(label) = item {
+                    check(super::submenu_icon(label).unwrap_or_else(|| panic!("{label}: no icon")));
+                    assert!(!super::submenu_items(label, Default::default(), &|_| false).is_empty(), "{label}: no items");
+                }
             }
         }
         unbundled.dedup();

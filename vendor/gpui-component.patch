@@ -2531,7 +2531,7 @@ diff -ruN a/src/menu/mod.rs b/src/menu/mod.rs
  pub use context_menu::{ContextMenu, ContextMenuExt, ContextMenuState};
  pub use dropdown_menu::DropdownMenu;
 -pub use popup_menu::{PopupMenu, PopupMenuItem};
-+pub use popup_menu::{MenuIcons, MenuMnemonics, MenuShape, MnemonicsOnAlt, PopupMenu, PopupMenuItem};
++pub use popup_menu::{MenuIcons, MenuMnemonics, MenuShape, MnemonicsOnAlt, PopupMenu, PopupMenuItem, SubmenuIcons};
  
  pub(crate) fn init(cx: &mut App) {
      app_menu_bar::init(cx);
@@ -2557,7 +2557,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
  use crate::{ActiveTheme, ElementExt, Icon, IconName, Sizable as _, h_flex, v_flex};
  use crate::{Side, Size, kbd::Kbd};
  use gpui::{
-@@ -18,6 +27,78 @@
+@@ -18,6 +27,83 @@
  
  const CONTEXT: &str = "PopupMenu";
  
@@ -2590,6 +2590,11 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
 +pub struct MenuIcons(pub Rc<dyn Fn(&dyn Action) -> Option<Icon>>);
 +
 +impl gpui::Global for MenuIcons {}
++
++/// SparkCommander patch: the icon of an app menu's submenu, by its name, as the app chooses.
++pub struct SubmenuIcons(pub Rc<dyn Fn(&str) -> Option<Icon>>);
++
++impl gpui::Global for SubmenuIcons {}
 +
 +/// SparkCommander patch: the letters of a menu's labels, as the app chooses (`true`:
 +/// the menu bar's): each label as shown and its letter's char index.
@@ -2636,7 +2641,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
  pub fn init(cx: &mut App) {
      cx.bind_keys([
          KeyBinding::new("enter", Confirm { secondary: false }, Some(CONTEXT)),
-@@ -61,6 +142,8 @@
+@@ -61,6 +147,8 @@
          label: SharedString,
          disabled: bool,
          menu: Entity<PopupMenu>,
@@ -2645,7 +2650,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      },
  }
  
-@@ -105,6 +188,7 @@
+@@ -105,6 +193,7 @@
              label: label.into(),
              disabled: false,
              menu,
@@ -2653,7 +2658,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          }
      }
  
-@@ -293,6 +377,8 @@
+@@ -293,6 +382,8 @@
      /// the very frame the menu opens. GPUI looks a handle up in the previously
      /// rendered frame, and the trigger was in it when the menu was not yet.
      pub(crate) trigger_focus_handle: Option<FocusHandle>,
@@ -2662,7 +2667,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      selected_index: Option<usize>,
      min_width: Option<Pixels>,
      max_width: Option<Pixels>,
-@@ -303,7 +389,6 @@
+@@ -303,7 +394,6 @@
  
      /// The parent menu of this menu, if this is a submenu
      parent_menu: Option<WeakEntity<Self>>,
@@ -2670,7 +2675,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      external_link_icon: bool,
      scroll_handle: ScrollHandle,
      // This will update on render
-@@ -327,6 +412,19 @@
+@@ -327,6 +417,19 @@
      /// reaches it, while the scroll offset is still baked into its anchor.
      priority: usize,
  
@@ -2690,7 +2695,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      _subscriptions: Vec<Subscription>,
  }
  
-@@ -337,6 +435,7 @@
+@@ -337,6 +440,7 @@
              action_context: None,
              previous_focus_handle: None,
              trigger_focus_handle: None,
@@ -2698,7 +2703,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
              parent_menu: None,
              menu_items: Vec::new(),
              selected_index: None,
-@@ -345,12 +444,17 @@
+@@ -345,12 +449,17 @@
              max_height: None,
              check_side: Side::Left,
              bounds: Bounds::default(),
@@ -2717,7 +2722,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
              _subscriptions: vec![],
          }
      }
-@@ -360,7 +464,53 @@
+@@ -360,7 +469,53 @@
          cx: &mut App,
          f: impl FnOnce(Self, &mut Window, &mut Context<PopupMenu>) -> Self,
      ) -> Entity<Self> {
@@ -2772,7 +2777,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      }
  
      /// Set the focus handle of Entity to handle actions.
-@@ -445,9 +595,8 @@
+@@ -445,9 +600,8 @@
          self
      }
  
@@ -2784,7 +2789,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          self
      }
  
-@@ -783,7 +932,8 @@
+@@ -783,7 +937,8 @@
          self
      }
  
@@ -2794,7 +2799,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          mut self,
          items: impl IntoIterator<Item = I>,
          window: &mut Window,
-@@ -801,29 +951,42 @@
+@@ -801,29 +956,40 @@
                      disabled,
                      ..
                  } => {
@@ -2804,12 +2809,9 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
 -                        action.boxed_clone(),
 -                        disabled,
 -                    )
-+                    // SparkCommander patch: an icon where the app gives one; a checked item shows its check.
-+                    let icon = cx.try_global::<MenuIcons>().filter(|_| !checked).and_then(|icons| (icons.0)(action.as_ref()));
-+                    self = match icon {
-+                        Some(icon) => self.menu_with_icon_and_disabled(name, icon, action.boxed_clone(), disabled),
-+                        None => self.menu_with_check_and_disabled(name, checked, action.boxed_clone(), disabled),
-+                    }
++                    // SparkCommander patch: an icon where the app gives one, a checked item's beside its check.
++                    let icon = cx.try_global::<MenuIcons>().and_then(|icons| (icons.0)(action.as_ref()));
++                    self.add_menu_item(name, icon, action.boxed_clone(), disabled, checked);
                  }
                  OwnedMenuItem::Separator => {
                      self = self.separator();
@@ -2830,8 +2832,9 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
 +                        let skip = if matches!(items.get(1), Some(OwnedMenuItem::Separator)) { 2 } else { 1 };
 +                        items.drain(..skip);
 +                    }
-+                    // Its own action's icon, as the item would have alone.
++                    // Its own action's icon, as the item would have alone; else the app's for its name.
 +                    let icon = own.as_ref().and_then(|own| cx.try_global::<MenuIcons>().and_then(|icons| (icons.0)(own.as_ref())));
++                    let icon = icon.or_else(|| cx.try_global::<SubmenuIcons>().and_then(|icons| (icons.0)(&submenu.name)));
 +                    self = self.submenu_with_icon(icon, submenu.name, window, cx, move |menu, window, cx| {
 +                        menu.with_menu_items(items.clone(), window, cx)
 +                    });
@@ -2850,7 +2853,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          self
      }
  
-@@ -884,6 +1047,18 @@
+@@ -884,6 +1050,18 @@
                          }
                          self.dismiss(&Cancel, window, cx)
                      }
@@ -2869,7 +2872,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                      _ => {}
                  }
              }
-@@ -904,6 +1079,94 @@
+@@ -904,6 +1082,94 @@
          window.dispatch_action(action.boxed_clone(), cx);
      }
  
@@ -2964,7 +2967,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      fn resolved_action_context(&self, cx: &App) -> Option<FocusHandle> {
          self.action_context.clone().or_else(|| {
              let parent = self.parent_menu.as_ref()?.upgrade()?;
-@@ -919,6 +1182,22 @@
+@@ -919,6 +1185,22 @@
          }
      }
  
@@ -2987,7 +2990,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      fn select_up(&mut self, _: &SelectUp, _: &mut Window, cx: &mut Context<Self>) {
          cx.stop_propagation();
          let ix = self.selected_index.unwrap_or(0);
-@@ -959,6 +1238,13 @@
+@@ -959,6 +1241,13 @@
      }
  
      fn select_left(&mut self, _: &SelectLeft, window: &mut Window, cx: &mut Context<Self>) {
@@ -3001,7 +3004,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          let handled = if matches!(self.submenu_anchor.0, Anchor::TopLeft | Anchor::BottomLeft) {
              self._unselect_submenu(window, cx)
          } else {
-@@ -980,6 +1266,12 @@
+@@ -980,6 +1269,12 @@
      }
  
      fn select_right(&mut self, _: &SelectRight, window: &mut Window, cx: &mut Context<Self>) {
@@ -3014,7 +3017,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          let handled = if matches!(self.submenu_anchor.0, Anchor::TopLeft | Anchor::BottomLeft) {
              self._select_submenu(window, cx)
          } else {
-@@ -1002,9 +1294,23 @@
+@@ -1002,9 +1297,23 @@
  
      fn _select_submenu(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
          if let Some(active_submenu) = self.active_submenu() {
@@ -3039,7 +3042,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                  view.focus_handle.focus(window, cx);
              });
              cx.notify();
-@@ -1026,6 +1332,23 @@
+@@ -1026,6 +1335,23 @@
          return false;
      }
  
@@ -3063,7 +3066,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      fn _focus_parent_menu(&mut self, window: &mut Window, cx: &mut Context<Self>) {
          let Some(parent) = self.parent_menu.as_ref() else {
              return;
-@@ -1063,6 +1386,7 @@
+@@ -1063,6 +1389,7 @@
      /// The submenu is closed together with its parent, same as macOS menus.
      fn dismiss(&mut self, _: &Cancel, window: &mut Window, cx: &mut Context<Self>) {
          self.selected_index = None;
@@ -3071,7 +3074,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          cx.emit(DismissEvent);
  
          // Focus back to the previous focused handle, unless the item's click
-@@ -1109,7 +1433,8 @@
+@@ -1109,7 +1436,8 @@
          // inside the submenu, let the submenu to handle it.
          //
          // Otherwise the submenu will be dismissed before its item's `on_click`.
@@ -3081,17 +3084,43 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
              return;
          }
  
-@@ -1179,7 +1504,8 @@
+@@ -1162,15 +1490,24 @@
+ 
+     fn render_icon(
+         has_icon: bool,
++        check_column: bool,
+         checked: bool,
+         icon: Option<Icon>,
+         _: &mut Window,
+         _: &mut Context<Self>,
+-    ) -> Option<impl IntoElement> {
++    ) -> Option<AnyElement> {
+         if !has_icon {
+             return None;
+         }
+ 
++        // SparkCommander patch: where a checked item has an icon, the checks in a column of
++        // their own before the icons, as Breeze's and Windows 11's menus.
++        if check_column {
++            let check = if checked { Icon::new(IconName::Check) } else { Icon::empty() };
++            let icon = icon.unwrap_or_else(Icon::empty);
++            return Some(h_flex().flex_none().gap_1().mr_1().child(check.size_4()).child(icon.size_4()).into_any_element());
++        }
++
+         let icon = if let Some(icon) = icon {
+             icon.clone()
+         } else if checked {
+@@ -1179,7 +1516,8 @@
              Icon::empty()
          };
  
 -        Some(icon.xsmall())
 +        // SparkCommander patch: 16 px and 8 px from the label, as Breeze's and Windows 11's menus.
-+        Some(icon.size_4().mr_1())
++        Some(icon.size_4().mr_1().into_any_element())
      }
  
      #[inline]
-@@ -1205,6 +1531,14 @@
+@@ -1205,6 +1543,14 @@
          };
      }
  
@@ -3106,7 +3135,15 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
      fn render_item(
          &self,
          ix: usize,
-@@ -1222,22 +1556,46 @@
+@@ -1214,6 +1560,7 @@
+         cx: &mut Context<Self>,
+     ) -> MenuItemElement {
+         let has_left_icon = options.has_left_icon;
++        let check_column = options.check_column;
+         let is_left_check = options.check_side.is_left() && item.is_checked();
+         let right_check_icon = if options.check_side.is_right() && item.is_checked() {
+             Some(Icon::new(IconName::Check).xsmall())
+@@ -1222,22 +1569,46 @@
          };
  
          let selected = self.selected_index == Some(ix);
@@ -3157,7 +3194,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
              .items_center()
              .selected(selected)
              .on_hover(cx.listener(move |this, hovered, window, cx| {
-@@ -1267,12 +1625,17 @@
+@@ -1267,12 +1638,17 @@
              .when_some(item.a11y_label(), |this, label| this.aria_label(label));
  
          match item {
@@ -3178,7 +3215,24 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                  .border_color(cx.theme().border)
                  .disabled(true),
              PopupMenuItem::Label(label) => this.disabled(true).cursor_default().child(
-@@ -1322,6 +1685,10 @@
+@@ -1280,7 +1656,7 @@
+                     .cursor_default()
+                     .items_center()
+                     .gap_x_1()
+-                    .children(Self::render_icon(has_left_icon, false, None, window, cx))
++                    .children(Self::render_icon(has_left_icon, check_column, false, None, window, cx))
+                     .child(div().flex_1().child(label.clone())),
+             ),
+             PopupMenuItem::ElementItem {
+@@ -1303,6 +1679,7 @@
+                         .gap_x_1()
+                         .children(Self::render_icon(
+                             has_left_icon,
++                            check_column,
+                             is_left_check,
+                             icon.clone(),
+                             window,
+@@ -1322,6 +1699,10 @@
                  let show_link_icon = *is_link && self.external_link_icon;
                  let action = action.as_ref().map(|action| action.boxed_clone());
                  let key = self.render_key_binding(action, window, cx);
@@ -3189,7 +3243,15 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
  
                  this.when(!disabled, |this| {
                      this.on_click(
-@@ -1344,7 +1711,7 @@
+@@ -1333,6 +1714,7 @@
+                 .gap_x_1()
+                 .children(Self::render_icon(
+                     has_left_icon,
++                    check_column,
+                     is_left_check,
+                     icon.clone(),
+                     window,
+@@ -1344,7 +1726,7 @@
                          .gap_3()
                          .items_center()
                          .justify_between()
@@ -3198,7 +3260,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                          .children(right_check_icon)
                          .when(show_link_icon, |this| {
                              this.child(
-@@ -1368,9 +1735,28 @@
+@@ -1368,9 +1750,28 @@
                  label,
                  menu,
                  disabled,
@@ -3228,7 +3290,15 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                  .items_start()
                  .child(
                      h_flex()
-@@ -1391,15 +1777,21 @@
+@@ -1380,6 +1781,7 @@
+                         .gap_x_1()
+                         .children(Self::render_icon(
+                             has_left_icon,
++                            check_column,
+                             false,
+                             icon.clone(),
+                             window,
+@@ -1391,15 +1793,21 @@
                                  .gap_2()
                                  .items_center()
                                  .justify_between()
@@ -3255,7 +3325,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                      this.child({
                          let (anchor, left) = self.submenu_anchor;
                          let is_bottom_pos =
-@@ -1421,7 +1813,8 @@
+@@ -1421,7 +1829,8 @@
                          )
                          .with_priority(self.priority + 1)
                      })
@@ -3265,7 +3335,16 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
          }
      }
  }
-@@ -1466,10 +1859,24 @@
+@@ -1437,6 +1846,8 @@
+ #[derive(Clone, Copy)]
+ struct RenderOptions {
+     has_left_icon: bool,
++    /// SparkCommander patch: a checked item has an icon (`render_icon`).
++    check_column: bool,
+     check_side: Side,
+     radius: Pixels,
+ }
+@@ -1466,10 +1877,24 @@
          let view = cx.entity().clone();
          let items_count = self.menu_items.len();
  
@@ -3294,7 +3373,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
  
          let has_left_icon = self
              .menu_items
-@@ -1477,6 +1884,15 @@
+@@ -1477,8 +1902,22 @@
              .any(|item| item.has_left_icon(self.check_side));
  
          let max_width = self.max_width();
@@ -3307,10 +3386,17 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
 +            _ => None,
 +        };
 +        let showing_submenu = in_place.is_some();
++        let check_column = self.check_side.is_left() && self.menu_items.iter().any(|item| match item {
++            PopupMenuItem::Item { icon, checked, .. } | PopupMenuItem::ElementItem { icon, checked, .. } => *checked && icon.is_some(),
++            _ => false,
++        });
          let options = RenderOptions {
              has_left_icon,
++            check_column,
              check_side: self.check_side,
-@@ -1495,24 +1911,103 @@
+             radius: cx.theme().radius.min(px(8.)),
+         };
+@@ -1495,24 +1934,103 @@
              .on_action(cx.listener(Self::select_right))
              .on_action(cx.listener(Self::confirm))
              .on_action(cx.listener(Self::dismiss))
@@ -3423,7 +3509,7 @@ diff -ruN a/src/menu/popup_menu.rs b/src/menu/popup_menu.rs
                      .children(
                          self.menu_items
                              .iter()
-@@ -1522,9 +2017,14 @@
+@@ -1522,9 +2040,14 @@
                              .map(|(ix, item)| self.render_item(ix, item, options, window, cx)),
                      )
                      .on_prepaint(move |bounds, _, cx| view.update(cx, |r, _| r.bounds = bounds)),
