@@ -113,6 +113,61 @@ pub fn icon(command: Command) -> Option<Lucide> {
         Shortcuts => Lucide::Keyboard,
         Website => Lucide::Globe,
         Disconnect => Lucide::Unplug,
+        EditExternally => Lucide::SquareArrowOutUpRight,
+        DeletePermanently => Lucide::FileX,
+        ChangeAttributes => Lucide::FileCog,
+        AllFolderSizes => Lucide::Calculator,
+        TestArchives => Lucide::PackageCheck,
+        AssociateWith => Lucide::AppWindow,
+        InternalAssociations => Lucide::FileSliders,
+        ToggleMark => Lucide::SquareCheck,
+        MarkInPlace => Lucide::SquareCheckBig,
+        SelectGroup => Lucide::ListPlus,
+        UnselectGroup => Lucide::ListMinus,
+        UnselectAll => Lucide::ListX,
+        InvertSelection => Lucide::Contrast,
+        SelectAllWithSameExtension => Lucide::FileStack,
+        SaveSelection => Lucide::Save,
+        RestoreSelection => Lucide::RotateCcw,
+        SaveSelectionToFile => Lucide::FileDown,
+        LoadSelectionFromFile => Lucide::FileUp,
+        CopyNamesToClipboard => Lucide::ClipboardList,
+        CopyNamesWithPathToClipboard => Lucide::ClipboardCopy,
+        CopyWithAllDetails => Lucide::ClipboardType,
+        CopyWithPathAndDetails => Lucide::ClipboardPenLine,
+        MarkNewerHideSame => Lucide::CalendarArrowUp,
+        SortByName => Lucide::ArrowDownAZ,
+        SortByExtension => Lucide::FileType,
+        SortByTime => Lucide::CalendarClock,
+        SortBySize => Lucide::ArrowDownWideNarrow,
+        Unsorted => Lucide::Shuffle,
+        ReversedOrder => Lucide::ArrowUpDown,
+        OpenInNewTab => Lucide::PanelTopOpen,
+        OpenInOtherNewTab => Lucide::FolderOutput,
+        OpenInLeftPanel => Lucide::ArrowLeftToLine,
+        OpenInRightPanel => Lucide::ArrowRightToLine,
+        CloseAllTabs => Lucide::SquareX,
+        CloseDuplicateTabs => Lucide::CopyMinus,
+        NextTab => Lucide::ChevronRight,
+        PreviousTab => Lucide::ChevronLeft,
+        ListTabs => Lucide::SquareStack,
+        RenameTab => Lucide::PencilLine,
+        CopyTabToOtherPanel => Lucide::SquareArrowRight,
+        // Quick Open's.
+        Workspace1 | Workspace2 | Workspace3 | Workspace4 | Workspace5 | Workspace6 | Workspace7 | Workspace8 | Workspace9 => Lucide::Layers,
+        NewWorkspace => Lucide::LayersPlus,
+        DuplicateWorkspace => Lucide::CopyPlus,
+        ManageWorkspaces => Lucide::Layers2,
+        GoToRoot => Lucide::FolderRoot,
+        ManageBookmarks => Lucide::BookMarked,
+        SearchInSeparateProcess => Lucide::FolderSearch,
+        BranchViewSelected => Lucide::GitBranch,
+        SwapPanelsAndTabs => Lucide::Repeat,
+        PathToCommandLine => Lucide::FolderCode,
+        NameToCommandLine => Lucide::FileCode,
+        PathAndNameToCommandLine => Lucide::FileTerminal,
+        MenuBar => Lucide::Menu,
+        About => Lucide::BadgeInfo,
         _ => return None,
     })
 }
@@ -133,6 +188,17 @@ pub fn toolbar_icon(command: Command) -> Option<Lucide> {
         BranchView => Lucide::ListTree,
         SyncBrowsing => Lucide::Link2,
         QuickFilter => Lucide::Funnel,
+        // The sidebar's tabs'.
+        SidebarPlaces => Lucide::Bookmark,
+        SidebarTree => Lucide::FolderTree,
+        SidebarConnections => Lucide::Network,
+        SidebarOperations => Lucide::ListOrdered,
+        AllFiles => Lucide::Files,
+        Programs => Lucide::Binary,
+        AllWithExtension => Lucide::Asterisk,
+        CustomFilter => Lucide::FunnelPlus,
+        OnlySelectedFiles => Lucide::ListFilter,
+        LockTab => Lucide::Lock,
         _ => return None,
     }))
 }
@@ -672,4 +738,25 @@ pub fn context_menu(
         };
     }
     menu
+}
+
+#[cfg(test)]
+mod tests {
+    use gpui_kit::AssetSource as _;
+
+    /// Each can be a toolbar button, which only an icon can be; its picture bundled.
+    #[test]
+    fn every_command_has_an_icon() {
+        let mut unbundled = Vec::new();
+        for (_, commands) in sc_core::menu::groups() {
+            for (label, command) in commands {
+                let icon = super::toolbar_icon(command).unwrap_or_else(|| panic!("{label}: no icon"));
+                if crate::AppAssets.load(&icon.path()).ok().flatten().is_none() {
+                    unbundled.push(format!("{icon:?}"));
+                }
+            }
+        }
+        unbundled.dedup();
+        assert!(unbundled.is_empty(), "not in ExtraIcons: {}", unbundled.join(", "));
+    }
 }
