@@ -172,8 +172,6 @@ const SPARK_COMMANDER: Table = &[
     (PathToCommandLine, "ctrl-p", ""),
     (NameToCommandLine, "ctrl-enter", ""),
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
-    // Explorer's and Dolphin's.
-    (RenameInPlace, "f2", "shift-f6"),
     (NewTextFile, "shift-f4", ""),
     // Midnight Commander's.
     (MenuBar, not_mac("f9"), ""),
@@ -252,7 +250,7 @@ const TOTAL_COMMANDER: Table = &[
     (SortByTime, "ctrl-f5", ""),
     (SortBySize, "ctrl-f6", ""),
     (Unsorted, "ctrl-f7", ""),
-    (RereadSource, "ctrl-r", "f2"),
+    (RereadSource, "ctrl-r", ""),
     (CloseTab, "ctrl-w", ""),
     (CloseAllTabs, "ctrl-shift-w", ""),
     (ListTabs, "ctrl-shift-a", ""),
@@ -267,7 +265,6 @@ const TOTAL_COMMANDER: Table = &[
     (PathToCommandLine, "ctrl-p", ""),
     (NameToCommandLine, "ctrl-enter", ""),
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
-    (RenameInPlace, "shift-f6", ""),
     (NewTextFile, "shift-f4", ""),
     (MenuBar, not_mac("f9"), ""),
 ];
@@ -417,7 +414,7 @@ const FORKLIFT: Table = &[
     (Disconnect, "secondary-shift-e", ""),
     (ToggleSidebar, "secondary-alt-s", ""),
     (Bookmarks, "secondary-alt-f", ""),
-    (RereadSource, "f2", ""),
+    (RereadSource, "secondary-r", ""),
     (GoBack, "secondary-[", ""),
     (GoForward, "secondary-]", ""),
     (GoHome, "secondary-shift-h", ""),
@@ -442,8 +439,9 @@ const FORKLIFT: Table = &[
     (PreviousTab, "ctrl-shift-tab", ""),
 ];
 
-/// Keys no preset or user changes, not in Shortcuts: Exit's F10, as Midnight Commander's; macOS's Cmd+Q.
-const FIXED: Table = &[(Quit, "f10", mac("cmd-q"))];
+/// Keys no preset or user changes, not in Shortcuts: Exit's F10, as Midnight Commander's, and macOS's
+/// Cmd+Q; Rename's F2, as Explorer's and Dolphin's, and Total Commander's Shift+F6.
+const FIXED: Table = &[(Quit, "f10", mac("cmd-q")), (RenameInPlace, "f2", "shift-f6")];
 
 pub fn is_fixed(command: Command) -> bool {
     FIXED.iter().any(|(fixed, ..)| *fixed == command)
@@ -569,7 +567,7 @@ impl KeySettings {
         for command in commands {
             let [main, alternate] = self.keys_of(command);
             for key in [alternate, main] {
-                // A fixed key given to another before it was (settings of an older version): Exit's.
+                // A fixed key given to another before it was (settings of an older version).
                 if !key.is_empty() && (is_fixed(command) || fixed_for(&key).is_none()) {
                     out.push((key, command));
                 }
@@ -881,9 +879,9 @@ mod tests {
     }
 
     #[test]
-    fn exit_keeps_its_keys() {
-        // An older version's: Exit changed, F10 given to View.
-        let saved = r#"{"preset":"Krusader","changed":{"Quit":["ctrl-q",""],"View":["f10",""]}}"#;
+    fn exit_and_rename_keep_their_keys() {
+        // An older version's: Exit and Rename changed, F10 given to View, F2 to Reread.
+        let saved = r#"{"preset":"Krusader","changed":{"Quit":["ctrl-q",""],"View":["f10",""],"RenameInPlace":["ctrl-m",""],"RereadSource":["f2",""]}}"#;
         let mut keys: KeySettings = serde_json::from_str(saved).unwrap();
         assert_eq!(keys.keys_of(Quit)[0], "f10");
         assert_eq!(keys.command_of("f10"), Some(Quit));
@@ -893,6 +891,13 @@ mod tests {
         keys.set(Quit, 0, "ctrl-e".into());
         assert_eq!(keys.keys_of(Quit)[0], "f10");
         assert_eq!(fixed_for("f10"), Some(Quit));
+        assert_eq!(keys.keys_of(RenameInPlace), ["f2", "shift-f6"]);
+        assert_eq!(keys.command_of("f2"), Some(RenameInPlace));
+        assert_eq!(keys.command_of("ctrl-m"), None);
+        for preset in Preset::ALL {
+            keys.use_preset(preset);
+            assert_eq!(keys.command_of("f2"), Some(RenameInPlace), "{}", preset.name());
+        }
     }
 
     #[test]

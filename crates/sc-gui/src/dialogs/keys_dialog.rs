@@ -90,7 +90,7 @@ pub fn open(
             capturing: None,
             _capture: capture,
             note: None,
-            // Exit's keys are fixed.
+            // Exit's and Rename's keys are fixed.
             groups: menu::groups().into_iter().map(|(group, commands)| (group, commands.into_iter().filter(|(_, c)| !keymap::is_fixed(*c)).collect())).collect(),
         }
     });
