@@ -175,6 +175,8 @@ const SPARK_COMMANDER: Table = &[
     (NewTextFile, "shift-f4", ""),
     // Midnight Commander's.
     (MenuBar, not_mac("f9"), ""),
+    (RenameInPlace, "f2", "shift-f6"),
+    (Quit, "f10", mac("cmd-q")),
 ];
 
 const TOTAL_COMMANDER: Table = &[
@@ -267,6 +269,8 @@ const TOTAL_COMMANDER: Table = &[
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
     (NewTextFile, "shift-f4", ""),
     (MenuBar, not_mac("f9"), ""),
+    (RenameInPlace, "f2", "shift-f6"),
+    (Quit, "f10", mac("cmd-q")),
 ];
 
 /// Krusader's own defaults (its kractions, listpanelactions, viewactions
@@ -292,7 +296,7 @@ const KRUSADER: Table = &[
     (NewFolder, "f7", ""),
     (Delete, "f8", "delete"),
     (DeletePermanently, "shift-delete", "ctrl-delete"),
-    (OpenTerminal, "f9", ""),
+    (OpenTerminal, "secondary-shift-r", ""),
     (ToggleMark, "insert", "space"),
     (MultiRenameTool, "shift-f2", ""),
     // Its New Symlink.
@@ -339,6 +343,8 @@ const KRUSADER: Table = &[
     (CloseTab, "ctrl-w", ""),
     (NextTab, "ctrl-pagedown", ""),
     (PreviousTab, "ctrl-pageup", ""),
+    (RenameInPlace, "f2", "shift-f6"),
+    (Quit, "f10", mac("cmd-q")),
 ];
 
 /// mc.default.keymap's file manager keys; `ctrl-x` starts its chords.
@@ -379,6 +385,8 @@ const MIDNIGHT_COMMANDER: Table = &[
     (HiddenFiles, "alt-.", ""),
     (TargetEqualsSource, "alt-o", ""),
     (MenuBar, not_mac("f9"), ""),
+    (RenameInPlace, "f2", "shift-f6"),
+    (Quit, "f10", mac("cmd-q")),
 ];
 
 /// ForkLift 4's menus and macOS's own keys.
@@ -437,22 +445,39 @@ const FORKLIFT: Table = &[
     (ListTabs, "secondary-shift-\\", ""),
     (NextTab, "ctrl-tab", ""),
     (PreviousTab, "ctrl-shift-tab", ""),
+    (RenameInPlace, "f2", "shift-f6"),
+    (Quit, "f10", mac("cmd-q")),
 ];
 
-/// Keys no preset or user changes, not in Shortcuts: Exit's F10, as Midnight Commander's, and macOS's
-/// Cmd+Q; Rename's F2, as Explorer's and Dolphin's, and Total Commander's Shift+F6.
-const FIXED: Table = &[(Quit, "f10", mac("cmd-q")), (RenameInPlace, "f2", "shift-f6")];
+/// The button bar's function keys, shortcuts no preset or user changes (Explorer's F2, Midnight
+/// Commander's F9 and F10); their alternates are the user's.
+const FIXED: &[(Command, &str)] = &[
+    (RenameInPlace, "f2"),
+    (View, "f3"),
+    (Edit, "f4"),
+    (Copy, "f5"),
+    (Move, "f6"),
+    (NewFolder, "f7"),
+    (Delete, "f8"),
+    (MenuBar, not_mac("f9")),
+    (Quit, "f10"),
+];
 
-pub fn is_fixed(command: Command) -> bool {
-    FIXED.iter().any(|(fixed, ..)| *fixed == command)
+/// A command's fixed shortcut.
+pub fn fixed_key(command: Command) -> Option<&'static str> {
+    FIXED.iter().find(|(fixed, key)| *fixed == command && !key.is_empty()).map(|(_, key)| *key)
 }
 
-/// The command a `FIXED` key is kept for.
+pub fn is_fixed(command: Command) -> bool {
+    fixed_key(command).is_some()
+}
+
+/// The command a fixed key is kept for.
 pub fn fixed_for(key: &str) -> Option<Command> {
     let mac = cfg!(target_os = "macos");
     let key = normalize(key, mac);
-    let row = FIXED.iter().find(|(_, main, alternate)| [main, alternate].iter().any(|k| !k.is_empty() && normalize(k, mac) == key));
-    row.map(|(command, ..)| *command)
+    let row = FIXED.iter().find(|(_, fixed)| !fixed.is_empty() && normalize(fixed, mac) == key);
+    row.map(|(command, _)| *command)
 }
 
 /// The user's choice: a preset, and the commands' keys changed from it.
@@ -535,16 +560,15 @@ impl KeySettings {
 
     /// The preset's keys of a command.
     fn preset_keys(&self, command: Command) -> [String; 2] {
-        let row = FIXED.iter().chain(self.preset.table()).find(|(c, ..)| *c == command);
-        row.map_or_else(Default::default, |(_, main, alternate)| {
-            [main.to_string(), alternate.to_string()]
-        })
+        let row = self.preset.table().iter().find(|(c, ..)| *c == command);
+        let [main, alternate] = row.map_or_else(Default::default, |(_, main, alternate)| [main.to_string(), alternate.to_string()]);
+        [fixed_key(command).map_or(main, str::to_owned), alternate]
     }
 
     /// A command's shortcut and alternate; "" for none.
     pub fn keys_of(&self, command: Command) -> [String; 2] {
-        match self.changed.get(&command).filter(|_| !is_fixed(command)) {
-            Some(keys) => keys.clone(),
+        match self.changed.get(&command) {
+            Some([main, alternate]) => [fixed_key(command).map_or_else(|| main.clone(), str::to_owned), alternate.clone()],
             None => self.preset_keys(command),
         }
     }
@@ -559,8 +583,8 @@ impl KeySettings {
 
     /// Every key and its command, each command's alternate before its shortcut.
     pub fn bindings(&self) -> Vec<(String, Command)> {
-        let fixed = FIXED.iter().map(|(c, ..)| *c);
-        let preset = self.preset.table().iter().map(|(c, ..)| *c);
+        let fixed = FIXED.iter().map(|(c, _)| *c).filter(|c| is_fixed(*c));
+        let preset = self.preset.table().iter().map(|(c, ..)| *c).filter(|c| !is_fixed(*c));
         let changed = self.changed.keys().filter(|c| !is_fixed(**c) && !self.preset.table().iter().any(|(p, ..)| p == *c));
         let commands: Vec<Command> = fixed.chain(preset).chain(changed.copied()).collect();
         let mut out = Vec::new();
@@ -568,7 +592,7 @@ impl KeySettings {
             let [main, alternate] = self.keys_of(command);
             for key in [alternate, main] {
                 // A fixed key given to another before it was (settings of an older version).
-                if !key.is_empty() && (is_fixed(command) || fixed_for(&key).is_none()) {
+                if !key.is_empty() && fixed_for(&key).is_none_or(|fixed| fixed == command) {
                     out.push((key, command));
                 }
             }
@@ -587,7 +611,7 @@ impl KeySettings {
     /// Puts `key` in a command's slot (0 shortcut, 1 alternate), taking it
     /// from the command that had it, which this returns. Fixed keys stay.
     pub fn set(&mut self, command: Command, slot: usize, key: String) -> Option<Command> {
-        if is_fixed(command) || fixed_for(&key).is_some() {
+        if (slot == 0 && is_fixed(command)) || fixed_for(&key).is_some() {
             return None;
         }
         let mut taken = None;
@@ -810,7 +834,7 @@ mod tests {
     fn no_preset_gives_a_key_to_two_commands() {
         for preset in Preset::ALL {
             for mac in [false, true] {
-                let mut keys: Vec<String> = preset.table().iter().chain(FIXED).flat_map(|(_, a, b)| [*a, *b]).filter(|k| !k.is_empty()).map(|k| normalize(k, mac)).collect();
+                let mut keys: Vec<String> = preset.table().iter().flat_map(|(_, a, b)| [*a, *b]).filter(|k| !k.is_empty()).map(|k| normalize(k, mac)).collect();
                 let count = keys.len();
                 keys.sort();
                 keys.dedup();
@@ -829,7 +853,7 @@ mod tests {
             _ => &[Desktop::Kde, Desktop::Gnome],
         };
         let numpad = ["add", "subtract", "multiply", "divide", "insert"];
-        for (command, main, alternate) in SPARK_COMMANDER.iter().chain(FIXED) {
+        for (command, main, alternate) in SPARK_COMMANDER {
             for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
                 for desktop in desktops {
                     let taken = taken_on(key, *command, *desktop);
@@ -879,24 +903,34 @@ mod tests {
     }
 
     #[test]
-    fn exit_and_rename_keep_their_keys() {
+    fn function_keys_stay() {
         // An older version's: Exit and Rename changed, F10 given to View, F2 to Reread.
-        let saved = r#"{"preset":"Krusader","changed":{"Quit":["ctrl-q",""],"View":["f10",""],"RenameInPlace":["ctrl-m",""],"RereadSource":["f2",""]}}"#;
+        let saved = r#"{"preset":"Krusader","changed":{"Quit":["ctrl-q",""],"View":["f10",""],"RenameInPlace":["ctrl-m","alt-m"],"RereadSource":["f2",""]}}"#;
         let mut keys: KeySettings = serde_json::from_str(saved).unwrap();
         assert_eq!(keys.keys_of(Quit)[0], "f10");
         assert_eq!(keys.command_of("f10"), Some(Quit));
         assert_eq!(keys.command_of("ctrl-q"), None);
-        assert_eq!(keys.set(Edit, 0, "f10".into()), None);
-        assert_eq!(keys.keys_of(Edit)[0], "f4", "a fixed key is not given");
-        keys.set(Quit, 0, "ctrl-e".into());
-        assert_eq!(keys.keys_of(Quit)[0], "f10");
-        assert_eq!(fixed_for("f10"), Some(Quit));
-        assert_eq!(keys.keys_of(RenameInPlace), ["f2", "shift-f6"]);
+        assert_eq!(keys.keys_of(RenameInPlace), ["f2", "alt-m"], "the alternate is the user's");
         assert_eq!(keys.command_of("f2"), Some(RenameInPlace));
         assert_eq!(keys.command_of("ctrl-m"), None);
+        assert_eq!(keys.set(Edit, 0, "ctrl-e".into()), None);
+        assert_eq!(keys.set(Edit, 1, "f10".into()), None);
+        assert_eq!(keys.keys_of(Edit), ["f4", ""], "neither a fixed shortcut changed nor a fixed key given");
+        keys.set(Edit, 1, "ctrl-e".into());
+        assert_eq!(keys.keys_of(Edit), ["f4", "ctrl-e"]);
+        assert_eq!(keys.command_of("ctrl-e"), Some(Edit));
+        assert_eq!(fixed_for("f10"), Some(Quit));
         for preset in Preset::ALL {
             keys.use_preset(preset);
-            assert_eq!(keys.command_of("f2"), Some(RenameInPlace), "{}", preset.name());
+            for (command, key) in FIXED.iter().filter(|(_, key)| !key.is_empty()) {
+                assert_eq!(keys.command_of(key), Some(*command), "{}", preset.name());
+            }
+            for (command, main, alternate) in preset.table() {
+                for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
+                    assert!(fixed_for(key).is_none_or(|fixed| fixed == *command), "{}: {key} of {command:?}", preset.name());
+                }
+                assert!(fixed_key(*command).is_none_or(|fixed| fixed == *main), "{}: {command:?}", preset.name());
+            }
         }
     }
 

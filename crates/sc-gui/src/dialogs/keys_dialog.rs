@@ -9,6 +9,7 @@ use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, IndexPath, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+use gpui_kit::assets::IconName as Lucide;
 use sc_core::keymap::{self, Choice, KeySettings, Preset};
 use sc_core::menu::{self, Command};
 
@@ -90,8 +91,7 @@ pub fn open(
             capturing: None,
             _capture: capture,
             note: None,
-            // Exit's and Rename's keys are fixed.
-            groups: menu::groups().into_iter().map(|(group, commands)| (group, commands.into_iter().filter(|(_, c)| !keymap::is_fixed(*c)).collect())).collect(),
+            groups: menu::groups(),
         }
     });
     view.update(cx, |this, _| this.main = main);
@@ -265,6 +265,8 @@ impl KeysDialog {
     fn render_key(&self, command: Command, slot: usize, cx: &mut Context<Self>) -> impl IntoElement {
         let key = self.draft.keys_of(command)[slot].clone();
         let waiting = self.capturing == Some((command, slot));
+        // The button bar's F2…F10: shown, not changed.
+        let fixed = slot == 0 && keymap::is_fixed(command);
         let taken = keymap::taken_by(&key, command).filter(|_| !key.is_empty());
         let theme = cx.theme();
         let name = ["key-0", "key-1"][slot];
@@ -281,7 +283,7 @@ impl KeysDialog {
             .gap_1()
             .border_1()
             .rounded(theme.radius)
-            .cursor_pointer()
+            .when(!fixed, |el| el.cursor_pointer())
             .border_color(if waiting { theme.primary } else { theme.border })
             .when(waiting, |el| el.bg(theme.primary.opacity(0.15)))
             .child(
@@ -289,13 +291,18 @@ impl KeysDialog {
                     .flex_1()
                     .truncate()
                     .when(taken.is_some(), |el| el.text_color(theme.danger))
+                    .when(fixed, |el| el.text_color(theme.muted_foreground))
                     .child(text),
             )
+            .when(fixed, |el| el.child(Icon::new(Lucide::Lock).xsmall().text_color(theme.muted_foreground)))
             .when_some(taken, |el, by| {
                 el.child(Icon::new(IconName::TriangleAlert).small().text_color(theme.warning))
                     .tooltip(move |window, cx| Tooltip::new(sc_core::t!("keys.taken_by.tooltip", by = by)).build(window, cx))
             })
             .on_click(cx.listener(move |this, _, _, cx| {
+                if fixed {
+                    return;
+                }
                 this.capturing = Some((command, slot));
                 this.note = Some((sc_core::t!("keys.note.press_new_key").into(), false));
                 cx.notify();
@@ -305,7 +312,7 @@ impl KeysDialog {
             .xsmall()
             .icon(IconName::Close)
             .tooltip(sc_core::t!("keys.clear.tooltip"))
-            .disabled(key.is_empty())
+            .disabled(key.is_empty() || fixed)
             .on_click(cx.listener(move |this, _, _, cx| {
                 this.draft.set(command, slot, String::new());
                 cx.notify();
