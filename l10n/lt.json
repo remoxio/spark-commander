@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Redaguoti"
   },
+  "button_bar.menu_bar": {
+    "message": "Meniu"
+  },
   "button_bar.move": {
     "message": "Perkelti"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Išeiti"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Pervardyti"
   },
   "button_bar.view": {
     "message": "Peržiūrėti"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Rodyti paslėptus failus"
+  },
+  "command_name.menu_bar": {
+    "message": "Meniu juosta: atverti"
   },
   "command_name.only_selected_files": {
     "message": "Rodyti tik pažymėtus failus"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "neįdiegta pkexec (polkit)"
   },
+  "exit.question": {
+    "message": "Išeiti iš Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Nepavyko pakeisti žymų: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} ištrintas; „Gerai“ arba „Taikyti“ tai patvirtina."
+  },
+  "keys.note.fixed": {
+    "message": "{key} skirtas: {command}; pasirinkite kitą klavišą."
   },
   "keys.note.moved": {
     "message": "{key} dabar – {command}, nebe {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "nėra konfigūracijos aplanko"
+  },
+  "settings.exit.ask": {
+    "message": "Klausti prieš išeinant"
   },
   "settings.files_shown.hidden": {
     "message": "Paslėpti failai"

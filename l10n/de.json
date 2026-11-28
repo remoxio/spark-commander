@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Bearbeiten"
   },
+  "button_bar.menu_bar": {
+    "message": "Menü"
+  },
   "button_bar.move": {
     "message": "Verschieben"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Beenden"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Umbenennen"
   },
   "button_bar.view": {
     "message": "Ansehen"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Versteckte Dateien anzeigen"
+  },
+  "command_name.menu_bar": {
+    "message": "Menüleiste: öffnen"
   },
   "command_name.only_selected_files": {
     "message": "Nur ausgewählte Dateien anzeigen"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ist nicht installiert"
   },
+  "exit.question": {
+    "message": "Spark Commander beenden?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Die Tags konnten nicht geändert werden: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} wird gelöscht; OK oder Übernehmen macht es wirksam."
+  },
+  "keys.note.fixed": {
+    "message": "{key} ist für {command} reserviert; wähle eine andere Taste."
   },
   "keys.note.moved": {
     "message": "{key} ist jetzt {command}, nicht mehr {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "kein Konfigurationsordner"
+  },
+  "settings.exit.ask": {
+    "message": "Vor dem Beenden fragen"
   },
   "settings.files_shown.hidden": {
     "message": "Versteckte Dateien"

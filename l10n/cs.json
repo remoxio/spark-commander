@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Upravit"
   },
+  "button_bar.menu_bar": {
+    "message": "Nabídka"
+  },
   "button_bar.move": {
     "message": "Přesunout"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Konec"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Přejmenovat"
   },
   "button_bar.view": {
     "message": "Zobrazit"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Zobrazit skryté soubory"
+  },
+  "command_name.menu_bar": {
+    "message": "Řádek nabídek: otevřít"
   },
   "command_name.only_selected_files": {
     "message": "Zobrazit jen označené soubory"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) není nainstalován"
   },
+  "exit.question": {
+    "message": "Ukončit Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Štítky nelze změnit: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "Sada {name} je smazána; OK nebo Použít to potvrdí."
+  },
+  "keys.note.fixed": {
+    "message": "{key} je vyhrazena: {command}; zvolte jinou klávesu."
   },
   "keys.note.moved": {
     "message": "{key} teď spouští: {command} (dříve: {other})."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "chybí složka konfigurace"
+  },
+  "settings.exit.ask": {
+    "message": "Před ukončením se zeptat"
   },
   "settings.files_shown.hidden": {
     "message": "Skryté soubory"

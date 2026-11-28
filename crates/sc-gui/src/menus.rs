@@ -274,7 +274,7 @@ pub fn init(cx: &mut App) {
     })));
     cx.on_action(|Run(command): &Run, cx| {
         if *command == Command::Quit {
-            cx.quit()
+            crate::quit(cx)
         }
     });
     #[cfg(target_os = "macos")]

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Muokkaa"
   },
+  "button_bar.menu_bar": {
+    "message": "Valikko"
+  },
   "button_bar.move": {
     "message": "Siirrä"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Lopeta"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Nimeä uudelleen"
   },
   "button_bar.view": {
     "message": "Katsele"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Näytä piilotetut tiedostot"
+  },
+  "command_name.menu_bar": {
+    "message": "Valikkorivi: avaa"
   },
   "command_name.only_selected_files": {
     "message": "Näytä vain valitut tiedostot"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ei ole asennettuna"
   },
+  "exit.question": {
+    "message": "Lopetetaanko Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Tunnisteita ei voitu muuttaa: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} on poistettu; OK tai Käytä vahvistaa poiston."
+  },
+  "keys.note.fixed": {
+    "message": "{key} on varattu: {command}; valitse toinen näppäin."
   },
   "keys.note.moved": {
     "message": "{key} on nyt {command}, ei enää {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "ei asetuskansiota"
+  },
+  "settings.exit.ask": {
+    "message": "Kysy ennen lopettamista"
   },
   "settings.files_shown.hidden": {
     "message": "Piilotetut tiedostot"

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Rediģēt"
   },
+  "button_bar.menu_bar": {
+    "message": "Izvēlne"
+  },
   "button_bar.move": {
     "message": "Pārvietot"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Iziet"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Pārdēvēt"
   },
   "button_bar.view": {
     "message": "Skatīt"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Rādīt slēptos failus"
+  },
+  "command_name.menu_bar": {
+    "message": "Izvēļņu josla: atvērt"
   },
   "command_name.only_selected_files": {
     "message": "Rādīt tikai atlasītos failus"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) nav instalēts"
   },
+  "exit.question": {
+    "message": "Vai iziet no Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Neizdevās mainīt tagus: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} ir izdzēsts; „Labi” vai „Lietot” to apstiprina."
+  },
+  "keys.note.fixed": {
+    "message": "{key} ir rezervēts „{command}”; izvēlieties citu taustiņu."
   },
   "keys.note.moved": {
     "message": "{key} tagad izpilda „{command}”, vairs ne „{other}”."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "nav konfigurācijas mapes"
+  },
+  "settings.exit.ask": {
+    "message": "Jautāt pirms iziešanas"
   },
   "settings.files_shown.hidden": {
     "message": "Slēptie faili"

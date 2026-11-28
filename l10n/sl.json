@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Uredi"
   },
+  "button_bar.menu_bar": {
+    "message": "Meni"
+  },
   "button_bar.move": {
     "message": "Premakni"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Izhod"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Preimenuj"
   },
   "button_bar.view": {
     "message": "Ogled"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Pokaži skrite datoteke"
+  },
+  "command_name.menu_bar": {
+    "message": "Menijska vrstica: odpri"
   },
   "command_name.only_selected_files": {
     "message": "Pokaži samo izbrane datoteke"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ni nameščen"
   },
+  "exit.question": {
+    "message": "Želite zapreti Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Oznak ni bilo mogoče spremeniti: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} je izbrisan; V redu ali Uporabi to potrdi."
+  },
+  "keys.note.fixed": {
+    "message": "{key} je pridržana za {command}; izberite drugo tipko."
   },
   "keys.note.moved": {
     "message": "{key} je zdaj {command}, ne več {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "ni mape za konfiguracijo"
+  },
+  "settings.exit.ask": {
+    "message": "Vprašaj pred izhodom"
   },
   "settings.files_shown.hidden": {
     "message": "Skrite datoteke"

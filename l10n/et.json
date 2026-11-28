@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Redigeeri"
   },
+  "button_bar.menu_bar": {
+    "message": "Menüü"
+  },
   "button_bar.move": {
     "message": "Teisalda"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Välju"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Nimeta ümber"
   },
   "button_bar.view": {
     "message": "Vaata"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Näita peidetud faile"
+  },
+  "command_name.menu_bar": {
+    "message": "Menüüriba: ava"
   },
   "command_name.only_selected_files": {
     "message": "Näita ainult valitud faile"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) pole installitud"
   },
+  "exit.question": {
+    "message": "Kas väljuda Spark Commanderist?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Silte ei õnnestunud muuta: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} on kustutatud; OK või Rakenda kinnitab selle."
+  },
+  "keys.note.fixed": {
+    "message": "{key} on reserveeritud: {command}; vali muu klahv."
   },
   "keys.note.moved": {
     "message": "{key} on nüüd {command}, mitte enam {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "seadete kausta pole"
+  },
+  "settings.exit.ask": {
+    "message": "Küsi enne väljumist"
   },
   "settings.files_shown.hidden": {
     "message": "Peidetud failid"

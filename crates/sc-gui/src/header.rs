@@ -65,7 +65,7 @@ impl Commander {
         // A press on the button must not start moving the window.
         let menu = div().on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(menu);
         let bar = bar
-            .on_close_window(|_, _, cx| cx.quit())
+            .on_close_window(|_, _, cx| crate::quit(cx))
             .child(
                 h_flex()
                     .w_full()

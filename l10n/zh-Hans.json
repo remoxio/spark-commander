@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "编辑"
   },
+  "button_bar.menu_bar": {
+    "message": "菜单"
+  },
   "button_bar.move": {
     "message": "移动"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "退出"
+  },
+  "button_bar.rename_in_place": {
+    "message": "重命名"
   },
   "button_bar.view": {
     "message": "查看"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "显示隐藏文件"
+  },
+  "command_name.menu_bar": {
+    "message": "菜单栏：打开"
   },
   "command_name.only_selected_files": {
     "message": "仅显示所选文件"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "未安装 pkexec（polkit）"
   },
+  "exit.question": {
+    "message": "要退出 Spark Commander 吗？"
+  },
   "file_menu.change_tags_failed": {
     "message": "无法更改标签：{err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "已删除 {name}；点击“确定”或“应用”后生效。"
+  },
+  "keys.note.fixed": {
+    "message": "{key} 专用于“{command}”，请选择其他快捷键。"
   },
   "keys.note.moved": {
     "message": "{key} 现在用于“{command}”，不再用于“{other}”。"
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "没有配置文件夹"
+  },
+  "settings.exit.ask": {
+    "message": "退出前询问"
   },
   "settings.files_shown.hidden": {
     "message": "隐藏文件"

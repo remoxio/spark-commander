@@ -90,7 +90,8 @@ pub fn open(
             capturing: None,
             _capture: capture,
             note: None,
-            groups: menu::groups(),
+            // Exit's keys are fixed.
+            groups: menu::groups().into_iter().map(|(group, commands)| (group, commands.into_iter().filter(|(_, c)| !keymap::is_fixed(*c)).collect())).collect(),
         }
     });
     view.update(cx, |this, _| this.main = main);
@@ -162,8 +163,12 @@ impl KeysDialog {
             return;
         }
         let key = key.unparse();
-        let taken = self.draft.set(command, slot, key.clone());
         let name = shown(&key);
+        if let Some(fixed) = keymap::fixed_for(&key) {
+            self.note = Some((sc_core::t!("keys.note.fixed", key = name, command = menu::name(fixed)).into(), true));
+            return;
+        }
+        let taken = self.draft.set(command, slot, key.clone());
         self.note = Some(match (keymap::taken_by(&key, command), taken) {
             (Some(by), _) => (sc_core::t!("keys.note.taken_by_system", key = name, by = by).into(), true),
             (None, Some(other)) => {

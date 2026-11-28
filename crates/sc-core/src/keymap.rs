@@ -96,7 +96,6 @@ const SPARK_COMMANDER: Table = &[
     (Delete, "f8", "delete"),
     (DeletePermanently, "shift-f8", "shift-delete"),
     (ToggleMark, "space", not_mac("insert")),
-    (Quit, "secondary-q", "alt-f4"),
     (Pack, "alt-shift-p", windows("alt-f5")),
     (UnpackSpecificFiles, "alt-f9", "alt-shift-u"),
     (TestArchives, "alt-shift-f9", "alt-shift-e"),
@@ -157,7 +156,7 @@ const SPARK_COMMANDER: Table = &[
     (SortByTime, "secondary-3", not_mac("ctrl-f5")),
     (SortBySize, "secondary-4", not_mac("ctrl-f6")),
     (Unsorted, "secondary-5", windows("ctrl-f7")),
-    (RereadSource, "secondary-r", "f2"),
+    (RereadSource, "secondary-r", ""),
     (Settings, "secondary-,", ""),
     (CloseTab, "secondary-w", ""),
     (CloseAllTabs, "secondary-shift-w", ""),
@@ -173,8 +172,11 @@ const SPARK_COMMANDER: Table = &[
     (PathToCommandLine, "ctrl-p", ""),
     (NameToCommandLine, "ctrl-enter", ""),
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
-    (RenameInPlace, "shift-f6", ""),
+    // Explorer's and Dolphin's.
+    (RenameInPlace, "f2", "shift-f6"),
     (NewTextFile, "shift-f4", ""),
+    // Midnight Commander's.
+    (MenuBar, not_mac("f9"), ""),
 ];
 
 const TOTAL_COMMANDER: Table = &[
@@ -202,7 +204,6 @@ const TOTAL_COMMANDER: Table = &[
     (DeletePermanently, "shift-f8", "shift-delete"),
     (ToggleMark, "insert", ""),
     (MarkInPlace, "space", ""),
-    (Quit, "alt-f4", ""),
     (Pack, "alt-f5", ""),
     (UnpackSpecificFiles, "alt-f9", ""),
     (TestArchives, "alt-shift-f9", ""),
@@ -268,6 +269,7 @@ const TOTAL_COMMANDER: Table = &[
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
     (RenameInPlace, "shift-f6", ""),
     (NewTextFile, "shift-f4", ""),
+    (MenuBar, not_mac("f9"), ""),
 ];
 
 /// Krusader's own defaults (its kractions, listpanelactions, viewactions
@@ -294,7 +296,6 @@ const KRUSADER: Table = &[
     (Delete, "f8", "delete"),
     (DeletePermanently, "shift-delete", "ctrl-delete"),
     (OpenTerminal, "f9", ""),
-    (Quit, "ctrl-q", "f10"),
     (ToggleMark, "insert", "space"),
     (MultiRenameTool, "shift-f2", ""),
     // Its New Symlink.
@@ -362,7 +363,6 @@ const MIDNIGHT_COMMANDER: Table = &[
     (Move, "f6", ""),
     (NewFolder, "f7", ""),
     (Delete, "f8", ""),
-    (Quit, "f10", ""),
     (ToggleMark, "insert", "ctrl-t"),
     (Search, "alt-?", ""),
     (Bookmarks, "ctrl-\\", ""),
@@ -381,6 +381,7 @@ const MIDNIGHT_COMMANDER: Table = &[
     (GoForward, "alt-u", ""),
     (HiddenFiles, "alt-.", ""),
     (TargetEqualsSource, "alt-o", ""),
+    (MenuBar, not_mac("f9"), ""),
 ];
 
 /// ForkLift 4's menus and macOS's own keys.
@@ -408,7 +409,6 @@ const FORKLIFT: Table = &[
     (Pack, "alt-f5", ""),
     (UnpackSpecificFiles, "secondary-shift-x", ""),
     (SynchronizeDirs, "secondary-alt-shift-s", ""),
-    (Quit, "secondary-q", ""),
     (Settings, "secondary-,", ""),
     (Search, "alt-f7", ""),
     (Properties, "secondary-i", ""),
@@ -441,6 +441,21 @@ const FORKLIFT: Table = &[
     (NextTab, "ctrl-tab", ""),
     (PreviousTab, "ctrl-shift-tab", ""),
 ];
+
+/// Keys no preset or user changes, not in Shortcuts: Exit's F10, as Midnight Commander's; macOS's Cmd+Q.
+const FIXED: Table = &[(Quit, "f10", mac("cmd-q"))];
+
+pub fn is_fixed(command: Command) -> bool {
+    FIXED.iter().any(|(fixed, ..)| *fixed == command)
+}
+
+/// The command a `FIXED` key is kept for.
+pub fn fixed_for(key: &str) -> Option<Command> {
+    let mac = cfg!(target_os = "macos");
+    let key = normalize(key, mac);
+    let row = FIXED.iter().find(|(_, main, alternate)| [main, alternate].iter().any(|k| !k.is_empty() && normalize(k, mac) == key));
+    row.map(|(command, ..)| *command)
+}
 
 /// The user's choice: a preset, and the commands' keys changed from it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -522,7 +537,7 @@ impl KeySettings {
 
     /// The preset's keys of a command.
     fn preset_keys(&self, command: Command) -> [String; 2] {
-        let row = self.preset.table().iter().find(|(c, ..)| *c == command);
+        let row = FIXED.iter().chain(self.preset.table()).find(|(c, ..)| *c == command);
         row.map_or_else(Default::default, |(_, main, alternate)| {
             [main.to_string(), alternate.to_string()]
         })
@@ -530,7 +545,7 @@ impl KeySettings {
 
     /// A command's shortcut and alternate; "" for none.
     pub fn keys_of(&self, command: Command) -> [String; 2] {
-        match self.changed.get(&command) {
+        match self.changed.get(&command).filter(|_| !is_fixed(command)) {
             Some(keys) => keys.clone(),
             None => self.preset_keys(command),
         }
@@ -546,14 +561,16 @@ impl KeySettings {
 
     /// Every key and its command, each command's alternate before its shortcut.
     pub fn bindings(&self) -> Vec<(String, Command)> {
+        let fixed = FIXED.iter().map(|(c, ..)| *c);
         let preset = self.preset.table().iter().map(|(c, ..)| *c);
-        let changed = self.changed.keys().filter(|c| !self.preset.table().iter().any(|(p, ..)| p == *c));
-        let commands: Vec<Command> = preset.chain(changed.copied()).collect();
+        let changed = self.changed.keys().filter(|c| !is_fixed(**c) && !self.preset.table().iter().any(|(p, ..)| p == *c));
+        let commands: Vec<Command> = fixed.chain(preset).chain(changed.copied()).collect();
         let mut out = Vec::new();
         for command in commands {
             let [main, alternate] = self.keys_of(command);
             for key in [alternate, main] {
-                if !key.is_empty() {
+                // A fixed key given to another before it was (settings of an older version): Exit's.
+                if !key.is_empty() && (is_fixed(command) || fixed_for(&key).is_none()) {
                     out.push((key, command));
                 }
             }
@@ -570,8 +587,11 @@ impl KeySettings {
     }
 
     /// Puts `key` in a command's slot (0 shortcut, 1 alternate), taking it
-    /// from the command that had it, which this returns.
+    /// from the command that had it, which this returns. Fixed keys stay.
     pub fn set(&mut self, command: Command, slot: usize, key: String) -> Option<Command> {
+        if is_fixed(command) || fixed_for(&key).is_some() {
+            return None;
+        }
         let mut taken = None;
         if !key.is_empty() {
             let mac = cfg!(target_os = "macos");
@@ -792,7 +812,7 @@ mod tests {
     fn no_preset_gives_a_key_to_two_commands() {
         for preset in Preset::ALL {
             for mac in [false, true] {
-                let mut keys: Vec<String> = preset.table().iter().flat_map(|(_, a, b)| [*a, *b]).filter(|k| !k.is_empty()).map(|k| normalize(k, mac)).collect();
+                let mut keys: Vec<String> = preset.table().iter().chain(FIXED).flat_map(|(_, a, b)| [*a, *b]).filter(|k| !k.is_empty()).map(|k| normalize(k, mac)).collect();
                 let count = keys.len();
                 keys.sort();
                 keys.dedup();
@@ -811,7 +831,7 @@ mod tests {
             _ => &[Desktop::Kde, Desktop::Gnome],
         };
         let numpad = ["add", "subtract", "multiply", "divide", "insert"];
-        for (command, main, alternate) in SPARK_COMMANDER {
+        for (command, main, alternate) in SPARK_COMMANDER.iter().chain(FIXED) {
             for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
                 for desktop in desktops {
                     let taken = taken_on(key, *command, *desktop);
@@ -858,6 +878,21 @@ mod tests {
         let keys: KeySettings = serde_json::from_str(saved).unwrap();
         assert_eq!(keys.preset, Preset::SparkCommander);
         assert_eq!(keys.changed.keys().collect::<Vec<_>>(), [&SidebarTree]);
+    }
+
+    #[test]
+    fn exit_keeps_its_keys() {
+        // An older version's: Exit changed, F10 given to View.
+        let saved = r#"{"preset":"Krusader","changed":{"Quit":["ctrl-q",""],"View":["f10",""]}}"#;
+        let mut keys: KeySettings = serde_json::from_str(saved).unwrap();
+        assert_eq!(keys.keys_of(Quit)[0], "f10");
+        assert_eq!(keys.command_of("f10"), Some(Quit));
+        assert_eq!(keys.command_of("ctrl-q"), None);
+        assert_eq!(keys.set(Edit, 0, "f10".into()), None);
+        assert_eq!(keys.keys_of(Edit)[0], "f4", "a fixed key is not given");
+        keys.set(Quit, 0, "ctrl-e".into());
+        assert_eq!(keys.keys_of(Quit)[0], "f10");
+        assert_eq!(fixed_for("f10"), Some(Quit));
     }
 
     #[test]

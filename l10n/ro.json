@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Editare"
   },
+  "button_bar.menu_bar": {
+    "message": "Meniu"
+  },
   "button_bar.move": {
     "message": "Mutare"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Ieșire"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Redenumiți"
   },
   "button_bar.view": {
     "message": "Vizualizare"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Afișați fișierele ascunse"
+  },
+  "command_name.menu_bar": {
+    "message": "Bara de meniu: deschideți"
   },
   "command_name.only_selected_files": {
     "message": "Afișați doar fișierele selectate"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) nu este instalat"
   },
+  "exit.question": {
+    "message": "Ieșiți din Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Etichetele nu au putut fi schimbate: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} este șters; OK sau Aplicați confirmă ștergerea."
+  },
+  "keys.note.fixed": {
+    "message": "{key} este rezervată pentru {command}; alegeți altă tastă."
   },
   "keys.note.moved": {
     "message": "{key} execută acum {command}, nu mai execută {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "niciun folder de configurare"
+  },
+  "settings.exit.ask": {
+    "message": "Întreabă înainte de ieșire"
   },
   "settings.files_shown.hidden": {
     "message": "Fișiere ascunse"

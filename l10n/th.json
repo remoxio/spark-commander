@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "แก้ไข"
   },
+  "button_bar.menu_bar": {
+    "message": "เมนู"
+  },
   "button_bar.move": {
     "message": "ย้าย"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "ออก"
+  },
+  "button_bar.rename_in_place": {
+    "message": "เปลี่ยนชื่อ"
   },
   "button_bar.view": {
     "message": "ดู"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "แสดงไฟล์ที่ซ่อน"
+  },
+  "command_name.menu_bar": {
+    "message": "แถบเมนู: เปิด"
   },
   "command_name.only_selected_files": {
     "message": "แสดงเฉพาะไฟล์ที่เลือก"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "ไม่ได้ติดตั้ง pkexec (polkit)"
   },
+  "exit.question": {
+    "message": "ออกจาก Spark Commander หรือไม่"
+  },
   "file_menu.change_tags_failed": {
     "message": "เปลี่ยนแท็กไม่ได้: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "ลบ {name} แล้ว กด “ตกลง” หรือ “นำไปใช้” เพื่อยืนยัน"
+  },
+  "keys.note.fixed": {
+    "message": "{key} สงวนไว้สำหรับ {command} เลือกปุ่มอื่น"
   },
   "keys.note.moved": {
     "message": "ตอนนี้ {key} คือ {command} ไม่ใช่ {other} อีกต่อไป"
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "ไม่มีโฟลเดอร์การกำหนดค่า"
+  },
+  "settings.exit.ask": {
+    "message": "ถามก่อนออก"
   },
   "settings.files_shown.hidden": {
     "message": "ไฟล์ที่ซ่อน"

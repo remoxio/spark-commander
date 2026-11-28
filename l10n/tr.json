@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Düzenle"
   },
+  "button_bar.menu_bar": {
+    "message": "Menü"
+  },
   "button_bar.move": {
     "message": "Taşı"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Çıkış"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Yeniden adlandır"
   },
   "button_bar.view": {
     "message": "Görüntüle"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Gizli dosyaları göster"
+  },
+  "command_name.menu_bar": {
+    "message": "Menü çubuğu: aç"
   },
   "command_name.only_selected_files": {
     "message": "Yalnızca seçili dosyaları göster"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) yüklü değil"
   },
+  "exit.question": {
+    "message": "Spark Commander’dan çıkılsın mı?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Etiketler değiştirilemedi: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} silinecek; Tamam veya Uygula ile kesinleşir."
+  },
+  "keys.note.fixed": {
+    "message": "{key}, {command} komutuna ayrılmıştır; başka bir tuş seçin."
   },
   "keys.note.moved": {
     "message": "{key} artık {command} komutunu çalıştırır, {other} komutunu değil."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "yapılandırma klasörü yok"
+  },
+  "settings.exit.ask": {
+    "message": "Çıkmadan önce sor"
   },
   "settings.files_shown.hidden": {
     "message": "Gizli dosyalar"

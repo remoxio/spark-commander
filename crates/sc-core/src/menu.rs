@@ -127,6 +127,8 @@ pub enum Command {
     VerticalArrangement,
     /// The button bar (F3 View … Exit) shown or hidden.
     FunctionKeys,
+    /// The menu bar's first menu opened, as Midnight Commander's F9.
+    MenuBar,
     DuplicateTab,
     AllFiles,
     Programs,
@@ -490,12 +492,14 @@ pub const TAB_MENU: &[Item] = &[
 
 /// The function key buttons under the panels.
 pub const BUTTON_BAR: &[Item] = &[
+    cmd("Rename", RenameInPlace),
     cmd("View", View),
     cmd("Edit", Edit),
     cmd("Copy", Copy),
     cmd("Move", Move),
     cmd("New Folder", NewFolder),
     cmd("Delete", Delete),
+    cmd("Menu", MenuBar),
     cmd("Exit", Quit),
 ];
 
@@ -582,6 +586,7 @@ const FULL_NAMES: &[(Command, &str)] = &[
     (SidebarOperations, "Sidebar: Operations"),
     (ToggleSidebar, "Sidebar: show or hide"),
     (FunctionKeys, "Function key buttons: show or hide"),
+    (MenuBar, "Menu bar: open"),
     (AllFiles, "Show All Files"),
     (Programs, "Show Programs"),
     (AllWithExtension, "Show *.*"),

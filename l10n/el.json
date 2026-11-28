@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Επεξεργασία"
   },
+  "button_bar.menu_bar": {
+    "message": "Μενού"
+  },
   "button_bar.move": {
     "message": "Μετακίνηση"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Έξοδος"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Μετονομασία"
   },
   "button_bar.view": {
     "message": "Προβολή"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Εμφάνιση κρυφών αρχείων"
+  },
+  "command_name.menu_bar": {
+    "message": "Γραμμή μενού: άνοιγμα"
   },
   "command_name.only_selected_files": {
     "message": "Εμφάνιση μόνο των επιλεγμένων αρχείων"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "το pkexec (polkit) δεν είναι εγκατεστημένο"
   },
+  "exit.question": {
+    "message": "Έξοδος από το Spark Commander;"
+  },
   "file_menu.change_tags_failed": {
     "message": "Δεν ήταν δυνατή η αλλαγή των ετικετών: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "Το {name} διαγράφεται· το OK ή η Εφαρμογή το οριστικοποιεί."
+  },
+  "keys.note.fixed": {
+    "message": "Το {key} είναι δεσμευμένο για «{command}»· επιλέξτε άλλο πλήκτρο."
   },
   "keys.note.moved": {
     "message": "Το {key} είναι τώρα «{command}», όχι πια «{other}»."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "δεν υπάρχει φάκελος ρυθμίσεων"
+  },
+  "settings.exit.ask": {
+    "message": "Ερώτηση πριν από την έξοδο"
   },
   "settings.files_shown.hidden": {
     "message": "Κρυφά αρχεία"

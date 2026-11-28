@@ -505,6 +505,29 @@ fn configure(page: Option<usize>, cx: &mut App) {
     });
 }
 
+/// Exit: from F10, the menus, the button bar, the title bar's close; asked
+/// first over the main window unless Settings says not to.
+pub(crate) fn quit(cx: &mut App) {
+    let Some(MainWindow(main, commander)) = cx.try_global::<MainWindow>().cloned() else {
+        return cx.quit();
+    };
+    // The window it came from may be being updated.
+    cx.defer(move |cx| {
+        let asked = main.update(cx, |_, window, cx| {
+            let ask = commander.read_with(cx, |this, _| this.settings.confirm_exit.0).unwrap_or(false);
+            if ask {
+                window.activate_window();
+                let exit = sc_core::menu::button_label(Command::Quit);
+                dialogs::dialog_window::question(exit.clone(), sc_core::t!("exit.question"), exit, false, window, cx, |_, cx| cx.quit());
+            }
+            ask
+        });
+        if !matches!(asked, Ok(true)) {
+            cx.quit();
+        }
+    });
+}
+
 /// The setting, for windows that render while the main window updates.
 struct ShowMinimap(bool);
 
@@ -698,12 +721,21 @@ impl Commander {
         });
         let this = cx.weak_entity();
         window.on_window_should_close(cx, move |window, cx| {
-            let _ = this.update(cx, |this, cx| {
+            let ask = this.update(cx, |this, cx| {
                 this.track_place(window, cx);
-                this.save_session();
-                this.transfers.queue.stop_all();
+                // macOS: closing the window is not quitting.
+                let ask = this.settings.confirm_exit.0 && !cfg!(target_os = "macos");
+                if !ask {
+                    this.save_session();
+                    this.transfers.queue.stop_all();
+                }
+                ask
             });
-            true
+            let ask = ask.unwrap_or(false);
+            if ask {
+                crate::quit(cx);
+            }
+            !ask
         });
         cx.observe_window_bounds(window, |this, window, cx| this.track_place(window, cx)).detach();
         // GPUI learns of another display after the bounds that took the window there.
@@ -1611,8 +1643,9 @@ impl Commander {
             )
     }
 
-    fn render_button_bar(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render_button_bar(&self, menu_bar: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let buttons = BUTTON_BAR.iter().filter_map(|item| match *item {
+            Item::Command { command: Command::MenuBar, .. } if !menu_bar => None,
             Item::Command { command, .. } => {
                 let label = sc_core::menu::button_label(command);
                 let [key, _] = self.settings.keys.keys_of(command);
@@ -2955,6 +2988,7 @@ impl Render for Commander {
                         this.apply_settings(settings, window, cx);
                         this.reload_menus(cx);
                     }
+                    Command::MenuBar => this.menu_bar.update(cx, |bar, cx| bar.open_first(window, cx)),
                     Command::About => dialogs::about::open(window, cx),
                     Command::Website => cx.open_url(sc_core::about::WEBSITE),
                     Command::OnlySelectedFiles => {
@@ -3033,6 +3067,8 @@ impl Render for Commander {
         // In the title bar where there is one, as GNOME's apps; else over the panels.
         let mut toolbar = self.render_toolbar(window, cx);
         let header = self.render_header(&mut toolbar, window, cx);
+        // macOS shows the menus on the system's menu bar.
+        let menu_bar = !cfg!(target_os = "macos") && !self.menus_behind_button(window);
         // macOS, and GNOME with the sidebar shown: the title bar beside the sidebar, which runs the window's height.
         let beside_sidebar = cfg!(target_os = "macos") || self.menus_behind_button(window) && self.sidebar.drawn();
         let (header, beside) = match beside_sidebar {
@@ -3063,10 +3099,8 @@ impl Render for Commander {
                     .when(!sidebar_drawn, |el| el.rounded_bl(foot_left))
                     .children(self.render_transfers(cx))
                     .child(self.render_command_line(cx))
-                    .when(self.settings.button_bar.0, |el| el.child(self.render_button_bar(cx))),
+                    .when(self.settings.button_bar.0, |el| el.child(self.render_button_bar(menu_bar, cx))),
             );
-        // macOS shows the menus on the system's menu bar.
-        let menu_bar = !cfg!(target_os = "macos") && !self.menus_behind_button(window);
         // The sidebar may let the desktop through: everything else paints its own background.
         v_flex()
             .size_full()

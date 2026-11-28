@@ -176,6 +176,14 @@ impl AppMenuBar {
         true
     }
 
+    /// SparkCommander patch: opens the first menu, as by Alt and its letter (F9, as Midnight Commander's).
+    pub fn open_first(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.menus.is_empty() {
+            self.keyed = true;
+            self.set_selected_index(Some(0), window, cx);
+        }
+    }
+
     #[inline]
     fn has_activated_menu(&self) -> bool {
         self.selected_index.is_some()

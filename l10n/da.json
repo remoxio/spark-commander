@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Rediger"
   },
+  "button_bar.menu_bar": {
+    "message": "Menu"
+  },
   "button_bar.move": {
     "message": "Flyt"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Afslut"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Omdøb"
   },
   "button_bar.view": {
     "message": "Vis"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Vis skjulte filer"
+  },
+  "command_name.menu_bar": {
+    "message": "Menulinje: åbn"
   },
   "command_name.only_selected_files": {
     "message": "Vis kun markerede filer"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) er ikke installeret"
   },
+  "exit.question": {
+    "message": "Vil du afslutte Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Kunne ikke ændre mærkerne: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} er slettet; OK eller Anvend gør det endeligt."
+  },
+  "keys.note.fixed": {
+    "message": "{key} er forbeholdt {command}; vælg en anden tast."
   },
   "keys.note.moved": {
     "message": "{key} er nu {command}, ikke længere {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "ingen konfigurationsmappe"
+  },
+  "settings.exit.ask": {
+    "message": "Spørg før afslutning"
   },
   "settings.files_shown.hidden": {
     "message": "Skjulte filer"

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Bewerken"
   },
+  "button_bar.menu_bar": {
+    "message": "Menu"
+  },
   "button_bar.move": {
     "message": "Verplaatsen"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Afsluiten"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Naam wijzigen"
   },
   "button_bar.view": {
     "message": "Bekijken"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Verborgen bestanden tonen"
+  },
+  "command_name.menu_bar": {
+    "message": "Menubalk: openen"
   },
   "command_name.only_selected_files": {
     "message": "Alleen geselecteerde bestanden tonen"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) is niet geïnstalleerd"
   },
+  "exit.question": {
+    "message": "Spark Commander afsluiten?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Kan de tags niet wijzigen: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} is verwijderd; OK of Toepassen maakt het definitief."
+  },
+  "keys.note.fixed": {
+    "message": "{key} is gereserveerd voor {command}; kies een andere toets."
   },
   "keys.note.moved": {
     "message": "{key} is nu {command}, niet langer {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "geen configuratiemap"
+  },
+  "settings.exit.ask": {
+    "message": "Vragen voor het afsluiten"
   },
   "settings.files_shown.hidden": {
     "message": "Verborgen bestanden"

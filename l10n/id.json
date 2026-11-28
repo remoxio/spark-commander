@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Edit"
   },
+  "button_bar.menu_bar": {
+    "message": "Menu"
+  },
   "button_bar.move": {
     "message": "Pindah"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Keluar"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Ganti nama"
   },
   "button_bar.view": {
     "message": "Lihat"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Tampilkan berkas tersembunyi"
+  },
+  "command_name.menu_bar": {
+    "message": "Bilah menu: buka"
   },
   "command_name.only_selected_files": {
     "message": "Tampilkan hanya berkas terpilih"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) tidak terinstal"
   },
+  "exit.question": {
+    "message": "Keluar dari Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Tidak dapat mengubah tag: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} dihapus; OK atau Terapkan akan memberlakukannya."
+  },
+  "keys.note.fixed": {
+    "message": "{key} khusus untuk {command}; pilih tombol lain."
   },
   "keys.note.moved": {
     "message": "{key} sekarang untuk {command}, tidak lagi untuk {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "tidak ada folder konfigurasi"
+  },
+  "settings.exit.ask": {
+    "message": "Tanya sebelum keluar"
   },
   "settings.files_shown.hidden": {
     "message": "Berkas tersembunyi"

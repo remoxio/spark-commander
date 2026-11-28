@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Sửa"
   },
+  "button_bar.menu_bar": {
+    "message": "Menu"
+  },
   "button_bar.move": {
     "message": "Di chuyển"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Thoát"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Đổi tên"
   },
   "button_bar.view": {
     "message": "Xem"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Hiện tệp ẩn"
+  },
+  "command_name.menu_bar": {
+    "message": "Thanh menu: mở"
   },
   "command_name.only_selected_files": {
     "message": "Chỉ hiện các tệp đã chọn"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "chưa cài đặt pkexec (polkit)"
   },
+  "exit.question": {
+    "message": "Thoát Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Không thay đổi được thẻ: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "Đã xóa {name}; OK hoặc Áp dụng sẽ xác nhận việc này."
+  },
+  "keys.note.fixed": {
+    "message": "{key} được dành riêng cho {command}; hãy chọn phím khác."
   },
   "keys.note.moved": {
     "message": "{key} giờ là {command}, không còn là {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "không có thư mục cấu hình"
+  },
+  "settings.exit.ask": {
+    "message": "Hỏi trước khi thoát"
   },
   "settings.files_shown.hidden": {
     "message": "Tệp ẩn"

@@ -911,6 +911,18 @@ impl SettingsDialog {
         )
     }
 
+    fn render_exit(&self, cx: &mut Context<Self>) -> GroupBox {
+        GroupBox::new().outline().title(sc_core::menu::button_label(sc_core::menu::Command::Quit)).child(
+            Checkbox::new("confirm-exit")
+                .label(t!("settings.exit.ask"))
+                .checked(self.draft.confirm_exit.0)
+                .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                    this.draft.confirm_exit = sc_core::settings::ConfirmExit(*checked);
+                    cx.notify();
+                })),
+        )
+    }
+
     /// The toolbar's buttons in order: each replaced, moved or removed; more added.
     /// Its style over the list of buttons, what adds to them under it (`render_toolbar_adding`).
     fn render_toolbar(&self, cx: &mut Context<Self>) -> Div {
@@ -1301,7 +1313,7 @@ impl SettingsDialog {
                 }
                 groups
             }
-            "Operations" => vec![self.render_queue(cx)],
+            "Operations" => vec![self.render_queue(cx), self.render_exit(cx)],
             "Passwords" => vec![self.render_passwords(cx)],
             "Add-ons" => self.render_addons(cx),
             _ => Vec::new(),

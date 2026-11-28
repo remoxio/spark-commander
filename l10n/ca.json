@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Edita"
   },
+  "button_bar.menu_bar": {
+    "message": "Menú"
+  },
   "button_bar.move": {
     "message": "Mou"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Surt"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Canvia el nom"
   },
   "button_bar.view": {
     "message": "Visualitza"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Mostra els fitxers ocults"
+  },
+  "command_name.menu_bar": {
+    "message": "Barra de menús: obre"
   },
   "command_name.only_selected_files": {
     "message": "Mostra només els fitxers seleccionats"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) no està instal·lat"
   },
+  "exit.question": {
+    "message": "Vols sortir de Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "No s’han pogut canviar les etiquetes: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} s’ha suprimit; D’acord o Aplica ho fan efectiu."
+  },
+  "keys.note.fixed": {
+    "message": "{key} està reservada per a {command}; tria una altra tecla."
   },
   "keys.note.moved": {
     "message": "{key} ara és {command}, ja no {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "no hi ha carpeta de configuració"
+  },
+  "settings.exit.ask": {
+    "message": "Pregunta abans de sortir"
   },
   "settings.files_shown.hidden": {
     "message": "Fitxers ocults"

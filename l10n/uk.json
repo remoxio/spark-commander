@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Правка"
   },
+  "button_bar.menu_bar": {
+    "message": "Меню"
+  },
   "button_bar.move": {
     "message": "Перемістити"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Вихід"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Перейменувати"
   },
   "button_bar.view": {
     "message": "Перегляд"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Показати приховані файли"
+  },
+  "command_name.menu_bar": {
+    "message": "Смуга меню: відкрити"
   },
   "command_name.only_selected_files": {
     "message": "Показати лише виділені файли"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) не встановлено"
   },
+  "exit.question": {
+    "message": "Вийти зі Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Не вдалося змінити теги: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} буде видалено; OK або «Застосувати» підтвердять це."
+  },
+  "keys.note.fixed": {
+    "message": "{key} зарезервовано для «{command}»; виберіть іншу клавішу."
   },
   "keys.note.moved": {
     "message": "{key} тепер виконує «{command}», а не «{other}»."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "немає теки конфігурації"
+  },
+  "settings.exit.ask": {
+    "message": "Питати перед виходом"
   },
   "settings.files_shown.hidden": {
     "message": "Приховані файли"

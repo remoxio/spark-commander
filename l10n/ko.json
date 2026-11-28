@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "편집"
   },
+  "button_bar.menu_bar": {
+    "message": "메뉴"
+  },
   "button_bar.move": {
     "message": "이동"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "끝내기"
+  },
+  "button_bar.rename_in_place": {
+    "message": "이름 변경"
   },
   "button_bar.view": {
     "message": "보기"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "숨김 파일 표시"
+  },
+  "command_name.menu_bar": {
+    "message": "메뉴 막대: 열기"
   },
   "command_name.only_selected_files": {
     "message": "선택한 파일만 표시"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec(polkit)가 설치되어 있지 않습니다"
   },
+  "exit.question": {
+    "message": "Spark Commander를 종료하시겠습니까?"
+  },
   "file_menu.change_tags_failed": {
     "message": "태그를 변경하지 못했습니다: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name}이(가) 삭제됩니다. ‘확인’ 또는 ‘적용’을 누르면 반영됩니다."
+  },
+  "keys.note.fixed": {
+    "message": "{key} 키는 {command} 전용입니다. 다른 키를 선택하세요."
   },
   "keys.note.moved": {
     "message": "{key} 키가 이제 {command}에 지정되었습니다({other}에서 해제됨)."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "구성 폴더 없음"
+  },
+  "settings.exit.ask": {
+    "message": "종료하기 전에 확인"
   },
   "settings.files_shown.hidden": {
     "message": "숨김 파일"

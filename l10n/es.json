@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Editar"
   },
+  "button_bar.menu_bar": {
+    "message": "Menú"
+  },
   "button_bar.move": {
     "message": "Mover"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Salir"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Cambiar nombre"
   },
   "button_bar.view": {
     "message": "Ver"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Mostrar archivos ocultos"
+  },
+  "command_name.menu_bar": {
+    "message": "Barra de menús: abrir"
   },
   "command_name.only_selected_files": {
     "message": "Mostrar solo los archivos seleccionados"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) no está instalado"
   },
+  "exit.question": {
+    "message": "¿Salir de Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "No se pudieron cambiar las etiquetas: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} se ha eliminado; Aceptar o Aplicar lo confirma."
+  },
+  "keys.note.fixed": {
+    "message": "{key} está reservada para {command}; elige otra tecla."
   },
   "keys.note.moved": {
     "message": "{key} ahora es {command}, ya no {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "no hay carpeta de configuración"
+  },
+  "settings.exit.ask": {
+    "message": "Preguntar antes de salir"
   },
   "settings.files_shown.hidden": {
     "message": "Archivos ocultos"

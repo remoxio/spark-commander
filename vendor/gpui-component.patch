@@ -2063,7 +2063,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
              if let Some(action_context) = self.action_context.as_ref() {
                  action_context.focus(window, cx);
              }
-@@ -110,6 +157,25 @@
+@@ -110,6 +157,33 @@
          cx.notify();
      }
  
@@ -2086,10 +2086,18 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
 +        true
 +    }
 +
++    /// SparkCommander patch: opens the first menu, as by Alt and its letter (F9, as Midnight Commander's).
++    pub fn open_first(&mut self, window: &mut Window, cx: &mut Context<Self>) {
++        if !self.menus.is_empty() {
++            self.keyed = true;
++            self.set_selected_index(Some(0), window, cx);
++        }
++    }
++
      #[inline]
      fn has_activated_menu(&self) -> bool {
          self.selected_index.is_some()
-@@ -138,7 +204,7 @@
+@@ -138,7 +212,7 @@
      menu_bar: Entity<AppMenuBar>,
      ix: usize,
      name: SharedString,
@@ -2098,7 +2106,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
      popup_menu: Option<Entity<PopupMenu>>,
  
      _subscription: Option<Subscription>,
-@@ -151,15 +217,24 @@
+@@ -151,15 +225,24 @@
          menu_bar: Entity<AppMenuBar>,
          cx: &mut App,
      ) -> Entity<Self> {
@@ -2127,7 +2135,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
      }
  
      /// Whether this menu's popup is the one the menu bar currently has open.
-@@ -175,10 +250,23 @@
+@@ -175,10 +258,23 @@
          let action_context = self.menu_bar.read(cx).action_context.clone();
          let popup_menu = match self.popup_menu.as_ref() {
              None => {
@@ -2155,7 +2163,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
                  popup_menu.update(cx, |menu, cx| {
                      menu.set_action_context(action_context.clone(), cx);
                  });
-@@ -196,6 +284,8 @@
+@@ -196,6 +292,8 @@
              }
          };
  
@@ -2164,7 +2172,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
          let focus_handle = popup_menu.read(cx).focus_handle(cx);
          if !focus_handle.contains_focused(window, cx) {
              focus_handle.focus(window, cx);
-@@ -234,6 +324,8 @@
+@@ -234,6 +332,8 @@
      fn toggle(&mut self, window: &mut Window, cx: &mut Context<Self>) {
          let is_open = self.is_open(cx);
          _ = self.menu_bar.update(cx, |state, cx| {
@@ -2173,7 +2181,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
              let new_ix = if is_open { None } else { Some(self.ix) };
              state.set_selected_index(new_ix, window, cx);
          });
-@@ -258,17 +350,58 @@
+@@ -258,17 +358,58 @@
  impl Render for AppMenu {
      fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
          let is_open = self.is_open(cx);
@@ -2234,7 +2242,7 @@ diff -ruN a/src/menu/app_menu_bar.rs b/src/menu/app_menu_bar.rs
                      .open(is_open)
                      .on_mouse_down(
                          MouseButton::Left,
-@@ -330,8 +463,10 @@
+@@ -330,8 +471,10 @@
              TestRoot {
                  menu_bar: cx.new(|_| AppMenuBar {
                      menus: Vec::new(),

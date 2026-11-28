@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Uredi"
   },
+  "button_bar.menu_bar": {
+    "message": "Izbornik"
+  },
   "button_bar.move": {
     "message": "Premjesti"
   },
@@ -463,6 +466,9 @@
   },
   "button_bar.quit": {
     "message": "Izlaz"
+  },
+  "button_bar.rename_in_place": {
+    "message": "Preimenuj"
   },
   "button_bar.view": {
     "message": "Pregledaj"
@@ -949,6 +955,9 @@
   },
   "command_name.hidden_files": {
     "message": "Prikaži skrivene datoteke"
+  },
+  "command_name.menu_bar": {
+    "message": "Traka s izbornicima: otvori"
   },
   "command_name.only_selected_files": {
     "message": "Prikaži samo odabrane datoteke"
@@ -1727,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) nije instaliran"
   },
+  "exit.question": {
+    "message": "Želite li izaći iz programa Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "message": "Oznake nije moguće promijeniti: {err}"
   },
@@ -1864,6 +1876,9 @@
   },
   "keys.note.deleted": {
     "message": "{name} je izbrisan; U redu ili Primijeni to potvrđuje."
+  },
+  "keys.note.fixed": {
+    "message": "{key} je rezervirana za {command}; odaberite drugu tipku."
   },
   "keys.note.moved": {
     "message": "{key} sada pokreće {command}, a ne više {other}."
@@ -3865,6 +3880,9 @@
   },
   "settings.error.no_folder": {
     "message": "nema mape za konfiguraciju"
+  },
+  "settings.exit.ask": {
+    "message": "Pitaj prije izlaza"
   },
   "settings.files_shown.hidden": {
     "message": "Skrivene datoteke"

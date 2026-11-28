@@ -607,6 +607,10 @@
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "Edit"
   },
+  "button_bar.menu_bar": {
+    "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
+    "message": "Menu"
+  },
   "button_bar.move": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "Move"
@@ -618,6 +622,10 @@
   "button_bar.quit": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "Exit"
+  },
+  "button_bar.rename_in_place": {
+    "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
+    "message": "Rename"
   },
   "button_bar.view": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
@@ -1266,6 +1274,10 @@
   "command_name.hidden_files": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
     "message": "Show Hidden Files"
+  },
+  "command_name.menu_bar": {
+    "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
+    "message": "Menu bar: open"
   },
   "command_name.only_selected_files": {
     "description": "A command's name where no menu tells what it belongs to (Shortcuts dialog, Quick Open, toolbar tooltips).",
@@ -2303,6 +2315,10 @@
     "description": "Error when doing something as administrator on Linux, and pkexec, the program that asks for the password, is not there. Keep pkexec and polkit as they are.",
     "message": "pkexec (polkit) is not installed"
   },
+  "exit.question": {
+    "description": "Asked before Spark Commander exits (F10, Files › Quit, the window's close button); the dialog's title and its button say Exit.",
+    "message": "Exit Spark Commander?"
+  },
   "file_menu.change_tags_failed": {
     "description": "macOS: error notification after changing the files' tags; err = the system's reason, e.g. Permission denied.",
     "message": "Could not change the tags: {err}"
@@ -2486,6 +2502,10 @@
   "keys.note.deleted": {
     "description": "Configuration › Shortcuts dialog: note under the list after a change; after Delete; name = the set's name, e.g. My keys. OK and Apply are the buttons' names.",
     "message": "{name} is deleted; OK or Apply makes it so."
+  },
+  "keys.note.fixed": {
+    "description": "Configuration › Shortcuts dialog: note under the list when the key pressed cannot be given to another command (F10); key = the key, e.g. F10; command = the command it is kept for, e.g. Quit.",
+    "message": "{key} is kept for {command}; choose another key."
   },
   "keys.note.moved": {
     "description": "Configuration › Shortcuts dialog: note under the list after a change; key = the key, e.g. Ctrl+1; command = the command it now runs, e.g. Sort by Size; other = the command that had it, e.g. Sort by Name.",
@@ -5154,6 +5174,10 @@
   "settings.error.no_folder": {
     "description": "Why the settings could not be saved (the system names no folder for them), lowercase, after Could not save the settings:.",
     "message": "no configuration folder"
+  },
+  "settings.exit.ask": {
+    "description": "Settings › Operations › Exit: a check box; ticked, Spark Commander asks before it exits.",
+    "message": "Ask before exiting"
   },
   "settings.files_shown.hidden": {
     "description": "Settings › Display › Files shown: a check box.",
