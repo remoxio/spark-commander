@@ -518,15 +518,18 @@ pub enum ToolbarItem {
     /// A submenu's button, its items in a dropdown; by its English label.
     Menu(&'static str),
     Separator,
+    /// The room left, what follows it at the toolbar's right end; one at most.
+    Spacer,
 }
 
-/// As saved: the command's name, "Menu:" and the submenu's, or "Separator".
+/// As saved: the command's name, "Menu:" and the submenu's, "Separator" or "Spacer".
 impl Serialize for ToolbarItem {
     fn serialize<S: serde::Serializer>(&self, to: S) -> Result<S::Ok, S::Error> {
         match self {
             ToolbarItem::Button(command) => command.serialize(to),
             ToolbarItem::Menu(label) => to.serialize_str(&format!("Menu:{label}")),
             ToolbarItem::Separator => to.serialize_str("Separator"),
+            ToolbarItem::Spacer => to.serialize_str("Spacer"),
         }
     }
 }
@@ -554,11 +557,13 @@ fn find_submenu(wanted: &dyn Fn(&str) -> bool) -> Option<(&'static str, &'static
     MENUS.iter().find_map(|menu| find(menu.items, wanted))
 }
 
-/// A toolbar's items; the commands this version does not know left out.
+/// A toolbar's items; the commands this version does not know left out, a second spacer too.
 pub fn known_toolbar<'de, D: serde::Deserializer<'de>>(list: D) -> Result<Vec<ToolbarItem>, D::Error> {
     let names = Vec::<String>::deserialize(list)?;
+    let mut spacer = false;
     let known = names.iter().filter_map(|name| match (name.as_str(), name.strip_prefix("Menu:")) {
         ("Separator", _) => Some(ToolbarItem::Separator),
+        ("Spacer", _) => (!std::mem::replace(&mut spacer, true)).then_some(ToolbarItem::Spacer),
         (_, Some(label)) => submenu(label).map(|(label, _)| ToolbarItem::Menu(label)),
         _ => Command::deserialize(serde::de::value::StrDeserializer::<serde::de::value::Error>::new(name)).ok().map(ToolbarItem::Button),
     });

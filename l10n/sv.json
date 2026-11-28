@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Lägg till avgränsare"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Lägg till flexibelt utrymme"
+  },
   "settings.toolbar.icons": {
     "message": "Endast symboler"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Avgränsare"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Flexibelt utrymme"
   },
   "settings.toolbar.text": {
     "message": "Endast text"

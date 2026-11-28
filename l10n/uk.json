@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Додати роздільник"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Додати гнучкий простір"
+  },
   "settings.toolbar.icons": {
     "message": "Лише піктограми"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Роздільник"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Гнучкий простір"
   },
   "settings.toolbar.text": {
     "message": "Лише текст"

@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Přidat oddělovač"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Přidat pružnou mezeru"
+  },
   "settings.toolbar.icons": {
     "message": "Pouze ikony"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Oddělovač"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Pružná mezera"
   },
   "settings.toolbar.text": {
     "message": "Pouze text"

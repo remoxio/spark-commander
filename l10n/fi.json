@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Lisää erotin"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Lisää joustava väli"
+  },
   "settings.toolbar.icons": {
     "message": "Vain kuvakkeet"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Erotin"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Joustava väli"
   },
   "settings.toolbar.text": {
     "message": "Vain teksti"

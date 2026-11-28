@@ -4058,6 +4058,9 @@
   "settings.toolbar.add_separator": {
     "message": "Elválasztó hozzáadása"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Rugalmas térköz hozzáadása"
+  },
   "settings.toolbar.icons": {
     "message": "Csak ikonok"
   },
@@ -4081,6 +4084,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Elválasztó"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Rugalmas térköz"
   },
   "settings.toolbar.text": {
     "message": "Csak szöveg"

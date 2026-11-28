@@ -454,11 +454,11 @@ mod tests {
     #[test]
     fn toolbar_keeps_its_separators() {
         use crate::menu::{Command, ToolbarItem};
-        let read: Settings = serde_json::from_str(r#"{"toolbar": ["GoBack", "Separator", "NoSuchCommand", "Search", "Menu:Workspaces", "Menu:Gone"]}"#).unwrap();
-        let expected = [ToolbarItem::Button(Command::GoBack), ToolbarItem::Separator, ToolbarItem::Button(Command::Search), ToolbarItem::Menu("Workspaces")];
-        assert_eq!(read.toolbar.0, expected);
+        let read: Settings = serde_json::from_str(r#"{"toolbar": ["GoBack", "Separator", "NoSuchCommand", "Search", "Spacer", "Menu:Workspaces", "Menu:Gone", "Spacer"]}"#).unwrap();
+        let expected = [ToolbarItem::Button(Command::GoBack), ToolbarItem::Separator, ToolbarItem::Button(Command::Search), ToolbarItem::Spacer, ToolbarItem::Menu("Workspaces")];
+        assert_eq!(read.toolbar.0, expected, "one spacer");
         let saved = serde_json::to_string(&read).unwrap();
-        assert!(saved.contains(r#""toolbar":["GoBack","Separator","Search","Menu:Workspaces"]"#), "{saved}");
+        assert!(saved.contains(r#""toolbar":["GoBack","Separator","Search","Spacer","Menu:Workspaces"]"#), "{saved}");
     }
 
     #[test]

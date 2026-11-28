@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Thêm dấu phân cách"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Thêm khoảng trống linh hoạt"
+  },
   "settings.toolbar.icons": {
     "message": "Chỉ biểu tượng"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Dấu phân cách"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Khoảng trống linh hoạt"
   },
   "settings.toolbar.text": {
     "message": "Chỉ văn bản"

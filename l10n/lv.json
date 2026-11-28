@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Pievienot atdalītāju"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Pievienot elastīgu atstarpi"
+  },
   "settings.toolbar.icons": {
     "message": "Tikai ikonas"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Atdalītājs"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Elastīga atstarpe"
   },
   "settings.toolbar.text": {
     "message": "Tikai teksts"

@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Dodaj ločilo"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Dodaj prilagodljiv presledek"
+  },
   "settings.toolbar.icons": {
     "message": "Samo ikone"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Ločilo"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Prilagodljiv presledek"
   },
   "settings.toolbar.text": {
     "message": "Samo besedilo"

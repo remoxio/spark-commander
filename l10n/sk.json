@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Pridať oddeľovač"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Pridať pružnú medzeru"
+  },
   "settings.toolbar.icons": {
     "message": "Iba ikony"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Oddeľovač"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Pružná medzera"
   },
   "settings.toolbar.text": {
     "message": "Iba text"

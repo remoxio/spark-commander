@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Додај разделник"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Додај флексибилан размак"
+  },
   "settings.toolbar.icons": {
     "message": "Само иконе"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Разделник"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Флексибилан размак"
   },
   "settings.toolbar.text": {
     "message": "Само текст"

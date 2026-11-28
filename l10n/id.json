@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Tambah pemisah"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Tambah spasi fleksibel"
+  },
   "settings.toolbar.icons": {
     "message": "Hanya ikon"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Pemisah"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Spasi fleksibel"
   },
   "settings.toolbar.text": {
     "message": "Hanya teks"

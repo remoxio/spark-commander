@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Añadir separador"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Añadir espacio flexible"
+  },
   "settings.toolbar.icons": {
     "message": "Solo iconos"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Separador"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Espacio flexible"
   },
   "settings.toolbar.text": {
     "message": "Solo texto"

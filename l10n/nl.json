@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Scheidingslijn toevoegen"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Flexibele ruimte toevoegen"
+  },
   "settings.toolbar.icons": {
     "message": "Alleen pictogrammen"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Scheidingslijn"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Flexibele ruimte"
   },
   "settings.toolbar.text": {
     "message": "Alleen tekst"

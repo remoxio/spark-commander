@@ -260,7 +260,7 @@ fn choices(dialog: WeakEntity<SettingsDialog>, shown: Vec<ToolbarItem>, at: Opti
                 None => Some(None),
                 Some(ToolbarItem::Button(command)) => Some(Some((menu::name(command), ToolbarItem::Button(command), toolbar_icon(command)?))),
                 Some(ToolbarItem::Menu(label)) => Some(Some((menu::menu_label(label), ToolbarItem::Menu(label), submenu_icon(label)?))),
-                Some(ToolbarItem::Separator) => None,
+                Some(ToolbarItem::Separator | ToolbarItem::Spacer) => None,
             }).collect();
             if buttons.iter().all(Option::is_none) {
                 return menu;
@@ -961,10 +961,13 @@ impl SettingsDialog {
                     .child(menu::menu_label(label))
                     .child(div().flex_1().child(Icon::new(Lucide::ChevronDown).xsmall().text_color(cx.theme().muted_foreground)))
                     .child(replace),
-                ToolbarItem::Separator => h_flex()
+                ToolbarItem::Separator | ToolbarItem::Spacer => h_flex()
                     .gap_1()
                     .child(line())
-                    .child(div().px_1().text_color(cx.theme().muted_foreground).child(t!("settings.toolbar.separator")))
+                    .child(div().px_1().text_color(cx.theme().muted_foreground).child(match item {
+                        ToolbarItem::Spacer => t!("settings.toolbar.spacer"),
+                        _ => t!("settings.toolbar.separator"),
+                    }))
                     .child(line()),
             };
             row
@@ -1004,6 +1007,10 @@ impl SettingsDialog {
             .child(Button::new("toolbar-add").outline().label(t!("settings.toolbar.add")).dropdown_menu(choices(this.clone(), shown.clone(), None)))
             .child(Button::new("toolbar-add-separator").outline().label(t!("settings.toolbar.add_separator")).on_click(cx.listener(|this, _, _, cx| {
                 this.draft.toolbar.0.push(ToolbarItem::Separator);
+                cx.notify();
+            })))
+            .child(Button::new("toolbar-add-spacer").outline().label(t!("settings.toolbar.add_spacer")).disabled(shown.contains(&ToolbarItem::Spacer)).on_click(cx.listener(|this, _, _, cx| {
+                this.draft.toolbar.0.push(ToolbarItem::Spacer);
                 cx.notify();
             })))
             .child(Button::new("toolbar-default").outline().label(t!("settings.toolbar.restore_default")).disabled(self.draft.toolbar == Default::default()).on_click(cx.listener(

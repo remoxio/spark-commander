@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Ayırıcı ekle"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Esnek boşluk ekle"
+  },
   "settings.toolbar.icons": {
     "message": "Yalnızca simgeler"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Ayırıcı"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Esnek boşluk"
   },
   "settings.toolbar.text": {
     "message": "Yalnızca metin"

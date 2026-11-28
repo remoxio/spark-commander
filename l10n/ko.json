@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "구분선 추가"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "유동 공간 추가"
+  },
   "settings.toolbar.icons": {
     "message": "아이콘만"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "구분선"
+  },
+  "settings.toolbar.spacer": {
+    "message": "유동 공간"
   },
   "settings.toolbar.text": {
     "message": "텍스트만"

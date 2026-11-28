@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Pridėti skyriklį"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Pridėti lankstų tarpą"
+  },
   "settings.toolbar.icons": {
     "message": "Tik piktogramos"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Skyriklis"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Lankstus tarpas"
   },
   "settings.toolbar.text": {
     "message": "Tik tekstas"

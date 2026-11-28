@@ -1774,6 +1774,8 @@ impl Commander {
                 ToolbarItem::Separator => groups.push(Vec::new()),
                 ToolbarItem::Button(command) => groups.last_mut().expect("a group").extend(button_for(command).map(|button| (*item, button))),
                 ToolbarItem::Menu(label) => groups.last_mut().expect("a group").extend(menu_for(label).map(|button| (*item, button))),
+                // A group of its own, the room left: what follows at the right end.
+                ToolbarItem::Spacer => groups.extend([vec![(*item, div().flex_1().into_any_element())], Vec::new()]),
             }
         }
         groups.retain(|group| !group.is_empty());
@@ -1781,16 +1783,20 @@ impl Commander {
         // macOS: each group a capsule, as AppKit's; elsewhere a line between the groups.
         // What does not fit goes behind "…", as WinUI's CommandBar; a capsule whole.
         let mut items: Vec<(Vec<ToolbarItem>, AnyElement)> = Vec::new();
+        // No line beside the spacer.
+        let mut after_spacer = false;
         for (at, group) in groups.into_iter().enumerate() {
-            if mac {
+            let spacer = matches!(group.first(), Some((ToolbarItem::Spacer, _)));
+            if mac && !spacer {
                 let (commands, buttons): (Vec<ToolbarItem>, Vec<AnyElement>) = group.into_iter().unzip();
                 items.push((commands, header::mac_capsule(buttons, cx).into_any_element()));
-                continue;
+            } else {
+                if at > 0 && !mac && !spacer && !after_spacer {
+                    items.push((Vec::new(), div().flex_none().w(px(1.)).h(px(18.)).mx_1().bg(cx.theme().border).into_any_element()));
+                }
+                items.extend(group.into_iter().map(|(command, button)| (vec![command], button)));
             }
-            if at > 0 {
-                items.push((Vec::new(), div().flex_none().w(px(1.)).h(px(18.)).mx_1().bg(cx.theme().border).into_any_element()));
-            }
-            items.extend(group.into_iter().map(|(command, button)| (vec![command], button)));
+            after_spacer = spacer;
         }
         let key: Vec<Vec<ToolbarItem>> = items.iter().map(|(commands, _)| commands.clone()).collect();
         let shown = {
@@ -1809,7 +1815,12 @@ impl Commander {
         }).collect();
         let fit = self.toolbar_fit.clone();
         let view = cx.entity_id();
-        let buttons = items.into_iter().take(shown).enumerate().map(|(at, (_, button))| {
+        let spaced = items[..shown].iter().any(|(kind, _)| *kind == [ToolbarItem::Spacer]);
+        let buttons = items.into_iter().take(shown).enumerate().map(|(at, (kind, button))| {
+            // The spacer takes what room is left; it counts for none (`ToolbarFit::shown`), and the window moves by it.
+            if kind == [ToolbarItem::Spacer] {
+                return button;
+            }
             let fit = fit.clone();
             let measure = canvas(
                 move |bounds, window, _| {
@@ -1823,7 +1834,7 @@ impl Commander {
                 |_, _, _, _| {},
             );
             // A press on it must not start moving the window from the title bar; between them it does.
-            div().relative().flex_none().on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(button).child(measure.absolute().size_full())
+            div().relative().flex_none().on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(button).child(measure.absolute().size_full()).into_any_element()
         });
         let more = (!hidden.is_empty()).then(|| {
             let focus = self.focus.clone();
@@ -1846,7 +1857,7 @@ impl Commander {
                                 menu.action_context(focus.clone()).with_menu_items(items.clone(), window, cx)
                             })
                         }
-                        ToolbarItem::Separator => menu,
+                        ToolbarItem::Separator | ToolbarItem::Spacer => menu,
                     })
                 })
             };
@@ -1868,7 +1879,7 @@ impl Commander {
             },
             |_, _, _, _| {},
         );
-        let group = h_flex().id("toolbar-buttons").flex_none().when(mac, |group| group.gap_2()).when(!mac, |group| group.gap_0p5());
+        let group = h_flex().id("toolbar-buttons").when(spaced, |group| group.flex_1()).when(!spaced, |group| group.flex_none()).when(mac, |group| group.gap_2()).when(!mac, |group| group.gap_0p5());
         let group = group.children(buttons).children(more);
         // In GNOME's title bar its menu on the buttons alone, not the window's too; beside them the window's.
         let group = match !mac && self.menus_behind_button(window) {
@@ -3209,8 +3220,10 @@ impl ToolbarFit {
     fn shown(&self, mac: bool) -> usize {
         let (gap, more) = if mac { (8., 42.) } else { (2., 34.) };
         const EDGES: f32 = 8.;
-        let widths: Vec<f32> = self.widths.iter().map(|width| f32::from(*width)).collect();
-        if self.room <= Pixels::ZERO || widths.iter().any(|width| *width <= 0.) {
+        // The spacer is not measured: it takes the room the others leave.
+        let spacer = |at: usize| self.key.1[at] == [ToolbarItem::Spacer];
+        let widths: Vec<f32> = self.widths.iter().enumerate().map(|(at, width)| if spacer(at) { 0. } else { f32::from(*width) }).collect();
+        if self.room <= Pixels::ZERO || widths.iter().enumerate().any(|(at, width)| *width <= 0. && !spacer(at)) {
             return widths.len();
         }
         let room = f32::from(self.room) - EDGES;
@@ -3227,8 +3240,8 @@ impl ToolbarFit {
             }
             shown += 1;
         }
-        // Not a line last.
-        while shown > 0 && self.key.1[shown - 1].is_empty() {
+        // Not a line or the spacer last.
+        while shown > 0 && (self.key.1[shown - 1].is_empty() || spacer(shown - 1)) {
             shown -= 1;
         }
         shown

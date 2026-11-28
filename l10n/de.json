@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Trennlinie hinzufügen"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Flexiblen Abstand hinzufügen"
+  },
   "settings.toolbar.icons": {
     "message": "Nur Symbole"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Trennlinie"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Flexibler Abstand"
   },
   "settings.toolbar.text": {
     "message": "Nur Text"

@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "เพิ่มตัวคั่น"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "เพิ่มช่องว่างแบบยืดหยุ่น"
+  },
   "settings.toolbar.icons": {
     "message": "ไอคอนเท่านั้น"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "ตัวคั่น"
+  },
+  "settings.toolbar.spacer": {
+    "message": "ช่องว่างแบบยืดหยุ่น"
   },
   "settings.toolbar.text": {
     "message": "ข้อความเท่านั้น"

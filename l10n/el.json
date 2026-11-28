@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Προσθήκη διαχωριστικού"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Προσθήκη ευέλικτου διαστήματος"
+  },
   "settings.toolbar.icons": {
     "message": "Μόνο εικονίδια"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Διαχωριστικό"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Ευέλικτο διάστημα"
   },
   "settings.toolbar.text": {
     "message": "Μόνο κείμενο"

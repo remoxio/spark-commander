@@ -5411,6 +5411,10 @@
     "description": "Settings › Toolbar: adds a separator at the end of the toolbar; keep it short.",
     "message": "Add Separator"
   },
+  "settings.toolbar.add_spacer": {
+    "description": "Settings › Toolbar: adds the spacer at the end of the toolbar (greyed out while it has one); keep it short.",
+    "message": "Add Spacer"
+  },
   "settings.toolbar.icons": {
     "description": "Settings › Toolbar and the toolbar's right-click menu: a choice; the toolbar's buttons show their icon only.",
     "message": "Icons only"
@@ -5442,6 +5446,10 @@
   "settings.toolbar.separator": {
     "description": "Settings › Toolbar: a row standing for a separator, which divides the toolbar's buttons into groups (on macOS, each group one capsule).",
     "message": "Separator"
+  },
+  "settings.toolbar.spacer": {
+    "description": "Settings › Toolbar: a row standing for the toolbar's one spacer: it takes the room the buttons leave, so the buttons after it are at the toolbar's right end (as macOS's Flexible Space).",
+    "message": "Spacer"
   },
   "settings.toolbar.text": {
     "description": "Settings › Toolbar and the toolbar's right-click menu: a choice; the toolbar's buttons show their name only.",

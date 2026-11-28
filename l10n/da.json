@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Tilføj skillelinje"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Tilføj fleksibelt mellemrum"
+  },
   "settings.toolbar.icons": {
     "message": "Kun ikoner"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Skillelinje"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Fleksibelt mellemrum"
   },
   "settings.toolbar.text": {
     "message": "Kun tekst"

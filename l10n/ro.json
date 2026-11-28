@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Adăugați un separator"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Adăugați un spațiu flexibil"
+  },
   "settings.toolbar.icons": {
     "message": "Doar pictograme"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Separator"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Spațiu flexibil"
   },
   "settings.toolbar.text": {
     "message": "Doar text"

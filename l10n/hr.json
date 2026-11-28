@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Dodaj razdjelnik"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Dodaj fleksibilni razmak"
+  },
   "settings.toolbar.icons": {
     "message": "Samo ikone"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Razdjelnik"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Fleksibilni razmak"
   },
   "settings.toolbar.text": {
     "message": "Samo tekst"

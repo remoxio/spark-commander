@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "新增分隔線"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "新增彈性空間"
+  },
   "settings.toolbar.icons": {
     "message": "僅圖示"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "分隔線"
+  },
+  "settings.toolbar.spacer": {
+    "message": "彈性空間"
   },
   "settings.toolbar.text": {
     "message": "僅文字"

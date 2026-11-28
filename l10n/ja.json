@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "区切り線を追加"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "フレキシブルスペースを追加"
+  },
   "settings.toolbar.icons": {
     "message": "アイコンのみ"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "区切り線"
+  },
+  "settings.toolbar.spacer": {
+    "message": "フレキシブルスペース"
   },
   "settings.toolbar.text": {
     "message": "テキストのみ"

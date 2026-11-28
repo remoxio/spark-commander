@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "विभाजक जोड़ें"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "लचीली जगह जोड़ें"
+  },
   "settings.toolbar.icons": {
     "message": "केवल आइकन"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "विभाजक"
+  },
+  "settings.toolbar.spacer": {
+    "message": "लचीली जगह"
   },
   "settings.toolbar.text": {
     "message": "केवल टेक्स्ट"

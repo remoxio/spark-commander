@@ -4049,6 +4049,9 @@
   "settings.toolbar.add_separator": {
     "message": "Lisa eraldaja"
   },
+  "settings.toolbar.add_spacer": {
+    "message": "Lisa paindlik vahe"
+  },
   "settings.toolbar.icons": {
     "message": "Ainult ikoonid"
   },
@@ -4072,6 +4075,9 @@
   },
   "settings.toolbar.separator": {
     "message": "Eraldaja"
+  },
+  "settings.toolbar.spacer": {
+    "message": "Paindlik vahe"
   },
   "settings.toolbar.text": {
     "message": "Ainult tekst"
