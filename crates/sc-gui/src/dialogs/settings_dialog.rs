@@ -22,7 +22,7 @@ use sc_core::t;
 
 use crate::Commander;
 use crate::dialogs::Role;
-use crate::menus::toolbar_icon;
+use crate::menus::{submenu_icon, toolbar_icon};
 
 pub(crate) const WIDTH: f32 = 720.;
 /// In a window of its own, the page and its buttons; Shortcuts' too, the same window.
@@ -250,20 +250,29 @@ pub fn open(
     });
 }
 
-/// The commands a toolbar button can be, by menu, to put at `at` (none: added
-/// last); those on the toolbar already greyed.
+/// The commands a toolbar button can be, by menu, its submenus after them (a
+/// button with their items), to put at `at` (none: added last); those on the
+/// toolbar already greyed.
 fn choices(dialog: WeakEntity<SettingsDialog>, shown: Vec<ToolbarItem>, at: Option<usize>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
     move |menu, window, cx| {
+        let submenus = menu::submenus();
         menu::groups().into_iter().fold(menu, |menu, (group, commands)| {
-            let commands: Vec<_> = commands.into_iter().filter_map(|(label, command)| Some((label, command, toolbar_icon(command)?))).collect();
-            if commands.is_empty() {
+            let commands = commands.into_iter().filter_map(|(label, command)| Some((label, ToolbarItem::Button(command), toolbar_icon(command)?)));
+            let mut buttons: Vec<_> = commands.map(Some).collect();
+            if let Some((_, labels)) = submenus.iter().find(|(menu, _)| *menu == group) {
+                buttons.push(None);
+                buttons.extend(labels.iter().filter_map(|label| Some(Some((menu::menu_label(label), ToolbarItem::Menu(label), submenu_icon(label)?)))));
+            }
+            if buttons.iter().all(Option::is_none) {
                 return menu;
             }
             let (dialog, shown) = (dialog.clone(), shown.clone());
             menu.submenu(group, window, cx, move |menu, _, _| {
-                commands.iter().fold(menu, |menu, (label, command, icon)| {
-                    let (dialog, command, icon) = (dialog.clone(), *command, *icon);
-                    let button = ToolbarItem::Button(command);
+                buttons.iter().fold(menu, |menu, button| {
+                    let Some((label, button, icon)) = button else {
+                        return menu.separator();
+                    };
+                    let (dialog, button, icon) = (dialog.clone(), *button, *icon);
                     let item = PopupMenuItem::new(label.clone()).icon(Icon::new(icon)).disabled(shown.contains(&button)).on_click(move |_, _, cx| {
                         let _ = dialog.update(cx, |this, cx| {
                             let bar = &mut this.draft.toolbar.0;
@@ -946,6 +955,12 @@ impl SettingsDialog {
                     .gap_1()
                     .children(toolbar_icon(command).map(|icon| Icon::new(icon).size_4().mr_1()))
                     .child(div().flex_1().child(menu::name(command)))
+                    .child(replace),
+                ToolbarItem::Menu(label) => h_flex()
+                    .gap_1()
+                    .children(submenu_icon(label).map(|icon| Icon::new(icon).size_4().mr_1()))
+                    .child(menu::menu_label(label))
+                    .child(div().flex_1().child(Icon::new(Lucide::ChevronDown).xsmall().text_color(cx.theme().muted_foreground)))
                     .child(replace),
                 ToolbarItem::Separator => h_flex()
                     .gap_1()

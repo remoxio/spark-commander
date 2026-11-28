@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "未安裝 pkexec (polkit)"
   },
+  "exit.dont_ask": {
+    "message": "不再詢問"
+  },
   "exit.question": {
     "message": "要結束 Spark Commander 嗎？"
   },

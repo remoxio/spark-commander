@@ -2315,6 +2315,10 @@
     "description": "Error when doing something as administrator on Linux, and pkexec, the program that asks for the password, is not there. Keep pkexec and polkit as they are.",
     "message": "pkexec (polkit) is not installed"
   },
+  "exit.dont_ask": {
+    "description": "Check box under the exit question (\"Exit Spark Commander?\"); ticked, Exit no longer asks, as Settings › Operations › Exit › Ask before exiting unticked.",
+    "message": "Don't ask again"
+  },
   "exit.question": {
     "description": "Asked before Spark Commander exits (F10, Files › Quit, the window's close button); the dialog's title and its button say Exit.",
     "message": "Exit Spark Commander?"

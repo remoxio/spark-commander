@@ -515,24 +515,60 @@ pub const TOOLBAR: &[ToolbarItem] = {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ToolbarItem {
     Button(Command),
+    /// A submenu's button, its items in a dropdown; by its English label.
+    Menu(&'static str),
     Separator,
 }
 
-/// As saved: the command's name, or "Separator".
+/// As saved: the command's name, "Menu:" and the submenu's, or "Separator".
 impl Serialize for ToolbarItem {
     fn serialize<S: serde::Serializer>(&self, to: S) -> Result<S::Ok, S::Error> {
         match self {
             ToolbarItem::Button(command) => command.serialize(to),
+            ToolbarItem::Menu(label) => to.serialize_str(&format!("Menu:{label}")),
             ToolbarItem::Separator => to.serialize_str("Separator"),
         }
     }
 }
 
+/// A submenu of the menu bar by its English label: that label and the submenu.
+pub fn submenu(wanted: &str) -> Option<(&'static str, &'static Item)> {
+    fn find(items: &'static [Item], wanted: &str) -> Option<(&'static str, &'static Item)> {
+        items.iter().find_map(|item| match item {
+            Item::Submenu { label, items } | Item::Workspaces { label, items } => match *label == wanted {
+                true => Some((*label, item)),
+                false => find(items, wanted),
+            },
+            _ => None,
+        })
+    }
+    MENUS.iter().find_map(|menu| find(menu.items, wanted))
+}
+
+/// Each menu's submenus, by English label, for toolbar buttons: the menu's name in the app's language, and theirs.
+pub fn submenus() -> Vec<(String, Vec<&'static str>)> {
+    fn walk(items: &'static [Item], out: &mut Vec<&'static str>) {
+        for item in items {
+            if let Item::Submenu { label, items } | Item::Workspaces { label, items } = item {
+                out.push(label);
+                walk(items, out);
+            }
+        }
+    }
+    let each = MENUS.iter().map(|menu| {
+        let mut labels = Vec::new();
+        walk(menu.items, &mut labels);
+        (menu_label(menu.label), labels)
+    });
+    each.filter(|(_, labels)| !labels.is_empty()).collect()
+}
+
 /// A toolbar's items; the commands this version does not know left out.
 pub fn known_toolbar<'de, D: serde::Deserializer<'de>>(list: D) -> Result<Vec<ToolbarItem>, D::Error> {
     let names = Vec::<String>::deserialize(list)?;
-    let known = names.iter().filter_map(|name| match name.as_str() {
-        "Separator" => Some(ToolbarItem::Separator),
+    let known = names.iter().filter_map(|name| match (name.as_str(), name.strip_prefix("Menu:")) {
+        ("Separator", _) => Some(ToolbarItem::Separator),
+        (_, Some(label)) => submenu(label).map(|(label, _)| ToolbarItem::Menu(label)),
         _ => Command::deserialize(serde::de::value::StrDeserializer::<serde::de::value::Error>::new(name)).ok().map(ToolbarItem::Button),
     });
     Ok(known.collect())

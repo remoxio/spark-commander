@@ -8,6 +8,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -384,56 +385,85 @@ pub(crate) fn question(
     cx: &mut App,
     ok: impl Fn(&mut Window, &mut App) + 'static,
 ) {
+    question_with_check(title, text, None, ok_label, danger, window, cx, move |_, window, cx| ok(window, cx));
+}
+
+/// `question` with a check box under its text, labelled `check`; `ok` is told whether it was ticked.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn question_with_check(
+    title: String,
+    text: String,
+    check: Option<String>,
+    ok_label: String,
+    danger: bool,
+    window: &mut Window,
+    cx: &mut App,
+    ok: impl Fn(bool, &mut Window, &mut App) + 'static,
+) {
+    let ticked = Rc::new(Cell::new(false));
     if separate() {
-        return confirm(title, text, ok_label, danger, window, cx, ok);
+        return confirm(title, Text(text, check, ticked), ok_label, danger, window, cx, ok);
     }
     let ok = Rc::new(ok);
     window.open_alert_dialog(cx, move |alert, _, _| {
-        let ok = ok.clone();
+        let (ok, ticked) = (ok.clone(), ticked.clone());
         alert
             .title(title.clone())
-            .description(text.clone())
+            .description(body(&text, check.clone(), ticked.clone()))
             .ok_text(ok_label.clone())
             .when(danger, |alert| alert.ok_variant(gpui_kit::component::button::ButtonVariant::Danger))
             .show_cancel(true)
             .on_ok(move |_, window, cx| {
                 // Closed first: what OK does may open another dialog, or move the focus.
                 window.close_dialog(cx);
-                ok(window, cx);
+                ok(ticked.get(), window, cx);
                 false
             })
     });
 }
 
+/// A question's text, its check box under it.
+fn body(text: &str, check: Option<String>, ticked: Rc<Cell<bool>>) -> impl IntoElement {
+    let checked = ticked.get();
+    v_flex().gap_3().child(text.to_owned()).when_some(check, |body, label| {
+        body.child(Checkbox::new("question-check").label(label).checked(checked).on_click(move |checked: &bool, window, _| {
+            ticked.set(*checked);
+            window.refresh();
+        }))
+    })
+}
+
 /// A question with an OK and a Cancel button; `ok` on the window it was asked over.
 fn confirm(
     title: String,
-    text: String,
+    text: Text,
     ok_label: String,
     danger: bool,
     parent: &mut Window,
     cx: &mut App,
-    ok: impl Fn(&mut Window, &mut App) + 'static,
+    ok: impl Fn(bool, &mut Window, &mut App) + 'static,
 ) {
     let ok = Rc::new(ok);
     // GNOME: as wide as libadwaita's alert.
     let width = if adwaita() { px(372.) } else { px(440.) };
     open_alert(title, size(width, px(150.)), parent, cx, move |main, _, cx| {
-        let text = cx.new(|_| Text(text));
+        let ticked = text.2.clone();
+        let text = cx.new(|_| text);
         let run = move |_: &mut Window, cx: &mut App| {
-            let ok = ok.clone();
-            main.run(cx, move |window, cx| ok(window, cx));
+            let (ok, ticked) = (ok.clone(), ticked.get());
+            main.run(cx, move |window, cx| ok(ticked, window, cx));
             true
         };
         (text, Some(Ok { label: Some(ok_label), cancel: true, danger, run: Rc::new(run) }))
     });
 }
 
-struct Text(String);
+/// A question's text, and its check box's label and state.
+struct Text(String, Option<String>, Rc<Cell<bool>>);
 
 impl Render for Text {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        div().text_sm().whitespace_normal().child(self.0.clone())
+        div().text_sm().whitespace_normal().child(body(&self.0, self.1.clone(), self.2.clone()))
     }
 }
 

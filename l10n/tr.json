@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) yüklü değil"
   },
+  "exit.dont_ask": {
+    "message": "Bir daha sorma"
+  },
   "exit.question": {
     "message": "Spark Commander’dan çıkılsın mı?"
   },

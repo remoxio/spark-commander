@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) nie je nainštalovaný"
   },
+  "exit.dont_ask": {
+    "message": "Už sa nepýtať"
+  },
   "exit.question": {
     "message": "Ukončiť Spark Commander?"
   },

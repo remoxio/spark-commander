@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "a pkexec (polkit) nincs telepítve"
   },
+  "exit.dont_ask": {
+    "message": "Ne kérdezz rá többé"
+  },
   "exit.question": {
     "message": "Kilépsz a Spark Commanderből?"
   },

@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) nu este instalat"
   },
+  "exit.dont_ask": {
+    "message": "Nu mai întreba"
+  },
   "exit.question": {
     "message": "Ieșiți din Spark Commander?"
   },

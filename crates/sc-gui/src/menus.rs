@@ -203,6 +203,37 @@ pub fn toolbar_icon(command: Command) -> Option<Lucide> {
     }))
 }
 
+/// A submenu's toolbar button's icon, by the submenu's English label.
+pub fn submenu_icon(label: &str) -> Option<Lucide> {
+    Some(match label {
+        "Archive" => Lucide::Archive,
+        "Checksums" => Lucide::FileDigit,
+        "Split and Combine" => Lucide::Combine,
+        "Associations" => Lucide::FileSymlink,
+        "Selection" => Lucide::SquareDashed,
+        "Copy Names" => Lucide::Clipboard,
+        "Compare Directories" => Lucide::GitCompare,
+        "Sidebar" => Lucide::LayoutPanelLeft,
+        "Filter" => Lucide::SlidersHorizontal,
+        "Sort" => Lucide::ArrowDownNarrowWide,
+        "Tabs" => Lucide::PanelTop,
+        // Quick Open's.
+        "Workspaces" => Lucide::Layers,
+        _ => return None,
+    })
+}
+
+/// A submenu's items as the menu bar has them, for its toolbar button's dropdown.
+pub fn submenu_items(label: &str, chosen: Appearance, checked: &dyn Fn(Command) -> bool) -> Vec<gpui_kit::OwnedMenuItem> {
+    let Some((_, submenu)) = sc_core::menu::submenu(label) else {
+        return Vec::new();
+    };
+    match items(std::slice::from_ref(submenu), chosen, checked).pop() {
+        Some(MenuItem::Submenu(menu)) => menu.owned().items,
+        _ => Vec::new(),
+    }
+}
+
 /// A command's icon in a menu, where the desktop's own apps show them.
 pub fn menu_icon(command: Command) -> Option<Lucide> {
     static SHOWN: OnceLock<bool> = OnceLock::new();
@@ -744,16 +775,24 @@ pub fn context_menu(
 mod tests {
     use gpui_kit::AssetSource as _;
 
-    /// Each can be a toolbar button, which only an icon can be; its picture bundled.
+    /// Each can be a toolbar button, which only an icon can be (a submenu too); its picture bundled.
     #[test]
     fn every_command_has_an_icon() {
         let mut unbundled = Vec::new();
+        let mut check = |icon: super::Lucide| {
+            if crate::AppAssets.load(&icon.path()).ok().flatten().is_none() {
+                unbundled.push(format!("{icon:?}"));
+            }
+        };
         for (_, commands) in sc_core::menu::groups() {
             for (label, command) in commands {
-                let icon = super::toolbar_icon(command).unwrap_or_else(|| panic!("{label}: no icon"));
-                if crate::AppAssets.load(&icon.path()).ok().flatten().is_none() {
-                    unbundled.push(format!("{icon:?}"));
-                }
+                check(super::toolbar_icon(command).unwrap_or_else(|| panic!("{label}: no icon")));
+            }
+        }
+        for (_, labels) in sc_core::menu::submenus() {
+            for label in labels {
+                check(super::submenu_icon(label).unwrap_or_else(|| panic!("{label}: no icon")));
+                assert!(!super::submenu_items(label, Default::default(), &|_| false).is_empty(), "{label}: no items");
             }
         }
         unbundled.dedup();

@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ei ole asennettuna"
   },
+  "exit.dont_ask": {
+    "message": "Älä kysy uudelleen"
+  },
   "exit.question": {
     "message": "Lopetetaanko Spark Commander?"
   },

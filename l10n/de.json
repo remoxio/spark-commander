@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ist nicht installiert"
   },
+  "exit.dont_ask": {
+    "message": "Nicht mehr fragen"
+  },
   "exit.question": {
     "message": "Spark Commander beenden?"
   },

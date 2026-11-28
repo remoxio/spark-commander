@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) pole installitud"
   },
+  "exit.dont_ask": {
+    "message": "Ära küsi uuesti"
+  },
   "exit.question": {
     "message": "Kas väljuda Spark Commanderist?"
   },

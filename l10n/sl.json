@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "pkexec (polkit) ni nameščen"
   },
+  "exit.dont_ask": {
+    "message": "Ne sprašuj več"
+  },
   "exit.question": {
     "message": "Želite zapreti Spark Commander?"
   },

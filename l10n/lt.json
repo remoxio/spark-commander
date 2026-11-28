@@ -1736,6 +1736,9 @@
   "elevate.pkexec_missing": {
     "message": "neįdiegta pkexec (polkit)"
   },
+  "exit.dont_ask": {
+    "message": "Daugiau neklausti"
+  },
   "exit.question": {
     "message": "Išeiti iš Spark Commander?"
   },

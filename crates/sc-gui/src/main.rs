@@ -80,7 +80,9 @@ include!(concat!(env!("OUT_DIR"), "/material_icons.rs"));
 // Lucide icons beyond GPUI Kit's own set.
 gpui_kit::assets::icon_assets!(ExtraIcons, [Bookmark, HardDrive, FolderClock, Wrench, SquareTerminal, Layers, PanelsTopLeft, Type, CalendarClock, Languages, FilePen, Puzzle, Server, Smartphone, Tablet, Laptop, Monitor, Tv, Usb, Menu, Cloud, CaseSensitive, WholeWord, Regex, Replace, ReplaceAll, CaseUpper, SquareDashedText, X, Funnel, Link, Pencil, FilePlus, FolderPlus, FolderInput, TextCursorInput, Trash, Diff, Package, PackageOpen, Split, Merge, Hash, ShieldCheck, LogOut, ListChecks, Scissors, ClipboardPaste, House, BookmarkPlus, Zap, FolderSync, GitCompareArrows, ListOrdered, ScrollText, ArrowLeftRight, Equal, Keyboard, Unplug, Rows2, Columns3, List, LayoutGrid, ListTree, Link2, FolderTree, PanelTop, KeyRound, Terminal, Lock, Download, Clock, AudioLines, Music, Files,
     // Every menu command's, a toolbar button's.
-    SquareArrowOutUpRight, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig]);
+    SquareArrowOutUpRight, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
+    // Submenus' toolbar buttons'.
+    Archive, FileDigit, Combine, FileSymlink, SquareDashed, Clipboard, GitCompare, LayoutPanelLeft, SlidersHorizontal, ArrowDownNarrowWide]);
 
 /// GPUI Kit's icons, the file icons as `material/<name>.svg`, the player's as `media/`.
 struct AppAssets;
@@ -520,7 +522,18 @@ pub(crate) fn quit(cx: &mut App) {
             if ask {
                 window.activate_window();
                 let exit = sc_core::menu::button_label(Command::Quit);
-                dialogs::dialog_window::question(exit.clone(), sc_core::t!("exit.question"), exit, false, window, cx, |_, cx| cx.quit());
+                let (question, never) = (sc_core::t!("exit.question"), Some(sc_core::t!("exit.dont_ask")));
+                let commander = commander.clone();
+                dialogs::dialog_window::question_with_check(exit.clone(), question, never, exit, false, window, cx, move |never, window, cx| {
+                    // As Settings > Operations > Exit unticked.
+                    if never {
+                        let _ = commander.update(cx, |this, cx| {
+                            this.settings.confirm_exit = settings::ConfirmExit(false);
+                            this.save_settings(window, cx);
+                        });
+                    }
+                    cx.quit();
+                });
             }
             ask
         });
@@ -1691,6 +1704,26 @@ impl Commander {
             style => style,
         };
         let (icons, text) = (style != settings::ToolbarStyle::Text, style != settings::ToolbarStyle::Icons);
+        // macOS: as wide as AppKit's in a group's capsule, with its name as wide as that.
+        let shaped = |button: Button| match (mac, text) {
+            (true, false) => button.w(px(34.)).h(px(26.)).rounded(px(13.)),
+            (true, true) => button.h(px(26.)).px(px(10.)).rounded(px(13.)),
+            (false, _) => button,
+        };
+        // A submenu's items, as the menu bar's: its button's dropdown, or its item behind "…".
+        let menu_items = |label: &str| menus::submenu_items(label, self.settings.appearance, &|command| self.checked(command));
+        let menu_for = |label: &'static str| {
+            let icon = menus::submenu_icon(label)?;
+            let name = sc_core::menu::menu_label(label);
+            let (items, focus) = (menu_items(label), self.focus.clone());
+            let list = move |menu: PopupMenu, window: &mut Window, cx: &mut Context<PopupMenu>| menu.action_context(focus.clone()).with_menu_items(items.clone(), window, cx);
+            let size = if mac { header::MAC_BUTTON } else { gpui_kit::component::Size::Medium };
+            let button = Button::new(SharedString::from(format!("toolbar-menu-{label}"))).ghost().with_size(size).when(icons, |button| button.icon(Icon::new(icon)));
+            let button = shaped(button.when(text, |button| button.label(name.clone())).dropdown_caret(true).tooltip(name));
+            // Icon-only buttons are square: room for the caret beside the icon.
+            let button = button.when(!text, |button| button.w_auto().px(px(6.)));
+            Some(button.dropdown_menu_with_anchor(Anchor::TopLeft, list).into_any_element())
+        };
         let button_for = |command: Command| {
             let icon = menus::toolbar_icon(command)?;
             let [key, _] = self.settings.keys.keys_of(command);
@@ -1706,13 +1739,7 @@ impl Commander {
                 Command::ToggleSidebar => sc_core::t!("menu.sidebar"),
                 _ => name.trim_end_matches(['…', '.']).to_owned(),
             };
-            let button = button.when(text, |button| button.label(label));
-            // macOS: as wide as AppKit's in a group's capsule, with its name as wide as that.
-            let button = match (mac, text) {
-                (true, false) => button.w(px(34.)).h(px(26.)).rounded(px(13.)),
-                (true, true) => button.h(px(26.)).px(px(10.)).rounded(px(13.)),
-                (false, _) => button,
-            };
+            let button = shaped(button.when(text, |button| button.label(label)));
             let button = button.on_click(cx.listener(move |this, _, window, cx| {
                 // Pressed, the terminal's button hides it; the command would give it the keys, the panels having them.
                 if command == Command::TerminalPanel && this.terminal_shown {
@@ -1736,7 +1763,7 @@ impl Commander {
             Some(split.dropdown_menu_with_anchor(Anchor::TopLeft, places).into_any_element())
         };
         // The buttons in groups, as the separators part them.
-        let mut groups: Vec<Vec<(Command, AnyElement)>> = vec![Vec::new()];
+        let mut groups: Vec<Vec<(ToolbarItem, AnyElement)>> = vec![Vec::new()];
         // Windows and Linux: the sidebar's button first, apart (macOS has its own by the window's buttons,
         // Windows the title bar's unless chosen here).
         let sidebar = [ToolbarItem::Button(Command::ToggleSidebar), ToolbarItem::Separator];
@@ -1745,17 +1772,18 @@ impl Commander {
         for item in first.iter().chain(shown) {
             match *item {
                 ToolbarItem::Separator => groups.push(Vec::new()),
-                ToolbarItem::Button(command) => groups.last_mut().expect("a group").extend(button_for(command).map(|button| (command, button))),
+                ToolbarItem::Button(command) => groups.last_mut().expect("a group").extend(button_for(command).map(|button| (*item, button))),
+                ToolbarItem::Menu(label) => groups.last_mut().expect("a group").extend(menu_for(label).map(|button| (*item, button))),
             }
         }
         groups.retain(|group| !group.is_empty());
         let bar = h_flex().id("toolbar").when(mac, |bar| bar.gap_2()).when(!mac, |bar| bar.gap_0p5()).px_1().py_0p5();
         // macOS: each group a capsule, as AppKit's; elsewhere a line between the groups.
         // What does not fit goes behind "…", as WinUI's CommandBar; a capsule whole.
-        let mut items: Vec<(Vec<Command>, AnyElement)> = Vec::new();
+        let mut items: Vec<(Vec<ToolbarItem>, AnyElement)> = Vec::new();
         for (at, group) in groups.into_iter().enumerate() {
             if mac {
-                let (commands, buttons): (Vec<Command>, Vec<AnyElement>) = group.into_iter().unzip();
+                let (commands, buttons): (Vec<ToolbarItem>, Vec<AnyElement>) = group.into_iter().unzip();
                 items.push((commands, header::mac_capsule(buttons, cx).into_any_element()));
                 continue;
             }
@@ -1764,7 +1792,7 @@ impl Commander {
             }
             items.extend(group.into_iter().map(|(command, button)| (vec![command], button)));
         }
-        let key: Vec<Vec<Command>> = items.iter().map(|(commands, _)| commands.clone()).collect();
+        let key: Vec<Vec<ToolbarItem>> = items.iter().map(|(commands, _)| commands.clone()).collect();
         let shown = {
             let mut fit = self.toolbar_fit.borrow_mut();
             if fit.key != (style, key.clone()) {
@@ -1774,7 +1802,11 @@ impl Commander {
             }
             fit.shown(mac)
         };
-        let hidden: Vec<Vec<Command>> = items[shown..].iter().map(|(commands, _)| commands.clone()).collect();
+        let hidden: Vec<Vec<ToolbarItem>> = items[shown..].iter().map(|(commands, _)| commands.clone()).collect();
+        let hidden_menus: Vec<(&'static str, Vec<gpui_kit::OwnedMenuItem>)> = hidden.iter().flatten().filter_map(|item| match *item {
+            ToolbarItem::Menu(label) => Some((label, menu_items(label))),
+            _ => None,
+        }).collect();
         let fit = self.toolbar_fit.clone();
         let view = cx.entity_id();
         let buttons = items.into_iter().take(shown).enumerate().map(|(at, (_, button))| {
@@ -1795,16 +1827,26 @@ impl Commander {
         });
         let more = (!hidden.is_empty()).then(|| {
             let focus = self.focus.clone();
-            let menu = move |menu: PopupMenu, _: &mut Window, _: &mut Context<PopupMenu>| {
+            let menu = move |menu: PopupMenu, window: &mut Window, cx: &mut Context<PopupMenu>| {
                 hidden.iter().enumerate().fold(menu.action_context(focus.clone()), |menu, (at, commands)| {
                     // A line for a separator; macOS's between capsules.
                     let menu = if commands.is_empty() || mac && at > 0 { menu.separator() } else { menu };
-                    commands.iter().fold(menu, |menu, command| {
-                        let name = sc_core::menu::name(*command);
-                        match menus::toolbar_icon(*command) {
-                            Some(icon) => menu.menu_with_icon(name, Icon::new(icon), Box::new(Run(*command))),
-                            None => menu.menu(name, Box::new(Run(*command))),
+                    commands.iter().fold(menu, |menu, item| match *item {
+                        ToolbarItem::Button(command) => {
+                            let name = sc_core::menu::name(command);
+                            match menus::toolbar_icon(command) {
+                                Some(icon) => menu.menu_with_icon(name, Icon::new(icon), Box::new(Run(command))),
+                                None => menu.menu(name, Box::new(Run(command))),
+                            }
                         }
+                        ToolbarItem::Menu(label) => {
+                            let items = hidden_menus.iter().find(|(menu, _)| *menu == label).map(|(_, items)| items.clone()).unwrap_or_default();
+                            let (focus, icon) = (focus.clone(), menus::submenu_icon(label).map(Icon::new));
+                            menu.submenu_with_icon(icon, sc_core::menu::menu_label(label), window, cx, move |menu, window, cx| {
+                                menu.action_context(focus.clone()).with_menu_items(items.clone(), window, cx)
+                            })
+                        }
+                        ToolbarItem::Separator => menu,
                     })
                 })
             };
@@ -3156,7 +3198,7 @@ const SIDEWAYS: Pixels = px(40.);
 #[derive(Default)]
 struct ToolbarFit {
     /// What they show, and which they are (none: a line): others are measured again.
-    key: (settings::ToolbarStyle, Vec<Vec<Command>>),
+    key: (settings::ToolbarStyle, Vec<Vec<ToolbarItem>>),
     widths: Vec<Pixels>,
     room: Pixels,
 }
