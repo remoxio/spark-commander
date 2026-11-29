@@ -217,7 +217,14 @@ impl Commander {
         cx.notify();
     }
 
-    /// View > Sidebar: that tab, or hidden when it shows it already.
+    /// View > Sidebar's sections: that one shown; only Show Sidebar hides it.
+    pub(crate) fn show_section(&mut self, tab: SidebarTab, window: &mut Window, cx: &mut Context<Self>) {
+        if self.sidebar.tab != Some(tab) {
+            self.toggle_sidebar(tab, window, cx);
+        }
+    }
+
+    /// Show Sidebar: that tab, or hidden when it shows it already.
     pub(crate) fn toggle_sidebar(&mut self, tab: SidebarTab, window: &mut Window, cx: &mut Context<Self>) {
         let was = self.sidebar.tab;
         if was.is_some_and(|was| was != tab) {

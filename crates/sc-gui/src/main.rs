@@ -3003,8 +3003,8 @@ impl Render for Commander {
                         this.vertical = !this.vertical;
                         cx.notify()
                     }
-                    Command::SidebarTree => this.toggle_sidebar(SidebarTab::Tree, window, cx),
-                    Command::SidebarPlaces => this.toggle_sidebar(SidebarTab::Places, window, cx),
+                    Command::SidebarTree => this.show_section(SidebarTab::Tree, window, cx),
+                    Command::SidebarPlaces => this.show_section(SidebarTab::Places, window, cx),
                     Command::GoBack => this.go_history(-1, window, cx),
                     Command::GoForward => this.go_history(1, window, cx),
                     Command::GoHome => this.go_home(window, cx),
@@ -3021,11 +3021,8 @@ impl Render for Commander {
                         let tab = this.sidebar.tab.unwrap_or(this.sidebar.last);
                         this.toggle_sidebar(tab, window, cx)
                     }
-                    Command::SidebarConnections => {
-                        this.toggle_sidebar(SidebarTab::Connections, window, cx)
-                    }
-                    Command::OperationQueue => this.show_operations(window, cx),
-                    Command::SidebarOperations => this.toggle_sidebar(SidebarTab::Operations, window, cx),
+                    Command::SidebarConnections => this.show_section(SidebarTab::Connections, window, cx),
+                    Command::OperationQueue | Command::SidebarOperations => this.show_section(SidebarTab::Operations, window, cx),
                     Command::SelectAll => this.mark(|panel| panel.mark_all(true), cx),
                     Command::UnselectAll => this.mark(|panel| panel.mark_all(false), cx),
                     Command::InvertSelection => this.mark(Panel::invert_marks, cx),

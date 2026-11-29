@@ -551,7 +551,7 @@ impl Commander {
                             0 => sc_core::t!("transfer.strip.queue"),
                             n => sc_core::t!("transfer.strip.queue_waiting", count = n),
                         })
-                        .on_click(cx.listener(|this, _, window, cx| this.show_operations(window, cx))),
+                        .on_click(cx.listener(|this, _, window, cx| this.show_section(SidebarTab::Operations, window, cx))),
                 ),
         )
     }
@@ -964,13 +964,6 @@ fn running_text(job: &JobView) -> String {
 }
 
 impl Commander {
-    /// Commands › Operation Queue: the sidebar's Operations, shown.
-    pub(crate) fn show_operations(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.sidebar.tab != Some(SidebarTab::Operations) {
-            self.toggle_sidebar(SidebarTab::Operations, window, cx);
-        }
-    }
-
     /// The Operations header's summary while jobs run or wait (or failed),
     /// and how far the running ones are, 0 to 1.
     pub(crate) fn operations_summary(&self) -> Option<(String, Option<f32>)> {
