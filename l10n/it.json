@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Schede"
   },
+  "scmd.tools.key": {
+    "message": "Tasto (come ctrl-alt-t; vuoto: nessuno):"
+  },
+  "scmd.tools.keys": {
+    "message": "Invio Esegui  F7 Nuovo  F2 Modifica  F8 Elimina  Esc Chiudi"
+  },
   "scmd.viewer.column": {
     "message": "Col {column}"
   },

@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Onglets"
   },
+  "scmd.tools.key": {
+    "message": "Touche (comme ctrl-alt-t ; vide : aucune) :"
+  },
+  "scmd.tools.keys": {
+    "message": "Entrée Lancer  F7 Nouveau  F2 Modifier  F8 Supprimer  Échap Fermer"
+  },
   "scmd.viewer.column": {
     "message": "Col {column}"
   },

@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Sekmeler"
   },
+  "scmd.tools.key": {
+    "message": "Tuş (ctrl-alt-t gibi; boş: yok):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Çalıştır  F7 Yeni  F2 Düzenle  F8 Sil  Esc Kapat"
+  },
   "scmd.viewer.column": {
     "message": "Süt {column}"
   },

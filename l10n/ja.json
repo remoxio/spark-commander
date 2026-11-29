@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "タブ"
   },
+  "scmd.tools.key": {
+    "message": "キー（例: ctrl-alt-t。空: なし）:"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter 実行  F7 新規  F2 編集  F8 削除  Esc 閉じる"
+  },
   "scmd.viewer.column": {
     "message": "列 {column}"
   },

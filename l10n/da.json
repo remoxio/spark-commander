@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Faner"
   },
+  "scmd.tools.key": {
+    "message": "Tast (som ctrl-alt-t; tomt: ingen):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Kør  F7 Ny  F2 Redigér  F8 Slet  Esc Luk"
+  },
   "scmd.viewer.column": {
     "message": "Kol {column}"
   },

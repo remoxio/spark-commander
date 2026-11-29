@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "แท็บ"
   },
+  "scmd.tools.key": {
+    "message": "ปุ่ม (เช่น ctrl-alt-t; ว่าง: ไม่มี):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter เรียกใช้  F7 ใหม่  F2 แก้ไข  F8 ลบ  Esc ปิด"
+  },
   "scmd.viewer.column": {
     "message": "คอลัมน์ {column}"
   },

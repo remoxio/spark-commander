@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Separadores"
   },
+  "scmd.tools.key": {
+    "message": "Tecla (como ctrl-alt-t; vazio: nenhuma):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Executar  F7 Nova  F2 Editar  F8 Eliminar  Esc Fechar"
+  },
   "scmd.viewer.column": {
     "message": "Col {column}"
   },

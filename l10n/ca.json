@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Pestanyes"
   },
+  "scmd.tools.key": {
+    "message": "Tecla (com ctrl-alt-t; buit: cap):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Executa  F7 Nova  F2 Edita  F8 Suprimeix  Esc Tanca"
+  },
   "scmd.viewer.column": {
     "message": "Col. {column}"
   },

@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Lapok"
   },
+  "scmd.tools.key": {
+    "message": "Billentyű (például ctrl-alt-t; üres: nincs):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Futtatás  F7 Új  F2 Szerkesztés  F8 Törlés  Esc Bezárás"
+  },
   "scmd.viewer.column": {
     "message": "{column}. oszlop"
   },

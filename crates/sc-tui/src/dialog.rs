@@ -337,6 +337,8 @@ pub enum List {
     Drives(usize, Vec<sc_core::system::devices::Volume>),
     /// Read only.
     Activity,
+    /// The user's own, the Tools menu's.
+    Tools,
 }
 
 pub enum Choice {

@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Flikar"
   },
+  "scmd.tools.key": {
+    "message": "Tangent (som ctrl-alt-t; tomt: ingen):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Kör  F7 Ny  F2 Redigera  F8 Ta bort  Esc Stäng"
+  },
   "scmd.viewer.column": {
     "message": "Kol {column}"
   },

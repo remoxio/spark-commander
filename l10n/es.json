@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Pestañas"
   },
+  "scmd.tools.key": {
+    "message": "Tecla (como ctrl-alt-t; vacío: ninguna):"
+  },
+  "scmd.tools.keys": {
+    "message": "Intro Ejecutar  F7 Nueva  F2 Editar  F8 Eliminar  Esc Cerrar"
+  },
   "scmd.viewer.column": {
     "message": "Col. {column}"
   },

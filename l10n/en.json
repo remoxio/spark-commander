@@ -4655,6 +4655,14 @@
     "description": "scmd: the title over a side's list of tabs (Commands › List Tabs).",
     "message": "Tabs"
   },
+  "scmd.tools.key": {
+    "description": "scmd: Manage Tools, the line for a tool's key, written as the settings keep it.",
+    "message": "Key (as ctrl-alt-t; empty: none):"
+  },
+  "scmd.tools.keys": {
+    "description": "scmd: the keys under Manage Tools' list. Keep it short; the keys' names stay.",
+    "message": "Enter Run  F7 New  F2 Edit  F8 Delete  Esc Close"
+  },
   "scmd.viewer.column": {
     "description": "scmd (the terminal app), file viewer's top bar: the first column in sight when scrolled sideways. {column} is a number, e.g. 41. Keep it short.",
     "message": "Col {column}"

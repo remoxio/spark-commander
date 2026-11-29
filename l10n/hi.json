@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "टैब"
   },
+  "scmd.tools.key": {
+    "message": "कुंजी (जैसे ctrl-alt-t; खाली: कोई नहीं):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter चलाएँ  F7 नया  F2 संपादित करें  F8 हटाएँ  Esc बंद करें"
+  },
   "scmd.viewer.column": {
     "message": "कॉलम {column}"
   },

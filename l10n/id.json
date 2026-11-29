@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Tab"
   },
+  "scmd.tools.key": {
+    "message": "Tombol (seperti ctrl-alt-t; kosong: tidak ada):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Jalankan  F7 Baru  F2 Sunting  F8 Hapus  Esc Tutup"
+  },
   "scmd.viewer.column": {
     "message": "Kol {column}"
   },

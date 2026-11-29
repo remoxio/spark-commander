@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Välilehdet"
   },
+  "scmd.tools.key": {
+    "message": "Näppäin (kuten ctrl-alt-t; tyhjä: ei mitään):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Suorita  F7 Uusi  F2 Muokkaa  F8 Poista  Esc Sulje"
+  },
   "scmd.viewer.column": {
     "message": "Sar. {column}"
   },

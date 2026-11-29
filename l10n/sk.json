@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Karty"
   },
+  "scmd.tools.key": {
+    "message": "Kláves (ako ctrl-alt-t; prázdne: žiadny):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Spustiť  F7 Nový  F2 Upraviť  F8 Odstrániť  Esc Zavrieť"
+  },
   "scmd.viewer.column": {
     "message": "Stĺp. {column}"
   },

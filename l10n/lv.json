@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Cilnes"
   },
+  "scmd.tools.key": {
+    "message": "Taustiņš (kā ctrl-alt-t; tukšs: nav):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Palaist  F7 Jauns  F2 Rediģēt  F8 Dzēst  Esc Aizvērt"
+  },
   "scmd.viewer.column": {
     "message": "Kol. {column}"
   },

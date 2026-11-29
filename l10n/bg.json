@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Раздели"
   },
+  "scmd.tools.key": {
+    "message": "Клавиш (като ctrl-alt-t; празно: без):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Изпълни  F7 Нов  F2 Редактирай  F8 Изтрий  Esc Затвори"
+  },
   "scmd.viewer.column": {
     "message": "Кол. {column}"
   },

@@ -26,6 +26,8 @@ enum Does<A> {
     /// The command, and whether scmd does it yet (else it is dimmed).
     Run(A, bool),
     Workspace(usize),
+    /// The user's own: the Tools menu's.
+    Tool(usize),
     Open(Vec<Entry<A>>),
     Line,
 }
@@ -44,6 +46,7 @@ impl<A> Entry<A> {
 pub enum Picked<A = Command> {
     Command(A),
     Workspace(usize),
+    Tool(usize),
 }
 
 /// What the menus need from the app as they are made.
@@ -53,6 +56,8 @@ pub struct Making<'a> {
     /// Commands the window has and scmd leaves out.
     pub hidden: &'a [Command],
     pub workspaces: &'a [String],
+    /// The user's tools: their names and keys.
+    pub tools: &'a [(String, String)],
     /// Letters Alt already has a command on.
     pub taken: &'a [char],
 }
@@ -186,6 +191,7 @@ impl<A: Copy> Menus<A> {
         let picked = match &self.level(depth).get(ix)?.does {
             Does::Run(command, _) => Picked::Command(*command),
             Does::Workspace(ix) => Picked::Workspace(*ix),
+            Does::Tool(ix) => Picked::Tool(*ix),
             Does::Open(sub) => {
                 let first = next(sub, usize::MAX, 1);
                 self.set(depth, ix);
@@ -326,6 +332,10 @@ fn entries(items: &[Item], making: &Making) -> Vec<Entry> {
                 made.push(entry(menu_label(label), String::new(), Does::Open(sub)));
             }
             Item::Separator => made.push(entry(String::new(), String::new(), Does::Line)),
+            Item::Tools => {
+                made.extend(making.tools.iter().enumerate().map(|(ix, (name, key))| entry(name.clone(), key.clone(), Does::Tool(ix))));
+                made.push(entry(String::new(), String::new(), Does::Line));
+            }
             _ => {}
         }
     }

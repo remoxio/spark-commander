@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Kortelės"
   },
+  "scmd.tools.key": {
+    "message": "Klavišas (pvz., ctrl-alt-t; tuščia: jokio):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Vykdyti  F7 Naujas  F2 Taisyti  F8 Šalinti  Esc Uždaryti"
+  },
   "scmd.viewer.column": {
     "message": "Stulp. {column}"
   },

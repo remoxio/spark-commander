@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Kartice"
   },
+  "scmd.tools.key": {
+    "message": "Tipka (kao ctrl-alt-t; prazno: nijedna):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Pokreni  F7 Novi  F2 Uredi  F8 Izbriši  Esc Zatvori"
+  },
   "scmd.viewer.column": {
     "message": "Stup. {column}"
   },

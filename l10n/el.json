@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Καρτέλες"
   },
+  "scmd.tools.key": {
+    "message": "Πλήκτρο (όπως ctrl-alt-t· κενό: κανένα):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Εκτέλεση  F7 Νέο  F2 Επεξεργασία  F8 Διαγραφή  Esc Κλείσιμο"
+  },
   "scmd.viewer.column": {
     "message": "Στ. {column}"
   },

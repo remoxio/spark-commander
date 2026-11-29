@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Karty"
   },
+  "scmd.tools.key": {
+    "message": "Klawisz (np. ctrl-alt-t; puste: brak):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Uruchom  F7 Nowe  F2 Edytuj  F8 Usuń  Esc Zamknij"
+  },
   "scmd.viewer.column": {
     "message": "Kol {column}"
   },

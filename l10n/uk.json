@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Вкладки"
   },
+  "scmd.tools.key": {
+    "message": "Клавіша (як ctrl-alt-t; порожньо: немає):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Запустити  F7 Новий  F2 Змінити  F8 Видалити  Esc Закрити"
+  },
   "scmd.viewer.column": {
     "message": "Ст {column}"
   },

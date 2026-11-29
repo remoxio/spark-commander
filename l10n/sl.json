@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Zavihki"
   },
+  "scmd.tools.key": {
+    "message": "Tipka (kot ctrl-alt-t; prazno: brez):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Zaženi  F7 Novo  F2 Uredi  F8 Izbriši  Esc Zapri"
+  },
   "scmd.viewer.column": {
     "message": "St. {column}"
   },

@@ -19,6 +19,7 @@ mod skin;
 mod subshell;
 mod tools;
 mod ui;
+mod user_tools;
 mod viewer;
 
 use std::collections::HashMap;
@@ -76,6 +77,8 @@ pub enum Purpose {
     Panel(panels::Asked),
     /// The tools'.
     Tool(tools::Asked),
+    /// The Tools menu's own.
+    UserTool(user_tools::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -137,7 +140,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -461,13 +464,20 @@ impl App {
             key.map(|key| keys::shown(&keymap::normalize(&key, false))).unwrap_or_default()
         };
         let works = |command| lacks(command).is_none();
-        let making = menu::Making { works: &works, key_of: &key_of, hidden: &NOT_HERE, workspaces: &names, taken: &taken };
+        let tools: Vec<(String, String)> = (self.settings.tools.iter())
+            .map(|tool| (tool.name.clone(), match tool.key.is_empty() {
+                true => String::new(),
+                false => keys::shown(&keymap::normalize(&tool.key, false)),
+            }))
+            .collect();
+        let making = menu::Making { works: &works, key_of: &key_of, hidden: &NOT_HERE, workspaces: &names, tools: &tools, taken: &taken };
         self.menus.make(&making);
     }
 
     fn picked(&mut self, picked: menu::Picked) {
         match picked {
             menu::Picked::Command(command) => self.command(command),
+            menu::Picked::Tool(ix) => self.run_tool(ix),
             menu::Picked::Workspace(ix) => {
                 self.open_workspace(ix);
                 self.save_session();
@@ -571,6 +581,9 @@ impl App {
     fn chose(&mut self, choice: Choice) {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Places(_))) {
             return self.chose_place(choice);
+        }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tools)) {
+            return self.chose_tool(choice);
         }
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Drives(..) | List::Activity)) {
             return self.chose_listed(choice);
@@ -898,11 +911,12 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Tool(asked))) => self.tool_answered(asked, &form, answer == Answer::Ok),
+                    Some((form, Purpose::UserTool(asked))) => self.user_tool_answered(asked, &form, answer == Answer::Ok),
                     _ => {}
                 }
                 return;
@@ -1019,6 +1033,9 @@ impl App {
             && let Some(&command) = self.bindings.get(name.as_str())
         {
             return self.command(command);
+        }
+        if let Some(tool) = keys::name(&key).and_then(|name| self.tool_of_key(&name)) {
+            return self.run_tool(tool);
         }
         // An Alt+letter no command has: the menu with that letter.
         if key.modifiers == KeyModifiers::ALT
@@ -1202,6 +1219,7 @@ impl App {
             Command::About => self.about(),
             Command::QuickViewPanel => self.quick_view = !self.quick_view,
             Command::QuickOpen => self.quick_open(),
+            Command::ManageTools => self.manage_tools(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),

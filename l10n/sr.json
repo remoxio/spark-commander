@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Картице"
   },
+  "scmd.tools.key": {
+    "message": "Тастер (као ctrl-alt-t; празно: ниједан):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Покрени  F7 Ново  F2 Уреди  F8 Обриши  Esc Затвори"
+  },
   "scmd.viewer.column": {
     "message": "Кол. {column}"
   },

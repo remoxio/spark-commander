@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Kaardid"
   },
+  "scmd.tools.key": {
+    "message": "Klahv (nagu ctrl-alt-t; tühi: puudub):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Käivita  F7 Uus  F2 Muuda  F8 Kustuta  Esc Sulge"
+  },
   "scmd.viewer.column": {
     "message": "Veerg {column}"
   },

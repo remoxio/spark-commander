@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Tabs"
   },
+  "scmd.tools.key": {
+    "message": "Taste (wie ctrl-alt-t; leer: keine):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Ausführen  F7 Neu  F2 Bearbeiten  F8 Löschen  Esc Schließen"
+  },
   "scmd.viewer.column": {
     "message": "Sp. {column}"
   },

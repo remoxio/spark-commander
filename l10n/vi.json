@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Thẻ"
   },
+  "scmd.tools.key": {
+    "message": "Phím (như ctrl-alt-t; để trống: không có):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Chạy  F7 Mới  F2 Sửa  F8 Xóa  Esc Đóng"
+  },
   "scmd.viewer.column": {
     "message": "Cột {column}"
   },

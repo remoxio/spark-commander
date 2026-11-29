@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "Tabbladen"
   },
+  "scmd.tools.key": {
+    "message": "Toets (zoals ctrl-alt-t; leeg: geen):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Uitvoeren  F7 Nieuw  F2 Bewerken  F8 Verwijderen  Esc Sluiten"
+  },
   "scmd.viewer.column": {
     "message": "Kol {column}"
   },

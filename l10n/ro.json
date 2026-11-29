@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "File"
   },
+  "scmd.tools.key": {
+    "message": "Tastă (ca ctrl-alt-t; gol: niciuna):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter Rulează  F7 Nou  F2 Editează  F8 Șterge  Esc Închide"
+  },
   "scmd.viewer.column": {
     "message": "Col {column}"
   },

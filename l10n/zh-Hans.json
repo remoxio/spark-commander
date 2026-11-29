@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "标签页"
   },
+  "scmd.tools.key": {
+    "message": "按键（如 ctrl-alt-t；留空：无）："
+  },
+  "scmd.tools.keys": {
+    "message": "Enter 运行  F7 新建  F2 编辑  F8 删除  Esc 关闭"
+  },
   "scmd.viewer.column": {
     "message": "列 {column}"
   },

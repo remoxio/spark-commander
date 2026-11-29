@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "分頁"
   },
+  "scmd.tools.key": {
+    "message": "按鍵（如 ctrl-alt-t；留空：無）："
+  },
+  "scmd.tools.keys": {
+    "message": "Enter 執行  F7 新增  F2 編輯  F8 刪除  Esc 關閉"
+  },
   "scmd.viewer.column": {
     "message": "欄 {column}"
   },

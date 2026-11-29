@@ -3491,6 +3491,12 @@
   "scmd.tabs.title": {
     "message": "탭"
   },
+  "scmd.tools.key": {
+    "message": "키 (예: ctrl-alt-t, 비우면 없음):"
+  },
+  "scmd.tools.keys": {
+    "message": "Enter 실행  F7 새로 만들기  F2 편집  F8 삭제  Esc 닫기"
+  },
   "scmd.viewer.column": {
     "message": "열 {column}"
   },
