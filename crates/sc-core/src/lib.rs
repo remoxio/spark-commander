@@ -1668,8 +1668,11 @@ impl Tabs {
     pub fn set_filter(&mut self, filter: Filter) {
         for panel in self.panels.iter_mut().chain(self.closed.iter_mut().filter_map(Closed::panel)) {
             panel.filter = filter;
-            // shortcut: a tab whose folder is gone keeps its old list until it moves.
-            let _ = panel.reload();
+            // A search's or Branch View's list shows hidden files either way: its files are not checked again.
+            if !panel.is_found() {
+                // shortcut: a tab whose folder is gone keeps its old list until it moves.
+                let _ = panel.reload();
+            }
         }
     }
 

@@ -6,7 +6,7 @@ use sc_core::dates::{self, Clock};
 use sc_core::menu::{self, Command};
 use sc_core::settings::{Settings, StartMode};
 use sc_core::system::shells;
-use sc_core::{Panel, l10n, t};
+use sc_core::{l10n, t};
 
 use crate::dialog::{Chooser, Choice, Field, Form, List};
 use crate::{App, Purpose, skin};
@@ -189,11 +189,12 @@ impl App {
     fn settings_changed(&mut self, old: &Settings) {
         let settings = &self.settings;
         settings.apply_globally();
-        if settings.filter() != old.filter() || settings.folders_like_files != old.folders_like_files {
-            let filter = settings.filter();
-            for ix in 0..2 {
-                self.sides[ix].tabs.set_filter(filter);
-                self.navigate_on(ix, Panel::reload);
+        for side in &mut self.sides {
+            if settings.filter() != old.filter() {
+                side.tabs.set_filter(settings.filter());
+            }
+            if settings.folders_like_files != old.folders_like_files {
+                side.tabs.resort();
             }
         }
         if self.settings.scmd_skin != old.scmd_skin {

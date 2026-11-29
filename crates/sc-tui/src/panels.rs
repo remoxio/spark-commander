@@ -249,9 +249,8 @@ impl App {
             (self.settings.show_hidden, self.settings.show_system) = (fresh.show_hidden, fresh.show_system);
         }
         let filter = self.settings.filter();
-        for ix in 0..2 {
-            self.sides[ix].tabs.set_filter(filter);
-            self.navigate_on(ix, Panel::reload);
+        for side in &mut self.sides {
+            side.tabs.set_filter(filter);
         }
     }
 
