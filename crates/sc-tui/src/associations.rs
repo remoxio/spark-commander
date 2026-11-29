@@ -18,7 +18,7 @@ pub enum Asked {
 }
 
 /// A desktop to open files in: a terminal under X11 or Wayland, or macOS's and Windows' own.
-fn desktop() -> bool {
+pub(crate) fn desktop() -> bool {
     cfg!(any(windows, target_os = "macos")) || std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("DISPLAY").is_some()
 }
 

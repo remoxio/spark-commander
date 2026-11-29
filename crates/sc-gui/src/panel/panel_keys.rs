@@ -117,7 +117,7 @@ impl Commander {
         let text = match (folder, entry) {
             (true, Some(entry)) if name => panel.folder().join(entry).display().to_string(),
             (false, Some(entry)) => entry,
-            (false, None) => return,
+            (false, None) => return self.show_folder_in_system(window, cx),
             _ => {
                 let path = panel.folder().display().to_string();
                 match path.ends_with(std::path::MAIN_SEPARATOR) {
@@ -140,6 +140,17 @@ impl Commander {
             input.focus(window, cx);
         });
         cx.notify();
+    }
+
+    /// Ctrl+Enter on "..", as Total Commander's: this computer's folder in the system's file manager.
+    fn show_folder_in_system(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let panel = self.panels[self.active].tabs.current();
+        if !panel.current_entry().is_some_and(|entry| entry.is_parent()) || panel.remote().is_some() || panel.in_archive() {
+            return;
+        }
+        if let Err(err) = sc_core::associations::open(&[], panel.folder(), false) {
+            window.push_notification(Notification::error(sc_core::t!("context_menu.show_failed", err = err)), cx);
+        }
     }
 
     /// Shift+F6: the name at the cursor edited in its row, the file's name
