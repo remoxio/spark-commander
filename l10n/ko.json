@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "확장자 포함"
   },
+  "scmd.checksum.method": {
+    "message": "방식:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "받을 프로그램이 없습니다. 여기서는 클립보드에 wl-clipboard, xclip 또는 xsel이 필요합니다."
+  },
   "scmd.clipboard.only_local": {
     "message": "이 컴퓨터의 파일만 클립보드에 넣을 수 있습니다."
+  },
+  "scmd.close_key": {
+    "message": "Esc 닫기"
   },
   "scmd.column.modified": {
     "message": "수정 날짜"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "보기"
   },
+  "scmd.link.kind": {
+    "message": "종류:"
+  },
   "scmd.list.keys": {
     "message": "Enter 열기  Esc 닫기"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "작업이 아직 진행 중입니다. 종료하고 중지할까요?"
+  },
+  "scmd.server.address": {
+    "message": "주소:"
+  },
+  "scmd.server.bad": {
+    "message": "서버 주소가 아닙니다: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "예: sftp://user@host:22/path. ftp://, ftps://, smb://, nfs://, webdav://, s3://도 됩니다"
   },
   "scmd.shell.press_enter": {
     "message": "Enter를 누르면 Spark Commander로 돌아갑니다..."

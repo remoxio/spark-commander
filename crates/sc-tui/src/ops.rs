@@ -381,8 +381,6 @@ impl App {
     /// The queue's news: finished jobs' notes, the panels read again, a job's
     /// question asked. True when anything changed, for the screen.
     pub(crate) fn watch_queue(&mut self) -> bool {
-        let minutes = u64::from(self.settings.queue.clear_after_minutes);
-        self.transfers.queue.forget_done(Duration::from_secs(minutes * 60));
         let version = self.transfers.queue.version();
         if version == self.transfers.version {
             return false;
@@ -419,6 +417,10 @@ impl App {
         {
             self.ask_job(job);
         }
+        // Once taken in above: their notes said, the panels read again.
+        let minutes = u64::from(self.settings.queue.clear_after_minutes);
+        self.transfers.queue.forget_done(Duration::from_secs(minutes * 60));
+        self.transfers.version = self.transfers.queue.version();
         true
     }
 
@@ -788,7 +790,7 @@ pub fn draw_jobs(frame: &mut Frame, app: &App) {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use sc_core::session::Session;
     use sc_core::settings::Settings;
@@ -804,7 +806,7 @@ mod tests {
     }
 
     /// Until the queue has nothing left to do, its news taken in.
-    fn settle(app: &mut App) {
+    pub(crate) fn settle(app: &mut App) {
         for _ in 0..200 {
             app.watch_queue();
             if app.transfers.queue.jobs().iter().all(|job| job.status.finished()) && app.form.is_none() {

@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Con estensione"
   },
+  "scmd.checksum.method": {
+    "message": "Metodo:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Niente l’ha preso: qui gli appunti richiedono wl-clipboard, xclip o xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Negli appunti vanno solo i file di questo computer."
+  },
+  "scmd.close_key": {
+    "message": "Esc Chiudi"
   },
   "scmd.column.modified": {
     "message": "Modificato"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Vista"
   },
+  "scmd.link.kind": {
+    "message": "Tipo:"
+  },
   "scmd.list.keys": {
     "message": "Invio Apri  Esc Chiudi"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Ci sono ancora operazioni in corso. Uscire e interromperle?"
+  },
+  "scmd.server.address": {
+    "message": "Indirizzo:"
+  },
+  "scmd.server.bad": {
+    "message": "Non è l’indirizzo di un server: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Come sftp://user@host:22/path; anche ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Premi Enter per tornare a Spark Commander..."

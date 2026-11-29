@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Met extensie"
   },
+  "scmd.checksum.method": {
+    "message": "Methode:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Niets nam het aan: het klembord heeft hier wl-clipboard, xclip of xsel nodig."
+  },
   "scmd.clipboard.only_local": {
     "message": "Alleen bestanden van deze computer gaan naar het klembord."
+  },
+  "scmd.close_key": {
+    "message": "Esc Sluiten"
   },
   "scmd.column.modified": {
     "message": "Gewijzigd"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Toon"
   },
+  "scmd.link.kind": {
+    "message": "Soort:"
+  },
   "scmd.list.keys": {
     "message": "Enter Openen  Esc Sluiten"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Er lopen nog bewerkingen. Afsluiten en ze stoppen?"
+  },
+  "scmd.server.address": {
+    "message": "Adres:"
+  },
+  "scmd.server.bad": {
+    "message": "Geen serveradres: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Zoals sftp://user@host:22/path; ook ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Druk op Enter om terug te gaan naar Spark Commander..."

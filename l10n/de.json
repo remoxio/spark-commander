@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Mit Endung"
   },
+  "scmd.checksum.method": {
+    "message": "Verfahren:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nichts hat es übernommen: Die Zwischenablage braucht hier wl-clipboard, xclip oder xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Nur Dateien dieses Computers kommen in die Zwischenablage."
+  },
+  "scmd.close_key": {
+    "message": "Esc Schließen"
   },
   "scmd.column.modified": {
     "message": "Geändert"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Zeigen"
   },
+  "scmd.link.kind": {
+    "message": "Art:"
+  },
   "scmd.list.keys": {
     "message": "Enter Öffnen  Esc Schließen"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Es laufen noch Vorgänge. Beenden und sie abbrechen?"
+  },
+  "scmd.server.address": {
+    "message": "Adresse:"
+  },
+  "scmd.server.bad": {
+    "message": "Keine Serveradresse: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Etwa sftp://user@host:22/path; auch ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Drücke Enter, um zu Spark Commander zurückzukehren..."

@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Med filändelse"
   },
+  "scmd.checksum.method": {
+    "message": "Metod:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Inget tog emot det: urklipp behöver här wl-clipboard, xclip eller xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Bara den här datorns filer kan läggas i urklipp."
+  },
+  "scmd.close_key": {
+    "message": "Esc Stäng"
   },
   "scmd.column.modified": {
     "message": "Ändrad"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Visa"
   },
+  "scmd.link.kind": {
+    "message": "Typ:"
+  },
   "scmd.list.keys": {
     "message": "Enter Öppna  Esc Stäng"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Åtgärder pågår fortfarande. Avsluta och stoppa dem?"
+  },
+  "scmd.server.address": {
+    "message": "Adress:"
+  },
+  "scmd.server.bad": {
+    "message": "Inte en serveradress: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Som sftp://user@host:22/path; även ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Tryck på Enter för att återgå till Spark Commander..."

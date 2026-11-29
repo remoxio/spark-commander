@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Com extensão"
   },
+  "scmd.checksum.method": {
+    "message": "Método:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nada recebeu: aqui a área de transferência precisa de wl-clipboard, xclip ou xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Só os arquivos deste computador vão para a área de transferência."
+  },
+  "scmd.close_key": {
+    "message": "Esc Fechar"
   },
   "scmd.column.modified": {
     "message": "Modificado"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Ver"
   },
+  "scmd.link.kind": {
+    "message": "Tipo:"
+  },
   "scmd.list.keys": {
     "message": "Enter Abrir  Esc Fechar"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Ainda há operações em andamento. Sair e interrompê-las?"
+  },
+  "scmd.server.address": {
+    "message": "Endereço:"
+  },
+  "scmd.server.bad": {
+    "message": "Não é o endereço de um servidor: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Como sftp://user@host:22/path; também ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Pressione Enter para voltar ao Spark Commander..."

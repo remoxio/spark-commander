@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "拡張子も含める"
   },
+  "scmd.checksum.method": {
+    "message": "方式:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "受け取るものがありません: ここではクリップボードに wl-clipboard、xclip、xsel のいずれかが必要です。"
+  },
   "scmd.clipboard.only_local": {
     "message": "クリップボードに入れられるのはこのコンピューターのファイルだけです。"
+  },
+  "scmd.close_key": {
+    "message": "Esc 閉じる"
   },
   "scmd.column.modified": {
     "message": "更新日時"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "表示"
   },
+  "scmd.link.kind": {
+    "message": "種類:"
+  },
   "scmd.list.keys": {
     "message": "Enter 開く  Esc 閉じる"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "操作がまだ実行中です。終了して中止しますか?"
+  },
+  "scmd.server.address": {
+    "message": "アドレス:"
+  },
+  "scmd.server.bad": {
+    "message": "サーバーのアドレスではありません: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "例: sftp://user@host:22/path。ほかに ftp://、ftps://、smb://、nfs://、webdav://、s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Enter キーを押すと Spark Commander に戻ります..."

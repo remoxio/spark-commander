@@ -14,6 +14,7 @@ mod sidebar;
 mod skin;
 #[cfg(unix)]
 mod subshell;
+mod tools;
 mod ui;
 mod viewer;
 
@@ -70,6 +71,8 @@ pub enum Purpose {
     Ops(ops::Asked),
     /// The panel commands'.
     Panel(panels::Asked),
+    /// The tools'.
+    Tool(tools::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -124,12 +127,14 @@ const NOT_HERE: [Command; 2] = [Command::NewTerminal, Command::ToggleSidebar];
 fn lacks(command: Command) -> Option<&'static str> {
     use Command::*;
     match command {
-        ConnectToServer => Some("servers"),
         Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard | RenameInPlace | NewTextFile
         | Undo | Redo | OperationQueue | BackgroundTransferManager | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
         | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory | LeftDrives
         | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
-        | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
+        | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
+        | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
+        | CheckForUpdates | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -548,7 +553,7 @@ impl App {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Places(_))) {
             return self.chose_place(choice);
         }
-        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Drives(..))) {
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Drives(..) | List::Activity)) {
             return self.chose_listed(choice);
         }
         let name = |this: &Self, ix: usize| this.workspaces.list.get(ix).map(|workspace| workspace.name.clone()).unwrap_or_default();
@@ -874,10 +879,11 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Tool(asked))) => self.tool_answered(asked, &form, answer == Answer::Ok),
                     _ => {}
                 }
                 return;
@@ -1148,6 +1154,31 @@ impl App {
             Command::Brief => self.set_view(sc_core::View::Brief),
             Command::Full => self.set_view(sc_core::View::Full),
             Command::VerticalArrangement => self.vertical = !self.vertical,
+            Command::Pack => self.pack(),
+            Command::UnpackSpecificFiles => self.unpack(),
+            Command::TestArchives => self.test_archives(),
+            Command::CreateChecksumFiles => self.create_checksums(),
+            Command::VerifyChecksums => self.verify_checksums(),
+            Command::SplitFile => self.split_file(),
+            Command::CombineFiles => self.combine_files(),
+            Command::CreateLink => self.create_link(),
+            Command::ChangeAttributes => self.change_attributes(),
+            Command::Properties => self.properties(),
+            Command::CalculateOccupiedSpace => self.occupied_space(false),
+            Command::AllFolderSizes => self.occupied_space(true),
+            Command::DownloadLink => self.download_link(),
+            Command::CopyNamesToClipboard => self.copy_names(false, false),
+            Command::CopyNamesWithPathToClipboard => self.copy_names(true, false),
+            Command::CopyWithAllDetails => self.copy_names(false, true),
+            Command::CopyWithPathAndDetails => self.copy_names(true, true),
+            Command::SaveSelectionToFile => self.selection_file(true),
+            Command::LoadSelectionFromFile => self.selection_file(false),
+            Command::ActivityLog => self.activity_log(),
+            Command::OpenTerminal => self.open_terminal(),
+            Command::ConnectToServer => self.ask_server(),
+            Command::About => self.about(),
+            Command::Website => self.website(),
+            Command::CheckForUpdates => self.check_for_updates(),
             Command::MenuBar => {
                 self.make_menus();
                 self.menus.open(0);

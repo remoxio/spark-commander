@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "S končnico"
   },
+  "scmd.checksum.method": {
+    "message": "Metoda:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nič tega ni prevzelo: odložišče tu potrebuje wl-clipboard, xclip ali xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "V odložišče gredo le datoteke tega računalnika."
+  },
+  "scmd.close_key": {
+    "message": "Esc Zapri"
   },
   "scmd.column.modified": {
     "message": "Spremenjeno"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Ogled"
   },
+  "scmd.link.kind": {
+    "message": "Vrsta:"
+  },
   "scmd.list.keys": {
     "message": "Enter Odpri  Esc Zapri"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Opravila še tečejo. Želite končati in jih ustaviti?"
+  },
+  "scmd.server.address": {
+    "message": "Naslov:"
+  },
+  "scmd.server.bad": {
+    "message": "To ni naslov strežnika: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Kot sftp://user@host:22/path; tudi ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Pritisnite Enter za vrnitev v Spark Commander..."

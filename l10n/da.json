@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Med filendelse"
   },
+  "scmd.checksum.method": {
+    "message": "Metode:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Intet tog imod det: udklipsholderen kræver her wl-clipboard, xclip eller xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Kun denne computers filer kan lægges i udklipsholderen."
+  },
+  "scmd.close_key": {
+    "message": "Esc Luk"
   },
   "scmd.column.modified": {
     "message": "Ændret"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Vis"
   },
+  "scmd.link.kind": {
+    "message": "Type:"
+  },
   "scmd.list.keys": {
     "message": "Enter Åbn  Esc Luk"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Der kører stadig handlinger. Vil du afslutte og stoppe dem?"
+  },
+  "scmd.server.address": {
+    "message": "Adresse:"
+  },
+  "scmd.server.bad": {
+    "message": "Ikke en serveradresse: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Som sftp://user@host:22/path; også ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Tryk på Enter for at vende tilbage til Spark Commander..."

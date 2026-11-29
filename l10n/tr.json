@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Uzantıyla birlikte"
   },
+  "scmd.checksum.method": {
+    "message": "Yöntem:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Hiçbir şey almadı: burada pano için wl-clipboard, xclip ya da xsel gerekir."
+  },
   "scmd.clipboard.only_local": {
     "message": "Panoya yalnızca bu bilgisayarın dosyaları konur."
+  },
+  "scmd.close_key": {
+    "message": "Esc Kapat"
   },
   "scmd.column.modified": {
     "message": "Değiştirilme"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Göster"
   },
+  "scmd.link.kind": {
+    "message": "Tür:"
+  },
   "scmd.list.keys": {
     "message": "Enter Aç  Esc Kapat"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "İşlemler hâlâ sürüyor. Çıkıp durdurulsun mu?"
+  },
+  "scmd.server.address": {
+    "message": "Adres:"
+  },
+  "scmd.server.bad": {
+    "message": "Bir sunucu adresi değil: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Örneğin sftp://user@host:22/path; ayrıca ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Spark Commander’a dönmek için Enter tuşuna basın..."

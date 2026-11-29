@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "包括扩展名"
   },
+  "scmd.checksum.method": {
+    "message": "方法："
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "没有程序接收：此处剪贴板需要 wl-clipboard、xclip 或 xsel。"
+  },
   "scmd.clipboard.only_local": {
     "message": "只有本机的文件可以放到剪贴板上。"
+  },
+  "scmd.close_key": {
+    "message": "Esc 关闭"
   },
   "scmd.column.modified": {
     "message": "修改时间"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "查看"
   },
+  "scmd.link.kind": {
+    "message": "类型："
+  },
   "scmd.list.keys": {
     "message": "Enter 打开  Esc 关闭"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "仍有操作在进行。要退出并停止它们吗？"
+  },
+  "scmd.server.address": {
+    "message": "地址："
+  },
+  "scmd.server.bad": {
+    "message": "不是服务器地址：{address}"
+  },
+  "scmd.server.hint": {
+    "message": "如 sftp://user@host:22/path；也可用 ftp://、ftps://、smb://、nfs://、webdav://、s3://"
   },
   "scmd.shell.press_enter": {
     "message": "按 Enter 返回 Spark Commander..."

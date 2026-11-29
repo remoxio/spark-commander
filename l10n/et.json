@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Koos laiendiga"
   },
+  "scmd.checksum.method": {
+    "message": "Meetod:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Miski ei võtnud seda vastu: lõikelaud vajab siin wl-clipboardi, xclipi või xseli."
+  },
   "scmd.clipboard.only_local": {
     "message": "Lõikelauale saab panna ainult selle arvuti faile."
+  },
+  "scmd.close_key": {
+    "message": "Esc Sulge"
   },
   "scmd.column.modified": {
     "message": "Muudetud"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Vaata"
   },
+  "scmd.link.kind": {
+    "message": "Liik:"
+  },
   "scmd.list.keys": {
     "message": "Enter Ava  Esc Sulge"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Toimingud on veel pooleli. Kas väljuda ja need peatada?"
+  },
+  "scmd.server.address": {
+    "message": "Aadress:"
+  },
+  "scmd.server.bad": {
+    "message": "See pole serveri aadress: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Näiteks sftp://user@host:22/path; ka ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Vajuta Enter, et naasta Spark Commanderisse..."

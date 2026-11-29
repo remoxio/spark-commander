@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Su plėtiniu"
   },
+  "scmd.checksum.method": {
+    "message": "Metodas:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Niekas to nepriėmė: čia iškarpinei reikia wl-clipboard, xclip arba xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Į iškarpinę dedami tik šio kompiuterio failai."
+  },
+  "scmd.close_key": {
+    "message": "Esc Uždaryti"
   },
   "scmd.column.modified": {
     "message": "Pakeista"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Rodyti"
   },
+  "scmd.link.kind": {
+    "message": "Rūšis:"
+  },
   "scmd.list.keys": {
     "message": "Enter Atverti  Esc Uždaryti"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Operacijos dar vykdomos. Išeiti ir jas sustabdyti?"
+  },
+  "scmd.server.address": {
+    "message": "Adresas:"
+  },
+  "scmd.server.bad": {
+    "message": "Tai ne serverio adresas: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Pvz., sftp://user@host:22/path; taip pat ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Paspauskite Enter, kad grįžtumėte į Spark Commander..."

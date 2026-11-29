@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Z rozszerzeniem"
   },
+  "scmd.checksum.method": {
+    "message": "Metoda:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nic tego nie przyjęło: schowek wymaga tu wl-clipboard, xclip lub xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Do schowka trafiają tylko pliki z tego komputera."
+  },
+  "scmd.close_key": {
+    "message": "Esc Zamknij"
   },
   "scmd.column.modified": {
     "message": "Zmodyfikowano"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Pokaż"
   },
+  "scmd.link.kind": {
+    "message": "Rodzaj:"
+  },
   "scmd.list.keys": {
     "message": "Enter Otwórz  Esc Zamknij"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Operacje wciąż trwają. Zakończyć i je przerwać?"
+  },
+  "scmd.server.address": {
+    "message": "Adres:"
+  },
+  "scmd.server.bad": {
+    "message": "To nie jest adres serwera: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Np. sftp://user@host:22/path; także ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Naciśnij Enter, aby wrócić do Spark Commander..."

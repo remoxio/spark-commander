@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Amb l’extensió"
   },
+  "scmd.checksum.method": {
+    "message": "Mètode:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "No ho ha agafat res: aquí el porta-retalls necessita wl-clipboard, xclip o xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Només els fitxers d'aquest ordinador van al porta-retalls."
+  },
+  "scmd.close_key": {
+    "message": "Esc Tanca"
   },
   "scmd.column.modified": {
     "message": "Modificat"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Veure"
   },
+  "scmd.link.kind": {
+    "message": "Tipus:"
+  },
   "scmd.list.keys": {
     "message": "Enter Obre  Esc Tanca"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Encara s'estan fent operacions. Voleu sortir i aturar-les?"
+  },
+  "scmd.server.address": {
+    "message": "Adreça:"
+  },
+  "scmd.server.bad": {
+    "message": "No és l'adreça d'un servidor: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Com ara sftp://user@host:22/path; també ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Prem Enter per tornar a Spark Commander..."

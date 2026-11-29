@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Ar paplašinājumu"
   },
+  "scmd.checksum.method": {
+    "message": "Metode:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nekas to nepieņēma: starpliktuvei šeit vajag wl-clipboard, xclip vai xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Starpliktuvē var likt tikai šī datora failus."
+  },
+  "scmd.close_key": {
+    "message": "Esc Aizvērt"
   },
   "scmd.column.modified": {
     "message": "Mainīts"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Skatīt"
   },
+  "scmd.link.kind": {
+    "message": "Veids:"
+  },
   "scmd.list.keys": {
     "message": "Enter Atvērt  Esc Aizvērt"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Darbības vēl notiek. Iziet un tās apturēt?"
+  },
+  "scmd.server.address": {
+    "message": "Adrese:"
+  },
+  "scmd.server.bad": {
+    "message": "Tā nav servera adrese: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Piemēram, sftp://user@host:22/path; arī ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Nospiediet Enter, lai atgrieztos Spark Commander..."

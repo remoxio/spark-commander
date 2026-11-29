@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "एक्सटेंशन सहित"
   },
+  "scmd.checksum.method": {
+    "message": "विधि:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "इसे किसी ने नहीं लिया: यहाँ क्लिपबोर्ड के लिए wl-clipboard, xclip या xsel चाहिए।"
+  },
   "scmd.clipboard.only_local": {
     "message": "क्लिपबोर्ड पर केवल इस कंप्यूटर की फ़ाइलें जाती हैं।"
+  },
+  "scmd.close_key": {
+    "message": "Esc बंद करें"
   },
   "scmd.column.modified": {
     "message": "बदला गया"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "देखें"
   },
+  "scmd.link.kind": {
+    "message": "प्रकार:"
+  },
   "scmd.list.keys": {
     "message": "Enter खोलें  Esc बंद करें"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "कार्य अभी चल रहे हैं। बंद करें और उन्हें रोकें?"
+  },
+  "scmd.server.address": {
+    "message": "पता:"
+  },
+  "scmd.server.bad": {
+    "message": "यह सर्वर का पता नहीं है: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "जैसे sftp://user@host:22/path; और ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Spark Commander पर लौटने के लिए Enter दबाएं..."

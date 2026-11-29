@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "包含副檔名"
   },
+  "scmd.checksum.method": {
+    "message": "方法："
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "沒有程式接收：此處剪貼簿需要 wl-clipboard、xclip 或 xsel。"
+  },
   "scmd.clipboard.only_local": {
     "message": "只有本機的檔案可以放到剪貼簿上。"
+  },
+  "scmd.close_key": {
+    "message": "Esc 關閉"
   },
   "scmd.column.modified": {
     "message": "修改時間"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "檢視"
   },
+  "scmd.link.kind": {
+    "message": "類型："
+  },
   "scmd.list.keys": {
     "message": "Enter 開啟  Esc 關閉"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "仍有操作在進行。要結束並停止它們嗎？"
+  },
+  "scmd.server.address": {
+    "message": "位址："
+  },
+  "scmd.server.bad": {
+    "message": "不是伺服器位址：{address}"
+  },
+  "scmd.server.hint": {
+    "message": "如 sftp://user@host:22/path；也可用 ftp://、ftps://、smb://、nfs://、webdav://、s3://"
   },
   "scmd.shell.press_enter": {
     "message": "按 Enter 返回 Spark Commander..."

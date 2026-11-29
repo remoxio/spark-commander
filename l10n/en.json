@@ -4339,9 +4339,21 @@
     "description": "Multi-Rename Tool: a checkbox for Search for, the extension searched too. Keep it short.",
     "message": "With extension"
   },
+  "scmd.checksum.method": {
+    "description": "scmd: Create checksum files dialog, the choice of the method (MD5, SHA256…).",
+    "message": "Method:"
+  },
+  "scmd.clipboard.no_tool": {
+    "description": "scmd: copying names found no program to reach the clipboard with (a terminal has no window of its own).",
+    "message": "Nothing took it: the clipboard needs wl-clipboard, xclip or xsel here."
+  },
   "scmd.clipboard.only_local": {
     "description": "scmd: Ctrl+C or Ctrl+X on a server's or an archive's files.",
     "message": "Only this computer's files go on the clipboard."
+  },
+  "scmd.close_key": {
+    "description": "scmd: the key under a list that is only read (the activity log). The key's name stays.",
+    "message": "Esc Close"
   },
   "scmd.column.modified": {
     "description": "scmd (the terminal app), a panel's column title over the files' last modified time; centred in 16 columns, longer is cut: keep it short.",
@@ -4547,6 +4559,10 @@
     "description": "F3, the file viewer: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",
     "message": "View"
   },
+  "scmd.link.kind": {
+    "description": "scmd: Create link dialog, the choice of the link's kind (symbolic, hard).",
+    "message": "Kind:"
+  },
   "scmd.list.keys": {
     "description": "scmd: the keys under a list to pick from (tabs, folder history, drives). Keep it short; the keys' names stay.",
     "message": "Enter Open  Esc Close"
@@ -4598,6 +4614,18 @@
   "scmd.quit.running": {
     "description": "scmd: F10 while copies or deletes still run.",
     "message": "Operations are still running. Quit and stop them?"
+  },
+  "scmd.server.address": {
+    "description": "scmd: Connect to Server, the line for the server's address.",
+    "message": "Address:"
+  },
+  "scmd.server.bad": {
+    "description": "scmd: Connect to Server, the address typed is none it knows; address = what was typed.",
+    "message": "Not a server's address: {address}"
+  },
+  "scmd.server.hint": {
+    "description": "scmd: Connect to Server, the examples under the address line. The addresses stay as they are.",
+    "message": "As sftp://user@host:22/path; also ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "description": "scmd (the terminal app), printed after a command typed in its command line has run in the terminal; Enter is the key's name.",

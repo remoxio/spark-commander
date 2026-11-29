@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Myös pääte"
   },
+  "scmd.checksum.method": {
+    "message": "Menetelmä:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Mikään ei ottanut sitä vastaan: leikepöytä tarvitsee tässä wl-clipboardin, xclipin tai xselin."
+  },
   "scmd.clipboard.only_local": {
     "message": "Leikepöydälle voi viedä vain tämän tietokoneen tiedostoja."
+  },
+  "scmd.close_key": {
+    "message": "Esc Sulje"
   },
   "scmd.column.modified": {
     "message": "Muokattu"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Näytä"
   },
+  "scmd.link.kind": {
+    "message": "Laji:"
+  },
   "scmd.list.keys": {
     "message": "Enter Avaa  Esc Sulje"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Toimintoja on yhä käynnissä. Lopetetaanko ja keskeytetäänkö ne?"
+  },
+  "scmd.server.address": {
+    "message": "Osoite:"
+  },
+  "scmd.server.bad": {
+    "message": "Ei palvelimen osoite: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Kuten sftp://user@host:22/path; myös ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Palaa Spark Commanderiin painamalla Enter..."

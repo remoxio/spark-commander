@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "С разширението"
   },
+  "scmd.checksum.method": {
+    "message": "Метод:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Нищо не го прие: тук клипбордът изисква wl-clipboard, xclip или xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "В клипборда се слагат само файлове от този компютър."
+  },
+  "scmd.close_key": {
+    "message": "Esc Затвори"
   },
   "scmd.column.modified": {
     "message": "Променен"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Прегл."
   },
+  "scmd.link.kind": {
+    "message": "Вид:"
+  },
   "scmd.list.keys": {
     "message": "Enter Отвори  Esc Затвори"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Още се изпълняват операции. Изход и спиране?"
+  },
+  "scmd.server.address": {
+    "message": "Адрес:"
+  },
+  "scmd.server.bad": {
+    "message": "Не е адрес на сървър: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Като sftp://user@host:22/path; също ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Натиснете Enter, за да се върнете в Spark Commander..."

@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Kèm phần mở rộng"
   },
+  "scmd.checksum.method": {
+    "message": "Phương pháp:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Không có gì nhận nó: ở đây bảng nhớ tạm cần wl-clipboard, xclip hoặc xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Chỉ tệp của máy tính này mới vào được bảng nhớ tạm."
+  },
+  "scmd.close_key": {
+    "message": "Esc Đóng"
   },
   "scmd.column.modified": {
     "message": "Ngày sửa"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Xem"
   },
+  "scmd.link.kind": {
+    "message": "Loại:"
+  },
   "scmd.list.keys": {
     "message": "Enter Mở  Esc Đóng"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Các thao tác vẫn đang chạy. Thoát và dừng chúng?"
+  },
+  "scmd.server.address": {
+    "message": "Địa chỉ:"
+  },
+  "scmd.server.bad": {
+    "message": "Không phải địa chỉ máy chủ: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Như sftp://user@host:22/path; cũng có ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Nhấn Enter để quay lại Spark Commander..."

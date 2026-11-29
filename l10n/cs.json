@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Včetně přípony"
   },
+  "scmd.checksum.method": {
+    "message": "Metoda:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Nic to nepřevzalo: schránka tu potřebuje wl-clipboard, xclip nebo xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Do schránky jdou jen soubory tohoto počítače."
+  },
+  "scmd.close_key": {
+    "message": "Esc Zavřít"
   },
   "scmd.column.modified": {
     "message": "Změněno"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Zobraz"
   },
+  "scmd.link.kind": {
+    "message": "Druh:"
+  },
   "scmd.list.keys": {
     "message": "Enter Otevřít  Esc Zavřít"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Operace stále probíhají. Ukončit a zastavit je?"
+  },
+  "scmd.server.address": {
+    "message": "Adresa:"
+  },
+  "scmd.server.bad": {
+    "message": "Není to adresa serveru: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Např. sftp://user@host:22/path; také ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Stiskněte Enter pro návrat do aplikace Spark Commander..."

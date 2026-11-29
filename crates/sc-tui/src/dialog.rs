@@ -335,6 +335,8 @@ pub enum List {
     History(Vec<usize>),
     /// The side they are for, and the drives.
     Drives(usize, Vec<sc_core::system::devices::Volume>),
+    /// Read only.
+    Activity,
 }
 
 pub enum Choice {

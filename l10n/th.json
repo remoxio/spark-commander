@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "รวมนามสกุล"
   },
+  "scmd.checksum.method": {
+    "message": "วิธี:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "ไม่มีอะไรรับไว้: ที่นี่คลิปบอร์ดต้องใช้ wl-clipboard, xclip หรือ xsel"
+  },
   "scmd.clipboard.only_local": {
     "message": "ใส่คลิปบอร์ดได้เฉพาะไฟล์ของคอมพิวเตอร์เครื่องนี้"
+  },
+  "scmd.close_key": {
+    "message": "Esc ปิด"
   },
   "scmd.column.modified": {
     "message": "แก้ไขเมื่อ"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "ดู"
   },
+  "scmd.link.kind": {
+    "message": "ชนิด:"
+  },
   "scmd.list.keys": {
     "message": "Enter เปิด  Esc ปิด"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "ยังมีงานทำอยู่ ออกและหยุดงานเหล่านั้นหรือไม่"
+  },
+  "scmd.server.address": {
+    "message": "ที่อยู่:"
+  },
+  "scmd.server.bad": {
+    "message": "ไม่ใช่ที่อยู่ของเซิร์ฟเวอร์: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "เช่น sftp://user@host:22/path และ ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "กด Enter เพื่อกลับไปที่ Spark Commander..."

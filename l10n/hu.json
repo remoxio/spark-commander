@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Kiterjesztéssel"
   },
+  "scmd.checksum.method": {
+    "message": "Módszer:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Semmi nem vette át: a vágólaphoz itt wl-clipboard, xclip vagy xsel kell."
+  },
   "scmd.clipboard.only_local": {
     "message": "Csak ennek a gépnek a fájljai kerülhetnek a vágólapra."
+  },
+  "scmd.close_key": {
+    "message": "Esc Bezárás"
   },
   "scmd.column.modified": {
     "message": "Módosítva"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Nézet"
   },
+  "scmd.link.kind": {
+    "message": "Fajta:"
+  },
   "scmd.list.keys": {
     "message": "Enter Megnyitás  Esc Bezárás"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Még futnak műveletek. Kilépés, leállítva őket?"
+  },
+  "scmd.server.address": {
+    "message": "Cím:"
+  },
+  "scmd.server.bad": {
+    "message": "Nem kiszolgálócím: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Például sftp://user@host:22/path; továbbá ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Nyomd meg az Entert a Spark Commanderhez való visszatéréshez..."

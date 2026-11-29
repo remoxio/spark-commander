@@ -3254,8 +3254,17 @@
   "rename.with_extension": {
     "message": "Dengan ekstensi"
   },
+  "scmd.checksum.method": {
+    "message": "Metode:"
+  },
+  "scmd.clipboard.no_tool": {
+    "message": "Tidak ada yang menerimanya: papan klip di sini perlu wl-clipboard, xclip, atau xsel."
+  },
   "scmd.clipboard.only_local": {
     "message": "Hanya berkas komputer ini yang masuk papan klip."
+  },
+  "scmd.close_key": {
+    "message": "Esc Tutup"
   },
   "scmd.column.modified": {
     "message": "Diubah"
@@ -3410,6 +3419,9 @@
   "scmd.key_bar.view": {
     "message": "Lihat"
   },
+  "scmd.link.kind": {
+    "message": "Jenis:"
+  },
   "scmd.list.keys": {
     "message": "Enter Buka  Esc Tutup"
   },
@@ -3448,6 +3460,15 @@
   },
   "scmd.quit.running": {
     "message": "Operasi masih berjalan. Keluar dan hentikan?"
+  },
+  "scmd.server.address": {
+    "message": "Alamat:"
+  },
+  "scmd.server.bad": {
+    "message": "Bukan alamat server: {address}"
+  },
+  "scmd.server.hint": {
+    "message": "Seperti sftp://user@host:22/path; juga ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.shell.press_enter": {
     "message": "Tekan Enter untuk kembali ke Spark Commander..."
