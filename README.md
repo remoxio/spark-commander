@@ -65,6 +65,11 @@ GPL.
 - Every menu and menu item has a letter to press (underlined): Alt and the
   letter opens a menu, the letter alone picks in it, on Windows and Linux and
   in scmd, whose F9 opens the same menus.
+- scmd does the window's work too: copies and moves through the same queue,
+  the archive, checksum, split, link and attribute tools, Find Files,
+  Synchronize Dirs, Multi-Rename, Compare By Content, Quick View, Quick Open,
+  the user's tools and associations; the sidebar's sections open in a panel.
+  Its settings and shortcuts are set in the window for now.
 - scmd wears Midnight Commander's skins, and two of its own, Pastel Night (the
   default) and Pastel Gray (`scmd -S pastel-gray`, or `"scmd_skin"` in the
   settings; `default` is mc's classic blue); they are mc skins too
