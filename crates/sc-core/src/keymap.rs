@@ -110,6 +110,7 @@ const DEFAULT: Table = &[
     (OpenTerminal, "divide", ""),
     (DuplicateTab, "secondary-t", ""),
     (QuickFilter, "ctrl-s", ""),
+    (Settings, "secondary-,", ""),
     (SortByName, "secondary-1", ""),
     (SortByExtension, "secondary-2", ""),
     (SortByTime, "secondary-3", ""),
