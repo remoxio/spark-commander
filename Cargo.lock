@@ -7313,6 +7313,7 @@ dependencies = [
  "tokio",
  "trash",
  "ureq",
+ "url",
  "wayland-client",
  "wayland-protocols",
  "windows 0.62.2",

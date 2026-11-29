@@ -42,7 +42,7 @@ impl Commander {
         self.own_properties(window, cx);
     }
 
-    fn own_properties(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn own_properties(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         if panel.in_archive() {
             let text = sc_core::t!("properties.in_archive");

@@ -10,6 +10,7 @@ pub mod devices;
 pub mod elevate;
 #[cfg(target_os = "macos")]
 pub mod finder;
+pub mod instance;
 pub mod properties;
 #[cfg(windows)]
 pub mod shell_icon;

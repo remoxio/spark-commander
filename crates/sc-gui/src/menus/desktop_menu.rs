@@ -231,7 +231,8 @@ fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<
             // Xfce's default actions have one too.
             actions.retain(|action| !action.name.eq_ignore_ascii_case("Open Terminal Here"));
         }
-        let properties: Box<dyn Action> = match local {
+        // The desktop's dialog, unless the app is the desktop's file manager.
+        let properties: Box<dyn Action> = match local && !desktop::serves_file_manager() {
             true => Box::new(FolderProperties),
             false => Box::new(Run(Command::Properties)),
         };
@@ -275,7 +276,7 @@ fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<
     }
     let delete = if local { sc_core::t!("context_menu.move_to_trash") } else { sc_core::t!("context_menu.delete") };
     menu = menu.command(delete, Command::Delete).separator();
-    if local {
+    if local && !desktop::serves_file_manager() {
         menu = menu.menu(sc_core::t!("context_menu.show_in_file_manager"), Box::new(ShowInFileManager));
     }
     menu.command(sc_core::t!("context_menu.properties"), Command::Properties)

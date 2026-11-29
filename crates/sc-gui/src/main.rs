@@ -3,6 +3,7 @@
 
 mod addons;
 mod appearance;
+mod asked;
 mod dialogs;
 mod editor;
 mod file_tools;
@@ -251,8 +252,29 @@ struct SplitDrag;
 fn main() {
     #[cfg(target_os = "macos")]
     name_the_app();
+    use futures::StreamExt as _;
+    use sc_core::system::instance::{self, Show};
+    let (asking, mut asked) = futures::channel::mpsc::unbounded::<Vec<Show>>();
+    let ask = move |asking: &futures::channel::mpsc::UnboundedSender<Vec<Show>>| {
+        let asking = asking.clone();
+        move |shown: Vec<Show>| drop(asking.unbounded_send(shown))
+    };
+    // Folders and files to show, as a file manager's command line has them (`%U`).
+    let args = std::env::args_os().skip(1).filter(|arg| !arg.to_string_lossy().starts_with('-'));
+    let shown: Vec<Show> = args.filter_map(|arg| Show::from_argument(&arg)).collect();
+    if !instance::single(&shown, ask(&asking)) {
+        return;
+    }
+    if !shown.is_empty() {
+        ask(&asking)(shown);
+    }
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    sc_core::system::desktop::serve_file_manager(ask(&asking));
     let app = gpui_kit::application().with_assets(AppAssets);
-    app.run(|cx| {
+    // Finder's Open With and folders dropped on the Dock's icon, at start too.
+    #[cfg(target_os = "macos")]
+    app.on_open_urls(move |urls| ask(&asking)(urls.iter().filter_map(|url| Show::from_argument(std::ffi::OsStr::new(url))).collect()));
+    app.run(move |cx| {
         #[cfg(target_os = "macos")]
         dock_icon();
         #[cfg(target_os = "macos")]
@@ -364,6 +386,12 @@ fn main() {
             commander
         })
         .expect("open the main window");
+        cx.spawn(async move |cx| {
+            while let Some(shown) = asked.next().await {
+                let _ = cx.update(|cx| asked::show(shown, cx));
+            }
+        })
+        .detach();
         // Debug builds open Settings on a page by its name, for looking at it.
         #[cfg(debug_assertions)]
         if let Some(page) = std::env::var("SC_SETTINGS_PAGE").ok().and_then(|name| settings::PAGES.iter().position(|&page| page == name)) {

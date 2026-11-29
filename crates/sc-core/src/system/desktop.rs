@@ -18,6 +18,7 @@ use std::sync::{Mutex, OnceLock};
 
 use crate::associations::wildcard_match;
 use crate::system::clipboard::file_uri;
+use crate::system::instance::{Show, from_uri};
 
 /// An application that opens the chosen files.
 #[derive(Clone, Debug, PartialEq)]
@@ -276,6 +277,57 @@ pub fn reveal(paths: &[PathBuf]) -> io::Result<()> {
     bus.call_method(Some(name), "/org/freedesktop/FileManager1", Some(name), "ShowItems", &(uris, ""))
         .map_err(io::Error::other)?;
     Ok(())
+}
+
+/// The app answering as the desktop's file manager (`serve_file_manager`).
+static SERVING: OnceLock<zbus::blocking::Connection> = OnceLock::new();
+
+/// Whether the app answers FileManager1 itself: then Properties is its own
+/// dialog and "Show in File Manager" would only come back to it.
+pub fn serves_file_manager() -> bool {
+    SERVING.get().is_some()
+}
+
+/// Browsers' "Show in folder" and other programs' (org.freedesktop.FileManager1)
+/// answered by the app while it runs, when it is the desktop's file manager for folders.
+pub fn serve_file_manager(take: impl Fn(Vec<Show>) + Send + Sync + 'static) {
+    std::thread::spawn(move || {
+        let default = Command::new("xdg-mime").args(["query", "default", "inode/directory"]).stderr(Stdio::null()).output();
+        if !default.is_ok_and(|found| String::from_utf8_lossy(&found.stdout).trim() == "sparkcommander.desktop") {
+            return;
+        }
+        // Not while another file manager has it.
+        let serving = zbus::blocking::connection::Builder::session()
+            .and_then(|bus| bus.name("org.freedesktop.FileManager1"))
+            .and_then(|bus| bus.serve_at("/org/freedesktop/FileManager1", FileManager(Box::new(take))))
+            .and_then(|bus| bus.build());
+        if let Ok(connection) = serving {
+            let _ = SERVING.set(connection);
+        }
+    });
+}
+
+struct FileManager(Box<dyn Fn(Vec<Show>) + Send + Sync>);
+
+impl FileManager {
+    fn take(&self, uris: Vec<String>, kind: fn(PathBuf) -> Show) {
+        (self.0)(uris.iter().filter_map(|uri| from_uri(uri)).map(kind).collect());
+    }
+}
+
+#[zbus::interface(name = "org.freedesktop.FileManager1")]
+impl FileManager {
+    fn show_folders(&self, uris: Vec<String>, _startup_id: String) {
+        self.take(uris, Show::Folder);
+    }
+
+    fn show_items(&self, uris: Vec<String>, _startup_id: String) {
+        self.take(uris, Show::Item);
+    }
+
+    fn show_item_properties(&self, uris: Vec<String>, _startup_id: String) {
+        self.take(uris, Show::Properties);
+    }
 }
 
 // --- Launching -------------------------------------------------------------

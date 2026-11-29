@@ -37,6 +37,10 @@ pub struct Properties {
 pub fn show_in_system(paths: &[std::path::PathBuf]) -> io::Result<()> {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     {
+        // Ours, asked of itself: the caller's own dialog instead.
+        if crate::system::desktop::serves_file_manager() {
+            return Err(io::ErrorKind::Unsupported.into());
+        }
         let uris: Vec<String> = paths.iter().map(|p| crate::system::clipboard::file_uri(p)).collect();
         let bus = zbus::blocking::Connection::session().map_err(io::Error::other)?;
         let name = "org.freedesktop.FileManager1";
