@@ -2499,6 +2499,10 @@
     "description": "Configuration › Shortcuts dialog: dropdown item while the keys are none of the presets or saved sets. Keep it short.",
     "message": "Custom"
   },
+  "keys.default": {
+    "description": "Configuration › Shortcuts dialog: dropdown item for the app's own keys, the preset every change starts from. Keep it short.",
+    "message": "Default"
+  },
   "keys.delete_set": {
     "description": "Configuration › Shortcuts dialog: button deleting the chosen saved key set. Keep it short.",
     "message": "Delete"

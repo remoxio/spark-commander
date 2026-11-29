@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Prilagođeno"
   },
+  "keys.default": {
+    "message": "Zadano"
+  },
   "keys.delete_set": {
     "message": "Izbriši"
   },

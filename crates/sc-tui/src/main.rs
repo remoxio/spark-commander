@@ -1714,8 +1714,8 @@ mod tests {
         }
         let folders = [root.join("a"), root.join("b")].into_iter();
         let mut app = App::new(Settings::default(), &Session::default(), folders);
-        app.key(KeyEvent::new(KeyCode::Char('Y'), KeyModifiers::ALT | KeyModifiers::SHIFT));
-        assert!(app.sync_browsing, "Alt+Shift+Y");
+        app.command(Command::SyncBrowsing);
+        assert!(app.sync_browsing);
         let other = |app: &App| app.sides[1].tabs.current().path();
         app.navigate(|panel| panel.go_to_folder(root.join("a/x")));
         assert_eq!(other(&app), root.join("b/x"));

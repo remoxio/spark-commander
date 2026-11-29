@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "自訂"
   },
+  "keys.default": {
+    "message": "預設"
+  },
   "keys.delete_set": {
     "message": "刪除"
   },

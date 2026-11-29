@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Brugerdefineret"
   },
+  "keys.default": {
+    "message": "Standard"
+  },
   "keys.delete_set": {
     "message": "Slet"
   },

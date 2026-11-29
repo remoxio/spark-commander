@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "사용자 지정"
   },
+  "keys.default": {
+    "message": "기본값"
+  },
   "keys.delete_set": {
     "message": "삭제"
   },

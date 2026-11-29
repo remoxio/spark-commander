@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Egyéni"
   },
+  "keys.default": {
+    "message": "Alapértelmezett"
+  },
   "keys.delete_set": {
     "message": "Törlés"
   },

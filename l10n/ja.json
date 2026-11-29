@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "カスタム"
   },
+  "keys.default": {
+    "message": "デフォルト"
+  },
   "keys.delete_set": {
     "message": "削除"
   },

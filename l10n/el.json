@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Προσαρμοσμένο"
   },
+  "keys.default": {
+    "message": "Προεπιλογή"
+  },
   "keys.delete_set": {
     "message": "Διαγραφή"
   },

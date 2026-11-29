@@ -12,52 +12,28 @@ use crate::menu::Command::{self, *};
 /// Whose keys to start from.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Preset {
-    TotalCommander,
-    Krusader,
-    MidnightCommander,
-    /// ForkLift 4's, for macOS.
-    ForkLift,
-    /// Total Commander's, where no system takes them; keys on every keyboard.
-    /// Also a preset no longer known (serde wants it last), so settings with one still load.
+    /// The app's own. Also a preset no longer known (another app's), so settings with one still load.
     #[default]
     #[serde(other)]
-    SparkCommander,
+    Default,
 }
 
 impl Preset {
-    pub const ALL: [Preset; 5] = [
-        Preset::SparkCommander,
-        Preset::TotalCommander,
-        Preset::Krusader,
-        Preset::MidnightCommander,
-        Preset::ForkLift,
-    ];
+    pub const ALL: [Preset; 1] = [Preset::Default];
 
-    pub fn name(self) -> &'static str {
-        match self {
-            Preset::SparkCommander => "Spark Commander",
-            Preset::TotalCommander => "Total Commander",
-            Preset::Krusader => "Krusader",
-            Preset::MidnightCommander => "Midnight Commander",
-            Preset::ForkLift => "ForkLift",
-        }
+    pub fn name(self) -> String {
+        crate::t!("keys.default")
     }
 
     fn table(self) -> Table {
-        match self {
-            Preset::SparkCommander => SPARK_COMMANDER,
-            Preset::TotalCommander => TOTAL_COMMANDER,
-            Preset::Krusader => KRUSADER,
-            Preset::MidnightCommander => MIDNIGHT_COMMANDER,
-            Preset::ForkLift => FORKLIFT,
-        }
+        DEFAULT
     }
 }
 
 /// A command's shortcut and alternate; "" for none.
 type Table = &'static [(Command, &'static str, &'static str)];
 
-/// Total Commander's key where macOS leaves it to programs (Ctrl+arrows, Ctrl+F-keys are its).
+/// Ctrl+arrows and Ctrl+F-keys, which macOS leaves to programs.
 const fn not_mac(key: &'static str) -> &'static str {
     if cfg!(target_os = "macos") { "" } else { key }
 }
@@ -67,15 +43,10 @@ const fn mac(key: &'static str) -> &'static str {
     if cfg!(target_os = "macos") { key } else { "" }
 }
 
-/// Total Commander's key on Windows only: KDE, GNOME and macOS take it.
-const fn windows(key: &'static str) -> &'static str {
-    if cfg!(windows) { key } else { "" }
-}
-
-const SPARK_COMMANDER: Table = &[
+/// Total Commander's keys as the user had them on 29 November 2026; `secondary` where macOS has its own.
+const DEFAULT: Table = &[
     (QuickOpen, "secondary-shift-p", ""),
-    (LeftDrives, windows("alt-f1"), ""),
-    (RightDrives, windows("alt-f2"), ""),
+    (RightDrives, "shift-f2", ""),
     (ManageWorkspaces, "alt-w", ""),
     (Workspace1, "ctrl-alt-1", ""),
     (Workspace2, "ctrl-alt-2", ""),
@@ -93,74 +64,60 @@ const SPARK_COMMANDER: Table = &[
     (Copy, "f5", ""),
     (Move, "f6", ""),
     (NewFolder, "f7", ""),
-    (Delete, "f8", "delete"),
+    (Delete, "f8", ""),
     (DeletePermanently, "shift-f8", "shift-delete"),
-    (ToggleMark, "space", not_mac("insert")),
-    (Pack, "alt-shift-p", windows("alt-f5")),
-    (UnpackSpecificFiles, "alt-f9", "alt-shift-u"),
-    (TestArchives, "alt-shift-f9", "alt-shift-e"),
+    (ToggleMark, "insert", ""),
+    (MarkInPlace, "space", ""),
+    (Pack, "alt-f5", ""),
+    (UnpackSpecificFiles, "alt-f9", ""),
+    (TestArchives, "alt-shift-f9", ""),
     (Properties, "alt-enter", mac("cmd-i")),
-    // Krusader's and Dolphin's filter bar.
-    (QuickFilter, "ctrl-i", ""),
-    // GNOME Files' and Dolphin's.
-    (HiddenFiles, "ctrl-h", "alt-."),
-    (EditExternally, "ctrl-shift-f4", ""),
     (CalculateOccupiedSpace, "ctrl-l", ""),
     (AllFolderSizes, "alt-shift-enter", ""),
-    // Total Commander's.
-    (CreateLink, "ctrl-shift-f5", ""),
     (MultiRenameTool, "ctrl-m", ""),
-    (SelectGroup, "alt-shift-s", "add"),
-    (UnselectGroup, "alt-shift-r", "subtract"),
-    (SelectAll, "secondary-a", ""),
-    (UnselectAll, "secondary-shift-a", ""),
-    (InvertSelection, "alt-shift-i", "multiply"),
-    (SelectAllWithSameExtension, "alt-shift-x", ""),
-    (RestoreSelection, "alt-shift-z", "divide"),
-    (CompareDirectories, "shift-f2", ""),
+    (SelectGroup, "add", ""),
+    (UnselectGroup, "subtract", ""),
+    (SelectAll, "ctrl-add", ""),
+    (UnselectAll, "ctrl-subtract", ""),
+    (InvertSelection, "multiply", ""),
+    (SelectAllWithSameExtension, "alt-add", ""),
     (CopyToClipboard, "secondary-c", ""),
     (CutToClipboard, "secondary-x", ""),
     (PasteFromClipboard, "secondary-v", ""),
-    (Search, "secondary-f", windows("alt-f7")),
-    (SearchInSeparateProcess, "secondary-shift-f", ""),
-    // Total Commander's.
+    (CopyNamesWithPathToClipboard, "ctrl-shift-c", ""),
+    (Search, "alt-f7", ""),
+    (SearchInSeparateProcess, "alt-shift-f7", ""),
     (Bookmarks, "secondary-d", ""),
-    (BookmarkFolder, "secondary-b", ""),
-    // Chrome's and Safari's bookmark manager.
-    (ManageBookmarks, "secondary-alt-b", ""),
     (GoBack, "alt-left", ""),
     (FolderHistory, "alt-down", ""),
     (GoForward, "alt-right", ""),
-    (GoHome, "alt-h", ""),
-    (BranchView, "ctrl-shift-b", ""),
+    (GoHome, "alt-home", ""),
+    (BranchView, "ctrl-b", ""),
     (SwapPanels, "ctrl-u", ""),
-    // Krusader's.
-    (SyncBrowsing, "alt-shift-y", ""),
-    (Disconnect, "secondary-shift-k", ""),
-    (SidebarTree, "ctrl-shift-f8", ""),
-    (SidebarConnections, "ctrl-shift-f9", ""),
-    (ToggleSidebar, "secondary-alt-s", ""),
-    (Brief, "alt-shift-b", windows("ctrl-f1")),
-    (Full, "alt-shift-d", windows("ctrl-f2")),
-    (ThumbnailView, "ctrl-shift-f1", ""),
-    (QuickViewPanel, "alt-shift-q", ""),
-    // Midnight Commander's Ctrl+O; drop-down terminals' F12 (Yakuake, Guake).
+    (Brief, "ctrl-shift-b", ""),
+    (Full, "secondary-shift-f", ""),
+    (SidebarPlaces, "ctrl-shift-f1", ""),
+    (SidebarTree, "ctrl-shift-f2", ""),
+    (SidebarConnections, "ctrl-shift-f3", ""),
+    (SidebarOperations, "ctrl-shift-f4", ""),
+    (ToggleSidebar, "ctrl-shift-s", ""),
+    (ThumbnailView, "ctrl-shift-t", ""),
+    (QuickViewPanel, "ctrl-q", ""),
+    (HiddenFiles, "ctrl-shift-h", ""),
     (TerminalPanel, "ctrl-o", "f12"),
     (NewTerminal, "ctrl-shift-o", "shift-f12"),
+    (OpenTerminal, "divide", ""),
     (DuplicateTab, "secondary-t", ""),
-    (AllFiles, "ctrl-shift-f10", ""),
-    (Programs, "ctrl-shift-f11", ""),
-    (CustomFilter, "ctrl-shift-f12", ""),
-    (SortByName, "secondary-1", windows("ctrl-f3")),
-    (SortByExtension, "secondary-2", windows("ctrl-f4")),
-    (SortByTime, "secondary-3", not_mac("ctrl-f5")),
-    (SortBySize, "secondary-4", not_mac("ctrl-f6")),
-    (Unsorted, "secondary-5", windows("ctrl-f7")),
+    (QuickFilter, "ctrl-s", ""),
+    (SortByName, "secondary-1", ""),
+    (SortByExtension, "secondary-2", ""),
+    (SortByTime, "secondary-3", ""),
+    (SortBySize, "secondary-4", ""),
+    (Unsorted, "secondary-0", ""),
     (RereadSource, "secondary-r", ""),
-    (Settings, "secondary-,", ""),
     (CloseTab, "secondary-w", ""),
     (CloseAllTabs, "secondary-shift-w", ""),
-    (ListTabs, "secondary-shift-l", ""),
+    (ListTabs, "secondary-shift-a", ""),
     (NextTab, "ctrl-tab", "alt-shift-right"),
     (PreviousTab, "ctrl-shift-tab", "alt-shift-left"),
     (SwapPanelsAndTabs, "ctrl-shift-u", ""),
@@ -173,278 +130,7 @@ const SPARK_COMMANDER: Table = &[
     (NameToCommandLine, "ctrl-enter", ""),
     (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
     (NewTextFile, "shift-f4", ""),
-    // Midnight Commander's.
     (MenuBar, not_mac("f9"), ""),
-    (RenameInPlace, "f2", "shift-f6"),
-    (Quit, "f10", mac("cmd-q")),
-];
-
-const TOTAL_COMMANDER: Table = &[
-    (QuickOpen, "ctrl-shift-p", ""),
-    (LeftDrives, "alt-f1", ""),
-    (RightDrives, "alt-f2", ""),
-    (ManageWorkspaces, "alt-w", ""),
-    (Workspace1, "ctrl-alt-1", ""),
-    (Workspace2, "ctrl-alt-2", ""),
-    (Workspace3, "ctrl-alt-3", ""),
-    (Workspace4, "ctrl-alt-4", ""),
-    (Workspace5, "ctrl-alt-5", ""),
-    (Workspace6, "ctrl-alt-6", ""),
-    (Workspace7, "ctrl-alt-7", ""),
-    (Workspace8, "ctrl-alt-8", ""),
-    (Workspace9, "ctrl-alt-9", ""),
-    (Undo, "ctrl-z", ""),
-    (Redo, "ctrl-shift-z", ""),
-    (View, "f3", ""),
-    (Edit, "f4", ""),
-    (Copy, "f5", ""),
-    (Move, "f6", ""),
-    (NewFolder, "f7", ""),
-    (Delete, "f8", "delete"),
-    (DeletePermanently, "shift-f8", "shift-delete"),
-    (ToggleMark, "insert", ""),
-    (MarkInPlace, "space", ""),
-    (Pack, "alt-f5", ""),
-    (UnpackSpecificFiles, "alt-f9", ""),
-    (TestArchives, "alt-shift-f9", ""),
-    (Properties, "alt-enter", ""),
-    (EditExternally, "ctrl-shift-f4", ""),
-    (CalculateOccupiedSpace, "ctrl-l", ""),
-    (AllFolderSizes, "alt-shift-enter", ""),
-    // Total Commander's.
-    (CreateLink, "ctrl-shift-f5", ""),
-    (MultiRenameTool, "ctrl-m", ""),
-    (SelectGroup, "add", ""),
-    (UnselectGroup, "subtract", ""),
-    (SelectAll, "ctrl-add", "ctrl-a"),
-    (UnselectAll, "ctrl-subtract", ""),
-    (InvertSelection, "multiply", ""),
-    (SelectAllWithSameExtension, "alt-add", ""),
-    (RestoreSelection, "divide", ""),
-    (CompareDirectories, "shift-f2", ""),
-    (CopyToClipboard, "ctrl-c", ""),
-    (CutToClipboard, "ctrl-x", ""),
-    (PasteFromClipboard, "ctrl-v", ""),
-    (Search, "alt-f7", ""),
-    (SearchInSeparateProcess, "alt-shift-f7", ""),
-    (Bookmarks, "ctrl-d", ""),
-    (GoBack, "alt-left", ""),
-    (FolderHistory, "alt-down", ""),
-    (GoForward, "alt-right", ""),
-    (BranchView, "ctrl-b", ""),
-    (BranchViewSelected, "ctrl-shift-b", ""),
-    (SwapPanels, "ctrl-u", ""),
-    (Disconnect, "ctrl-shift-f", ""),
-    (Brief, "ctrl-f1", ""),
-    (Full, "ctrl-f2", ""),
-    (SidebarTree, "ctrl-shift-f8", ""),
-    (ThumbnailView, "ctrl-shift-f1", ""),
-    (QuickViewPanel, "ctrl-q", ""),
-    (TerminalPanel, "ctrl-o", "f12"),
-    (NewTerminal, "ctrl-shift-o", "shift-f12"),
-    (DuplicateTab, "ctrl-t", ""),
-    (AllFiles, "ctrl-f10", ""),
-    (Programs, "ctrl-f11", ""),
-    (CustomFilter, "ctrl-f12", ""),
-    (QuickFilter, "ctrl-s", ""),
-    (SortByName, "ctrl-f3", ""),
-    (SortByExtension, "ctrl-f4", ""),
-    (SortByTime, "ctrl-f5", ""),
-    (SortBySize, "ctrl-f6", ""),
-    (Unsorted, "ctrl-f7", ""),
-    (RereadSource, "ctrl-r", ""),
-    (CloseTab, "ctrl-w", ""),
-    (CloseAllTabs, "ctrl-shift-w", ""),
-    (ListTabs, "ctrl-shift-a", ""),
-    (NextTab, "ctrl-tab", "alt-shift-right"),
-    (PreviousTab, "ctrl-shift-tab", "alt-shift-left"),
-    (SwapPanelsAndTabs, "ctrl-shift-u", ""),
-    (OpenInLeftPanel, "ctrl-left", ""),
-    (OpenInRightPanel, "ctrl-right", ""),
-    (GoToRoot, "ctrl-\\", "ctrl-backspace"),
-    (OpenInNewTab, "ctrl-up", ""),
-    (OpenInOtherNewTab, "ctrl-shift-up", ""),
-    (PathToCommandLine, "ctrl-p", ""),
-    (NameToCommandLine, "ctrl-enter", ""),
-    (PathAndNameToCommandLine, "ctrl-shift-enter", ""),
-    (NewTextFile, "shift-f4", ""),
-    (MenuBar, not_mac("f9"), ""),
-    (RenameInPlace, "f2", "shift-f6"),
-    (Quit, "f10", mac("cmd-q")),
-];
-
-/// Krusader's own defaults (its kractions, listpanelactions, viewactions
-/// and tabactions) and KDE's standard keys.
-const KRUSADER: Table = &[
-    (QuickOpen, "ctrl-shift-p", ""),
-    (ManageWorkspaces, "alt-w", ""),
-    (Workspace1, "ctrl-alt-1", ""),
-    (Workspace2, "ctrl-alt-2", ""),
-    (Workspace3, "ctrl-alt-3", ""),
-    (Workspace4, "ctrl-alt-4", ""),
-    (Workspace5, "ctrl-alt-5", ""),
-    (Workspace6, "ctrl-alt-6", ""),
-    (Workspace7, "ctrl-alt-7", ""),
-    (Workspace8, "ctrl-alt-8", ""),
-    (Workspace9, "ctrl-alt-9", ""),
-    (Undo, "ctrl-z", ""),
-    (Redo, "ctrl-shift-z", ""),
-    (View, "f3", ""),
-    (Edit, "f4", ""),
-    (Copy, "f5", ""),
-    (Move, "f6", ""),
-    (NewFolder, "f7", ""),
-    (Delete, "f8", "delete"),
-    (DeletePermanently, "shift-delete", "ctrl-delete"),
-    (OpenTerminal, "secondary-shift-r", ""),
-    (ToggleMark, "insert", "space"),
-    (MultiRenameTool, "shift-f2", ""),
-    // Its New Symlink.
-    (CreateLink, "ctrl-alt-s", ""),
-    (Pack, "alt-shift-p", ""),
-    (UnpackSpecificFiles, "alt-shift-u", ""),
-    (TestArchives, "alt-shift-e", ""),
-    (Properties, "alt-enter", ""),
-    (CompareDirectories, "alt-shift-c", ""),
-    (SplitFile, "ctrl-p", ""),
-    (Search, "ctrl-s", ""),
-    (QuickFilter, "ctrl-i", ""),
-    (HiddenFiles, "ctrl-.", ""),
-    (SynchronizeDirs, "ctrl-y", ""),
-    (SwapPanels, "ctrl-u", ""),
-    (SyncBrowsing, "alt-shift-y", ""),
-    (Bookmarks, "ctrl-d", ""),
-    (GoBack, "alt-left", ""),
-    (GoForward, "alt-right", ""),
-    (RereadSource, "ctrl-r", ""),
-    (Disconnect, "ctrl-shift-d", ""),
-    (SelectGroup, "ctrl-add", ""),
-    (UnselectGroup, "ctrl-subtract", ""),
-    (SelectAll, "alt-add", "ctrl-a"),
-    (UnselectAll, "alt-subtract", ""),
-    (InvertSelection, "alt-multiply", ""),
-    (AllFiles, "shift-f10", ""),
-    (CustomFilter, "shift-f12", ""),
-    (Brief, "alt-shift-b", ""),
-    (Full, "alt-shift-d", ""),
-    (QuickViewPanel, "alt-down", ""),
-    // Its Show Embedded Terminal.
-    (TerminalPanel, "ctrl-alt-e", ""),
-    (VerticalArrangement, "ctrl-alt-r", ""),
-    (SortByName, "ctrl-1", ""),
-    (SortByExtension, "ctrl-2", ""),
-    (SortBySize, "ctrl-3", ""),
-    (SortByTime, "ctrl-4", ""),
-    (CopyToClipboard, "ctrl-c", ""),
-    (CutToClipboard, "ctrl-x", ""),
-    (PasteFromClipboard, "ctrl-v", ""),
-    (Settings, "ctrl-shift-,", ""),
-    (DuplicateTab, "ctrl-t", ""),
-    (CloseTab, "ctrl-w", ""),
-    (NextTab, "ctrl-pagedown", ""),
-    (PreviousTab, "ctrl-pageup", ""),
-    (RenameInPlace, "f2", "shift-f6"),
-    (Quit, "f10", mac("cmd-q")),
-];
-
-/// mc.default.keymap's file manager keys; `ctrl-x` starts its chords.
-const MIDNIGHT_COMMANDER: Table = &[
-    (QuickOpen, "ctrl-shift-p", ""),
-    (ManageWorkspaces, "alt-w", ""),
-    (Workspace1, "ctrl-alt-1", ""),
-    (Workspace2, "ctrl-alt-2", ""),
-    (Workspace3, "ctrl-alt-3", ""),
-    (Workspace4, "ctrl-alt-4", ""),
-    (Workspace5, "ctrl-alt-5", ""),
-    (Workspace6, "ctrl-alt-6", ""),
-    (Workspace7, "ctrl-alt-7", ""),
-    (Workspace8, "ctrl-alt-8", ""),
-    (Workspace9, "ctrl-alt-9", ""),
-    (View, "f3", ""),
-    (Edit, "f4", ""),
-    (Copy, "f5", ""),
-    (Move, "f6", ""),
-    (NewFolder, "f7", ""),
-    (Delete, "f8", ""),
-    (ToggleMark, "insert", "ctrl-t"),
-    (Search, "alt-?", ""),
-    (Bookmarks, "ctrl-\\", ""),
-    (RereadSource, "ctrl-r", ""),
-    (CalculateOccupiedSpace, "ctrl-space", ""),
-    (SwapPanels, "ctrl-u", ""),
-    (SelectGroup, "add", "alt-+"),
-    (UnselectGroup, "subtract", "alt--"),
-    (InvertSelection, "multiply", "alt-*"),
-    (CompareDirectories, "ctrl-x d", ""),
-    (ChangeAttributes, "ctrl-x c", ""),
-    (QuickViewPanel, "ctrl-x q", ""),
-    // Its subshell's.
-    (TerminalPanel, "ctrl-o", ""),
-    (GoBack, "alt-y", ""),
-    (GoForward, "alt-u", ""),
-    (HiddenFiles, "alt-.", ""),
-    (TargetEqualsSource, "alt-o", ""),
-    (MenuBar, not_mac("f9"), ""),
-    (RenameInPlace, "f2", "shift-f6"),
-    (Quit, "f10", mac("cmd-q")),
-];
-
-/// ForkLift 4's menus and macOS's own keys.
-const FORKLIFT: Table = &[
-    (QuickOpen, "secondary-shift-o", ""),
-    (ManageWorkspaces, "alt-w", ""),
-    (Workspace1, "ctrl-alt-1", ""),
-    (Workspace2, "ctrl-alt-2", ""),
-    (Workspace3, "ctrl-alt-3", ""),
-    (Workspace4, "ctrl-alt-4", ""),
-    (Workspace5, "ctrl-alt-5", ""),
-    (Workspace6, "ctrl-alt-6", ""),
-    (Workspace7, "ctrl-alt-7", ""),
-    (Workspace8, "ctrl-alt-8", ""),
-    (Workspace9, "ctrl-alt-9", ""),
-    (Undo, "secondary-z", ""),
-    (Redo, "secondary-shift-z", ""),
-    (View, "f3", "space"),
-    (Edit, "f4", ""),
-    (Copy, "f5", ""),
-    (Move, "f6", ""),
-    (NewFolder, "f7", ""),
-    (Delete, "f8", "secondary-backspace"),
-    (DeletePermanently, "secondary-alt-backspace", ""),
-    (Pack, "alt-f5", ""),
-    (UnpackSpecificFiles, "secondary-shift-x", ""),
-    (SynchronizeDirs, "secondary-alt-shift-s", ""),
-    (Settings, "secondary-,", ""),
-    (Search, "alt-f7", ""),
-    (Properties, "secondary-i", ""),
-    (OpenTerminal, "secondary-shift-r", ""),
-    (CalculateOccupiedSpace, "secondary-shift-s", ""),
-    (Disconnect, "secondary-shift-e", ""),
-    (ToggleSidebar, "secondary-alt-s", ""),
-    (Bookmarks, "secondary-alt-f", ""),
-    (RereadSource, "secondary-r", ""),
-    (GoBack, "secondary-[", ""),
-    (GoForward, "secondary-]", ""),
-    (GoHome, "secondary-shift-h", ""),
-    (HiddenFiles, "secondary-shift-.", ""),
-    (SelectAll, "secondary-a", ""),
-    (UnselectAll, "secondary-alt-a", ""),
-    (SelectGroup, "secondary-s", ""),
-    (CopyToClipboard, "secondary-c", ""),
-    (CutToClipboard, "secondary-x", ""),
-    (PasteFromClipboard, "secondary-v", ""),
-    (Full, "secondary-1", ""),
-    (Brief, "secondary-2", ""),
-    (ThumbnailView, "secondary-3", ""),
-    (QuickViewPanel, "secondary-shift-p", ""),
-    (TerminalPanel, "secondary-shift-t", ""),
-    (TargetEqualsSource, "secondary-shift-c", ""),
-    (OperationQueue, "secondary-shift-u", ""),
-    (DuplicateTab, "secondary-t", ""),
-    (CloseTab, "secondary-w", ""),
-    (ListTabs, "secondary-shift-\\", ""),
-    (NextTab, "ctrl-tab", ""),
-    (PreviousTab, "ctrl-shift-tab", ""),
     (RenameInPlace, "f2", "shift-f6"),
     (Quit, "f10", mac("cmd-q")),
 ];
@@ -843,42 +529,39 @@ mod tests {
         }
     }
 
-    /// Its keys reach the program on this system's desktops (the table is
-    /// this system's), and every keyboard has the main ones.
+    /// Its keys reach the program on this system's desktops (the table is this system's).
     #[test]
-    fn spark_commander_keys_work_everywhere() {
+    fn default_keys_reach_the_program() {
         let desktops: &[Desktop] = match () {
             _ if cfg!(windows) => &[Desktop::Windows],
             _ if cfg!(target_os = "macos") => &[Desktop::Mac],
             _ => &[Desktop::Kde, Desktop::Gnome],
         };
-        let numpad = ["add", "subtract", "multiply", "divide", "insert"];
-        for (command, main, alternate) in SPARK_COMMANDER {
+        // Total Commander's Pack and Search, kept by choice though GNOME takes them.
+        let gnome_takes = ["alt-f5", "alt-f7"];
+        for (command, main, alternate) in DEFAULT {
             for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
-                for desktop in desktops {
+                for desktop in desktops.iter().filter(|desktop| **desktop != Desktop::Gnome || !gnome_takes.contains(key)) {
                     let taken = taken_on(key, *command, *desktop);
                     assert_eq!(taken, None, "{key} of {command:?} on {desktop:?}");
                 }
             }
-            let last = main.rsplit('-').next().unwrap_or(main);
-            assert!(!numpad.contains(&last), "{main}: not on every keyboard");
         }
     }
 
     #[test]
     fn saves_sets_and_turns_custom() {
         let mut keys = KeySettings::default();
-        assert_eq!(keys.choice(), Choice::Preset(Preset::SparkCommander));
+        assert_eq!(keys.choice(), Choice::Preset(Preset::Default));
         if !cfg!(target_os = "macos") {
-            assert_eq!(keys.command_of("ctrl-f6"), Some(SortBySize), "Total Commander's, as an alternate");
             assert_eq!(keys.command_of("ctrl-right"), Some(OpenInRightPanel));
         }
         keys.set(View, 1, "ctrl-shift-v".into());
         assert_eq!(keys.choice(), Choice::Custom, "one key changed");
         keys.save_as("Mine");
         assert_eq!(keys.choice(), Choice::Saved("Mine".into()));
-        keys.use_preset(Preset::TotalCommander);
-        assert_eq!(keys.choice(), Choice::Preset(Preset::TotalCommander));
+        keys.use_preset(Preset::Default);
+        assert_eq!(keys.choice(), Choice::Preset(Preset::Default));
         assert_eq!(keys.command_of("ctrl-shift-v"), None);
         keys.use_saved("Mine");
         assert_eq!(keys.command_of("ctrl-shift-v"), Some(View));
@@ -886,7 +569,7 @@ mod tests {
         assert_eq!(keys.choice(), Choice::Custom, "the set changed since");
         keys.set(Edit, 1, String::new());
         keys.set(View, 1, String::new());
-        assert_eq!(keys.choice(), Choice::Preset(Preset::SparkCommander), "the preset's keys again");
+        assert_eq!(keys.choice(), Choice::Preset(Preset::Default), "the preset's keys again");
         keys.delete_saved("Mine");
         assert!(keys.saved.is_empty() && keys.set.is_none());
         let text = serde_json::to_string(&keys).unwrap();
@@ -895,10 +578,10 @@ mod tests {
 
     #[test]
     fn reads_keys_of_gone_and_renamed_commands() {
-        // A preset gone since: the default.
-        let saved = r#"{"preset":"Gone","changed":{"Comments":["ctrl-k",""],"Tree":["f9",""]}}"#;
+        // A preset gone since (another app's): the default.
+        let saved = r#"{"preset":"TotalCommander","changed":{"Comments":["ctrl-k",""],"Tree":["f9",""]}}"#;
         let keys: KeySettings = serde_json::from_str(saved).unwrap();
-        assert_eq!(keys.preset, Preset::SparkCommander);
+        assert_eq!(keys.preset, Preset::Default);
         assert_eq!(keys.changed.keys().collect::<Vec<_>>(), [&SidebarTree]);
     }
 
@@ -909,10 +592,10 @@ mod tests {
         let mut keys: KeySettings = serde_json::from_str(saved).unwrap();
         assert_eq!(keys.keys_of(Quit)[0], "f10");
         assert_eq!(keys.command_of("f10"), Some(Quit));
-        assert_eq!(keys.command_of("ctrl-q"), None);
+        assert_ne!(keys.command_of("ctrl-q"), Some(Quit));
         assert_eq!(keys.keys_of(RenameInPlace), ["f2", "alt-m"], "the alternate is the user's");
         assert_eq!(keys.command_of("f2"), Some(RenameInPlace));
-        assert_eq!(keys.command_of("ctrl-m"), None);
+        assert_ne!(keys.command_of("ctrl-m"), Some(RenameInPlace));
         assert_eq!(keys.set(Edit, 0, "ctrl-e".into()), None);
         assert_eq!(keys.set(Edit, 1, "f10".into()), None);
         assert_eq!(keys.keys_of(Edit), ["f4", ""], "neither a fixed shortcut changed nor a fixed key given");

@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Персонализирани"
   },
+  "keys.default": {
+    "message": "По подразбиране"
+  },
   "keys.delete_set": {
     "message": "Изтриване"
   },

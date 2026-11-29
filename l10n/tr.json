@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Özel"
   },
+  "keys.default": {
+    "message": "Varsayılan"
+  },
   "keys.delete_set": {
     "message": "Sil"
   },

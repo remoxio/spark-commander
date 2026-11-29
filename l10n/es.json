@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Personalizado"
   },
+  "keys.default": {
+    "message": "Predeterminado"
+  },
   "keys.delete_set": {
     "message": "Eliminar"
   },

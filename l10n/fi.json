@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Mukautettu"
   },
+  "keys.default": {
+    "message": "Oletus"
+  },
   "keys.delete_set": {
     "message": "Poista"
   },

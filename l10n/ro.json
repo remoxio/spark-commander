@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Personalizat"
   },
+  "keys.default": {
+    "message": "Implicit"
+  },
   "keys.delete_set": {
     "message": "Ștergeți"
   },

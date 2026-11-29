@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "कस्टम"
   },
+  "keys.default": {
+    "message": "डिफ़ॉल्ट"
+  },
   "keys.delete_set": {
     "message": "डिलीट करें"
   },

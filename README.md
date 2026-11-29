@@ -59,8 +59,8 @@ GPL.
   folder and the selected files.
 
 **Fitting in**
-- Key presets of Total Commander, Krusader, Midnight Commander and ForkLift;
-  every shortcut can be changed (Configuration › Shortcuts).
+- Total Commander's keys; every shortcut can be changed, and sets of them
+  saved (Configuration › Shortcuts).
 - Every menu and menu item has a letter to press (underlined): Alt and the
   letter opens a menu, the letter alone picks in it, on Windows and Linux and
   in scmd, whose F9 opens the same menus.

@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Kustom"
   },
+  "keys.default": {
+    "message": "Bawaan"
+  },
   "keys.delete_set": {
     "message": "Hapus"
   },

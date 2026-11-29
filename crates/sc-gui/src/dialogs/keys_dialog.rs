@@ -17,9 +17,6 @@ use crate::{Commander, dialogs::{Role, name_dialog}};
 
 type Choices = SelectState<Vec<SharedString>>;
 
-/// The presets offered; Midnight Commander's waits for its keys to be right.
-const PRESETS: [Preset; 4] = [Preset::SparkCommander, Preset::TotalCommander, Preset::Krusader, Preset::ForkLift];
-
 /// The dropdown's item for keys of no preset or set.
 fn custom() -> SharedString {
     sc_core::t!("keys.custom").into()
@@ -108,12 +105,7 @@ pub fn open(
 /// keys are neither) and the one the keys are.
 fn choices(keys: &KeySettings) -> (Vec<SharedString>, SharedString) {
     let choice = keys.choice();
-    let mut items: Vec<SharedString> = PRESETS.iter().map(|preset| preset.name().into()).collect();
-    if let Choice::Preset(preset) = &choice
-        && !PRESETS.contains(preset)
-    {
-        items.push(preset.name().into());
-    }
+    let mut items: Vec<SharedString> = Preset::ALL.iter().map(|preset| preset.name().into()).collect();
     items.extend(keys.saved.keys().map(|name| SharedString::from(name.clone())));
     if choice == Choice::Custom {
         items.push(custom());

@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Tùy chỉnh"
   },
+  "keys.default": {
+    "message": "Mặc định"
+  },
   "keys.delete_set": {
     "message": "Xóa"
   },

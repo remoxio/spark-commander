@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Pielāgots"
   },
+  "keys.default": {
+    "message": "Noklusējums"
+  },
   "keys.delete_set": {
     "message": "Dzēst"
   },

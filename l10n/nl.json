@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Aangepast"
   },
+  "keys.default": {
+    "message": "Standaard"
+  },
   "keys.delete_set": {
     "message": "Verwijderen"
   },

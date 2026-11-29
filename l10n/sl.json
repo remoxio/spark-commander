@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "Po meri"
   },
+  "keys.default": {
+    "message": "Privzeto"
+  },
   "keys.delete_set": {
     "message": "Izbriši"
   },

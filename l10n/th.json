@@ -1874,6 +1874,9 @@
   "keys.custom": {
     "message": "กำหนดเอง"
   },
+  "keys.default": {
+    "message": "ค่าเริ่มต้น"
+  },
   "keys.delete_set": {
     "message": "ลบ"
   },
