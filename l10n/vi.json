@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Nhấn Enter để quay lại Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Mở  → Mở rộng  ← Thu gọn  Esc Đóng"
+  },
   "scmd.sync_browsing.off": {
     "message": "Đã tắt duyệt đồng bộ."
   },

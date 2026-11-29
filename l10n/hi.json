@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Spark Commander पर लौटने के लिए Enter दबाएं..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter खोलें  → फैलाएँ  ← समेटें  Esc बंद करें"
+  },
   "scmd.sync_browsing.off": {
     "message": "सिंक्रोनाइज़्ड ब्राउज़िंग बंद है।"
   },

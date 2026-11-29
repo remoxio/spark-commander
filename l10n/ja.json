@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Enter キーを押すと Spark Commander に戻ります..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter 開く  → 展開  ← 折りたたむ  Esc 閉じる"
+  },
   "scmd.sync_browsing.off": {
     "message": "同期ブラウズをオフにしました。"
   },

@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "按 Enter 返回 Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter 開啟  → 展開  ← 摺疊  Esc 關閉"
+  },
   "scmd.sync_browsing.off": {
     "message": "已關閉同步瀏覽。"
   },

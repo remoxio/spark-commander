@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Spark Commander’a dönmek için Enter tuşuna basın..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Aç  → Genişlet  ← Daralt  Esc Kapat"
+  },
   "scmd.sync_browsing.off": {
     "message": "Eşzamanlı gezinme kapalı."
   },

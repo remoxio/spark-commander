@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Tryk på Enter for at vende tilbage til Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Åbn  → Fold ud  ← Fold sammen  Esc Luk"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synkroniseret navigering er slået fra."
   },

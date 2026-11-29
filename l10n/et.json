@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Vajuta Enter, et naasta Spark Commanderisse..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Ava  → Laienda  ← Ahenda  Esc Sulge"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sünkroonitud sirvimine on väljas."
   },

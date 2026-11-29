@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Apăsați Enter pentru a reveni la Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Deschide  → Extinde  ← Restrânge  Esc Închide"
+  },
   "scmd.sync_browsing.off": {
     "message": "Navigarea sincronizată este dezactivată."
   },

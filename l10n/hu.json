@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Nyomd meg az Entert a Spark Commanderhez való visszatéréshez..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Megnyitás  → Kibontás  ← Becsukás  Esc Bezárás"
+  },
   "scmd.sync_browsing.off": {
     "message": "A szinkronizált böngészés kikapcsolva."
   },

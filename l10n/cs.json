@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Stiskněte Enter pro návrat do aplikace Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Otevřít  → Rozbalit  ← Sbalit  Esc Zavřít"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synchronizované procházení je vypnuto."
   },

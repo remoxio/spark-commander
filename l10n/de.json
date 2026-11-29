@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Drücke Enter, um zu Spark Commander zurückzukehren..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Öffnen  → Aufklappen  ← Zuklappen  Esc Schließen"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synchrones Navigieren ist aus."
   },

@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Tekan Enter untuk kembali ke Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Buka  → Bentangkan  ← Ciutkan  Esc Tutup"
+  },
   "scmd.sync_browsing.off": {
     "message": "Penelusuran tersinkron nonaktif."
   },

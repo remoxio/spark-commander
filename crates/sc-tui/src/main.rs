@@ -10,6 +10,7 @@ mod music;
 mod ops;
 mod panels;
 mod picture;
+mod sidebar;
 mod skin;
 #[cfg(unix)]
 mod subshell;
@@ -116,8 +117,8 @@ enum Foreground {
     Elevated(sc_core::system::elevate::Action),
 }
 
-/// The window's own: scmd has one shell, Ctrl+O's.
-const NOT_HERE: [Command; 1] = [Command::NewTerminal];
+/// The window's own: scmd has one shell, Ctrl+O's; its sidebar's sections open in the active panel.
+const NOT_HERE: [Command; 2] = [Command::NewTerminal, Command::ToggleSidebar];
 
 /// What scmd cannot do yet: its message's `what` (see `not_yet`); F9's menus dim these.
 fn lacks(command: Command) -> Option<&'static str> {
@@ -128,7 +129,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Undo | Redo | OperationQueue | BackgroundTransferManager | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
         | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory | LeftDrives
         | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
-        | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -183,6 +184,10 @@ pub struct App {
     pub transfers: ops::Transfers,
     /// The panels one above the other.
     pub vertical: bool,
+    /// A sidebar section in a panel's place.
+    pub sidebar: Option<sidebar::Sidebar>,
+    /// The Folders section's tree, kept as it was opened.
+    tree: Option<sc_core::sidebar::FolderTree>,
     quit: bool,
 }
 
@@ -404,6 +409,8 @@ impl App {
             alone: false,
             transfers: ops::Transfers::default(),
             vertical: session.vertical,
+            sidebar: None,
+            tree: None,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -922,6 +929,9 @@ impl App {
         if self.viewer.is_some() {
             return self.viewer_key(key);
         }
+        if self.sidebar_key(&key) {
+            return;
+        }
         let typing = !self.command.is_empty();
         let plain = key.modifiers.difference(KeyModifiers::SHIFT).is_empty();
         match key.code {
@@ -1042,6 +1052,11 @@ impl App {
                 MouseEventKind::ScrollDown => self.viewer_scroll(3),
                 _ => {}
             }
+            return;
+        }
+        if let MouseEventKind::Down(MouseButton::Left) = mouse.kind
+            && self.sidebar_click(mouse.column, mouse.row)
+        {
             return;
         }
         if let MouseEventKind::Down(MouseButton::Left) = mouse.kind {
@@ -1224,7 +1239,10 @@ impl App {
                 }
             }
             Command::Bookmarks | Command::ManageBookmarks => self.choose_place(false),
-            Command::SidebarConnections => self.choose_place(true),
+            Command::SidebarConnections => self.open_sidebar(sc_core::sidebar::SidebarTab::Connections),
+            Command::SidebarPlaces => self.open_sidebar(sc_core::sidebar::SidebarTab::Places),
+            Command::SidebarTree => self.open_sidebar(sc_core::sidebar::SidebarTab::Tree),
+            Command::SidebarOperations => self.open_sidebar(sc_core::sidebar::SidebarTab::Operations),
             Command::BookmarkFolder => self.bookmark_folder(),
             Command::ManageWorkspaces => self.choose_workspace(),
             Command::NewWorkspace => self.chose(Choice::New),

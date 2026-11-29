@@ -192,7 +192,7 @@ fn percent(job: &JobView) -> Option<u64> {
 }
 
 /// A job's state as its line in the list says it.
-fn state(job: &JobView) -> String {
+pub(crate) fn state(job: &JobView) -> String {
     let p = &job.progress;
     match job.status {
         _ if job.question.is_some() => t!("operations.job.answer"),

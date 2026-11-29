@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Натиснете Enter, за да се върнете в Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Отвори  → Разгъни  ← Свий  Esc Затвори"
+  },
   "scmd.sync_browsing.off": {
     "message": "Синхронизираното разглеждане е изключено."
   },

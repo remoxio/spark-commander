@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Palaa Spark Commanderiin painamalla Enter..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Avaa  → Laajenna  ← Supista  Esc Sulje"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synkronoitu selaus on pois päältä."
   },

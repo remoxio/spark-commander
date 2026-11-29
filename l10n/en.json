@@ -4603,6 +4603,10 @@
     "description": "scmd (the terminal app), printed after a command typed in its command line has run in the terminal; Enter is the key's name.",
     "message": "Press Enter to return to Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "description": "scmd: the keys under the Folders section (the folder tree, shown in a panel's place). Keep it short; the keys' names stay.",
+    "message": "Enter Open  → Expand  ← Collapse  Esc Close"
+  },
   "scmd.sync_browsing.off": {
     "description": "scmd (the terminal app), message after Synchronized browsing (the other panel makes the active one's moves too) was turned off.",
     "message": "Synchronized browsing is off."

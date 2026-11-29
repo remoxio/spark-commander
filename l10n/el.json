@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Πατήστε Enter για επιστροφή στο Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Άνοιγμα  → Ανάπτυξη  ← Σύμπτυξη  Esc Κλείσιμο"
+  },
   "scmd.sync_browsing.off": {
     "message": "Η συγχρονισμένη περιήγηση απενεργοποιήθηκε."
   },

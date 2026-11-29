@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Paspauskite Enter, kad grįžtumėte į Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Atverti  → Išskleisti  ← Suskleisti  Esc Uždaryti"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sinchroninis naršymas išjungtas."
   },

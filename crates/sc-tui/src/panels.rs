@@ -174,7 +174,7 @@ impl App {
     }
 
     /// A drive's folder; not mounted, the system mounts it first, a passphrase asked for an encrypted one.
-    fn open_volume(&mut self, side: usize, volume: Volume) {
+    pub(crate) fn open_volume(&mut self, side: usize, volume: Volume) {
         if let Some(path) = volume.path.clone() {
             return self.navigate_on(side, move |panel| match panel.remote() {
                 Some(_) => panel.disconnect(path),

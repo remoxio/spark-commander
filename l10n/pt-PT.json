@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Prima Enter para voltar ao Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Abrir  → Expandir  ← Recolher  Esc Fechar"
+  },
   "scmd.sync_browsing.off": {
     "message": "A navegação sincronizada está desativada."
   },

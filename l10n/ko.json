@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Enter를 누르면 Spark Commander로 돌아갑니다..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter 열기  → 펼치기  ← 접기  Esc 닫기"
+  },
   "scmd.sync_browsing.off": {
     "message": "동기화 탐색이 꺼졌습니다."
   },

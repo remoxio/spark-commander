@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Druk op Enter om terug te gaan naar Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Openen  → Uitvouwen  ← Samenvouwen  Esc Sluiten"
+  },
   "scmd.sync_browsing.off": {
     "message": "Gesynchroniseerd bladeren is uitgeschakeld."
   },

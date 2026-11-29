@@ -3452,6 +3452,9 @@
   "scmd.shell.press_enter": {
     "message": "Pritisnite Enter za povratak u Spark Commander..."
   },
+  "scmd.sidebar.tree_keys": {
+    "message": "Enter Otvori  → Proširi  ← Sažmi  Esc Zatvori"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sinkronizirano pregledavanje je isključeno."
   },

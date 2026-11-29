@@ -106,6 +106,14 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
     }
     let side = &app.sides[ix];
     let panel = side.tabs.current();
+    // A sidebar section in the panel's place, its name on the border.
+    if let Some(tab) = app.sidebar.as_ref().filter(|sidebar| sidebar.side == ix).map(|sidebar| sidebar.tab) {
+        let title_style = if active { skin.selected } else { skin.panel };
+        buf.set_string(area.x + 2, area.y, format!(" {} ", crate::sidebar::title(tab)), title_style);
+        app.places.tabs[ix] = Vec::new();
+        crate::sidebar::draw(buf, inner, app);
+        return Rect::default();
+    }
     // The location on the top border, its end kept when long.
     let title = format!(" {} ", tilde(&panel.location()));
     let title = tail(&title, (area.width as usize).saturating_sub(4));
