@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "보기"
   },
+  "scmd.list.keys": {
+    "message": "Enter 열기  Esc 닫기"
+  },
   "scmd.message.error": {
     "message": "오류"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter 열기  F8 책갈피에서 제거  Esc 닫기"
   },
+  "scmd.quick_filter.label": {
+    "message": "이 글자가 들어간 이름만 (비우면 전체):"
+  },
   "scmd.quit.running": {
     "message": "작업이 아직 진행 중입니다. 종료하고 중지할까요?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. 동기화 탐색이 꺼졌습니다."
+  },
+  "scmd.tabs.title": {
+    "message": "탭"
   },
   "scmd.viewer.column": {
     "message": "열 {column}"

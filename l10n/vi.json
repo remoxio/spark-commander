@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Xem"
   },
+  "scmd.list.keys": {
+    "message": "Enter Mở  Esc Đóng"
+  },
   "scmd.message.error": {
     "message": "Lỗi"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Mở  F8 Xóa khỏi Dấu trang  Esc Đóng"
   },
+  "scmd.quick_filter.label": {
+    "message": "Chỉ tên có chứa (để trống: tất cả):"
+  },
   "scmd.quit.running": {
     "message": "Các thao tác vẫn đang chạy. Thoát và dừng chúng?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Đã tắt duyệt đồng bộ."
+  },
+  "scmd.tabs.title": {
+    "message": "Thẻ"
   },
   "scmd.viewer.column": {
     "message": "Cột {column}"

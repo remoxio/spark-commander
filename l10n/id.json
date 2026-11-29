@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Lihat"
   },
+  "scmd.list.keys": {
+    "message": "Enter Buka  Esc Tutup"
+  },
   "scmd.message.error": {
     "message": "Kesalahan"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Buka  F8 Hapus dari Markah  Esc Tutup"
   },
+  "scmd.quick_filter.label": {
+    "message": "Hanya nama yang berisi (kosong: semua):"
+  },
   "scmd.quit.running": {
     "message": "Operasi masih berjalan. Keluar dan hentikan?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Penelusuran tersinkron dinonaktifkan."
+  },
+  "scmd.tabs.title": {
+    "message": "Tab"
   },
   "scmd.viewer.column": {
     "message": "Kol {column}"

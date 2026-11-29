@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "表示"
   },
+  "scmd.list.keys": {
+    "message": "Enter 開く  Esc 閉じる"
+  },
   "scmd.message.error": {
     "message": "エラー"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter 開く  F8 ブックマークから削除  Esc 閉じる"
   },
+  "scmd.quick_filter.label": {
+    "message": "これを含む名前だけ（空: すべて）:"
+  },
   "scmd.quit.running": {
     "message": "操作がまだ実行中です。終了して中止しますか?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}。同期ブラウズをオフにしました。"
+  },
+  "scmd.tabs.title": {
+    "message": "タブ"
   },
   "scmd.viewer.column": {
     "message": "列 {column}"

@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Skatīt"
   },
+  "scmd.list.keys": {
+    "message": "Enter Atvērt  Esc Aizvērt"
+  },
   "scmd.message.error": {
     "message": "Kļūda"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Atvērt  F8 Noņemt no grāmatzīmēm  Esc Aizvērt"
   },
+  "scmd.quick_filter.label": {
+    "message": "Tikai nosaukumi, kuros ir (tukšs: visi):"
+  },
   "scmd.quit.running": {
     "message": "Darbības vēl notiek. Iziet un tās apturēt?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Sinhronizētā pārlūkošana ir izslēgta."
+  },
+  "scmd.tabs.title": {
+    "message": "Cilnes"
   },
   "scmd.viewer.column": {
     "message": "Kol. {column}"

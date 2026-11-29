@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Visa"
   },
+  "scmd.list.keys": {
+    "message": "Enter Öppna  Esc Stäng"
+  },
   "scmd.message.error": {
     "message": "Fel"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Öppna  F8 Ta bort från Bokmärken  Esc Stäng"
   },
+  "scmd.quick_filter.label": {
+    "message": "Bara namn som innehåller (tomt: alla):"
+  },
   "scmd.quit.running": {
     "message": "Åtgärder pågår fortfarande. Avsluta och stoppa dem?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synkroniserad bläddring är avstängd."
+  },
+  "scmd.tabs.title": {
+    "message": "Flikar"
   },
   "scmd.viewer.column": {
     "message": "Kol {column}"

@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Vaata"
   },
+  "scmd.list.keys": {
+    "message": "Enter Ava  Esc Sulge"
+  },
   "scmd.message.error": {
     "message": "Viga"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Ava  F8 Eemalda järjehoidjatest  Esc Sulge"
   },
+  "scmd.quick_filter.label": {
+    "message": "Ainult nimed, mis sisaldavad (tühi: kõik):"
+  },
   "scmd.quit.running": {
     "message": "Toimingud on veel pooleli. Kas väljuda ja need peatada?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Sünkroonitud sirvimine on väljas."
+  },
+  "scmd.tabs.title": {
+    "message": "Kaardid"
   },
   "scmd.viewer.column": {
     "message": "Veerg {column}"

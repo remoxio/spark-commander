@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Ver"
   },
+  "scmd.list.keys": {
+    "message": "Enter Abrir  Esc Fechar"
+  },
   "scmd.message.error": {
     "message": "Erro"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Abrir  F8 Remover dos Marcadores  Esc Fechar"
   },
+  "scmd.quick_filter.label": {
+    "message": "Só nomes que contenham (vazio: todos):"
+  },
   "scmd.quit.running": {
     "message": "Ainda há operações em curso. Sair e interrompê-las?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. A navegação sincronizada está desativada."
+  },
+  "scmd.tabs.title": {
+    "message": "Separadores"
   },
   "scmd.viewer.column": {
     "message": "Col {column}"

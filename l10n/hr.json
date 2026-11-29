@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Pregl"
   },
+  "scmd.list.keys": {
+    "message": "Enter Otvori  Esc Zatvori"
+  },
   "scmd.message.error": {
     "message": "Pogreška"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Otvori  F8 Ukloni iz oznaka  Esc Zatvori"
   },
+  "scmd.quick_filter.label": {
+    "message": "Samo nazivi koji sadrže (prazno: svi):"
+  },
   "scmd.quit.running": {
     "message": "Radnje su još u tijeku. Izaći i zaustaviti ih?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Sinkronizirano pregledavanje je isključeno."
+  },
+  "scmd.tabs.title": {
+    "message": "Kartice"
   },
   "scmd.viewer.column": {
     "message": "Stup. {column}"

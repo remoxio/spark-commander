@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Zobraz"
   },
+  "scmd.list.keys": {
+    "message": "Enter Otevřít  Esc Zavřít"
+  },
   "scmd.message.error": {
     "message": "Chyba"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Otevřít  F8 Odebrat ze záložek  Esc Zavřít"
   },
+  "scmd.quick_filter.label": {
+    "message": "Jen názvy obsahující (prázdné: vše):"
+  },
   "scmd.quit.running": {
     "message": "Operace stále probíhají. Ukončit a zastavit je?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synchronizované procházení je vypnuto."
+  },
+  "scmd.tabs.title": {
+    "message": "Karty"
   },
   "scmd.viewer.column": {
     "message": "Sl {column}"

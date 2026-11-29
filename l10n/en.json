@@ -4547,6 +4547,10 @@
     "description": "F3, the file viewer: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",
     "message": "View"
   },
+  "scmd.list.keys": {
+    "description": "scmd: the keys under a list to pick from (tabs, folder history, drives). Keep it short; the keys' names stay.",
+    "message": "Enter Open  Esc Close"
+  },
   "scmd.message.error": {
     "description": "scmd (the terminal app), title on the frame of a message box that tells of an error.",
     "message": "Error"
@@ -4587,6 +4591,10 @@
     "description": "scmd (the terminal app), the line of keys under the list of bookmarks and saved connections (Ctrl+D). Enter, F8 and Esc are key names: keep them and their order; translate the words after each (Open: go to the bookmark or connect; Remove from Bookmarks; Close the list).",
     "message": "Enter Open  F8 Remove from Bookmarks  Esc Close"
   },
+  "scmd.quick_filter.label": {
+    "description": "scmd: the line of View › Quick Filter: the panel shows only the names with this text in them.",
+    "message": "Only names containing (empty: all):"
+  },
   "scmd.quit.running": {
     "description": "scmd: F10 while copies or deletes still run.",
     "message": "Operations are still running. Quit and stop them?"
@@ -4606,6 +4614,10 @@
   "scmd.sync_browsing.stopped": {
     "description": "scmd (the terminal app), error when the other panel cannot follow the active one's move, so Synchronized browsing is turned off. {err} is why, the system's own error text, e.g. \"No such file or directory (os error 2)\".",
     "message": "{err}. Synchronized browsing is off."
+  },
+  "scmd.tabs.title": {
+    "description": "scmd: the title over a side's list of tabs (Commands › List Tabs).",
+    "message": "Tabs"
   },
   "scmd.viewer.column": {
     "description": "scmd (the terminal app), file viewer's top bar: the first column in sight when scrolled sideways. {column} is a number, e.g. 41. Keep it short.",

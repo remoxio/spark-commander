@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "ดู"
   },
+  "scmd.list.keys": {
+    "message": "Enter เปิด  Esc ปิด"
+  },
   "scmd.message.error": {
     "message": "ข้อผิดพลาด"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter เปิด  F8 เอาออกจากที่คั่นหน้า  Esc ปิด"
   },
+  "scmd.quick_filter.label": {
+    "message": "เฉพาะชื่อที่มีข้อความนี้ (ว่าง: ทั้งหมด):"
+  },
   "scmd.quit.running": {
     "message": "ยังมีงานทำอยู่ ออกและหยุดงานเหล่านั้นหรือไม่"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err} ปิดการเรียกดูแบบซิงค์แล้ว"
+  },
+  "scmd.tabs.title": {
+    "message": "แท็บ"
   },
   "scmd.viewer.column": {
     "message": "คอลัมน์ {column}"

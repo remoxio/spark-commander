@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Toon"
   },
+  "scmd.list.keys": {
+    "message": "Enter Openen  Esc Sluiten"
+  },
   "scmd.message.error": {
     "message": "Fout"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Openen  F8 Uit Bladwijzers verwijderen  Esc Sluiten"
   },
+  "scmd.quick_filter.label": {
+    "message": "Alleen namen met (leeg: alle):"
+  },
   "scmd.quit.running": {
     "message": "Er lopen nog bewerkingen. Afsluiten en ze stoppen?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Gesynchroniseerd bladeren is uitgeschakeld."
+  },
+  "scmd.tabs.title": {
+    "message": "Tabbladen"
   },
   "scmd.viewer.column": {
     "message": "Kol {column}"

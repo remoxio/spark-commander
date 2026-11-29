@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Göster"
   },
+  "scmd.list.keys": {
+    "message": "Enter Aç  Esc Kapat"
+  },
   "scmd.message.error": {
     "message": "Hata"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Aç  F8 Yer imlerinden kaldır  Esc Kapat"
   },
+  "scmd.quick_filter.label": {
+    "message": "Yalnızca içeren adlar (boş: tümü):"
+  },
   "scmd.quit.running": {
     "message": "İşlemler hâlâ sürüyor. Çıkıp durdurulsun mu?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Eşzamanlı gezinme kapatıldı."
+  },
+  "scmd.tabs.title": {
+    "message": "Sekmeler"
   },
   "scmd.viewer.column": {
     "message": "Süt {column}"

@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Näytä"
   },
+  "scmd.list.keys": {
+    "message": "Enter Avaa  Esc Sulje"
+  },
   "scmd.message.error": {
     "message": "Virhe"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Avaa  F8 Poista kirjanmerkeistä  Esc Sulje"
   },
+  "scmd.quick_filter.label": {
+    "message": "Vain nimet, joissa on (tyhjä: kaikki):"
+  },
   "scmd.quit.running": {
     "message": "Toimintoja on yhä käynnissä. Lopetetaanko ja keskeytetäänkö ne?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synkronoitu selaus on pois päältä."
+  },
+  "scmd.tabs.title": {
+    "message": "Välilehdet"
   },
   "scmd.viewer.column": {
     "message": "Sar. {column}"

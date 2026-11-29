@@ -330,6 +330,11 @@ pub enum List {
     Workspaces,
     /// Bookmarks, then saved connections.
     Places(Vec<crate::Place>),
+    Tabs,
+    /// The history's places, newest first, by their index there.
+    History(Vec<usize>),
+    /// The side they are for, and the drives.
+    Drives(usize, Vec<sc_core::system::devices::Volume>),
 }
 
 pub enum Choice {

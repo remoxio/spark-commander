@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "檢視"
   },
+  "scmd.list.keys": {
+    "message": "Enter 開啟  Esc 關閉"
+  },
   "scmd.message.error": {
     "message": "錯誤"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter 開啟  F8 從書籤中移除  Esc 關閉"
   },
+  "scmd.quick_filter.label": {
+    "message": "只顯示包含此內容的名稱（留空：全部）："
+  },
   "scmd.quit.running": {
     "message": "仍有操作在進行。要結束並停止它們嗎？"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}。已關閉同步瀏覽。"
+  },
+  "scmd.tabs.title": {
+    "message": "分頁"
   },
   "scmd.viewer.column": {
     "message": "欄 {column}"

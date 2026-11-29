@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "देखें"
   },
+  "scmd.list.keys": {
+    "message": "Enter खोलें  Esc बंद करें"
+  },
   "scmd.message.error": {
     "message": "त्रुटि"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter खोलें  F8 बुकमार्क से हटाएं  Esc बंद करें"
   },
+  "scmd.quick_filter.label": {
+    "message": "केवल ऐसे नाम जिनमें हो (खाली: सभी):"
+  },
   "scmd.quit.running": {
     "message": "कार्य अभी चल रहे हैं। बंद करें और उन्हें रोकें?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}। सिंक्रोनाइज़्ड ब्राउज़िंग बंद है।"
+  },
+  "scmd.tabs.title": {
+    "message": "टैब"
   },
   "scmd.viewer.column": {
     "message": "कॉलम {column}"

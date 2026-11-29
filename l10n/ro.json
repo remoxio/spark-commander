@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Vezi"
   },
+  "scmd.list.keys": {
+    "message": "Enter Deschide  Esc Închide"
+  },
   "scmd.message.error": {
     "message": "Eroare"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Deschide  F8 Eliminați din Marcaje  Esc Închideți"
   },
+  "scmd.quick_filter.label": {
+    "message": "Doar numele care conțin (gol: toate):"
+  },
   "scmd.quit.running": {
     "message": "Operațiile încă rulează. Ieșiți și le opriți?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Navigarea sincronizată este dezactivată."
+  },
+  "scmd.tabs.title": {
+    "message": "File"
   },
   "scmd.viewer.column": {
     "message": "Col {column}"

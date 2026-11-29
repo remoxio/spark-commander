@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Veure"
   },
+  "scmd.list.keys": {
+    "message": "Enter Obre  Esc Tanca"
+  },
   "scmd.message.error": {
     "message": "Error"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Obre  F8 Elimina de les adreces d’interès  Esc Tanca"
   },
+  "scmd.quick_filter.label": {
+    "message": "Només els noms que contenen (buit: tots):"
+  },
   "scmd.quit.running": {
     "message": "Encara s'estan fent operacions. Voleu sortir i aturar-les?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. La navegació sincronitzada s’ha desactivat."
+  },
+  "scmd.tabs.title": {
+    "message": "Pestanyes"
   },
   "scmd.viewer.column": {
     "message": "Col. {column}"

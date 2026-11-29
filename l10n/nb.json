@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Vis"
   },
+  "scmd.list.keys": {
+    "message": "Enter Åpne  Esc Lukk"
+  },
   "scmd.message.error": {
     "message": "Feil"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Åpne  F8 Fjern fra Bokmerker  Esc Lukk"
   },
+  "scmd.quick_filter.label": {
+    "message": "Bare navn som inneholder (tomt: alle):"
+  },
   "scmd.quit.running": {
     "message": "Operasjoner kjører fortsatt. Avslutte og stoppe dem?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synkronisert navigering er slått av."
+  },
+  "scmd.tabs.title": {
+    "message": "Faner"
   },
   "scmd.viewer.column": {
     "message": "Kol {column}"

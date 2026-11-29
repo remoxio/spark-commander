@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Поглед"
   },
+  "scmd.list.keys": {
+    "message": "Enter Отвори  Esc Затвори"
+  },
   "scmd.message.error": {
     "message": "Грешка"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Отвори  F8 Уклони из обележивача  Esc Затвори"
   },
+  "scmd.quick_filter.label": {
+    "message": "Само називи који садрже (празно: сви):"
+  },
   "scmd.quit.running": {
     "message": "Радње су још у току. Изаћи и зауставити их?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Усклађено прегледање је искључено."
+  },
+  "scmd.tabs.title": {
+    "message": "Картице"
   },
   "scmd.viewer.column": {
     "message": "Кол. {column}"

@@ -8,6 +8,7 @@ mod keys;
 mod menu;
 mod music;
 mod ops;
+mod panels;
 mod picture;
 mod skin;
 #[cfg(unix)]
@@ -66,6 +67,8 @@ pub enum Purpose {
     Find,
     /// The file operations'.
     Ops(ops::Asked),
+    /// The panel commands'.
+    Panel(panels::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -122,7 +125,10 @@ fn lacks(command: Command) -> Option<&'static str> {
     match command {
         ConnectToServer => Some("servers"),
         Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard | RenameInPlace | NewTextFile
-        | Undo | Redo | OperationQueue | BackgroundTransferManager | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | Undo | Redo | OperationQueue | BackgroundTransferManager | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
+        | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory | LeftDrives
+        | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
+        | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -175,6 +181,8 @@ pub struct App {
     alone: bool,
     /// Copies, moves and deletes in the background.
     pub transfers: ops::Transfers,
+    /// The panels one above the other.
+    pub vertical: bool,
     quit: bool,
 }
 
@@ -395,6 +403,7 @@ impl App {
             done: mpsc::channel(),
             alone: false,
             transfers: ops::Transfers::default(),
+            vertical: session.vertical,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -513,7 +522,7 @@ impl App {
         let open = self.open_tabs();
         let current = self.workspaces.current;
         self.workspaces.list[current].open = open.clone();
-        let session = Session { open, sync_browsing: self.sync_browsing, ..Session::default() };
+        let session = Session { open, sync_browsing: self.sync_browsing, vertical: self.vertical, ..Session::default() };
         if let Err(err) = session.save_to(session::TERMINAL).and_then(|()| self.workspaces.save_to(session::WORKSPACES_TERMINAL)) {
             eprintln!("{}", t!("scmd.error.save_tabs", err = err));
         }
@@ -531,6 +540,9 @@ impl App {
     fn chose(&mut self, choice: Choice) {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Places(_))) {
             return self.chose_place(choice);
+        }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Drives(..))) {
+            return self.chose_listed(choice);
         }
         let name = |this: &Self, ix: usize| this.workspaces.list.get(ix).map(|workspace| workspace.name.clone()).unwrap_or_default();
         let ask = |title: String, value: &str, purpose| (Form::new(title).text(&t!("scmd.workspace.name"), value, Vec::new()), purpose);
@@ -855,9 +867,11 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_)))) {
-                if let Some((form, Purpose::Ops(asked))) = self.form.take() {
-                    self.ops_answered(asked, &form, answer == Answer::Ok);
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_)))) {
+                match self.form.take() {
+                    Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
+                    _ => {}
                 }
                 return;
             }
@@ -916,6 +930,8 @@ impl App {
             KeyCode::Down if key.modifiers == KeyModifiers::SHIFT => return self.panel_mut().mark_and_move(1),
             KeyCode::Up if plain => return self.panel_mut().move_cursor(-1),
             KeyCode::Down if plain => return self.panel_mut().move_cursor(1),
+            KeyCode::Left if plain && !typing && self.panel().view() == sc_core::View::Brief => return self.move_column(-1),
+            KeyCode::Right if plain && !typing && self.panel().view() == sc_core::View::Brief => return self.move_column(1),
             KeyCode::PageUp if plain => return self.move_page(-1),
             KeyCode::PageDown if plain => return self.move_page(1),
             KeyCode::Home if plain && !typing => return self.panel_mut().set_cursor(0),
@@ -978,7 +994,14 @@ impl App {
     }
 
     fn move_page(&mut self, direction: isize) {
-        let rows = self.page() * direction;
+        let columns = self.places.brief[self.active].1.max(1) as isize;
+        let rows = self.page() * columns * direction;
+        self.panel_mut().move_cursor(rows);
+    }
+
+    /// Brief: Left and Right go a column over.
+    fn move_column(&mut self, direction: isize) {
+        let rows = self.places.rows[self.active].height as isize * direction;
         self.panel_mut().move_cursor(rows);
     }
 
@@ -1039,7 +1062,12 @@ impl App {
             }
             (MouseEventKind::Down(MouseButton::Left), Some(ix)) => {
                 self.active = ix;
-                let row = self.sides[ix].top + (mouse.row - self.places.rows[ix].y) as usize;
+                let rows = self.places.rows[ix];
+                let column = match self.places.brief[ix] {
+                    (width, _) if width > 0 => ((mouse.column - rows.x) / width) as usize * rows.height as usize,
+                    _ => 0,
+                };
+                let row = self.sides[ix].top + column + (mouse.row - rows.y) as usize;
                 if row >= self.panel().entries().len() {
                     return;
                 }
@@ -1077,6 +1105,38 @@ impl App {
             Command::CutToClipboard => self.clip(true),
             Command::PasteFromClipboard => self.paste(),
             Command::OperationQueue | Command::BackgroundTransferManager => self.list_jobs(),
+            Command::SwapPanels => self.swap_panels(false),
+            Command::SwapPanelsAndTabs => self.swap_panels(true),
+            Command::TargetEqualsSource => self.target_equals_source(),
+            Command::OpenInLeftPanel => self.show_in(0),
+            Command::OpenInRightPanel => self.show_in(1),
+            Command::GoToRoot => self.navigate(Panel::go_to_root),
+            Command::OpenInNewTab => self.open_in_new_tab(false),
+            Command::OpenInOtherNewTab => self.open_in_new_tab(true),
+            Command::CopyTabToOtherPanel => self.copy_tab_to_other_panel(),
+            Command::RenameTab => self.ask_tab_name(),
+            Command::ListTabs => self.list_tabs(),
+            Command::FolderHistory => self.folder_history(),
+            Command::LeftDrives => self.list_drives(0),
+            Command::RightDrives => self.list_drives(1),
+            Command::PathToCommandLine => self.to_command_line(true, false),
+            Command::NameToCommandLine => self.to_command_line(false, true),
+            Command::PathAndNameToCommandLine => self.to_command_line(true, true),
+            Command::AllFiles => self.show_files(sc_core::FileFilter::All),
+            Command::Programs => self.show_files(sc_core::FileFilter::Programs),
+            Command::AllWithExtension => self.show_files(sc_core::FileFilter::Masks(self.settings.last_filter.clone())),
+            Command::OnlySelectedFiles => self.show_files(sc_core::FileFilter::Selected(Default::default())),
+            Command::CustomFilter => self.ask_custom_filter(),
+            Command::QuickFilter => self.ask_quick_filter(),
+            Command::HiddenFiles => self.toggle_hidden(),
+            Command::FunctionKeys => self.toggle_key_bar(),
+            Command::Brief => self.set_view(sc_core::View::Brief),
+            Command::Full => self.set_view(sc_core::View::Full),
+            Command::VerticalArrangement => self.vertical = !self.vertical,
+            Command::MenuBar => {
+                self.make_menus();
+                self.menus.open(0);
+            }
             Command::ToggleMark => self.panel_mut().toggle_mark(),
             Command::MarkInPlace => self.panel_mut().mark_in_place(),
             Command::SelectAll => self.panel_mut().mark_all(true),

@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Zeigen"
   },
+  "scmd.list.keys": {
+    "message": "Enter Öffnen  Esc Schließen"
+  },
   "scmd.message.error": {
     "message": "Fehler"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Öffnen  F8 Aus Lesezeichen entfernen  Esc Schließen"
   },
+  "scmd.quick_filter.label": {
+    "message": "Nur Namen mit (leer: alle):"
+  },
   "scmd.quit.running": {
     "message": "Es laufen noch Vorgänge. Beenden und sie abbrechen?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synchrones Navigieren ist aus."
+  },
+  "scmd.tabs.title": {
+    "message": "Tabs"
   },
   "scmd.viewer.column": {
     "message": "Sp. {column}"

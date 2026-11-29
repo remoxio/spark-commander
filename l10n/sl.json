@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Ogled"
   },
+  "scmd.list.keys": {
+    "message": "Enter Odpri  Esc Zapri"
+  },
   "scmd.message.error": {
     "message": "Napaka"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Odpri  F8 Odstrani iz zaznamkov  Esc Zapri"
   },
+  "scmd.quick_filter.label": {
+    "message": "Le imena, ki vsebujejo (prazno: vsa):"
+  },
   "scmd.quit.running": {
     "message": "Opravila še tečejo. Želite končati in jih ustaviti?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Sinhronizirano brskanje je izklopljeno."
+  },
+  "scmd.tabs.title": {
+    "message": "Zavihki"
   },
   "scmd.viewer.column": {
     "message": "St. {column}"

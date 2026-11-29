@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Vista"
   },
+  "scmd.list.keys": {
+    "message": "Invio Apri  Esc Chiudi"
+  },
   "scmd.message.error": {
     "message": "Errore"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Apri  F8 Rimuovi dai segnalibri  Esc Chiudi"
   },
+  "scmd.quick_filter.label": {
+    "message": "Solo i nomi che contengono (vuoto: tutti):"
+  },
   "scmd.quit.running": {
     "message": "Ci sono ancora operazioni in corso. Uscire e interromperle?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. La navigazione sincronizzata è disattivata."
+  },
+  "scmd.tabs.title": {
+    "message": "Schede"
   },
   "scmd.viewer.column": {
     "message": "Col {column}"

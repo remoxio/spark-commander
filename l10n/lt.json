@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Rodyti"
   },
+  "scmd.list.keys": {
+    "message": "Enter Atverti  Esc Uždaryti"
+  },
   "scmd.message.error": {
     "message": "Klaida"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Atidaryti  F8 Šalinti iš žymelių  Esc Uždaryti"
   },
+  "scmd.quick_filter.label": {
+    "message": "Tik pavadinimai, kuriuose yra (tuščia: visi):"
+  },
   "scmd.quit.running": {
     "message": "Operacijos dar vykdomos. Išeiti ir jas sustabdyti?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Sinchroninis naršymas išjungtas."
+  },
+  "scmd.tabs.title": {
+    "message": "Kortelės"
   },
   "scmd.viewer.column": {
     "message": "Stulp. {column}"

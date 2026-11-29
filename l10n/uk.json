@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Перегл"
   },
+  "scmd.list.keys": {
+    "message": "Enter Відкрити  Esc Закрити"
+  },
   "scmd.message.error": {
     "message": "Помилка"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Відкрити  F8 Вилучити із закладок  Esc Закрити"
   },
+  "scmd.quick_filter.label": {
+    "message": "Лише назви, що містять (порожньо: усі):"
+  },
   "scmd.quit.running": {
     "message": "Операції ще виконуються. Вийти й зупинити їх?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Синхронну навігацію вимкнено."
+  },
+  "scmd.tabs.title": {
+    "message": "Вкладки"
   },
   "scmd.viewer.column": {
     "message": "Ст {column}"

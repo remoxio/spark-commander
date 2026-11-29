@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "查看"
   },
+  "scmd.list.keys": {
+    "message": "Enter 打开  Esc 关闭"
+  },
   "scmd.message.error": {
     "message": "错误"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter 打开  F8 从书签中移除  Esc 关闭"
   },
+  "scmd.quick_filter.label": {
+    "message": "只显示包含此内容的名称（留空：全部）："
+  },
   "scmd.quit.running": {
     "message": "仍有操作在进行。要退出并停止它们吗？"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}。同步浏览已关闭。"
+  },
+  "scmd.tabs.title": {
+    "message": "标签页"
   },
   "scmd.viewer.column": {
     "message": "列 {column}"

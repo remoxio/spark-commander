@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Voir"
   },
+  "scmd.list.keys": {
+    "message": "Entrée Ouvrir  Échap Fermer"
+  },
   "scmd.message.error": {
     "message": "Erreur"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Ouvrir  F8 Retirer des signets  Esc Fermer"
   },
+  "scmd.quick_filter.label": {
+    "message": "Seulement les noms contenant (vide : tous) :"
+  },
   "scmd.quit.running": {
     "message": "Des opérations sont encore en cours. Quitter et les arrêter ?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. La navigation synchronisée est désactivée."
+  },
+  "scmd.tabs.title": {
+    "message": "Onglets"
   },
   "scmd.viewer.column": {
     "message": "Col {column}"

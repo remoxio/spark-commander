@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Προβ"
   },
+  "scmd.list.keys": {
+    "message": "Enter Άνοιγμα  Esc Κλείσιμο"
+  },
   "scmd.message.error": {
     "message": "Σφάλμα"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Άνοιγμα  F8 Αφαίρεση από τους σελιδοδείκτες  Esc Κλείσιμο"
   },
+  "scmd.quick_filter.label": {
+    "message": "Μόνο ονόματα που περιέχουν (κενό: όλα):"
+  },
   "scmd.quit.running": {
     "message": "Εκτελούνται ακόμη λειτουργίες. Έξοδος και διακοπή τους;"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Η συγχρονισμένη περιήγηση απενεργοποιήθηκε."
+  },
+  "scmd.tabs.title": {
+    "message": "Καρτέλες"
   },
   "scmd.viewer.column": {
     "message": "Στ. {column}"

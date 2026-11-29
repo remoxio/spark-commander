@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Прегл."
   },
+  "scmd.list.keys": {
+    "message": "Enter Отвори  Esc Затвори"
+  },
   "scmd.message.error": {
     "message": "Грешка"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Отваряне  F8 Премахване от отметките  Esc Затваряне"
   },
+  "scmd.quick_filter.label": {
+    "message": "Само имена, съдържащи (празно: всички):"
+  },
   "scmd.quit.running": {
     "message": "Още се изпълняват операции. Изход и спиране?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Синхронизираното разглеждане е изключено."
+  },
+  "scmd.tabs.title": {
+    "message": "Раздели"
   },
   "scmd.viewer.column": {
     "message": "Кол. {column}"

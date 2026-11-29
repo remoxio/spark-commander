@@ -37,6 +37,8 @@ pub struct Places {
     /// Each side's tab labels.
     pub tabs: [Vec<Rect>; 2],
     pub keys: Rect,
+    /// Brief: each side's column width and columns; none in Full.
+    pub brief: [(u16, u16); 2],
 }
 
 pub fn draw(frame: &mut Frame, app: &mut App) {
@@ -67,19 +69,26 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
 }
 
 fn draw_panels(frame: &mut Frame, app: &mut App) {
+    let key_bar_shown = app.settings.button_bar.0;
     let [menu, panels, command, keys] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Fill(1),
         Constraint::Length(1),
-        Constraint::Length(1),
+        Constraint::Length(u16::from(key_bar_shown)),
     ])
     .areas(frame.area());
-    let halves: [Rect; 2] = Layout::horizontal([Constraint::Fill(1); 2]).areas(panels);
+    let halves: [Rect; 2] = match app.vertical {
+        true => Layout::vertical([Constraint::Fill(1); 2]).areas(panels),
+        false => Layout::horizontal([Constraint::Fill(1); 2]).areas(panels),
+    };
     let buf = frame.buffer_mut();
     for (side, area) in halves.into_iter().enumerate() {
         app.places.rows[side] = panel(buf, area, app, side);
     }
-    key_bar(buf, keys, &self::keys());
+    app.places.keys = keys;
+    if key_bar_shown {
+        key_bar(buf, keys, &self::keys());
+    }
     command_line(frame, command, app);
     let screen = frame.area();
     app.menus.draw(frame.buffer_mut(), menu, screen);
@@ -109,7 +118,11 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         false => Vec::new(),
     };
     y += tabs_shown as u16;
-    let columns = Columns::new(inner.width);
+    let brief = panel.view() == sc_core::View::Brief;
+    let columns = match brief {
+        true => Columns::brief(inner.width),
+        false => Columns::new(inner.width),
+    };
     columns.header(buf, inner.x, y);
     y += 1;
     let status_y = inner.bottom() - 1;
@@ -126,6 +139,13 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
 
     let side = &mut app.sides[ix];
     let panel = side.tabs.current();
+    app.places.brief[ix] = (0, 0);
+    if brief {
+        let status = take_width(panel.status_text().chars(), inner.width as usize);
+        app.places.brief[ix] = brief_rows(buf, rows, side, &columns, active);
+        buf.set_string(inner.x, status_y, status, skin.panel);
+        return rows;
+    }
     let visible = rows.height as usize;
     let cursor = panel.cursor();
     if cursor < side.top {
@@ -197,7 +217,46 @@ fn is_picture(entry: &Entry) -> bool {
     extension.is_some_and(|extension| crate::picture::PICTURES.contains(&extension.as_str()))
 }
 
-/// Name, Size and Modified, as wide as the panel lets them be.
+/// Brief's names in columns a page wide, a column at a time: gives the column width and count.
+fn brief_rows(buf: &mut Buffer, rows: Rect, side: &mut crate::Side, columns: &Columns, active: bool) -> (u16, u16) {
+    let panel = side.tabs.current();
+    let (count, width) = (columns.lines.len() + 1, columns.name);
+    let height = rows.height as usize;
+    let page = height * count;
+    let cursor = panel.cursor();
+    if height == 0 {
+        return (0, 0);
+    }
+    // Whole columns scroll.
+    if cursor < side.top {
+        side.top = cursor / height * height;
+    } else if cursor >= side.top + page {
+        side.top = (cursor / height + 1).saturating_sub(count) * height;
+    }
+    for column in 0..count {
+        let x = rows.x + (column * (width + 1)) as u16;
+        for row in 0..height {
+            let at = side.top + column * height + row;
+            let y = rows.y + row as u16;
+            let entry = panel.entries().get(at);
+            let style = match entry {
+                Some(entry) => entry_style(panel, entry, active && at == cursor),
+                None => skin().panel,
+            };
+            let name = entry.map(|entry| match entry.is_dir {
+                true => format!("/{}", entry.display_name()),
+                false => entry.display_name(),
+            });
+            buf.set_string(x, y, fit(&name.unwrap_or_default(), width), style);
+            if column + 1 < count {
+                buf.set_string(x + width as u16, y, skin().vert, skin().panel);
+            }
+        }
+    }
+    ((width + 1) as u16, count as u16)
+}
+
+/// Name, Size and Modified, as wide as the panel lets them be; Brief: names alone, in columns.
 struct Columns {
     name: usize,
     size: usize,
@@ -207,6 +266,14 @@ struct Columns {
 }
 
 impl Columns {
+    /// As many name columns as 26 cells each let, at least one.
+    fn brief(width: u16) -> Self {
+        let count = (width / 26).max(1) as usize;
+        let name = (width as usize + 1) / count - 1;
+        let lines = (1..count).map(|n| (n * (name + 1) - 1) as u16).collect();
+        Columns { name, size: 0, date: 0, lines }
+    }
+
     fn new(width: u16) -> Self {
         let width = width as usize;
         let size = 10;
@@ -225,6 +292,18 @@ impl Columns {
     }
 
     fn header(&self, buf: &mut Buffer, x: u16, y: u16) {
+        if self.size == 0 {
+            let title = t!("scmd.column.name");
+            for column in 0..=self.lines.len() {
+                let at = x + (column * (self.name + 1)) as u16;
+                let centred = format!("{}{title}", " ".repeat(self.name.saturating_sub(title.width()) / 2));
+                buf.set_string(at, y, fit(&centred, self.name), skin().header);
+                if column < self.lines.len() {
+                    buf.set_string(at + self.name as u16, y, skin().vert, skin().panel);
+                }
+            }
+            return;
+        }
         let titles = [
             (t!("scmd.column.name"), self.name),
             (t!("scmd.column.size"), self.size),

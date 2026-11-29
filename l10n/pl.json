@@ -3410,6 +3410,9 @@
   "scmd.key_bar.view": {
     "message": "Pokaż"
   },
+  "scmd.list.keys": {
+    "message": "Enter Otwórz  Esc Zamknij"
+  },
   "scmd.message.error": {
     "message": "Błąd"
   },
@@ -3440,6 +3443,9 @@
   "scmd.places.keys": {
     "message": "Enter Otwórz  F8 Usuń z zakładek  Esc Zamknij"
   },
+  "scmd.quick_filter.label": {
+    "message": "Tylko nazwy zawierające (puste: wszystkie):"
+  },
   "scmd.quit.running": {
     "message": "Operacje wciąż trwają. Zakończyć i je przerwać?"
   },
@@ -3454,6 +3460,9 @@
   },
   "scmd.sync_browsing.stopped": {
     "message": "{err}. Synchroniczne przeglądanie wyłączone."
+  },
+  "scmd.tabs.title": {
+    "message": "Karty"
   },
   "scmd.viewer.column": {
     "message": "Kol {column}"
