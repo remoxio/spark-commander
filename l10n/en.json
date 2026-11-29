@@ -4643,6 +4643,14 @@
     "description": "scmd: Connect to Server, the examples under the address line. The addresses stay as they are.",
     "message": "As sftp://user@host:22/path; also ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
+  "scmd.settings.external_editor": {
+    "description": "scmd (the terminal app): Settings › Edit/View: a check box. F4 is a key, $VISUAL and $EDITOR are environment variables, sedit is scmd's own editor: keep them as they are.",
+    "message": "F4 edits in $VISUAL or $EDITOR, not in sedit"
+  },
+  "scmd.settings.skin": {
+    "description": "scmd (the terminal app): Settings › Display: a choice of its colours, a Midnight Commander skin by its name (pastel-night, default…).",
+    "message": "Colours (skin)"
+  },
   "scmd.shell.press_enter": {
     "description": "scmd (the terminal app), printed after a command typed in its command line has run in the terminal; Enter is the key's name.",
     "message": "Press Enter to return to Spark Commander..."

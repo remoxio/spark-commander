@@ -3482,6 +3482,12 @@
   "scmd.server.hint": {
     "message": "예: sftp://user@host:22/path. ftp://, ftps://, smb://, nfs://, webdav://, s3://도 됩니다"
   },
+  "scmd.settings.external_editor": {
+    "message": "F4는 sedit 대신 $VISUAL 또는 $EDITOR로 편집"
+  },
+  "scmd.settings.skin": {
+    "message": "색상 (스킨)"
+  },
   "scmd.shell.press_enter": {
     "message": "Enter를 누르면 Spark Commander로 돌아갑니다..."
   },

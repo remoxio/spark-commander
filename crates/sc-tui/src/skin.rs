@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
-use std::sync::OnceLock;
+use std::sync::{PoisonError, RwLock};
 
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::symbols::border;
@@ -138,15 +138,28 @@ const SYNTAX: [Color; 7] = [
     Color::Indexed(210),
 ];
 
-static SKIN: OnceLock<Skin> = OnceLock::new();
+static SKIN: RwLock<Option<&'static Skin>> = RwLock::new(None);
 
 pub fn skin() -> &'static Skin {
-    SKIN.get_or_init(|| Skin::parse(BUILT_IN[0].1, truecolor()))
+    if let Some(skin) = *SKIN.read().unwrap_or_else(PoisonError::into_inner) {
+        return skin;
+    }
+    set(Skin::parse(BUILT_IN[0].1, truecolor()));
+    skin()
 }
 
-/// Before the first frame.
+/// shortcut: a skin set stays in memory (a few hundred bytes each), fine while set by hand.
 pub fn set(skin: Skin) {
-    let _ = SKIN.set(skin);
+    *SKIN.write().unwrap_or_else(PoisonError::into_inner) = Some(Box::leak(Box::new(skin)));
+}
+
+/// Ours, mc's own look ("default"), then the skins in mc's folders.
+pub fn names() -> Vec<String> {
+    let files = folders().into_iter().filter_map(|folder| std::fs::read_dir(folder).ok()).flatten().flatten();
+    let mut found: Vec<String> = files.filter_map(|file| file.file_name().to_str()?.strip_suffix(".ini").map(str::to_owned)).filter(|name| name != "default").collect();
+    found.sort();
+    found.dedup();
+    BUILT_IN.iter().map(|(name, _)| (*name).to_owned()).chain(["default".to_owned()]).chain(found).collect()
 }
 
 /// Ours by name ("Pastel Night" too), else mc's `<name>.ini` in its skins

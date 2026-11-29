@@ -343,6 +343,8 @@ pub enum List {
     Renames,
     /// The user's programs for file types.
     Associations,
+    /// The settings' pages.
+    Settings,
 }
 
 pub enum Choice {

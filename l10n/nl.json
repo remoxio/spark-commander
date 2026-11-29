@@ -3482,6 +3482,12 @@
   "scmd.server.hint": {
     "message": "Zoals sftp://user@host:22/path; ook ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
+  "scmd.settings.external_editor": {
+    "message": "F4 bewerkt in $VISUAL of $EDITOR, niet in sedit"
+  },
+  "scmd.settings.skin": {
+    "message": "Kleuren (skin)"
+  },
   "scmd.shell.press_enter": {
     "message": "Druk op Enter om terug te gaan naar Spark Commander..."
   },

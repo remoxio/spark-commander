@@ -3482,6 +3482,12 @@
   "scmd.server.hint": {
     "message": "Όπως sftp://user@host:22/path· επίσης ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
+  "scmd.settings.external_editor": {
+    "message": "Το F4 επεξεργάζεται στο $VISUAL ή $EDITOR, όχι στο sedit"
+  },
+  "scmd.settings.skin": {
+    "message": "Χρώματα (θέμα)"
+  },
   "scmd.shell.press_enter": {
     "message": "Πατήστε Enter για επιστροφή στο Spark Commander..."
   },

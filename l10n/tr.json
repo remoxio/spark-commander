@@ -3482,6 +3482,12 @@
   "scmd.server.hint": {
     "message": "Örneğin sftp://user@host:22/path; ayrıca ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
+  "scmd.settings.external_editor": {
+    "message": "F4, sedit yerine $VISUAL veya $EDITOR ile düzenler"
+  },
+  "scmd.settings.skin": {
+    "message": "Renkler (tema)"
+  },
   "scmd.shell.press_enter": {
     "message": "Spark Commander’a dönmek için Enter tuşuna basın..."
   },

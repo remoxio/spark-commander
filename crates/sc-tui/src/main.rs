@@ -10,6 +10,7 @@ mod keys;
 mod menu;
 mod music;
 mod ops;
+mod options;
 mod palette;
 mod panels;
 mod search;
@@ -85,6 +86,8 @@ pub enum Purpose {
     UserTool(user_tools::Asked),
     /// The user's programs for file types.
     Association(associations::Asked),
+    /// A page of the settings.
+    Settings(usize),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -133,7 +136,7 @@ enum Foreground {
 }
 
 /// The window's own: scmd has one shell, Ctrl+O's; its sidebar's sections open in the active panel.
-const NOT_HERE: [Command; 2] = [Command::NewTerminal, Command::ToggleSidebar];
+const NOT_HERE: [Command; 3] = [Command::NewTerminal, Command::ToggleSidebar, Command::ThumbnailView];
 
 /// What scmd cannot do yet: its message's `what` (see `not_yet`); F9's menus dim these.
 fn lacks(command: Command) -> Option<&'static str> {
@@ -151,7 +154,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
         | Edit | EditExternally | Disconnect | Bookmarks | ManageBookmarks | SidebarConnections | BookmarkFolder | ManageWorkspaces
-        | NewWorkspace | DuplicateWorkspace => None,
+        | NewWorkspace | DuplicateWorkspace | Command::Settings => None,
         command if command.workspace().is_some() => None,
         _ => Some("command"),
     }
@@ -607,6 +610,9 @@ impl App {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Associations)) {
             return self.chose_association(choice);
         }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Settings)) {
+            return self.chose_settings_page(choice);
+        }
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Renames)) {
             return self.chose_renames(choice);
         }
@@ -939,13 +945,14 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_) | Purpose::Settings(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Tool(asked))) => self.tool_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::UserTool(asked))) => self.user_tool_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Association(asked))) => self.association_answered(asked, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Settings(page))) => self.settings_answered(page, &form, answer == Answer::Ok),
                     _ => {}
                 }
                 return;
@@ -1259,6 +1266,7 @@ impl App {
             Command::MultiRenameTool => self.multi_rename(),
             Command::SynchronizeDirs => self.ask_sync(),
             Command::InternalAssociations => self.internal_associations(),
+            Command::Settings => self.settings_pages(0),
             Command::AssociateWith => self.associate_with(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),

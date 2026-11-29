@@ -3482,6 +3482,12 @@
   "scmd.server.hint": {
     "message": "Като sftp://user@host:22/path; също ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
+  "scmd.settings.external_editor": {
+    "message": "F4 редактира във $VISUAL или $EDITOR, не в sedit"
+  },
+  "scmd.settings.skin": {
+    "message": "Цветове (кожа)"
+  },
   "scmd.shell.press_enter": {
     "message": "Натиснете Enter, за да се върнете в Spark Commander..."
   },

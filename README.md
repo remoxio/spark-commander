@@ -43,8 +43,7 @@ GPL.
   as mcedit: mcedit's keys (F3 marks a block, F5 copies it, F6 moves it) with
   the common ones beside them, syntax colours (in scmd's viewer too), word
   wrap, F9 menus, find and replace asking at each match, undo. scmd's F4
-  opens it too; `"scmd_external_editor": true` in the settings uses `$EDITOR`
-  instead.
+  opens it too, or `$EDITOR` instead (Configuration › Settings › Edit/View).
 
 **Servers and the terminal**
 - SFTP and FTP/FTPS; SMB and NFS shares through the system's own bridge
@@ -69,10 +68,11 @@ GPL.
   the archive, checksum, split, link and attribute tools, Find Files,
   Synchronize Dirs, Multi-Rename, Compare By Content, Quick View, Quick Open,
   the user's tools and associations; the sidebar's sections open in a panel.
-  Its settings and shortcuts are set in the window for now.
+  Its Settings has the pages that matter in a terminal; shortcuts are set in
+  the window for now.
 - scmd wears Midnight Commander's skins, and two of its own, Pastel Night (the
-  default) and Pastel Gray (`scmd -S pastel-gray`, or `"scmd_skin"` in the
-  settings; `default` is mc's classic blue); they are mc skins too
+  default) and Pastel Gray (`scmd -S pastel-gray`, or Settings › Display;
+  `default` is mc's classic blue); they are mc skins too
   (`crates/sc-tui/skins/`).
 - It follows the desktop's look: light or dark, the KDE, GNOME, Windows 11 or
   macOS style of controls, and the sidebar's blur on KDE Plasma and GNOME.
