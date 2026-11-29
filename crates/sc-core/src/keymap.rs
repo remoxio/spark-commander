@@ -85,7 +85,7 @@ const DEFAULT: Table = &[
     (CutToClipboard, "secondary-x", ""),
     (PasteFromClipboard, "secondary-v", ""),
     (CopyNamesWithPathToClipboard, "ctrl-shift-c", ""),
-    (Search, "alt-f7", ""),
+    (Search, "secondary-f", ""),
     (SearchInSeparateProcess, "alt-shift-f7", ""),
     (Bookmarks, "secondary-d", ""),
     (GoBack, "alt-left", ""),
@@ -537,8 +537,8 @@ mod tests {
             _ if cfg!(target_os = "macos") => &[Desktop::Mac],
             _ => &[Desktop::Kde, Desktop::Gnome],
         };
-        // Total Commander's Pack and Search, kept by choice though GNOME takes them.
-        let gnome_takes = ["alt-f5", "alt-f7"];
+        // Total Commander's Pack, kept by choice though GNOME takes it.
+        let gnome_takes = ["alt-f5"];
         for (command, main, alternate) in DEFAULT {
             for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
                 for desktop in desktops.iter().filter(|desktop| **desktop != Desktop::Gnome || !gnome_takes.contains(key)) {
