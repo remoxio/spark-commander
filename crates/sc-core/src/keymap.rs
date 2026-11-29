@@ -68,7 +68,7 @@ const DEFAULT: Table = &[
     (DeletePermanently, "shift-f8", "shift-delete"),
     (ToggleMark, "insert", ""),
     (MarkInPlace, "space", ""),
-    (Pack, "alt-f5", ""),
+    (Pack, "alt-shift-p", ""),
     (UnpackSpecificFiles, "alt-f9", ""),
     (TestArchives, "alt-shift-f9", ""),
     (Properties, "alt-enter", mac("cmd-i")),
@@ -537,11 +537,9 @@ mod tests {
             _ if cfg!(target_os = "macos") => &[Desktop::Mac],
             _ => &[Desktop::Kde, Desktop::Gnome],
         };
-        // Total Commander's Pack, kept by choice though GNOME takes it.
-        let gnome_takes = ["alt-f5"];
         for (command, main, alternate) in DEFAULT {
             for key in [main, alternate].into_iter().filter(|k| !k.is_empty()) {
-                for desktop in desktops.iter().filter(|desktop| **desktop != Desktop::Gnome || !gnome_takes.contains(key)) {
+                for desktop in desktops {
                     let taken = taken_on(key, *command, *desktop);
                     assert_eq!(taken, None, "{key} of {command:?} on {desktop:?}");
                 }
