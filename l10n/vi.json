@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Thay đổi thuộc tính..."
   },
+  "command.check_for_updates": {
+    "message": "Kiểm tra bản cập nhật"
+  },
   "command.close_all_tabs": {
     "message": "Đóng mọi thẻ"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Chỉ văn bản"
   },
+  "settings.updates.check_daily": {
+    "message": "Tìm phiên bản mới khi khởi động và hằng ngày, trên GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Di chuyển"
+  },
+  "update.download": {
+    "message": "Tải xuống"
+  },
+  "update.failed": {
+    "message": "Không thể tìm bản cập nhật: {err}"
+  },
+  "update.latest": {
+    "message": "Đây là Spark Commander mới nhất ({current})."
+  },
+  "update.newer": {
+    "message": "Đã có Spark Commander {version}; bản này là {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Phím 1 hiển thị tệp dưới dạng văn bản."

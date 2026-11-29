@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Öznitelikleri değiştir..."
   },
+  "command.check_for_updates": {
+    "message": "Güncellemeleri denetle"
+  },
   "command.close_all_tabs": {
     "message": "Tüm sekmeleri kapat"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Yalnızca metin"
   },
+  "settings.updates.check_daily": {
+    "message": "Başlangıçta ve her gün GitHub’da yeni sürüm ara"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Taşı"
+  },
+  "update.download": {
+    "message": "İndir"
+  },
+  "update.failed": {
+    "message": "Güncellemeler denetlenemedi: {err}"
+  },
+  "update.latest": {
+    "message": "Bu, en yeni Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} çıktı; bu sürüm {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 tuşu dosyayı metin olarak gösterir."

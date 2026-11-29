@@ -145,6 +145,8 @@ pub struct Settings {
     pub associations: Vec<crate::associations::Association>,
     pub keys: crate::keymap::KeySettings,
     pub addon_updates: AddonUpdates,
+    /// Look for a newer Spark Commander at start and daily, on GitHub.
+    pub update_check: bool,
     /// Folders sorted as files are, also by time; else always by name.
     pub folders_like_files: bool,
     pub date: crate::dates::DateSettings,

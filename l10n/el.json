@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Αλλαγή χαρακτηριστικών..."
   },
+  "command.check_for_updates": {
+    "message": "Έλεγχος για ενημερώσεις"
+  },
   "command.close_all_tabs": {
     "message": "Κλείσιμο όλων των καρτελών"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Μόνο κείμενο"
   },
+  "settings.updates.check_daily": {
+    "message": "Έλεγχος για νέα έκδοση κατά την εκκίνηση και καθημερινά, στο GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Μετακίνηση"
+  },
+  "update.download": {
+    "message": "Λήψη"
+  },
+  "update.failed": {
+    "message": "Ο έλεγχος για ενημερώσεις απέτυχε: {err}"
+  },
+  "update.latest": {
+    "message": "Αυτό είναι το νεότερο Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Κυκλοφόρησε το Spark Commander {version}· αυτή είναι η {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Το 1 εμφανίζει το αρχείο ως κείμενο."

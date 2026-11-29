@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Alterar atributos..."
   },
+  "command.check_for_updates": {
+    "message": "Procurar atualizações"
+  },
   "command.close_all_tabs": {
     "message": "Fechar todas as abas"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Somente texto"
   },
+  "settings.updates.check_daily": {
+    "message": "Procurar uma nova versão ao iniciar e diariamente, no GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Mover"
+  },
+  "update.download": {
+    "message": "Baixar"
+  },
+  "update.failed": {
+    "message": "Não foi possível procurar atualizações: {err}"
+  },
+  "update.latest": {
+    "message": "Este é o Spark Commander mais recente ({current})."
+  },
+  "update.newer": {
+    "message": "O Spark Commander {version} foi lançado; esta é a {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 mostra o arquivo como texto."

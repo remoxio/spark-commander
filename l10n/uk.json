@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Змінити атрибути..."
   },
+  "command.check_for_updates": {
+    "message": "Перевірити оновлення"
+  },
   "command.close_all_tabs": {
     "message": "Закрити всі вкладки"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Лише текст"
   },
+  "settings.updates.check_daily": {
+    "message": "Шукати нову версію під час запуску й щодня, на GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Перемістити"
+  },
+  "update.download": {
+    "message": "Завантажити"
+  },
+  "update.failed": {
+    "message": "Не вдалося перевірити оновлення: {err}"
+  },
+  "update.latest": {
+    "message": "Це найновіший Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Вийшов Spark Commander {version}; ця версія — {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Клавіша 1 покаже файл як текст."

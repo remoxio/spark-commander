@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Muuda atribuute..."
   },
+  "command.check_for_updates": {
+    "message": "Otsi uuendusi"
+  },
   "command.close_all_tabs": {
     "message": "Sulge kõik kaardid"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Ainult tekst"
   },
+  "settings.updates.check_daily": {
+    "message": "Otsi uut versiooni käivitamisel ja iga päev, GitHubist"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Teisalda"
+  },
+  "update.download": {
+    "message": "Laadi alla"
+  },
+  "update.failed": {
+    "message": "Uuendusi ei õnnestunud otsida: {err}"
+  },
+  "update.latest": {
+    "message": "See on uusim Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} on väljas; see on {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 näitab faili tekstina."

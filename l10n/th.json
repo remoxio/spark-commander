@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "เปลี่ยนแอตทริบิวต์..."
   },
+  "command.check_for_updates": {
+    "message": "ตรวจหาอัปเดต"
+  },
   "command.close_all_tabs": {
     "message": "ปิดแท็บทั้งหมด"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "ข้อความเท่านั้น"
   },
+  "settings.updates.check_daily": {
+    "message": "ตรวจหารุ่นใหม่บน GitHub เมื่อเริ่มโปรแกรมและทุกวัน"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "ย้าย"
+  },
+  "update.download": {
+    "message": "ดาวน์โหลด"
+  },
+  "update.failed": {
+    "message": "ตรวจหาอัปเดตไม่ได้: {err}"
+  },
+  "update.latest": {
+    "message": "นี่คือ Spark Commander รุ่นล่าสุด ({current})"
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} ออกแล้ว ขณะนี้ใช้ {current}"
   },
   "viewer.as_text_hint": {
     "message": "{err} กด 1 เพื่อแสดงไฟล์เป็นข้อความ"

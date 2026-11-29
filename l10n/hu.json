@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Attribútumok módosítása..."
   },
+  "command.check_for_updates": {
+    "message": "Frissítések keresése"
+  },
   "command.close_all_tabs": {
     "message": "Összes lap bezárása"
   },
@@ -4091,6 +4094,9 @@
   "settings.toolbar.text": {
     "message": "Csak szöveg"
   },
+  "settings.updates.check_daily": {
+    "message": "Új verzió keresése induláskor és naponta, a GitHubon"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4633,6 +4639,18 @@
   },
   "transfer.title.move": {
     "message": "Áthelyezés"
+  },
+  "update.download": {
+    "message": "Letöltés"
+  },
+  "update.failed": {
+    "message": "Nem sikerült frissítéseket keresni: {err}"
+  },
+  "update.latest": {
+    "message": "Ez a legújabb Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Megjelent a Spark Commander {version}; a jelenlegi: {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Az 1-es billentyű szövegként mutatja a fájlt."

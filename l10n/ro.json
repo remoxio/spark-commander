@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Schimbați atributele..."
   },
+  "command.check_for_updates": {
+    "message": "Caută actualizări"
+  },
   "command.close_all_tabs": {
     "message": "Închideți toate filele"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Doar text"
   },
+  "settings.updates.check_daily": {
+    "message": "Caută o versiune nouă la pornire și zilnic, pe GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Mutați"
+  },
+  "update.download": {
+    "message": "Descarcă"
+  },
+  "update.failed": {
+    "message": "Nu s-au putut căuta actualizări: {err}"
+  },
+  "update.latest": {
+    "message": "Acesta este cel mai nou Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "A apărut Spark Commander {version}; aceasta este {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Tasta 1 afișează fișierul ca text."

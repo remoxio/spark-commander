@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "更改属性..."
   },
+  "command.check_for_updates": {
+    "message": "检查更新"
+  },
   "command.close_all_tabs": {
     "message": "关闭所有标签页"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "仅文字"
   },
+  "settings.updates.check_daily": {
+    "message": "启动时及每天在 GitHub 上检查新版本"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI（Windows）"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "移动"
+  },
+  "update.download": {
+    "message": "下载"
+  },
+  "update.failed": {
+    "message": "无法检查更新：{err}"
+  },
+  "update.latest": {
+    "message": "这是最新的 Spark Commander（{current}）。"
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} 已发布；当前版本为 {current}。"
   },
   "viewer.as_text_hint": {
     "message": "{err}。按 1 以文本形式显示文件。"

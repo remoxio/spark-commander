@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Keisti atributus..."
   },
+  "command.check_for_updates": {
+    "message": "Ieškoti naujinių"
+  },
   "command.close_all_tabs": {
     "message": "Uždaryti visas korteles"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Tik tekstas"
   },
+  "settings.updates.check_daily": {
+    "message": "Ieškoti naujos versijos „GitHub“ paleidžiant ir kasdien"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Perkelti"
+  },
+  "update.download": {
+    "message": "Atsisiųsti"
+  },
+  "update.failed": {
+    "message": "Nepavyko ieškoti naujinių: {err}"
+  },
+  "update.latest": {
+    "message": "Tai naujausia Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Išleista Spark Commander {version}; ši versija – {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 parodo failą kaip tekstą."

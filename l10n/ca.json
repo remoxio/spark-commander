@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Canvia els atributs..."
   },
+  "command.check_for_updates": {
+    "message": "Cerca actualitzacions"
+  },
   "command.close_all_tabs": {
     "message": "Tanca totes les pestanyes"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Només text"
   },
+  "settings.updates.check_daily": {
+    "message": "Cerca una versió nova en iniciar i cada dia, a GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Mou"
+  },
+  "update.download": {
+    "message": "Baixa"
+  },
+  "update.failed": {
+    "message": "No s’han pogut cercar actualitzacions: {err}"
+  },
+  "update.latest": {
+    "message": "Aquest és l’Spark Commander més recent ({current})."
+  },
+  "update.newer": {
+    "message": "Ha sortit l’Spark Commander {version}; aquesta és la {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Amb 1 es mostra el fitxer com a text."

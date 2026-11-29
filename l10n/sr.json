@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Промени атрибуте..."
   },
+  "command.check_for_updates": {
+    "message": "Провери ажурирања"
+  },
   "command.close_all_tabs": {
     "message": "Затвори све картице"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Само текст"
   },
+  "settings.updates.check_daily": {
+    "message": "Тражи нову верзију при покретању и сваког дана, на GitHub-у"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Премештање"
+  },
+  "update.download": {
+    "message": "Преузми"
+  },
+  "update.failed": {
+    "message": "Провера ажурирања није успела: {err}"
+  },
+  "update.latest": {
+    "message": "Ово је најновији Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Изашао је Spark Commander {version}; ово је {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Тастер 1 приказује датотеку као текст."

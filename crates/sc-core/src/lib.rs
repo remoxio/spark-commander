@@ -18,6 +18,7 @@ pub mod settings;
 pub mod sidebar;
 pub mod system;
 pub mod tools;
+pub mod update;
 pub mod vfs;
 pub mod viewer;
 

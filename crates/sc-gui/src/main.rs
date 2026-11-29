@@ -19,6 +19,7 @@ mod sync_window;
 mod style_preview;
 mod terminal;
 mod transfer;
+mod updates;
 mod viewer;
 mod workspaces;
 
@@ -81,7 +82,7 @@ include!(concat!(env!("OUT_DIR"), "/material_icons.rs"));
 // Lucide icons beyond GPUI Kit's own set.
 gpui_kit::assets::icon_assets!(ExtraIcons, [Bookmark, HardDrive, FolderClock, Wrench, SquareTerminal, Layers, PanelsTopLeft, Type, CalendarClock, Languages, FilePen, Puzzle, Server, Smartphone, Tablet, Laptop, Monitor, Tv, Usb, Menu, Cloud, CaseSensitive, WholeWord, Regex, Replace, ReplaceAll, CaseUpper, SquareDashedText, X, Funnel, Link, Pencil, FilePlus, FolderPlus, FolderInput, TextCursorInput, Trash, Diff, Package, PackageOpen, Split, Merge, Hash, ShieldCheck, LogOut, ListChecks, Scissors, ClipboardPaste, House, BookmarkPlus, Zap, FolderSync, GitCompareArrows, ListOrdered, ScrollText, ArrowLeftRight, Equal, Keyboard, Unplug, Rows2, Columns3, List, LayoutGrid, ListTree, Link2, FolderTree, PanelTop, KeyRound, Terminal, Lock, Download, Clock, AudioLines, Music, Files,
     // Every menu command's, a toolbar button's.
-    SquareArrowOutUpRight, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
+    SquareArrowOutUpRight, CircleFadingArrowUp, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
     // Submenus' toolbar buttons'.
     Archive, FileDigit, Combine, FileSymlink, SquareDashed, Clipboard, GitCompare, LayoutPanelLeft, SlidersHorizontal, ArrowDownNarrowWide]);
 
@@ -351,6 +352,7 @@ fn main() {
         editor::bind_keys(cx);
         terminal::bind_keys(cx);
         addons::init(cx);
+        updates::init(cx);
         dialogs::passwords_dialog::init(cx);
         register_xml();
         header::round_corners(cx);
@@ -3081,6 +3083,7 @@ impl Render for Commander {
                     Command::MenuBar => this.menu_bar.update(cx, |bar, cx| bar.open_first(window, cx)),
                     Command::About => dialogs::about::open(window, cx),
                     Command::Website => cx.open_url(sc_core::about::WEBSITE),
+                    Command::CheckForUpdates => updates::check(true, cx),
                     Command::OnlySelectedFiles => {
                         this.show_files(sc_core::FileFilter::Selected(Default::default()), window, cx)
                     }

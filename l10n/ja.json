@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "属性の変更..."
   },
+  "command.check_for_updates": {
+    "message": "アップデートを確認"
+  },
   "command.close_all_tabs": {
     "message": "すべてのタブを閉じる"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "テキストのみ"
   },
+  "settings.updates.check_daily": {
+    "message": "起動時と毎日、GitHub で新しいバージョンを確認する"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "移動"
+  },
+  "update.download": {
+    "message": "ダウンロード"
+  },
+  "update.failed": {
+    "message": "アップデートを確認できませんでした: {err}"
+  },
+  "update.latest": {
+    "message": "これは最新の Spark Commander です（{current}）。"
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} が公開されました（このバージョンは {current}）。"
   },
   "viewer.as_text_hint": {
     "message": "{err}。1 キーでファイルをテキストとして表示します。"

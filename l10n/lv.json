@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Mainīt atribūtus..."
   },
+  "command.check_for_updates": {
+    "message": "Meklēt atjauninājumus"
+  },
   "command.close_all_tabs": {
     "message": "Aizvērt visas cilnes"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Tikai teksts"
   },
+  "settings.updates.check_daily": {
+    "message": "Meklēt jaunu versiju vietnē GitHub palaišanas brīdī un katru dienu"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Pārvietot"
+  },
+  "update.download": {
+    "message": "Lejupielādēt"
+  },
+  "update.failed": {
+    "message": "Neizdevās meklēt atjauninājumus: {err}"
+  },
+  "update.latest": {
+    "message": "Šī ir jaunākā Spark Commander versija ({current})."
+  },
+  "update.newer": {
+    "message": "Iznākusi Spark Commander {version}; šī ir {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Taustiņš 1 parāda failu kā tekstu."

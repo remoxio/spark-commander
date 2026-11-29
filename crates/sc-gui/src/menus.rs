@@ -112,6 +112,7 @@ pub fn icon(command: Command) -> Option<Lucide> {
         Settings => Lucide::Settings,
         Shortcuts => Lucide::Keyboard,
         Website => Lucide::Globe,
+        CheckForUpdates => Lucide::CircleFadingArrowUp,
         Disconnect => Lucide::Unplug,
         EditExternally => Lucide::SquareArrowOutUpRight,
         DeletePermanently => Lucide::FileX,

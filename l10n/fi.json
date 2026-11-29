@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Muuta määritteitä..."
   },
+  "command.check_for_updates": {
+    "message": "Etsi päivityksiä"
+  },
   "command.close_all_tabs": {
     "message": "Sulje kaikki välilehdet"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Vain teksti"
   },
+  "settings.updates.check_daily": {
+    "message": "Etsi uutta versiota käynnistettäessä ja päivittäin, GitHubista"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Siirrä"
+  },
+  "update.download": {
+    "message": "Lataa"
+  },
+  "update.failed": {
+    "message": "Päivitysten etsiminen epäonnistui: {err}"
+  },
+  "update.latest": {
+    "message": "Tämä on uusin Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} on julkaistu; tämä on {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 näyttää tiedoston tekstinä."

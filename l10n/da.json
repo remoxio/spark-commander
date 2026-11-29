@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Skift attributter..."
   },
+  "command.check_for_updates": {
+    "message": "Søg efter opdateringer"
+  },
   "command.close_all_tabs": {
     "message": "Luk alle faner"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Kun tekst"
   },
+  "settings.updates.check_daily": {
+    "message": "Søg efter en ny version ved start og dagligt, på GitHub"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Flyt"
+  },
+  "update.download": {
+    "message": "Hent"
+  },
+  "update.failed": {
+    "message": "Kunne ikke søge efter opdateringer: {err}"
+  },
+  "update.latest": {
+    "message": "Dette er den nyeste Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Spark Commander {version} er udkommet; dette er {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 viser filen som tekst."

@@ -731,6 +731,10 @@
     "description": "Menu item: Files. \"...\" means a dialog opens.",
     "message": "Change Attributes..."
   },
+  "command.check_for_updates": {
+    "description": "Menu item: Help. Asks GitHub whether a newer Spark Commander is out; the answer comes in a notification.",
+    "message": "Check for Updates"
+  },
   "command.close_all_tabs": {
     "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "Close All Tabs"
@@ -5455,6 +5459,10 @@
     "description": "Settings › Toolbar and the toolbar's right-click menu: a choice; the toolbar's buttons show their name only.",
     "message": "Text only"
   },
+  "settings.updates.check_daily": {
+    "description": "Settings › Add-ons, under \"Spark Commander\": a check box; off at first, as it asks GitHub.",
+    "message": "Look for a new version at start and daily, on GitHub"
+  },
   "settings.viewer.font.ansi": {
     "description": "Settings › Edit/View › Viewer › Font at startup: a choice, Windows' code page.",
     "message": "ANSI (Windows)"
@@ -6178,6 +6186,22 @@
   "transfer.title.move": {
     "description": "Title and button of the F6 Move dialog, and of the question when moving into an archive. Keep it short.",
     "message": "Move"
+  },
+  "update.download": {
+    "description": "Button in the notification of a newer Spark Commander: opens its release page on GitHub; keep it short.",
+    "message": "Download"
+  },
+  "update.failed": {
+    "description": "Notification after Help › Check for Updates: GitHub could not be asked; err = the reason, as the system gives it.",
+    "message": "Could not look for updates: {err}"
+  },
+  "update.latest": {
+    "description": "Notification after Help › Check for Updates: no newer version is out; current = this one's, e.g. 0.1.0.",
+    "message": "This is the newest Spark Commander ({current})."
+  },
+  "update.newer": {
+    "description": "Notification: a newer Spark Commander is out; version = the new one, current = this one's, e.g. 0.2.0 and 0.1.0. A Download button follows.",
+    "message": "Spark Commander {version} is out; this is {current}."
   },
   "viewer.as_text_hint": {
     "description": "Viewer, in place of a picture or a converted document that cannot be shown; err = why, often the system's own text. 1 is the key that switches the viewer to plain text.",

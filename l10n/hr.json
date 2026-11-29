@@ -548,6 +548,9 @@
   "command.change_attributes": {
     "message": "Promijeni atribute..."
   },
+  "command.check_for_updates": {
+    "message": "Provjeri ažuriranja"
+  },
   "command.close_all_tabs": {
     "message": "Zatvori sve kartice"
   },
@@ -4082,6 +4085,9 @@
   "settings.toolbar.text": {
     "message": "Samo tekst"
   },
+  "settings.updates.check_daily": {
+    "message": "Traži novu verziju pri pokretanju i svakodnevno, na GitHubu"
+  },
   "settings.viewer.font.ansi": {
     "message": "ANSI (Windows)"
   },
@@ -4624,6 +4630,18 @@
   },
   "transfer.title.move": {
     "message": "Premjesti"
+  },
+  "update.download": {
+    "message": "Preuzmi"
+  },
+  "update.failed": {
+    "message": "Provjera ažuriranja nije uspjela: {err}"
+  },
+  "update.latest": {
+    "message": "Ovo je najnoviji Spark Commander ({current})."
+  },
+  "update.newer": {
+    "message": "Izašao je Spark Commander {version}; ovo je {current}."
   },
   "viewer.as_text_hint": {
     "message": "{err}. Tipka 1 prikazuje datoteku kao tekst."

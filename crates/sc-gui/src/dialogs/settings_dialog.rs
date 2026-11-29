@@ -1306,6 +1306,17 @@ impl SettingsDialog {
                     ),
             ),
         );
+        groups.push(
+            GroupBox::new().outline().title("Spark Commander").child(
+                Checkbox::new("update-check")
+                    .label(t!("settings.updates.check_daily"))
+                    .checked(self.draft.update_check)
+                    .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                        this.draft.update_check = *checked;
+                        cx.notify();
+                    })),
+            ),
+        );
         groups
     }
 

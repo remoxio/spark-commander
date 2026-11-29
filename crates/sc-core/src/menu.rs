@@ -151,6 +151,7 @@ pub enum Command {
     Shortcuts,
     // Help
     Website,
+    CheckForUpdates,
     About,
     // Button bar
     View,
@@ -469,7 +470,7 @@ pub const MENUS: &[Menu] = &[
     },
     Menu {
         label: "Help",
-        items: &[cmd("Spark Commander Website", Website), SEP, cmd("About Spark Commander", About)],
+        items: &[cmd("Spark Commander Website", Website), cmd("Check for Updates", CheckForUpdates), SEP, cmd("About Spark Commander", About)],
     },
 ];
 
