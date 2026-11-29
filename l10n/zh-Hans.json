@@ -2643,7 +2643,7 @@
     "message": "创建时间"
   },
   "panel.column.date": {
-    "message": "日期"
+    "message": "修改时间"
   },
   "panel.column.dimensions": {
     "message": "尺寸"

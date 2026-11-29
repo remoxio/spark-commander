@@ -2643,7 +2643,7 @@
     "message": "만든 날짜"
   },
   "panel.column.date": {
-    "message": "날짜"
+    "message": "수정한 날짜"
   },
   "panel.column.dimensions": {
     "message": "크기(픽셀)"

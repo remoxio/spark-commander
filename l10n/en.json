@@ -3525,7 +3525,7 @@
   },
   "panel.column.date": {
     "description": "Column title over a panel's file list: the date and time modified. Keep it short.",
-    "message": "Date"
+    "message": "Modified"
   },
   "panel.column.dimensions": {
     "description": "Column title over a panel's file list, picked from the titles' right-click menu: a picture's width × height in pixels. Keep it short.",
