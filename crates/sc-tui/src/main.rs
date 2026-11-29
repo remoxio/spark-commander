@@ -9,6 +9,7 @@ mod menu;
 mod music;
 mod ops;
 mod panels;
+mod search;
 mod picture;
 mod sidebar;
 mod skin;
@@ -134,7 +135,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -193,6 +194,8 @@ pub struct App {
     pub sidebar: Option<sidebar::Sidebar>,
     /// The Folders section's tree, kept as it was opened.
     tree: Option<sc_core::sidebar::FolderTree>,
+    /// Find Files under way.
+    searching: Option<search::Searching>,
     quit: bool,
 }
 
@@ -416,6 +419,7 @@ impl App {
             vertical: session.vertical,
             sidebar: None,
             tree: None,
+            searching: None,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -479,7 +483,7 @@ impl App {
             if turned {
                 execute!(io::stdout(), EndSynchronizedUpdate)?;
             }
-            redraw = busy;
+            redraw = busy || self.searching.is_some();
             let wait = match self.viewer.as_ref().is_some_and(Viewer::playing) {
                 true => music::FRAME,
                 false => TICK,
@@ -958,6 +962,7 @@ impl App {
             KeyCode::PageUp if key.modifiers == KeyModifiers::CONTROL => {
                 return self.navigate(Panel::up);
             }
+            KeyCode::Esc if self.stop_search() => return,
             KeyCode::Esc => return self.command.clear(),
             KeyCode::F(10) if plain => return self.want_quit(),
             KeyCode::F(9) if plain => {
@@ -1177,6 +1182,7 @@ impl App {
             Command::OpenTerminal => self.open_terminal(),
             Command::ConnectToServer => self.ask_server(),
             Command::About => self.about(),
+            Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),
             Command::MenuBar => {

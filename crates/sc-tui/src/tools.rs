@@ -40,6 +40,7 @@ pub enum Asked {
     /// Save (true) or load the marks.
     Selection(bool, PathBuf),
     Server,
+    FindFiles,
     /// Read and closed.
     Info,
 }
@@ -457,6 +458,7 @@ impl App {
         let queue = self.transfers.queue.clone();
         match asked {
             Asked::Info => {}
+            Asked::FindFiles => self.find_files(form),
             Asked::Pack { folder, names } => {
                 let format = Format::ALL[form.chosen(1).min(Format::ALL.len() - 1)];
                 let archive = command::resolve(&format.rename(form.value(0).trim()), &folder);

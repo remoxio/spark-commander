@@ -462,7 +462,7 @@ fn command_line(frame: &mut Frame, area: Rect, app: &App) {
         return;
     }
     // What runs meanwhile, at the row's end.
-    let busy = app.busy.clone().or_else(|| app.transfer_status());
+    let busy = app.busy.clone().or_else(|| app.search_status()).or_else(|| app.transfer_status());
     let room = match &busy {
         Some(busy) => {
             // Its start: how far it is.
