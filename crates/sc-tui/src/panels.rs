@@ -118,10 +118,10 @@ impl App {
         self.chooser = Some(Chooser { title: sc_core::menu::name(sc_core::menu::Command::FolderHistory), items, at, checked: Some(at), keys: t!("scmd.list.keys"), list: List::History(order) });
     }
 
-    /// Alt+F1 or Alt+F2: this computer's drives for that side, the one its folder is on checked.
+    /// Alt+F1 or Alt+F2: this computer's drives and mounted shares for that side, the one its folder is on checked.
     pub(crate) fn list_drives(&mut self, side: usize) {
         self.active = side;
-        let local = devices::volumes().into_iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable));
+        let local = devices::volumes().into_iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable | VolumeKind::Network));
         let volumes: Vec<Volume> = local.collect();
         if volumes.is_empty() {
             return;
