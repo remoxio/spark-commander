@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Les ordres s’executen en aquest ordinador, no al servidor."
   },
+  "scmd.compare.keys": {
+    "message": "N Diferència següent  P Anterior  Esc Tanca"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {S’ha marcat # fitxer: més nou que el de l’altre costat, o que no hi és.} other {S’han marcat # fitxers: més nous que els de l’altre costat, o que no hi són.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Encara s'estan fent operacions. Voleu sortir i aturar-les?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Canvia el nom  F2 Regles  Esc Cancel·la"
   },
   "scmd.server.address": {
     "message": "Adreça:"

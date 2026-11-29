@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "コマンドはサーバーではなく、このコンピューターで実行されます。"
   },
+  "scmd.compare.keys": {
+    "message": "N 次の相違  P 前の相違  Esc 閉じる"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {# 個のファイルを選択しました：反対側より新しいか、反対側にないファイルです。}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "操作がまだ実行中です。終了して中止しますか?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter 名前を変更  F2 規則  Esc キャンセル"
   },
   "scmd.server.address": {
     "message": "アドレス:"

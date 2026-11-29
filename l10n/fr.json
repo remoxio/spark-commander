@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Les commandes s’exécutent sur cet ordinateur, pas sur le serveur."
   },
+  "scmd.compare.keys": {
+    "message": "N Différence suivante  P Précédente  Échap Fermer"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fichier marqué : plus récent que de l’autre côté, ou absent de celui-ci.} other {# fichiers marqués : plus récents que de l’autre côté, ou absents de celui-ci.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Des opérations sont encore en cours. Quitter et les arrêter ?"
+  },
+  "scmd.rename.keys": {
+    "message": "Entrée Renommer  F2 Règles  Échap Annuler"
   },
   "scmd.server.address": {
     "message": "Adresse :"

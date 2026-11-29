@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Kommandoer kjøres på denne datamaskinen, ikke på serveren."
   },
+  "scmd.compare.keys": {
+    "message": "N Neste forskjell  P Forrige  Esc Lukk"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fil merket: nyere enn, eller mangler på, den andre siden.} other {# filer merket: nyere enn, eller mangler på, den andre siden.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operasjoner kjører fortsatt. Avslutte og stoppe dem?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Gi nytt navn  F2 Regler  Esc Avbryt"
   },
   "scmd.server.address": {
     "message": "Adresse:"

@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "I comandi vengono eseguiti su questo computer, non sul server."
   },
+  "scmd.compare.keys": {
+    "message": "N Differenza successiva  P Precedente  Esc Chiudi"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# file selezionato: più recente, o mancante, dall’altro lato.} other {# file selezionati: più recenti, o mancanti, dall’altro lato.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Ci sono ancora operazioni in corso. Uscire e interromperle?"
+  },
+  "scmd.rename.keys": {
+    "message": "Invio Rinomina  F2 Regole  Esc Annulla"
   },
   "scmd.server.address": {
     "message": "Indirizzo:"

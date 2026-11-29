@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Käsud käivituvad selles arvutis, mitte serveris."
   },
+  "scmd.compare.keys": {
+    "message": "N Järgmine erinevus  P Eelmine  Esc Sulge"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fail märgitud: uuem kui teisel pool või seal puudu.} other {# faili märgitud: uuemad kui teisel pool või seal puudu.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Toimingud on veel pooleli. Kas väljuda ja need peatada?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Nimeta ümber  F2 Reeglid  Esc Tühista"
   },
   "scmd.server.address": {
     "message": "Aadress:"

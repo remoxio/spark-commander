@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Befehle laufen auf diesem Computer, nicht auf dem Server."
   },
+  "scmd.compare.keys": {
+    "message": "N Nächster Unterschied  P Vorheriger  Esc Schließen"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# Datei ausgewählt: neuer als auf der anderen Seite oder dort fehlend.} other {# Dateien ausgewählt: neuer als auf der anderen Seite oder dort fehlend.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Es laufen noch Vorgänge. Beenden und sie abbrechen?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Umbenennen  F2 Regeln  Esc Abbrechen"
   },
   "scmd.server.address": {
     "message": "Adresse:"

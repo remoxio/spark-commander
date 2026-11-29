@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Komennot suoritetaan tällä tietokoneella, ei palvelimella."
   },
+  "scmd.compare.keys": {
+    "message": "N Seuraava ero  P Edellinen  Esc Sulje"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# tiedosto merkitty: uudempi kuin toisella puolella tai puuttuu sieltä.} other {# tiedostoa merkitty: uudempia kuin toisella puolella tai puuttuvat sieltä.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Toimintoja on yhä käynnissä. Lopetetaanko ja keskeytetäänkö ne?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Nimeä  F2 Säännöt  Esc Peruuta"
   },
   "scmd.server.address": {
     "message": "Osoite:"

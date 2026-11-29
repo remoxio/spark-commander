@@ -4375,6 +4375,10 @@
     "description": "scmd (the terminal app), error when a command is typed in the command line while the panel shows a server's folder.",
     "message": "Commands run on this computer, not on the server."
   },
+  "scmd.compare.keys": {
+    "description": "scmd: the keys under Compare By Content's two columns. Keep it short; the keys' names stay.",
+    "message": "N Next difference  P Previous  Esc Close"
+  },
   "scmd.compare.marked": {
     "description": "scmd (the terminal app), message after Compare Directories marked files. {count} is how many, e.g. 3.",
     "message": "{count, plural, one {# file marked: newer than, or missing on, the other side.} other {# files marked: newer than, or missing on, the other side.}}"
@@ -4618,6 +4622,10 @@
   "scmd.quit.running": {
     "description": "scmd: F10 while copies or deletes still run.",
     "message": "Operations are still running. Quit and stop them?"
+  },
+  "scmd.rename.keys": {
+    "description": "scmd: the keys under Multi-Rename's list of old and new names. Keep it short; the keys' names stay.",
+    "message": "Enter Rename  F2 Rules  Esc Cancel"
   },
   "scmd.server.address": {
     "description": "scmd: Connect to Server, the line for the server's address.",

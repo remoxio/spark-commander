@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Príkazy sa spúšťajú na tomto počítači, nie na serveri."
   },
+  "scmd.compare.keys": {
+    "message": "N Ďalší rozdiel  P Predchádzajúci  Esc Zavrieť"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {Označený # súbor: novší alebo chýbajúci na druhej strane.} few {Označené # súbory: novšie alebo chýbajúce na druhej strane.} other {Označených # súborov: novšie alebo chýbajúce na druhej strane.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operácie stále prebiehajú. Ukončiť a zastaviť ich?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Premenovať  F2 Pravidlá  Esc Zrušiť"
   },
   "scmd.server.address": {
     "message": "Adresa:"

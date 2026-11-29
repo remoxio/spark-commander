@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Lệnh chạy trên máy tính này, không chạy trên máy chủ."
   },
+  "scmd.compare.keys": {
+    "message": "N Khác biệt tiếp  P Trước  Esc Đóng"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {Đã đánh dấu # tệp: mới hơn, hoặc không có ở bên kia.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Các thao tác vẫn đang chạy. Thoát và dừng chúng?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Đổi tên  F2 Quy tắc  Esc Hủy"
   },
   "scmd.server.address": {
     "message": "Địa chỉ:"

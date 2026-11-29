@@ -339,6 +339,8 @@ pub enum List {
     Activity,
     /// The user's own, the Tools menu's.
     Tools,
+    /// Multi-Rename's old and new names.
+    Renames,
 }
 
 pub enum Choice {

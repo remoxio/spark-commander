@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Naredbe se izvode na ovom računalu, ne na poslužitelju."
   },
+  "scmd.compare.keys": {
+    "message": "N Sljedeća razlika  P Prethodna  Esc Zatvori"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {Označena je # datoteka: novija je ili je nema na drugoj strani.} few {Označene su # datoteke: novije su ili ih nema na drugoj strani.} other {Označeno je # datoteka: novije su ili ih nema na drugoj strani.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Radnje su još u tijeku. Izaći i zaustaviti ih?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Preimenuj  F2 Pravila  Esc Odustani"
   },
   "scmd.server.address": {
     "message": "Adresa:"

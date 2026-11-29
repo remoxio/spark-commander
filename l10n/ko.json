@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "명령은 서버가 아니라 이 컴퓨터에서 실행됩니다."
   },
+  "scmd.compare.keys": {
+    "message": "N 다음 차이  P 이전  Esc 닫기"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {파일 #개 선택됨: 반대쪽보다 새롭거나 반대쪽에 없는 파일입니다.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "작업이 아직 진행 중입니다. 종료하고 중지할까요?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter 이름 바꾸기  F2 규칙  Esc 취소"
   },
   "scmd.server.address": {
     "message": "주소:"

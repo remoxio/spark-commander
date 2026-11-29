@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Kommandon körs på den här datorn, inte på servern."
   },
+  "scmd.compare.keys": {
+    "message": "N Nästa skillnad  P Föregående  Esc Stäng"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fil markerad: nyare än på andra sidan, eller saknas där.} other {# filer markerade: nyare än på andra sidan, eller saknas där.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Åtgärder pågår fortfarande. Avsluta och stoppa dem?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Byt namn  F2 Regler  Esc Avbryt"
   },
   "scmd.server.address": {
     "message": "Adress:"

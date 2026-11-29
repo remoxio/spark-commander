@@ -54,6 +54,10 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             crate::viewer::draw(frame, viewer);
             app.menus.hidden();
         }
+        (None, None) if let Some(view) = app.compare.as_mut() => {
+            crate::compare::draw(frame, view);
+            app.menus.hidden();
+        }
         (None, None) => draw_panels(frame, app),
     }
     crate::ops::draw_jobs(frame, app);

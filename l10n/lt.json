@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Komandos vykdomos šiame kompiuteryje, ne serveryje."
   },
+  "scmd.compare.keys": {
+    "message": "N Kitas skirtumas  P Ankstesnis  Esc Uždaryti"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {Pažymėtas # failas: naujesnis arba nesantis kitoje pusėje.} few {Pažymėti # failai: naujesni arba nesantys kitoje pusėje.} other {Pažymėta # failų: naujesni arba nesantys kitoje pusėje.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operacijos dar vykdomos. Išeiti ir jas sustabdyti?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Pervadinti  F2 Taisyklės  Esc Atšaukti"
   },
   "scmd.server.address": {
     "message": "Adresas:"

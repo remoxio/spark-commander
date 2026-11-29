@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Los comandos se ejecutan en este equipo, no en el servidor."
   },
+  "scmd.compare.keys": {
+    "message": "N Diferencia siguiente  P Anterior  Esc Cerrar"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# archivo marcado: más reciente que en el otro lado o ausente en él.} other {# archivos marcados: más recientes que en el otro lado o ausentes en él.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Aún hay operaciones en curso. ¿Salir y detenerlas?"
+  },
+  "scmd.rename.keys": {
+    "message": "Intro Renombrar  F2 Reglas  Esc Cancelar"
   },
   "scmd.server.address": {
     "message": "Dirección:"

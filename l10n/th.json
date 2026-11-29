@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "คำสั่งจะทำงานบนคอมพิวเตอร์เครื่องนี้ ไม่ใช่บนเซิร์ฟเวอร์"
   },
+  "scmd.compare.keys": {
+    "message": "N ความต่างถัดไป  P ก่อนหน้า  Esc ปิด"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {เลือกแล้ว # ไฟล์: ใหม่กว่า หรือไม่มีอยู่ในอีกฝั่ง}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "ยังมีงานทำอยู่ ออกและหยุดงานเหล่านั้นหรือไม่"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter เปลี่ยนชื่อ  F2 กฎ  Esc ยกเลิก"
   },
   "scmd.server.address": {
     "message": "ที่อยู่:"

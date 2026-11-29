@@ -1,6 +1,7 @@
 //! Spark Commander in the terminal: the window's panels, keys and core,
 //! drawn as Midnight Commander does.
 
+mod compare;
 mod dialog;
 mod editor;
 mod input;
@@ -13,6 +14,7 @@ mod panels;
 mod search;
 mod picture;
 mod preview;
+mod rename_tool;
 mod sidebar;
 mod skin;
 #[cfg(unix)]
@@ -140,7 +142,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -211,6 +213,11 @@ pub struct App {
     pub preview: Option<preview::Preview>,
     /// Quick Open's line and list.
     pub palette: Option<palette::Palette>,
+    /// Compare By Content, over the panels.
+    pub compare: Option<compare::CompareView>,
+    /// Multi-Rename's last rules, and the names it worked out.
+    rename_rules: Option<sc_core::ops::rename::Rules>,
+    renames: Option<rename_tool::Renames>,
     quit: bool,
 }
 
@@ -438,6 +445,9 @@ impl App {
             quick_view: false,
             preview: None,
             palette: None,
+            compare: None,
+            rename_rules: None,
+            renames: None,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -581,6 +591,9 @@ impl App {
     fn chose(&mut self, choice: Choice) {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Places(_))) {
             return self.chose_place(choice);
+        }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Renames)) {
+            return self.chose_renames(choice);
         }
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tools)) {
             return self.chose_tool(choice);
@@ -971,6 +984,9 @@ impl App {
         if self.viewer.is_some() {
             return self.viewer_key(key);
         }
+        if self.compare.is_some() {
+            return self.compare_key(&key);
+        }
         if self.sidebar_key(&key) {
             return;
         }
@@ -1220,6 +1236,8 @@ impl App {
             Command::QuickViewPanel => self.quick_view = !self.quick_view,
             Command::QuickOpen => self.quick_open(),
             Command::ManageTools => self.manage_tools(),
+            Command::CompareByContent => self.compare_files(),
+            Command::MultiRenameTool => self.multi_rename(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),

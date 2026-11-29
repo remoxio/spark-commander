@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "कमांड इस कंप्यूटर पर चलती हैं, सर्वर पर नहीं।"
   },
+  "scmd.compare.keys": {
+    "message": "N अगला अंतर  P पिछला  Esc बंद करें"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# फ़ाइल मार्क की गई: दूसरी ओर से नई है, या वहां मौजूद नहीं है।} other {# फ़ाइलें मार्क की गईं: दूसरी ओर से नई हैं, या वहां मौजूद नहीं हैं।}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "कार्य अभी चल रहे हैं। बंद करें और उन्हें रोकें?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter नाम बदलें  F2 नियम  Esc रद्द करें"
   },
   "scmd.server.address": {
     "message": "पता:"

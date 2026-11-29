@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Kommandoer køres på denne computer, ikke på serveren."
   },
+  "scmd.compare.keys": {
+    "message": "N Næste forskel  P Forrige  Esc Luk"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fil markeret: nyere end på den anden side eller mangler der.} other {# filer markeret: nyere end på den anden side eller mangler der.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Der kører stadig handlinger. Vil du afslutte og stoppe dem?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Omdøb  F2 Regler  Esc Annullér"
   },
   "scmd.server.address": {
     "message": "Adresse:"

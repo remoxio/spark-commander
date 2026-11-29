@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Komandas darbojas šajā datorā, nevis serverī."
   },
+  "scmd.compare.keys": {
+    "message": "N Nākamā atšķirība  P Iepriekšējā  Esc Aizvērt"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, zero {Iezīmēti # faili, kas ir jaunāki vai kuru nav otrā pusē.} one {Iezīmēts # fails, kas ir jaunāks vai kura nav otrā pusē.} other {Iezīmēti # faili, kas ir jaunāki vai kuru nav otrā pusē.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Darbības vēl notiek. Iziet un tās apturēt?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Pārdēvēt  F2 Noteikumi  Esc Atcelt"
   },
   "scmd.server.address": {
     "message": "Adrese:"

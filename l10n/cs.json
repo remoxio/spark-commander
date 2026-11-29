@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Příkazy se spouštějí na tomto počítači, ne na serveru."
   },
+  "scmd.compare.keys": {
+    "message": "N Další rozdíl  P Předchozí  Esc Zavřít"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {Označen # soubor: novější než na druhé straně, nebo tam chybí.} few {Označeny # soubory: novější než na druhé straně, nebo tam chybí.} other {Označeno # souborů: novější než na druhé straně, nebo tam chybí.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operace stále probíhají. Ukončit a zastavit je?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Přejmenovat  F2 Pravidla  Esc Zrušit"
   },
   "scmd.server.address": {
     "message": "Adresa:"

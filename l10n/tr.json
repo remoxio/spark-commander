@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Komutlar sunucuda değil, bu bilgisayarda çalışır."
   },
+  "scmd.compare.keys": {
+    "message": "N Sonraki fark  P Önceki  Esc Kapat"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# dosya işaretlendi: diğer taraftakinden daha yeni ya da orada yok.} other {# dosya işaretlendi: diğer taraftakinden daha yeni ya da orada yok.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "İşlemler hâlâ sürüyor. Çıkıp durdurulsun mu?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Yeniden adlandır  F2 Kurallar  Esc İptal"
   },
   "scmd.server.address": {
     "message": "Adres:"

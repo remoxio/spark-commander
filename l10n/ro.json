@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Comenzile rulează pe acest computer, nu pe server."
   },
+  "scmd.compare.keys": {
+    "message": "N Diferența următoare  P Anterioara  Esc Închide"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fișier marcat: mai nou sau lipsă în partea cealaltă.} few {# fișiere marcate: mai noi sau lipsă în partea cealaltă.} other {# de fișiere marcate: mai noi sau lipsă în partea cealaltă.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operațiile încă rulează. Ieșiți și le opriți?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Redenumește  F2 Reguli  Esc Anulează"
   },
   "scmd.server.address": {
     "message": "Adresă:"

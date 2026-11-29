@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Perintah berjalan di komputer ini, bukan di server."
   },
+  "scmd.compare.keys": {
+    "message": "N Perbedaan berikutnya  P Sebelumnya  Esc Tutup"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {# berkas ditandai: lebih baru daripada, atau tidak ada di, sisi lainnya.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operasi masih berjalan. Keluar dan hentikan?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Ganti nama  F2 Aturan  Esc Batal"
   },
   "scmd.server.address": {
     "message": "Alamat:"

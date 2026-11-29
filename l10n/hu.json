@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "A parancsok ezen a gépen futnak, nem a kiszolgálón."
   },
+  "scmd.compare.keys": {
+    "message": "N Következő eltérés  P Előző  Esc Bezárás"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# fájl kijelölve: újabb, mint a másik oldalon, vagy ott hiányzik.} other {# fájl kijelölve: újabbak, mint a másik oldalon, vagy ott hiányoznak.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Még futnak műveletek. Kilépés, leállítva őket?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Átnevezés  F2 Szabályok  Esc Mégse"
   },
   "scmd.server.address": {
     "message": "Cím:"

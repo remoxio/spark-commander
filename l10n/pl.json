@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Polecenia działają na tym komputerze, nie na serwerze."
   },
+  "scmd.compare.keys": {
+    "message": "N Następna różnica  P Poprzednia  Esc Zamknij"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {Zaznaczono # plik: nowszy lub nieobecny po drugiej stronie.} few {Zaznaczono # pliki: nowsze lub nieobecne po drugiej stronie.} many {Zaznaczono # plików: nowsze lub nieobecne po drugiej stronie.} other {Zaznaczono # pliku: nowsze lub nieobecne po drugiej stronie.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Operacje wciąż trwają. Zakończyć i je przerwać?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Zmień nazwy  F2 Reguły  Esc Anuluj"
   },
   "scmd.server.address": {
     "message": "Adres:"

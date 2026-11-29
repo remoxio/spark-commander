@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "命令在本机上运行，而不是在服务器上。"
   },
+  "scmd.compare.keys": {
+    "message": "N 下一处差异  P 上一处  Esc 关闭"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, other {已标记 # 个文件：比另一侧的新，或另一侧没有。}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "仍有操作在进行。要退出并停止它们吗？"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter 重命名  F2 规则  Esc 取消"
   },
   "scmd.server.address": {
     "message": "地址："

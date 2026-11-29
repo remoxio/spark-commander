@@ -3281,6 +3281,9 @@
   "scmd.command_line.not_on_server": {
     "message": "Opdrachten worden op deze computer uitgevoerd, niet op de server."
   },
+  "scmd.compare.keys": {
+    "message": "N Volgend verschil  P Vorige  Esc Sluiten"
+  },
   "scmd.compare.marked": {
     "message": "{count, plural, one {# bestand gemarkeerd: nieuwer dan aan de andere kant, of daar ontbrekend.} other {# bestanden gemarkeerd: nieuwer dan aan de andere kant, of daar ontbrekend.}}"
   },
@@ -3463,6 +3466,9 @@
   },
   "scmd.quit.running": {
     "message": "Er lopen nog bewerkingen. Afsluiten en ze stoppen?"
+  },
+  "scmd.rename.keys": {
+    "message": "Enter Hernoemen  F2 Regels  Esc Annuleren"
   },
   "scmd.server.address": {
     "message": "Adres:"
