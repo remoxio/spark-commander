@@ -1053,6 +1053,44 @@ fn in_range(range: &str, count: usize) -> bool {
 
 // --- Types (shared-mime-info) ----------------------------------------------
 
+/// The type's name as shared-mime-info has it ("PNG image"), in the app's language where it has one.
+pub fn type_name(path: &Path, is_dir: bool) -> Option<String> {
+    static NAMES: OnceLock<Mutex<HashMap<String, Option<String>>>> = OnceLock::new();
+    let kind = mime_db().type_of(path, &base_name(path), is_dir);
+    let names = NAMES.get_or_init(Default::default);
+    if let Some(name) = names.lock().unwrap().get(&kind) {
+        return name.clone();
+    }
+    let xml = data_dirs().iter().find_map(|dir| fs::read_to_string(dir.join("mime").join(format!("{kind}.xml"))).ok());
+    let name = xml.and_then(|xml| comment(&xml, crate::l10n::language()));
+    names.lock().unwrap().insert(kind, name.clone());
+    name
+}
+
+/// Its `<comment>` in `language`, a variant of it (zh-Hans-CN for zh-Hans), its base language (pt
+/// for pt-PT), else the untagged English one.
+fn comment(xml: &str, language: &str) -> Option<String> {
+    let comments: Vec<(Option<&str>, &str)> = xml
+        .split("<comment")
+        .skip(1)
+        .filter_map(|rest| {
+            let (attributes, rest) = rest.split_once('>')?;
+            let tag = attributes.split_once("xml:lang=\"").and_then(|(_, tag)| tag.split_once('"')).map(|(tag, _)| tag);
+            Some((tag, rest.split_once("</comment>")?.0))
+        })
+        .collect();
+    let base = language.split('-').next().unwrap_or(language);
+    let variant = format!("{language}-");
+    let tagged = |wanted: &dyn Fn(&str) -> bool| comments.iter().find(|(tag, _)| tag.is_some_and(wanted)).map(|(_, text)| *text);
+    let text = tagged(&|tag| tag == language)
+        .or_else(|| tagged(&|tag| tag.starts_with(&variant)))
+        .or_else(|| tagged(&|tag| tag == base))
+        .filter(|_| language != "en")
+        .or_else(|| comments.iter().find(|(tag, _)| tag.is_none()).map(|(_, text)| *text))?;
+    Some(text.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&amp;", "&"))
+}
+
+
 struct MimeDb {
     /// Weight, type, pattern, case-sensitive.
     globs: Vec<(u32, String, String, bool)>,
@@ -1092,13 +1130,14 @@ fn mime_db() -> &'static MimeDb {
 }
 
 impl MimeDb {
-    /// By name, the heaviest and then longest pattern winning; else by a look inside.
+    /// By name, the heaviest and then longest pattern winning, the first listed of equals
+    /// (*.ogg: audio/ogg, not Theora video); else by a look inside.
     fn type_of(&self, path: &Path, name: &str, is_dir: bool) -> String {
         if is_dir {
             return "inode/directory".into();
         }
         let matched = self.globs.iter().filter(|(_, _, pattern, sensitive)| wildcard_match(pattern, name, *sensitive));
-        match matched.max_by_key(|(weight, _, pattern, _)| (*weight, pattern.len())) {
+        match matched.rev().max_by_key(|(weight, _, pattern, _)| (*weight, pattern.len())) {
             Some((_, kind, ..)) => self.aliases.get(kind).unwrap_or(kind).clone(),
             None => sniff(path).into(),
         }
@@ -1435,6 +1474,19 @@ mod tests {
         let folder = Item { name: "d".into(), is_dir: true, types: vec!["inode/directory".into()] };
         assert!(folder.is("all/all") && !folder.is("all/allfiles") && folder.is("inode/directory"));
     }
+    #[test]
+    fn type_names_in_the_apps_language() {
+        let xml = r#"<mime-type type="image/png"><comment>PNG image</comment><comment xml:lang="hu">PNG-kép</comment>
+            <comment xml:lang="pt">Imagem PNG</comment><comment xml:lang="zh-Hans-CN">PNG 图像</comment><comment xml:lang="sr-Cyrl">A &amp; B</comment></mime-type>"#;
+        let name = |language| comment(xml, language);
+        assert_eq!(name("hu").as_deref(), Some("PNG-kép"));
+        assert_eq!(name("pt-PT").as_deref(), Some("Imagem PNG"));
+        assert_eq!(name("zh-Hans").as_deref(), Some("PNG 图像"));
+        assert_eq!(name("sr").as_deref(), Some("A & B"));
+        assert_eq!(name("de").as_deref(), Some("PNG image"));
+        assert_eq!(name("en").as_deref(), Some("PNG image"));
+    }
+
     #[test]
     fn builds_command_lines() {
         let value = |code: char| match code {

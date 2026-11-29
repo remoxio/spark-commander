@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr"
   },
+  "panel.column.created": {
+    "message": "Dibuat"
+  },
   "panel.column.date": {
     "message": "Tanggal"
+  },
+  "panel.column.dimensions": {
+    "message": "Dimensi"
   },
   "panel.column.ext": {
     "message": "Eks"
   },
+  "panel.column.length": {
+    "message": "Durasi"
+  },
   "panel.column.name": {
     "message": "Nama"
   },
+  "panel.column.owner": {
+    "message": "Pemilik"
+  },
   "panel.column.size": {
     "message": "Ukuran"
+  },
+  "panel.column.type": {
+    "message": "Jenis"
   },
   "panel.disconnect": {
     "message": "Putuskan"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Penelusuran tersinkron (klik untuk menghentikan)"
+  },
+  "panel.type.ext": {
+    "message": "Berkas {ext}"
   },
   "panel.undo.rename": {
     "message": "Ganti nama “{name}” menjadi “{to}”"

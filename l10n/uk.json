@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Атр"
   },
+  "panel.column.created": {
+    "message": "Створено"
+  },
   "panel.column.date": {
     "message": "Дата"
+  },
+  "panel.column.dimensions": {
+    "message": "Розміри"
   },
   "panel.column.ext": {
     "message": "Розш"
   },
+  "panel.column.length": {
+    "message": "Тривалість"
+  },
   "panel.column.name": {
     "message": "Ім’я"
   },
+  "panel.column.owner": {
+    "message": "Власник"
+  },
   "panel.column.size": {
     "message": "Розмір"
+  },
+  "panel.column.type": {
+    "message": "Тип"
   },
   "panel.disconnect": {
     "message": "Від’єднатися"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Синхронна навігація (клацніть, щоб зупинити)"
+  },
+  "panel.type.ext": {
+    "message": "Файл {ext}"
   },
   "panel.undo.rename": {
     "message": "Перейменування «{name}» на «{to}»"

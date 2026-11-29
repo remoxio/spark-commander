@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Χαρ."
   },
+  "panel.column.created": {
+    "message": "Δημιουργία"
+  },
   "panel.column.date": {
     "message": "Ημερομηνία"
+  },
+  "panel.column.dimensions": {
+    "message": "Διαστάσεις"
   },
   "panel.column.ext": {
     "message": "Επέκ."
   },
+  "panel.column.length": {
+    "message": "Διάρκεια"
+  },
   "panel.column.name": {
     "message": "Όνομα"
   },
+  "panel.column.owner": {
+    "message": "Κάτοχος"
+  },
   "panel.column.size": {
     "message": "Μέγεθος"
+  },
+  "panel.column.type": {
+    "message": "Τύπος"
   },
   "panel.disconnect": {
     "message": "Αποσύνδεση"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Συγχρονισμένη περιήγηση (κάντε κλικ για διακοπή)"
+  },
+  "panel.type.ext": {
+    "message": "Αρχείο {ext}"
   },
   "panel.undo.rename": {
     "message": "Μετονομασία του «{name}» σε «{to}»"

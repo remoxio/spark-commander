@@ -7288,6 +7288,7 @@ dependencies = [
  "icu_locale_core",
  "icu_plurals",
  "icu_provider",
+ "imagesize 0.14.0",
  "keyring",
  "khronos-egl",
  "libc",

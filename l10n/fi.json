@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Määr."
   },
+  "panel.column.created": {
+    "message": "Luotu"
+  },
   "panel.column.date": {
     "message": "Päiväys"
+  },
+  "panel.column.dimensions": {
+    "message": "Mitat"
   },
   "panel.column.ext": {
     "message": "Pääte"
   },
+  "panel.column.length": {
+    "message": "Kesto"
+  },
   "panel.column.name": {
     "message": "Nimi"
   },
+  "panel.column.owner": {
+    "message": "Omistaja"
+  },
   "panel.column.size": {
     "message": "Koko"
+  },
+  "panel.column.type": {
+    "message": "Tyyppi"
   },
   "panel.disconnect": {
     "message": "Katkaise yhteys"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synkronoitu selaus (lopeta napsauttamalla)"
+  },
+  "panel.type.ext": {
+    "message": "{ext}-tiedosto"
   },
   "panel.undo.rename": {
     "message": "Nimeä ”{name}” uudelleen nimeksi ”{to}”"

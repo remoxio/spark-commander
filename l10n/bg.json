@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Атр"
   },
+  "panel.column.created": {
+    "message": "Създаден"
+  },
   "panel.column.date": {
     "message": "Дата"
+  },
+  "panel.column.dimensions": {
+    "message": "Размери"
   },
   "panel.column.ext": {
     "message": "Разш"
   },
+  "panel.column.length": {
+    "message": "Продължителност"
+  },
   "panel.column.name": {
     "message": "Име"
   },
+  "panel.column.owner": {
+    "message": "Собственик"
+  },
   "panel.column.size": {
     "message": "Размер"
+  },
+  "panel.column.type": {
+    "message": "Тип"
   },
   "panel.disconnect": {
     "message": "Прекъсване на връзката"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Синхронизирано разглеждане (щракнете, за да спрете)"
+  },
+  "panel.type.ext": {
+    "message": "Файл {ext}"
   },
   "panel.undo.rename": {
     "message": "Преименуване на „{name}“ на „{to}“"

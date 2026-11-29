@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr."
   },
+  "panel.column.created": {
+    "message": "Sukurtas"
+  },
   "panel.column.date": {
     "message": "Data"
+  },
+  "panel.column.dimensions": {
+    "message": "Matmenys"
   },
   "panel.column.ext": {
     "message": "Plėt."
   },
+  "panel.column.length": {
+    "message": "Trukmė"
+  },
   "panel.column.name": {
     "message": "Pavadinimas"
   },
+  "panel.column.owner": {
+    "message": "Savininkas"
+  },
   "panel.column.size": {
     "message": "Dydis"
+  },
+  "panel.column.type": {
+    "message": "Tipas"
   },
   "panel.disconnect": {
     "message": "Atsijungti"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinchroninis naršymas (spustelėkite, kad sustabdytumėte)"
+  },
+  "panel.type.ext": {
+    "message": "{ext} failas"
   },
   "panel.undo.rename": {
     "message": "Pervardyti „{name}“ į „{to}“"

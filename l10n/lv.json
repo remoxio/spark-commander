@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atrib."
   },
+  "panel.column.created": {
+    "message": "Izveidots"
+  },
   "panel.column.date": {
     "message": "Datums"
+  },
+  "panel.column.dimensions": {
+    "message": "Izmēri"
   },
   "panel.column.ext": {
     "message": "Papl."
   },
+  "panel.column.length": {
+    "message": "Ilgums"
+  },
   "panel.column.name": {
     "message": "Nosaukums"
   },
+  "panel.column.owner": {
+    "message": "Īpašnieks"
+  },
   "panel.column.size": {
     "message": "Lielums"
+  },
+  "panel.column.type": {
+    "message": "Tips"
   },
   "panel.disconnect": {
     "message": "Atvienoties"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinhronizēta pārlūkošana (noklikšķiniet, lai apturētu)"
+  },
+  "panel.type.ext": {
+    "message": "{ext} fails"
   },
   "panel.undo.rename": {
     "message": "Pārdēvēt „{name}” par „{to}”"

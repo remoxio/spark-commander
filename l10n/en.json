@@ -3519,21 +3519,41 @@
     "description": "Column title over a panel's file list: the attributes or permissions (e.g. rwxr-xr-x). Keep it very short, an abbreviation.",
     "message": "Attr"
   },
+  "panel.column.created": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: the date and time a file was created. Keep it short.",
+    "message": "Created"
+  },
   "panel.column.date": {
     "description": "Column title over a panel's file list: the date and time modified. Keep it short.",
     "message": "Date"
+  },
+  "panel.column.dimensions": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: a picture's width × height in pixels. Keep it short.",
+    "message": "Dimensions"
   },
   "panel.column.ext": {
     "description": "Column title over a panel's file list: the file's extension (e.g. txt). Keep it very short, an abbreviation.",
     "message": "Ext"
   },
+  "panel.column.length": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: how long a recording plays, e.g. 3:07. Keep it short.",
+    "message": "Length"
+  },
   "panel.column.name": {
     "description": "Column title over a panel's file list. Keep it short.",
     "message": "Name"
   },
+  "panel.column.owner": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: the user who owns a file. Keep it short.",
+    "message": "Owner"
+  },
   "panel.column.size": {
     "description": "Column title over a panel's file list. Keep it short.",
     "message": "Size"
+  },
+  "panel.column.type": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: the kind of file, e.g. PNG image. Keep it short.",
+    "message": "Type"
   },
   "panel.disconnect": {
     "description": "Tooltip of the × button in the path bar of a server, a mounted share or a phone: closes the connection.",
@@ -3710,6 +3730,10 @@
   "panel.sync_browsing.stop": {
     "description": "Tooltip of the link button in the path bar while Synchronized Browsing is on (both panels move together). \"Synchronized Browsing\" is the command's name in the Commands menu.",
     "message": "Synchronized Browsing (click to stop)"
+  },
+  "panel.type.ext": {
+    "description": "The Type column where the system names none: a file by its extension; ext = the extension in capitals, e.g. PNG.",
+    "message": "{ext} file"
   },
   "panel.undo.rename": {
     "description": "What Undo (Ctrl+Z) undoes, shown as \"Undone: …\": a rename. {name} is the old name, {to} the new one, e.g. \"a.txt\" and \"b.txt\".",

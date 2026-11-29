@@ -12,8 +12,10 @@ pub struct Session {
     /// The tabs; the open workspace's.
     #[serde(flatten)]
     pub open: OpenTabs,
-    /// Widths of the Name, Ext, Size, Date and Attr columns; Name 0 fills the rest.
+    /// Full view's column widths in `Column::ALL`'s order (Name, Ext, Size, Date, Attr first, as before); Name 0 fills the rest.
     pub columns: Vec<f32>,
+    /// Full view's columns, Name first; none: Name, Ext, Size, Date, Attr.
+    pub shown_columns: Vec<crate::details::Column>,
     /// The left panel's share of the width.
     pub split: f32,
     /// The sidebar's tab; none while it is hidden.

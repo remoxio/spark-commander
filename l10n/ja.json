@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "属性"
   },
+  "panel.column.created": {
+    "message": "作成日時"
+  },
   "panel.column.date": {
     "message": "日時"
+  },
+  "panel.column.dimensions": {
+    "message": "大きさ"
   },
   "panel.column.ext": {
     "message": "拡張子"
   },
+  "panel.column.length": {
+    "message": "長さ"
+  },
   "panel.column.name": {
     "message": "名前"
   },
+  "panel.column.owner": {
+    "message": "所有者"
+  },
   "panel.column.size": {
     "message": "サイズ"
+  },
+  "panel.column.type": {
+    "message": "種類"
   },
   "panel.disconnect": {
     "message": "切断"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同期ブラウズ（クリックで停止）"
+  },
+  "panel.type.ext": {
+    "message": "{ext} ファイル"
   },
   "panel.undo.rename": {
     "message": "「{name}」を「{to}」に名前変更"

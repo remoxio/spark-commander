@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atrib"
   },
+  "panel.column.created": {
+    "message": "Criado"
+  },
   "panel.column.date": {
     "message": "Data"
+  },
+  "panel.column.dimensions": {
+    "message": "Dimensões"
   },
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.length": {
+    "message": "Duração"
+  },
   "panel.column.name": {
     "message": "Nome"
   },
+  "panel.column.owner": {
+    "message": "Proprietário"
+  },
   "panel.column.size": {
     "message": "Tamanho"
+  },
+  "panel.column.type": {
+    "message": "Tipo"
   },
   "panel.disconnect": {
     "message": "Desconectar"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navegação sincronizada (clique para parar)"
+  },
+  "panel.type.ext": {
+    "message": "Arquivo {ext}"
   },
   "panel.undo.rename": {
     "message": "Renomear “{name}” para “{to}”"

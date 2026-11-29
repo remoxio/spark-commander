@@ -42,6 +42,7 @@ use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, Selectable, 
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sc_core::command::{self, Outcome};
+use sc_core::details::Column;
 use sc_core::menu::{BUTTON_BAR, Command, Item, TAB_MENU, ToolbarItem};
 use sc_core::remote::Address;
 use sc_core::session::{Session, SideState, WindowPlace, Workspaces};
@@ -231,9 +232,8 @@ const REPEAT: Duration = Duration::from_millis(1200);
 
 /// The path title's height, typing a path or not.
 const PATH_HEIGHT: Pixels = px(30.);
-/// Name, Ext, Size, Date and Attr; Name 0 takes the rest, until resized.
-/// Name, Ext, Size, Date, Attr; they keep their widths whatever the window or sidebar do.
-const COLUMN_WIDTHS: [f32; 5] = [240., 56., 100., 132., 92.];
+/// Each column's at first, in `Column::ALL`'s order; they keep their widths whatever the window or sidebar do.
+const COLUMN_WIDTHS: [f32; 10] = [240., 56., 100., 132., 92., 132., 90., 150., 100., 64.];
 const COLUMN_MIN: f32 = 24.;
 /// Row and header padding plus border, left of Name and right of Attr.
 const ROW_INSET: Pixels = px(5.);
@@ -242,7 +242,7 @@ const SCROLLBAR: Pixels = px(16.);
 /// Within this share of the middle, the splitter snaps to it.
 const SPLIT_MAGNET: f32 = 0.02;
 
-/// Dragging the left edge of a column (Ext 0 … Attr 3) in a panel.
+/// Dragging the right edge of a shown column (Name 0 …) in a panel.
 struct ColumnDrag {
     panel: usize,
     column: usize,
@@ -645,8 +645,11 @@ struct Commander {
     renaming: Option<panel::panel_keys::Renaming>,
     _appearance: Subscription,
     command: Entity<InputState>,
-    /// Widths of Name, Ext, Size, Date and Attr, both panels'.
-    columns: [f32; 5],
+    /// Each column's width, both panels', in `Column::ALL`'s order.
+    widths: [f32; 10],
+    /// Full view's columns, Name first, in `Column::ALL`'s order.
+    shown_columns: Vec<Column>,
+    details: panel::details::DetailsCache,
     /// The left panel's share of the width.
     split: f32,
     _quit: Subscription,
@@ -825,11 +828,12 @@ impl Commander {
             panels,
             active: session.open.active.min(1),
             // Name 0: it filled the panel once.
-            columns: match session.columns[..] {
-                [name, ext, size, date, attr] if name > 0. => [name, ext, size, date, attr],
-                [_, ext, size, date, attr] | [ext, size, date, attr] => [COLUMN_WIDTHS[0], ext, size, date, attr],
-                _ => COLUMN_WIDTHS,
+            widths: std::array::from_fn(|column| session.columns.get(column).copied().filter(|&width| width > 0.).unwrap_or(COLUMN_WIDTHS[column])),
+            shown_columns: match session.shown_columns.is_empty() {
+                true => Column::USUAL.to_vec(),
+                false => Column::ALL.into_iter().filter(|&column| column == Column::Name || column.offered() && session.shown_columns.contains(&column)).collect(),
             },
+            details: panel::details::DetailsCache::start(cx),
             split: match session.split {
                 split if (0.15..=0.85).contains(&split) => split,
                 _ => 0.5,
@@ -1960,7 +1964,8 @@ impl Commander {
     fn session(&self) -> Session {
         Session {
             open: self.open_tabs(),
-            columns: self.columns.to_vec(),
+            columns: self.widths.to_vec(),
+            shown_columns: self.shown_columns.clone(),
             split: self.split,
             sidebar: self.sidebar.tab,
             sidebar_width: self.sidebar.width,
@@ -2421,8 +2426,8 @@ impl Commander {
         let sort = panel.sort();
         let colors = self.colors;
         let accent = theme.primary;
-        let title = |id: &'static str, label: String, key: SortKey, right: bool| {
-            let sorted = sort.key == key;
+        let title = |id: &'static str, label: String, key: Option<SortKey>, right: bool| {
+            let sorted = key == Some(sort.key);
             let arrow = match sort.descending {
                 true => IconName::ArrowDown,
                 false => IconName::ArrowUp,
@@ -2432,10 +2437,9 @@ impl Commander {
                 .h_full()
                 .px_1()
                 .gap_1()
-                .cursor_pointer()
                 .border_r_1()
                 .border_color(colors.header_border)
-                .on_click(cx.listener(move |this, _, _, cx| this.sort_by_column(ix, key, cx)))
+                .when_some(key, |el, key| el.cursor_pointer().on_click(cx.listener(move |this, _, _, cx| this.sort_by_column(ix, key, cx))))
                 .child(
                     div()
                         .flex_1()
@@ -2446,16 +2450,15 @@ impl Commander {
                 )
                 .when(sorted, |el| el.child(Icon::new(arrow).small().text_color(accent)))
         };
-        let [name, ext, size, date, attr] = self.columns.map(px);
-        let date = date.max(date_fits(cx));
+        let widths: Vec<(Column, Pixels)> = self.shown_columns.iter().map(|&column| (column, self.column_width(column, cx))).collect();
         let (scrolled, wide) = {
             let scroll = &side.scroll.0.borrow().base_handle;
             (panel::views::scrolled_x(scroll), scroll.max_offset().x > px(0.))
         };
         // A column's right edge, past the columns left of it.
-        let handles = (0..5).map(|column| {
+        let handles = (0..widths.len()).map(|column| {
             let handle = div()
-                .id(("resize", ix * 5 + column))
+                .id(("resize", ix * Column::ALL.len() + column))
                 .absolute()
                 .top_0()
                 .bottom_0()
@@ -2465,10 +2468,11 @@ impl Commander {
                 .on_drag(ColumnDrag { panel: ix, column }, |_, _, _, cx| {
                     cx.new(|_| EmptyView)
                 });
-            let left: f32 = self.columns[..=column].iter().sum();
+            let left: f32 = self.shown_columns[..=column].iter().map(|&column| self.widths[column as usize]).sum();
             handle.left(scrolled + px(left - 3.))
         });
         let column_titles = h_flex()
+            .id(("column-titles", ix))
             .h(ROW + px(4.))
             .pl_1()
             .pr(px(4.) + SCROLLBAR)
@@ -2484,11 +2488,10 @@ impl Commander {
                     }
                     let column = drag.column;
                     let scrolled = panel::views::scrolled_x(&this.panels[ix].scroll.0.borrow().base_handle);
-                    let widths = &mut this.columns;
                     let left = event.bounds.left() + ROW_INSET + scrolled;
-                    let left = left + px(widths[..column].iter().sum());
+                    let left = left + px(this.shown_columns[..column].iter().map(|&column| this.widths[column as usize]).sum());
                     let width = f32::from(event.event.position.x - left);
-                    widths[column] = width.clamp(COLUMN_MIN, 2000.);
+                    this.widths[this.shown_columns[column] as usize] = width.clamp(COLUMN_MIN, 2000.);
                     cx.notify();
                 }),
             )
@@ -2501,14 +2504,14 @@ impl Commander {
                         h_flex()
                             .size_full()
                             .ml(scrolled)
-                            .child(title("Name", sc_core::t!("panel.column.name"), SortKey::Name, false).w(name).flex_none())
-                            .child(title("Ext", sc_core::t!("panel.column.ext"), SortKey::Extension, false).w(ext).flex_none())
-                            .child(title("Size", sc_core::t!("panel.column.size"), SortKey::Size, true).w(size).flex_none())
-                            .child(title("Date", sc_core::t!("panel.column.date"), SortKey::Modified, false).w(date).flex_none())
-                            .child(title("Attr", sc_core::t!("panel.column.attr"), SortKey::Attributes, false).w(attr).flex_none()),
+                            .children(widths.iter().map(|&(column, width)| {
+                                let (id, label, key, right) = column_heading(column);
+                                title(id, label, key, right).w(width).flex_none()
+                            })),
                     )
                     .children(handles),
-            );
+            )
+            .context_menu(column_menu(cx.entity().downgrade()));
         let editing = self
             .path_edit
             .as_ref()
@@ -2685,17 +2688,19 @@ impl Commander {
             )
     }
 
-    fn render_row(&self, ix: usize, row: usize, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn render_row(&mut self, ix: usize, row: usize, cx: &mut Context<Self>) -> Stateful<Div> {
+        let widths: Vec<(Column, Pixels)> = self.shown_columns.iter().map(|&column| (column, self.column_width(column, cx))).collect();
+        let details = widths.iter().any(|(column, _)| column.is_detail()).then(|| self.details_of(ix, row)).flatten();
         let panel = self.panels[ix].tabs.current();
         let entry = &panel.entries()[row];
         let icon = self.entry_icon(ix, entry, px(16.), cx);
         let (name, extension) = entry.name_and_extension();
-        let [name_width, ext, size, date, attr] = self.columns.map(px);
-        let date = date.max(date_fits(cx));
+        let name_width = widths[0].1;
+        let ext = widths.iter().find(|(column, _)| *column == Column::Ext).map_or(px(0.), |(_, width)| *width);
         // Shift+F6 edits the name in the row, over the Ext column too.
-        let cells = match self.rename_cell(ix, row, name_width + ext, icon, cx) {
-            Ok(field) => vec![field],
-            Err(icon) => vec![
+        let (cells, renaming) = match self.rename_cell(ix, row, name_width + ext, icon, cx) {
+            Ok(field) => (vec![field], true),
+            Err(icon) => (vec![
                 h_flex()
                     .w(name_width)
                     .flex_none()
@@ -2709,9 +2714,20 @@ impl Commander {
                         el.child(cloud.text_color(cx.theme().muted_foreground))
                     })
                     .into_any_element(),
-                div().w(ext).flex_none().px_1().truncate().child(extension).into_any_element(),
-            ],
+            ], false),
         };
+        let others = widths[1..].iter().filter(|(column, _)| !(renaming && *column == Column::Ext)).map(|&(column, width)| {
+            let text: SharedString = match column {
+                Column::Ext => extension.clone().into(),
+                Column::Size => panel.size_text(entry).into(),
+                Column::Date => entry.modified_text().into(),
+                Column::Attr => entry.attributes.clone().into(),
+                column => details.as_ref().map(|details| details.text(column)).unwrap_or_default().into(),
+            };
+            let right = matches!(column, Column::Size | Column::Length);
+            div().w(width).flex_none().px_1().truncate().when(right, |el| el.text_right()).child(text).into_any_element()
+        });
+        let cells: Vec<AnyElement> = cells.into_iter().chain(others).collect();
         self.entry_base(ix, row, true, cx)
             .flex()
             .flex_row()
@@ -2720,31 +2736,29 @@ impl Commander {
             .h(ROW)
             .px_1()
             .children(cells)
-            .child(
-                div()
-                    .w(size)
-                    .flex_none()
-                    .px_1()
-                    .text_right()
-                    .truncate()
-                    .child(panel.size_text(entry)),
-            )
-            .child(
-                div()
-                    .w(date)
-                    .flex_none()
-                    .px_1()
-                    .truncate()
-                    .child(entry.modified_text()),
-            )
-            .child(
-                div()
-                    .w(attr)
-                    .flex_none()
-                    .px_1()
-                    .truncate()
-                    .child(entry.attributes.clone()),
-            )
+            // Scrolled sideways, the last column clear of the scrollbar: the list's padding is out of its scroll range.
+            .child(div().w(SCROLLBAR).flex_none())
+    }
+
+    /// A shown column's width; dates as wide as the date format needs.
+    fn column_width(&self, column: Column, cx: &App) -> Pixels {
+        let width = px(self.widths[column as usize]);
+        match column {
+            Column::Date | Column::Created => width.max(date_fits(cx)),
+            _ => width,
+        }
+    }
+
+    /// What the further columns show of the row's file, once read; none for a server's, an archive's, `..`.
+    fn details_of(&mut self, ix: usize, row: usize) -> Option<sc_core::details::Details> {
+        let panel = self.panels[ix].tabs.current();
+        let entry = &panel.entries()[row];
+        if panel.remote().is_some() || panel.in_archive() || entry.is_parent() {
+            return None;
+        }
+        let path = panel.folder().join(&entry.name);
+        let (modified, size, is_dir) = (entry.modified, entry.size, entry.is_dir);
+        self.details.get(path, modified, size, is_dir)
     }
 
     /// An entry as every view has it: clicked, dragged, dropped onto; the
@@ -3301,6 +3315,46 @@ pub(crate) fn toolbar_styles() -> Vec<(settings::ToolbarStyle, String)> {
 }
 
 /// The toolbar's right-click menu: what its buttons show, Customize Toolbar, Settings on its page.
+/// A column's header: its id, title, sort key (the further ones sort not) and whether it is right-aligned.
+fn column_heading(column: Column) -> (&'static str, String, Option<SortKey>, bool) {
+    use sc_core::t;
+    match column {
+        Column::Name => ("Name", t!("panel.column.name"), Some(SortKey::Name), false),
+        Column::Ext => ("Ext", t!("panel.column.ext"), Some(SortKey::Extension), false),
+        Column::Size => ("Size", t!("panel.column.size"), Some(SortKey::Size), true),
+        Column::Date => ("Date", t!("panel.column.date"), Some(SortKey::Modified), false),
+        Column::Attr => ("Attr", t!("panel.column.attr"), Some(SortKey::Attributes), false),
+        Column::Created => ("Created", t!("panel.column.created"), None, false),
+        Column::Owner => ("Owner", t!("panel.column.owner"), None, false),
+        Column::Type => ("Type", t!("panel.column.type"), None, false),
+        Column::Dimensions => ("Dimensions", t!("panel.column.dimensions"), None, false),
+        Column::Length => ("Length", t!("panel.column.length"), None, true),
+    }
+}
+
+/// The column titles' right-click menu: Full view's columns after Name, the shown ones ticked.
+fn column_menu(commander: WeakEntity<Commander>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
+    move |menu, _, cx| {
+        let shown = commander.upgrade().map(|this| this.read(cx).shown_columns.clone()).unwrap_or_default();
+        Column::ALL.into_iter().skip(1).filter(|column| column.offered()).fold(menu, |menu, column| {
+            let commander = commander.clone();
+            let item = PopupMenuItem::new(column_heading(column).1).checked(shown.contains(&column));
+            menu.item(item.on_click(move |_, _, cx| {
+                let _ = commander.update(cx, |this, cx| {
+                    match this.shown_columns.contains(&column) {
+                        true => this.shown_columns.retain(|&shown| shown != column),
+                        false => {
+                            this.shown_columns.push(column);
+                            this.shown_columns.sort();
+                        }
+                    }
+                    cx.notify();
+                });
+            }))
+        })
+    }
+}
+
 pub(crate) fn toolbar_menu(commander: WeakEntity<Commander>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
     move |menu, _, cx| {
         // What the buttons show, as Settings > Toolbar (and Finder's).

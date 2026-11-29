@@ -2,6 +2,7 @@
 //! sizes and archives opening.
 
 pub mod app_icons;
+pub mod details;
 pub mod drag_drop;
 pub mod occupied;
 pub mod opening;

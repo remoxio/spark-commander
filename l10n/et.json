@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr"
   },
+  "panel.column.created": {
+    "message": "Loodud"
+  },
   "panel.column.date": {
     "message": "Kuupäev"
+  },
+  "panel.column.dimensions": {
+    "message": "Mõõtmed"
   },
   "panel.column.ext": {
     "message": "Laiend"
   },
+  "panel.column.length": {
+    "message": "Kestus"
+  },
   "panel.column.name": {
     "message": "Nimi"
   },
+  "panel.column.owner": {
+    "message": "Omanik"
+  },
   "panel.column.size": {
     "message": "Suurus"
+  },
+  "panel.column.type": {
+    "message": "Tüüp"
   },
   "panel.disconnect": {
     "message": "Katkesta ühendus"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sünkroonitud sirvimine (klõpsa peatamiseks)"
+  },
+  "panel.type.ext": {
+    "message": "{ext}-fail"
   },
   "panel.undo.rename": {
     "message": "Nimeta „{name}“ ümber nimeks „{to}“"

@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Th.tính"
   },
+  "panel.column.created": {
+    "message": "Ngày tạo"
+  },
   "panel.column.date": {
     "message": "Ngày"
+  },
+  "panel.column.dimensions": {
+    "message": "Kích thước ảnh"
   },
   "panel.column.ext": {
     "message": "Đuôi"
   },
+  "panel.column.length": {
+    "message": "Thời lượng"
+  },
   "panel.column.name": {
     "message": "Tên"
   },
+  "panel.column.owner": {
+    "message": "Chủ sở hữu"
+  },
   "panel.column.size": {
     "message": "Kích thước"
+  },
+  "panel.column.type": {
+    "message": "Loại"
   },
   "panel.disconnect": {
     "message": "Ngắt kết nối"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Duyệt đồng bộ (nhấp để dừng)"
+  },
+  "panel.type.ext": {
+    "message": "Tệp {ext}"
   },
   "panel.undo.rename": {
     "message": "Đổi tên “{name}” thành “{to}”"

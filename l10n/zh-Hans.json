@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "属性"
   },
+  "panel.column.created": {
+    "message": "创建时间"
+  },
   "panel.column.date": {
     "message": "日期"
+  },
+  "panel.column.dimensions": {
+    "message": "尺寸"
   },
   "panel.column.ext": {
     "message": "扩展名"
   },
+  "panel.column.length": {
+    "message": "时长"
+  },
   "panel.column.name": {
     "message": "名称"
   },
+  "panel.column.owner": {
+    "message": "所有者"
+  },
   "panel.column.size": {
     "message": "大小"
+  },
+  "panel.column.type": {
+    "message": "类型"
   },
   "panel.disconnect": {
     "message": "断开连接"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同步浏览（点击停止）"
+  },
+  "panel.type.ext": {
+    "message": "{ext} 文件"
   },
   "panel.undo.rename": {
     "message": "将“{name}”重命名为“{to}”"

@@ -5,6 +5,7 @@ pub mod archive;
 pub mod associations;
 pub mod command;
 pub mod dates;
+pub mod details;
 pub mod edit;
 pub mod icons;
 pub mod keymap;

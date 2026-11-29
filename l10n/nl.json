@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Attr"
   },
+  "panel.column.created": {
+    "message": "Gemaakt"
+  },
   "panel.column.date": {
     "message": "Datum"
+  },
+  "panel.column.dimensions": {
+    "message": "Afmetingen"
   },
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.length": {
+    "message": "Lengte"
+  },
   "panel.column.name": {
     "message": "Naam"
   },
+  "panel.column.owner": {
+    "message": "Eigenaar"
+  },
   "panel.column.size": {
     "message": "Grootte"
+  },
+  "panel.column.type": {
+    "message": "Type"
   },
   "panel.disconnect": {
     "message": "Verbinding verbreken"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Gesynchroniseerd bladeren (klik om te stoppen)"
+  },
+  "panel.type.ext": {
+    "message": "{ext}-bestand"
   },
   "panel.undo.rename": {
     "message": "Naam van “{name}” wijzigen in “{to}”"

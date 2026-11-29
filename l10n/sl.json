@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr."
   },
+  "panel.column.created": {
+    "message": "Ustvarjeno"
+  },
   "panel.column.date": {
     "message": "Datum"
+  },
+  "panel.column.dimensions": {
+    "message": "Mere"
   },
   "panel.column.ext": {
     "message": "Konč."
   },
+  "panel.column.length": {
+    "message": "Dolžina"
+  },
   "panel.column.name": {
     "message": "Ime"
   },
+  "panel.column.owner": {
+    "message": "Lastnik"
+  },
   "panel.column.size": {
     "message": "Velikost"
+  },
+  "panel.column.type": {
+    "message": "Vrsta"
   },
   "panel.disconnect": {
     "message": "Prekini povezavo"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinhronizirano brskanje (kliknite za ustavitev)"
+  },
+  "panel.type.ext": {
+    "message": "Datoteka {ext}"
   },
   "panel.undo.rename": {
     "message": "Preimenuj „{name}“ v „{to}“"

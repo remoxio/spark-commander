@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Özn"
   },
+  "panel.column.created": {
+    "message": "Oluşturulma"
+  },
   "panel.column.date": {
     "message": "Tarih"
+  },
+  "panel.column.dimensions": {
+    "message": "Boyutlar"
   },
   "panel.column.ext": {
     "message": "Uzt"
   },
+  "panel.column.length": {
+    "message": "Uzunluk"
+  },
   "panel.column.name": {
     "message": "Ad"
   },
+  "panel.column.owner": {
+    "message": "Sahip"
+  },
   "panel.column.size": {
     "message": "Boyut"
+  },
+  "panel.column.type": {
+    "message": "Tür"
   },
   "panel.disconnect": {
     "message": "Bağlantıyı kes"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Eşzamanlı gezinme (durdurmak için tıklayın)"
+  },
+  "panel.type.ext": {
+    "message": "{ext} dosyası"
   },
   "panel.undo.rename": {
     "message": "“{name}” adını “{to}” olarak değiştir"

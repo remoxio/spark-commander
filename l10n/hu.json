@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Attr"
   },
+  "panel.column.created": {
+    "message": "Létrehozva"
+  },
   "panel.column.date": {
     "message": "Dátum"
+  },
+  "panel.column.dimensions": {
+    "message": "Méretek"
   },
   "panel.column.ext": {
     "message": "Kit."
   },
+  "panel.column.length": {
+    "message": "Hossz"
+  },
   "panel.column.name": {
     "message": "Név"
   },
+  "panel.column.owner": {
+    "message": "Tulajdonos"
+  },
   "panel.column.size": {
     "message": "Méret"
+  },
+  "panel.column.type": {
+    "message": "Típus"
   },
   "panel.disconnect": {
     "message": "Kapcsolat bontása"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Szinkronizált böngészés (kattints a leállításhoz)"
+  },
+  "panel.type.ext": {
+    "message": "{ext}-fájl"
   },
   "panel.undo.rename": {
     "message": "„{name}” átnevezése erre: „{to}”"

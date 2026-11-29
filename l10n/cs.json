@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr"
   },
+  "panel.column.created": {
+    "message": "Vytvořeno"
+  },
   "panel.column.date": {
     "message": "Datum"
+  },
+  "panel.column.dimensions": {
+    "message": "Rozměry"
   },
   "panel.column.ext": {
     "message": "Příp"
   },
+  "panel.column.length": {
+    "message": "Délka"
+  },
   "panel.column.name": {
     "message": "Název"
   },
+  "panel.column.owner": {
+    "message": "Vlastník"
+  },
   "panel.column.size": {
     "message": "Velikost"
+  },
+  "panel.column.type": {
+    "message": "Typ"
   },
   "panel.disconnect": {
     "message": "Odpojit"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synchronizované procházení (kliknutím zastavíte)"
+  },
+  "panel.type.ext": {
+    "message": "Soubor {ext}"
   },
   "panel.undo.rename": {
     "message": "Přejmenovat „{name}“ na „{to}“"

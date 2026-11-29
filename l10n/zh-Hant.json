@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "屬性"
   },
+  "panel.column.created": {
+    "message": "建立時間"
+  },
   "panel.column.date": {
     "message": "日期"
+  },
+  "panel.column.dimensions": {
+    "message": "尺寸"
   },
   "panel.column.ext": {
     "message": "副檔名"
   },
+  "panel.column.length": {
+    "message": "長度"
+  },
   "panel.column.name": {
     "message": "名稱"
   },
+  "panel.column.owner": {
+    "message": "擁有者"
+  },
   "panel.column.size": {
     "message": "大小"
+  },
+  "panel.column.type": {
+    "message": "類型"
   },
   "panel.disconnect": {
     "message": "中斷連線"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同步瀏覽（按一下即可停止）"
+  },
+  "panel.type.ext": {
+    "message": "{ext} 檔案"
   },
   "panel.undo.rename": {
     "message": "將「{name}」重新命名為「{to}」"

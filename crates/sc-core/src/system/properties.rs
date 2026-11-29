@@ -132,7 +132,7 @@ pub fn of(fs: &dyn Fs, local: bool, path: &Path) -> io::Result<Properties> {
 /// The name of user or group `id` in `/etc/passwd` or `/etc/group`; its
 /// number where it is not there (as from a directory service).
 #[cfg(unix)]
-fn name_of(file: &str, id: u32) -> String {
+pub(crate) fn name_of(file: &str, id: u32) -> String {
     let listed = std::fs::read_to_string(file).unwrap_or_default();
     listed
         .lines()

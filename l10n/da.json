@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Attr"
   },
+  "panel.column.created": {
+    "message": "Oprettet"
+  },
   "panel.column.date": {
     "message": "Dato"
+  },
+  "panel.column.dimensions": {
+    "message": "Dimensioner"
   },
   "panel.column.ext": {
     "message": "End."
   },
+  "panel.column.length": {
+    "message": "Længde"
+  },
   "panel.column.name": {
     "message": "Navn"
   },
+  "panel.column.owner": {
+    "message": "Ejer"
+  },
   "panel.column.size": {
     "message": "Størrelse"
+  },
+  "panel.column.type": {
+    "message": "Type"
   },
   "panel.disconnect": {
     "message": "Afbryd forbindelse"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synkroniseret navigering (klik for at stoppe)"
+  },
+  "panel.type.ext": {
+    "message": "{ext}-fil"
   },
   "panel.undo.rename": {
     "message": "Omdøb »{name}« til »{to}«"

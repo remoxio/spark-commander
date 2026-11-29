@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "สิทธิ์"
   },
+  "panel.column.created": {
+    "message": "สร้างเมื่อ"
+  },
   "panel.column.date": {
     "message": "วันที่"
+  },
+  "panel.column.dimensions": {
+    "message": "ขนาดภาพ"
   },
   "panel.column.ext": {
     "message": "นามสกุล"
   },
+  "panel.column.length": {
+    "message": "ความยาว"
+  },
   "panel.column.name": {
     "message": "ชื่อ"
   },
+  "panel.column.owner": {
+    "message": "เจ้าของ"
+  },
   "panel.column.size": {
     "message": "ขนาด"
+  },
+  "panel.column.type": {
+    "message": "ประเภท"
   },
   "panel.disconnect": {
     "message": "ตัดการเชื่อมต่อ"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "เรียกดูแบบซิงค์ (คลิกเพื่อหยุด)"
+  },
+  "panel.type.ext": {
+    "message": "ไฟล์ {ext}"
   },
   "panel.undo.rename": {
     "message": "เปลี่ยนชื่อ “{name}” เป็น “{to}”"

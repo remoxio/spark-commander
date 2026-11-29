@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr"
   },
+  "panel.column.created": {
+    "message": "Creat"
+  },
   "panel.column.date": {
     "message": "Dată"
+  },
+  "panel.column.dimensions": {
+    "message": "Dimensiuni"
   },
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.length": {
+    "message": "Durată"
+  },
   "panel.column.name": {
     "message": "Nume"
   },
+  "panel.column.owner": {
+    "message": "Proprietar"
+  },
   "panel.column.size": {
     "message": "Dimensiune"
+  },
+  "panel.column.type": {
+    "message": "Tip"
   },
   "panel.disconnect": {
     "message": "Deconectați"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navigare sincronizată (clic pentru oprire)"
+  },
+  "panel.type.ext": {
+    "message": "Fișier {ext}"
   },
   "panel.undo.rename": {
     "message": "Redenumire „{name}” în „{to}”"

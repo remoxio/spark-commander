@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "Atr."
   },
+  "panel.column.created": {
+    "message": "Creat"
+  },
   "panel.column.date": {
     "message": "Data"
+  },
+  "panel.column.dimensions": {
+    "message": "Dimensions"
   },
   "panel.column.ext": {
     "message": "Ext."
   },
+  "panel.column.length": {
+    "message": "Durada"
+  },
   "panel.column.name": {
     "message": "Nom"
   },
+  "panel.column.owner": {
+    "message": "Propietari"
+  },
   "panel.column.size": {
     "message": "Mida"
+  },
+  "panel.column.type": {
+    "message": "Tipus"
   },
   "panel.disconnect": {
     "message": "Desconnecta"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navegació sincronitzada (fes clic per aturar-la)"
+  },
+  "panel.type.ext": {
+    "message": "Fitxer {ext}"
   },
   "panel.undo.rename": {
     "message": "Canvia el nom de «{name}» a «{to}»"

@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "एट्रि."
   },
+  "panel.column.created": {
+    "message": "बनाया गया"
+  },
   "panel.column.date": {
     "message": "तारीख"
+  },
+  "panel.column.dimensions": {
+    "message": "आयाम"
   },
   "panel.column.ext": {
     "message": "एक्स."
   },
+  "panel.column.length": {
+    "message": "अवधि"
+  },
   "panel.column.name": {
     "message": "नाम"
   },
+  "panel.column.owner": {
+    "message": "मालिक"
+  },
   "panel.column.size": {
     "message": "आकार"
+  },
+  "panel.column.type": {
+    "message": "प्रकार"
   },
   "panel.disconnect": {
     "message": "डिस्कनेक्ट करें"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "सिंक्रोनाइज़्ड ब्राउज़िंग (रोकने के लिए क्लिक करें)"
+  },
+  "panel.type.ext": {
+    "message": "{ext} फ़ाइल"
   },
   "panel.undo.rename": {
     "message": "“{name}” का नाम बदलकर “{to}” करें"

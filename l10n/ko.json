@@ -2639,17 +2639,32 @@
   "panel.column.attr": {
     "message": "특성"
   },
+  "panel.column.created": {
+    "message": "만든 날짜"
+  },
   "panel.column.date": {
     "message": "날짜"
+  },
+  "panel.column.dimensions": {
+    "message": "크기(픽셀)"
   },
   "panel.column.ext": {
     "message": "확장자"
   },
+  "panel.column.length": {
+    "message": "길이"
+  },
   "panel.column.name": {
     "message": "이름"
   },
+  "panel.column.owner": {
+    "message": "소유자"
+  },
   "panel.column.size": {
     "message": "크기"
+  },
+  "panel.column.type": {
+    "message": "종류"
   },
   "panel.disconnect": {
     "message": "연결 끊기"
@@ -2782,6 +2797,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "동기화 탐색(클릭하면 중지)"
+  },
+  "panel.type.ext": {
+    "message": "{ext} 파일"
   },
   "panel.undo.rename": {
     "message": "‘{name}’을(를) ‘{to}’(으)로 이름 변경"
