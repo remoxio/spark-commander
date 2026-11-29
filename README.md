@@ -12,7 +12,10 @@ GPL.
 
 **Panels**
 - Two panels with tabs; full, brief or thumbnail view; sorting by name,
-  extension, size or time.
+  extension, size or time. Full view's columns are picked by right-clicking
+  their titles: also Created, Owner, Type, a picture's dimensions and a
+  recording's length.
+- Folders on this computer update by themselves as other programs change them.
 - A sidebar with the folder tree, Places (bookmarks, drives, network and
   cloud places, phones through KDE Connect), saved connections and the
   operation queue, chosen by a row of icons or by their names one under
@@ -68,6 +71,10 @@ GPL.
   (`crates/sc-tui/skins/`).
 - It follows the desktop's look: light or dark, the KDE, GNOME, Windows 11 or
   macOS style of controls, and the sidebar's blur on KDE Plasma and GNOME.
+- Folders and files from other programs open in it (`sparkcommander FOLDER`,
+  or a second start, which goes to the running window); on Linux it can be
+  the desktop's file manager, answering browsers' "Show in folder".
+- Help › Check for Updates, and daily if Settings › Add-ons says so.
 - 36 languages ([the list](#translations)).
 
 ## Screenshots
