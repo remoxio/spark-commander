@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter 開啟  → 展開  ← 摺疊  Esc 關閉"
   },
+  "scmd.sync.keys": {
+    "message": "空白鍵 變更  ←→ 方向  = 相同項  Enter 同步  Esc 關閉"
+  },
   "scmd.sync_browsing.off": {
     "message": "已關閉同步瀏覽。"
   },

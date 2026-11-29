@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Openen  → Uitvouwen  ← Samenvouwen  Esc Sluiten"
   },
+  "scmd.sync.keys": {
+    "message": "Spatie Wijzigen  ←→ Richting  = Gelijk  Enter Synchroniseren  Esc Sluiten"
+  },
   "scmd.sync_browsing.off": {
     "message": "Gesynchroniseerd bladeren is uitgeschakeld."
   },

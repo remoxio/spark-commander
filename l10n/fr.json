@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Entrée Ouvrir  → Déplier  ← Replier  Échap Fermer"
   },
+  "scmd.sync.keys": {
+    "message": "Espace Changer  ←→ Sens  = Identiques  Entrée Synchroniser  Échap Fermer"
+  },
   "scmd.sync_browsing.off": {
     "message": "La navigation synchronisée est désactivée."
   },

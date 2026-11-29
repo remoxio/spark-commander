@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter 開く  → 展開  ← 折りたたむ  Esc 閉じる"
   },
+  "scmd.sync.keys": {
+    "message": "Space 変更  ←→ 方向  = 同一  Enter 同期  Esc 閉じる"
+  },
   "scmd.sync_browsing.off": {
     "message": "同期ブラウズをオフにしました。"
   },

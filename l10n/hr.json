@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Otvori  → Proširi  ← Sažmi  Esc Zatvori"
   },
+  "scmd.sync.keys": {
+    "message": "Razmak Promijeni  ←→ Smjer  = Jednake  Enter Sinkroniziraj  Esc Zatvori"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sinkronizirano pregledavanje je isključeno."
   },

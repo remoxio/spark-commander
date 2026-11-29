@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Atverti  → Išskleisti  ← Suskleisti  Esc Uždaryti"
   },
+  "scmd.sync.keys": {
+    "message": "Tarpas Keisti  ←→ Kryptis  = Vienodi  Enter Sinchronizuoti  Esc Uždaryti"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sinchroninis naršymas išjungtas."
   },

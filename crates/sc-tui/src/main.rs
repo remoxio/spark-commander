@@ -19,6 +19,7 @@ mod sidebar;
 mod skin;
 #[cfg(unix)]
 mod subshell;
+mod sync;
 mod tools;
 mod ui;
 mod user_tools;
@@ -142,7 +143,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SynchronizeDirs | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -218,6 +219,9 @@ pub struct App {
     /// Multi-Rename's last rules, and the names it worked out.
     rename_rules: Option<sc_core::ops::rename::Rules>,
     renames: Option<rename_tool::Renames>,
+    /// Synchronize Dirs' list, over the panels; the folder its comparing is in.
+    pub sync: Option<sync::SyncView>,
+    sync_folder: Option<Arc<Mutex<String>>>,
     quit: bool,
 }
 
@@ -448,6 +452,8 @@ impl App {
             compare: None,
             rename_rules: None,
             renames: None,
+            sync: None,
+            sync_folder: None,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -518,7 +524,7 @@ impl App {
             if turned {
                 execute!(io::stdout(), EndSynchronizedUpdate)?;
             }
-            redraw = busy || self.searching.is_some();
+            redraw = busy || self.searching.is_some() || self.sync_folder.is_some();
             let wait = match self.viewer.as_ref().is_some_and(Viewer::playing) {
                 true => music::FRAME,
                 false => TICK,
@@ -987,6 +993,9 @@ impl App {
         if self.compare.is_some() {
             return self.compare_key(&key);
         }
+        if self.sync.is_some() {
+            return self.sync_key(&key);
+        }
         if self.sidebar_key(&key) {
             return;
         }
@@ -1238,6 +1247,7 @@ impl App {
             Command::ManageTools => self.manage_tools(),
             Command::CompareByContent => self.compare_files(),
             Command::MultiRenameTool => self.multi_rename(),
+            Command::SynchronizeDirs => self.ask_sync(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),

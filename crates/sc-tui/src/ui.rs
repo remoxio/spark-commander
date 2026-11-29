@@ -54,6 +54,10 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             crate::viewer::draw(frame, viewer);
             app.menus.hidden();
         }
+        (None, None) if let Some(view) = app.sync.as_mut() => {
+            crate::sync::draw(frame, view);
+            app.menus.hidden();
+        }
         (None, None) if let Some(view) = app.compare.as_mut() => {
             crate::compare::draw(frame, view);
             app.menus.hidden();
@@ -481,7 +485,7 @@ fn command_line(frame: &mut Frame, area: Rect, app: &App) {
         return;
     }
     // What runs meanwhile, at the row's end.
-    let busy = app.busy.clone().or_else(|| app.search_status()).or_else(|| app.transfer_status());
+    let busy = app.sync_status().or_else(|| app.busy.clone()).or_else(|| app.search_status()).or_else(|| app.transfer_status());
     let room = match &busy {
         Some(busy) => {
             // Its start: how far it is.

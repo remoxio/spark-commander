@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Megnyitás  → Kibontás  ← Becsukás  Esc Bezárás"
   },
+  "scmd.sync.keys": {
+    "message": "Szóköz Váltás  ←→ Irány  = Egyezők  Enter Szinkronizálás  Esc Bezárás"
+  },
   "scmd.sync_browsing.off": {
     "message": "A szinkronizált böngészés kikapcsolva."
   },

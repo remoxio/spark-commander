@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Åpne  → Utvid  ← Fold sammen  Esc Lukk"
   },
+  "scmd.sync.keys": {
+    "message": "Mellomrom Endre  ←→ Retning  = Like  Enter Synkroniser  Esc Lukk"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synkronisert navigering er av."
   },

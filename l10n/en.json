@@ -4647,6 +4647,10 @@
     "description": "scmd: the keys under the Folders section (the folder tree, shown in a panel's place). Keep it short; the keys' names stay.",
     "message": "Enter Open  → Expand  ← Collapse  Esc Close"
   },
+  "scmd.sync.keys": {
+    "description": "scmd: the keys under Synchronize Dirs' list. Keep it short; the keys' names stay.",
+    "message": "Space Change  ←→ Direction  = Equal  Enter Synchronize  Esc Close"
+  },
   "scmd.sync_browsing.off": {
     "description": "scmd (the terminal app), message after Synchronized browsing (the other panel makes the active one's moves too) was turned off.",
     "message": "Synchronized browsing is off."

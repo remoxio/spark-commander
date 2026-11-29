@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Otwórz  → Rozwiń  ← Zwiń  Esc Zamknij"
   },
+  "scmd.sync.keys": {
+    "message": "Spacja Zmień  ←→ Kierunek  = Równe  Enter Synchronizuj  Esc Zamknij"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synchroniczne przeglądanie wyłączone."
   },

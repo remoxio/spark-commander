@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Ava  → Laienda  ← Ahenda  Esc Sulge"
   },
+  "scmd.sync.keys": {
+    "message": "Tühik Muuda  ←→ Suund  = Võrdsed  Enter Sünkrooni  Esc Sulge"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sünkroonitud sirvimine on väljas."
   },

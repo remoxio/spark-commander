@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Άνοιγμα  → Ανάπτυξη  ← Σύμπτυξη  Esc Κλείσιμο"
   },
+  "scmd.sync.keys": {
+    "message": "Κενό Αλλαγή  ←→ Κατεύθυνση  = Ίδια  Enter Συγχρονισμός  Esc Κλείσιμο"
+  },
   "scmd.sync_browsing.off": {
     "message": "Η συγχρονισμένη περιήγηση απενεργοποιήθηκε."
   },

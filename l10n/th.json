@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter เปิด  → ขยาย  ← ยุบ  Esc ปิด"
   },
+  "scmd.sync.keys": {
+    "message": "Space เปลี่ยน  ←→ ทิศทาง  = เหมือนกัน  Enter ซิงค์  Esc ปิด"
+  },
   "scmd.sync_browsing.off": {
     "message": "ปิดการเรียกดูแบบซิงค์แล้ว"
   },

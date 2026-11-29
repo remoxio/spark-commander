@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Abrir  → Expandir  ← Recolher  Esc Fechar"
   },
+  "scmd.sync.keys": {
+    "message": "Espaço Alterar  ←→ Direção  = Iguais  Enter Sincronizar  Esc Fechar"
+  },
   "scmd.sync_browsing.off": {
     "message": "A navegação sincronizada está desativada."
   },

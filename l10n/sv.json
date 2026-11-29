@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Öppna  → Fäll ut  ← Fäll ihop  Esc Stäng"
   },
+  "scmd.sync.keys": {
+    "message": "Blanksteg Ändra  ←→ Riktning  = Lika  Enter Synkronisera  Esc Stäng"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synkroniserad bläddring är avstängd."
   },

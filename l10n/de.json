@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Öffnen  → Aufklappen  ← Zuklappen  Esc Schließen"
   },
+  "scmd.sync.keys": {
+    "message": "Leertaste Ändern  ←→ Richtung  = Gleiche  Enter Synchronisieren  Esc Schließen"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synchrones Navigieren ist aus."
   },

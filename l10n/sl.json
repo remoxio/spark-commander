@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Odpri  → Razširi  ← Strni  Esc Zapri"
   },
+  "scmd.sync.keys": {
+    "message": "Preslednica Spremeni  ←→ Smer  = Enake  Enter Sinhroniziraj  Esc Zapri"
+  },
   "scmd.sync_browsing.off": {
     "message": "Sinhronizirano brskanje je izklopljeno."
   },

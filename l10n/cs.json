@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Otevřít  → Rozbalit  ← Sbalit  Esc Zavřít"
   },
+  "scmd.sync.keys": {
+    "message": "Mezerník Změnit  ←→ Směr  = Stejné  Enter Synchronizovat  Esc Zavřít"
+  },
   "scmd.sync_browsing.off": {
     "message": "Synchronizované procházení je vypnuto."
   },

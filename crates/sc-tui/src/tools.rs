@@ -42,6 +42,8 @@ pub enum Asked {
     Server,
     FindFiles,
     RenameRules,
+    Sync,
+    Synchronize,
     /// Read and closed.
     Info,
 }
@@ -461,6 +463,8 @@ impl App {
             Asked::Info => {}
             Asked::FindFiles => self.find_files(form),
             Asked::RenameRules => self.rename_rules_given(form),
+            Asked::Sync => self.sync_compare(form),
+            Asked::Synchronize => self.synchronize(),
             Asked::Pack { folder, names } => {
                 let format = Format::ALL[form.chosen(1).min(Format::ALL.len() - 1)];
                 let archive = command::resolve(&format.rename(form.value(0).trim()), &folder);

@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Invio Apri  → Espandi  ← Comprimi  Esc Chiudi"
   },
+  "scmd.sync.keys": {
+    "message": "Spazio Cambia  ←→ Direzione  = Uguali  Invio Sincronizza  Esc Chiudi"
+  },
   "scmd.sync_browsing.off": {
     "message": "La navigazione sincronizzata è disattivata."
   },

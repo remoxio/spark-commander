@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Отвори  → Разгъни  ← Свий  Esc Затвори"
   },
+  "scmd.sync.keys": {
+    "message": "Space Смени  ←→ Посока  = Еднакви  Enter Синхронизирай  Esc Затвори"
+  },
   "scmd.sync_browsing.off": {
     "message": "Синхронизираното разглеждане е изключено."
   },

@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Deschide  → Extinde  ← Restrânge  Esc Închide"
   },
+  "scmd.sync.keys": {
+    "message": "Spațiu Schimbă  ←→ Direcție  = Egale  Enter Sincronizează  Esc Închide"
+  },
   "scmd.sync_browsing.off": {
     "message": "Navigarea sincronizată este dezactivată."
   },

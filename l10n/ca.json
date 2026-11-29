@@ -3485,6 +3485,9 @@
   "scmd.sidebar.tree_keys": {
     "message": "Enter Obre  → Desplega  ← Plega  Esc Tanca"
   },
+  "scmd.sync.keys": {
+    "message": "Espai Canvia  ←→ Direcció  = Iguals  Enter Sincronitza  Esc Tanca"
+  },
   "scmd.sync_browsing.off": {
     "message": "La navegació sincronitzada està desactivada."
   },
