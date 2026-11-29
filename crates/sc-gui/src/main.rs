@@ -646,6 +646,7 @@ struct Commander {
     switches: u64,
     /// Each side's folder being read again off the UI thread (`read_again`), slow to answer.
     rereading: [bool; 2],
+    folders: panel::watch::FolderWatch,
     /// The built-in terminal's shells and the one shown; shown or not, and its height.
     terminals: Vec<terminal::pane::TerminalTab>,
     terminal_tab: usize,
@@ -838,6 +839,7 @@ impl Commander {
             workspaces,
             switches: 0,
             rereading: [false; 2],
+            folders: panel::watch::FolderWatch::start(cx),
             terminals: Vec::new(),
             terminal_tab: 0,
             toolbar_fit: Rc::default(),
@@ -2810,6 +2812,11 @@ impl Commander {
 impl Render for Commander {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_quick_view(window, cx);
+        for (ix, stale) in self.folders.follow(&self.panels).into_iter().enumerate() {
+            if stale {
+                cx.defer_in(window, move |this, _, cx| this.reread(ix, cx));
+            }
+        }
         // A search whose folder, row or panel was left is over: going back does not bring it back.
         if let Some(typing) = &self.typing {
             let panel = self.panels[typing.side].tabs.current();

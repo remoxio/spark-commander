@@ -66,6 +66,21 @@ pub fn unmount_volume(volume: &Volume) -> io::Result<()> {
 }
 
 /// A mounted volume's size and the space its user may still fill, in bytes.
+/// Whether a folder is watched for changes: not on Windows's removable drives, whose open watch would keep them from being ejected.
+#[cfg(windows)]
+pub fn watchable(path: &Path) -> bool {
+    use windows::Win32::Storage::FileSystem::GetDriveTypeW;
+    const REMOVABLE: u32 = 2;
+    const CDROM: u32 = 5;
+    let root = path.ancestors().last().unwrap_or(path);
+    !matches!(unsafe { GetDriveTypeW(&windows::core::HSTRING::from(root.as_os_str())) }, REMOVABLE | CDROM)
+}
+
+#[cfg(not(windows))]
+pub fn watchable(_: &Path) -> bool {
+    true
+}
+
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub fn disk_space(path: &Path) -> io::Result<(u64, u64)> {
     use std::os::unix::ffi::OsStrExt;

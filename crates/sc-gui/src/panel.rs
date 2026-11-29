@@ -7,3 +7,4 @@ pub mod occupied;
 pub mod opening;
 pub mod panel_keys;
 pub mod views;
+pub mod watch;
