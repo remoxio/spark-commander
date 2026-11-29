@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Le imena, ki vsebujejo (prazno: vsa):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Hitri ogled prikazuje datoteke tega računalnika."
+  },
   "scmd.quit.running": {
     "message": "Opravila še tečejo. Želite končati in jih ustaviti?"
   },

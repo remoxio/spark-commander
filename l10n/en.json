@@ -4611,6 +4611,10 @@
     "description": "scmd: the line of View › Quick Filter: the panel shows only the names with this text in them.",
     "message": "Only names containing (empty: all):"
   },
+  "scmd.quick_view.local_only": {
+    "description": "scmd: Quick View, the other panel, while the active one shows a server's or an archive's files.",
+    "message": "Quick View shows this computer's files."
+  },
   "scmd.quit.running": {
     "description": "scmd: F10 while copies or deletes still run.",
     "message": "Operations are still running. Quit and stop them?"

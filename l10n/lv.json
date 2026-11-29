@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Tikai nosaukumi, kuros ir (tukšs: visi):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Ātrais skats rāda šī datora failus."
+  },
   "scmd.quit.running": {
     "message": "Darbības vēl notiek. Iziet un tās apturēt?"
   },

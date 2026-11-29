@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Tik pavadinimai, kuriuose yra (tuščia: visi):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Greitoji peržiūra rodo šio kompiuterio failus."
+  },
   "scmd.quit.running": {
     "message": "Operacijos dar vykdomos. Išeiti ir jas sustabdyti?"
   },

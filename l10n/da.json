@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Kun navne der indeholder (tomt: alle):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Hurtigvisning viser denne computers filer."
+  },
   "scmd.quit.running": {
     "message": "Der kører stadig handlinger. Vil du afslutte og stoppe dem?"
   },

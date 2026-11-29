@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "이 글자가 들어간 이름만 (비우면 전체):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "빠른 보기는 이 컴퓨터의 파일을 보여 줍니다."
+  },
   "scmd.quit.running": {
     "message": "작업이 아직 진행 중입니다. 종료하고 중지할까요?"
   },

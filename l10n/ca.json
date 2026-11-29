@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Només els noms que contenen (buit: tots):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "La visualització ràpida mostra fitxers d'aquest ordinador."
+  },
   "scmd.quit.running": {
     "message": "Encara s'estan fent operacions. Voleu sortir i aturar-les?"
   },

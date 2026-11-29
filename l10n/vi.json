@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Chỉ tên có chứa (để trống: tất cả):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Xem nhanh hiển thị tệp của máy tính này."
+  },
   "scmd.quit.running": {
     "message": "Các thao tác vẫn đang chạy. Thoát và dừng chúng?"
   },

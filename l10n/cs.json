@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Jen názvy obsahující (prázdné: vše):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Rychlý náhled ukazuje soubory tohoto počítače."
+  },
   "scmd.quit.running": {
     "message": "Operace stále probíhají. Ukončit a zastavit je?"
   },

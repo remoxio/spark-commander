@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Yalnızca içeren adlar (boş: tümü):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Hızlı Görünüm bu bilgisayarın dosyalarını gösterir."
+  },
   "scmd.quit.running": {
     "message": "İşlemler hâlâ sürüyor. Çıkıp durdurulsun mu?"
   },

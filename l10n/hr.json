@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Samo nazivi koji sadrže (prazno: svi):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Brzi pregled prikazuje datoteke ovog računala."
+  },
   "scmd.quit.running": {
     "message": "Radnje su još u tijeku. Izaći i zaustaviti ih?"
   },

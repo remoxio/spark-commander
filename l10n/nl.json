@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Alleen namen met (leeg: alle):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Snelweergave toont bestanden van deze computer."
+  },
   "scmd.quit.running": {
     "message": "Er lopen nog bewerkingen. Afsluiten en ze stoppen?"
   },

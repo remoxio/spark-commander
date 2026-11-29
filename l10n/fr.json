@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Seulement les noms contenant (vide : tous) :"
   },
+  "scmd.quick_view.local_only": {
+    "message": "L’aperçu rapide montre les fichiers de cet ordinateur."
+  },
   "scmd.quit.running": {
     "message": "Des opérations sont encore en cours. Quitter et les arrêter ?"
   },

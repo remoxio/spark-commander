@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Само називи који садрже (празно: сви):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Брзи преглед приказује датотеке са овог рачунара."
+  },
   "scmd.quit.running": {
     "message": "Радње су још у току. Изаћи и зауставити их?"
   },

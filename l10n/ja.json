@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "これを含む名前だけ（空: すべて）:"
   },
+  "scmd.quick_view.local_only": {
+    "message": "クイック ビューはこのコンピューターのファイルを表示します。"
+  },
   "scmd.quit.running": {
     "message": "操作がまだ実行中です。終了して中止しますか?"
   },

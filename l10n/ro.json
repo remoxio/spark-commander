@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Doar numele care conțin (gol: toate):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Vizualizarea rapidă arată fișierele acestui computer."
+  },
   "scmd.quit.running": {
     "message": "Operațiile încă rulează. Ieșiți și le opriți?"
   },

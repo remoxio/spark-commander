@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Hanya nama yang berisi (kosong: semua):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Tampilan Cepat menampilkan berkas komputer ini."
+  },
   "scmd.quit.running": {
     "message": "Operasi masih berjalan. Keluar dan hentikan?"
   },

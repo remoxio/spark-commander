@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "只顯示包含此內容的名稱（留空：全部）："
   },
+  "scmd.quick_view.local_only": {
+    "message": "快速檢視顯示本機的檔案。"
+  },
   "scmd.quit.running": {
     "message": "仍有操作在進行。要結束並停止它們嗎？"
   },

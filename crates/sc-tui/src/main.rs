@@ -8,9 +8,11 @@ mod keys;
 mod menu;
 mod music;
 mod ops;
+mod palette;
 mod panels;
 mod search;
 mod picture;
+mod preview;
 mod sidebar;
 mod skin;
 #[cfg(unix)]
@@ -135,7 +137,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -144,6 +146,11 @@ fn lacks(command: Command) -> Option<&'static str> {
         command if command.workspace().is_some() => None,
         _ => Some("command"),
     }
+}
+
+/// Runs here and is shown: in no list of what scmd lacks, nor the window's own.
+pub fn works_here(command: Command) -> bool {
+    lacks(command).is_none() && !NOT_HERE.contains(&command)
 }
 
 pub struct App {
@@ -196,6 +203,11 @@ pub struct App {
     tree: Option<sc_core::sidebar::FolderTree>,
     /// Find Files under way.
     searching: Option<search::Searching>,
+    /// Quick View: the other panel shows the file at the cursor.
+    pub quick_view: bool,
+    pub preview: Option<preview::Preview>,
+    /// Quick Open's line and list.
+    pub palette: Option<palette::Palette>,
     quit: bool,
 }
 
@@ -420,6 +432,9 @@ impl App {
             sidebar: None,
             tree: None,
             searching: None,
+            quick_view: false,
+            preview: None,
+            palette: None,
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -927,6 +942,9 @@ impl App {
         if self.transfers.listed.is_some() {
             return self.jobs_key(&key);
         }
+        if self.palette.is_some() {
+            return self.palette_key(&key);
+        }
         if self.menus.is_open() {
             if let Some(picked) = self.menus.key(&key) {
                 self.picked(picked);
@@ -1033,7 +1051,7 @@ impl App {
             }
             return;
         }
-        if self.form.is_some() || self.chooser.is_some() || self.transfers.listed.is_some() {
+        if self.form.is_some() || self.chooser.is_some() || self.transfers.listed.is_some() || self.palette.is_some() {
             return;
         }
         let at = ratatui::layout::Position::new(mouse.column, mouse.row);
@@ -1182,6 +1200,8 @@ impl App {
             Command::OpenTerminal => self.open_terminal(),
             Command::ConnectToServer => self.ask_server(),
             Command::About => self.about(),
+            Command::QuickViewPanel => self.quick_view = !self.quick_view,
+            Command::QuickOpen => self.quick_open(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),

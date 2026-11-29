@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "केवल ऐसे नाम जिनमें हो (खाली: सभी):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "त्वरित दृश्य इस कंप्यूटर की फ़ाइलें दिखाता है।"
+  },
   "scmd.quit.running": {
     "message": "कार्य अभी चल रहे हैं। बंद करें और उन्हें रोकें?"
   },

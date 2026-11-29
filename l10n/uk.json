@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Лише назви, що містять (порожньо: усі):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Швидкий перегляд показує файли цього комп'ютера."
+  },
   "scmd.quit.running": {
     "message": "Операції ще виконуються. Вийти й зупинити їх?"
   },

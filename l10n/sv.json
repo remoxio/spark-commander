@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Bara namn som innehåller (tomt: alla):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Snabbvisning visar den här datorns filer."
+  },
   "scmd.quit.running": {
     "message": "Åtgärder pågår fortfarande. Avsluta och stoppa dem?"
   },

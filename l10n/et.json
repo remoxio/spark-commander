@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Ainult nimed, mis sisaldavad (tühi: kõik):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Kiirvaade näitab selle arvuti faile."
+  },
   "scmd.quit.running": {
     "message": "Toimingud on veel pooleli. Kas väljuda ja need peatada?"
   },

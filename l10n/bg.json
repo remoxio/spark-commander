@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Само имена, съдържащи (празно: всички):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Бързият преглед показва файлове от този компютър."
+  },
   "scmd.quit.running": {
     "message": "Още се изпълняват операции. Изход и спиране?"
   },

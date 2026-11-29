@@ -3458,6 +3458,9 @@
   "scmd.quick_filter.label": {
     "message": "Vain nimet, joissa on (tyhjä: kaikki):"
   },
+  "scmd.quick_view.local_only": {
+    "message": "Pikanäkymä näyttää tämän tietokoneen tiedostoja."
+  },
   "scmd.quit.running": {
     "message": "Toimintoja on yhä käynnissä. Lopetetaanko ja keskeytetäänkö ne?"
   },

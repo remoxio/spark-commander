@@ -57,6 +57,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         (None, None) => draw_panels(frame, app),
     }
     crate::ops::draw_jobs(frame, app);
+    crate::palette::draw(frame, app);
     if let Some(chooser) = &app.chooser {
         chooser.draw(frame);
     }
@@ -106,6 +107,13 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
     }
     let side = &app.sides[ix];
     let panel = side.tabs.current();
+    // Quick View in the other panel's place.
+    if app.quick_view && ix != app.active {
+        buf.set_string(area.x + 2, area.y, format!(" {} ", sc_core::menu::name(sc_core::menu::Command::QuickViewPanel)), skin.panel);
+        app.places.tabs[ix] = Vec::new();
+        crate::preview::draw(buf, inner, app);
+        return Rect::default();
+    }
     // A sidebar section in the panel's place, its name on the border.
     if let Some(tab) = app.sidebar.as_ref().filter(|sidebar| sidebar.side == ix).map(|sidebar| sidebar.tab) {
         let title_style = if active { skin.selected } else { skin.panel };
@@ -393,6 +401,13 @@ pub fn fit(text: &str, width: usize) -> String {
     let out = format!("{head}~{tail}");
     let pad = width.saturating_sub(out.width());
     format!("{out}{}", " ".repeat(pad))
+}
+
+/// `text`'s start in exactly `width` columns, padded: a line of text, cut at its end.
+pub fn clip(text: &str, width: usize) -> String {
+    let start = take_width(text.chars(), width);
+    let pad = width.saturating_sub(start.width());
+    format!("{start}{}", " ".repeat(pad))
 }
 
 /// The home folder as `~`, as shells show it.
