@@ -53,8 +53,6 @@ pub enum Command {
     CdTree,
     Search,
     SearchInSeparateProcess,
-    VolumeLabel,
-    SystemInformation,
     SynchronizeDirs,
     /// Total Commander's Directory Hotlist: the bookmarks in a list over the panel.
     #[serde(alias = "DirectoryHotlist")]
@@ -98,7 +96,6 @@ pub enum Command {
     BranchViewSelected,
     /// Gone (Desktop is a first bookmark); kept so old settings files load.
     OpenDesktopFolder,
-    BackgroundTransferManager,
     /// What was done to files, and how each ended (`activity`).
     ActivityLog,
     SwapPanels,

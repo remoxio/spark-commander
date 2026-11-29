@@ -143,7 +143,7 @@ fn lacks(command: Command) -> Option<&'static str> {
     use Command::*;
     match command {
         Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard | RenameInPlace | NewTextFile
-        | Undo | Redo | OperationQueue | BackgroundTransferManager | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
+        | Undo | Redo | OperationQueue | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
         | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory | LeftDrives
         | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
@@ -1207,7 +1207,7 @@ impl App {
             Command::CopyToClipboard => self.clip(false),
             Command::CutToClipboard => self.clip(true),
             Command::PasteFromClipboard => self.paste(),
-            Command::OperationQueue | Command::BackgroundTransferManager => self.list_jobs(),
+            Command::OperationQueue => self.list_jobs(),
             Command::SwapPanels => self.swap_panels(false),
             Command::SwapPanelsAndTabs => self.swap_panels(true),
             Command::TargetEqualsSource => self.target_equals_source(),
