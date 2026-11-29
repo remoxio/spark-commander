@@ -321,7 +321,23 @@ pub fn bookmarkable(path: &Path) -> bool {
 }
 
 pub fn config_dir() -> Option<PathBuf> {
+    if let Some(dir) = sandboxed() {
+        return Some(dir.join("config"));
+    }
     Some(dirs::config_dir()?.join("sparkcommander"))
+}
+
+static SANDBOX: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+
+/// The tests of the programs on this crate: their settings, sessions, servers
+/// and activity under `dir`, never the user's (`cfg(test)` is this crate's own
+/// tests only). Set once, before any is read.
+pub fn sandbox(dir: PathBuf) {
+    let _ = SANDBOX.set(dir);
+}
+
+pub(crate) fn sandboxed() -> Option<&'static std::path::Path> {
+    SANDBOX.get().map(PathBuf::as_path)
 }
 
 impl Settings {

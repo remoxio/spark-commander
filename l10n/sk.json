@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Aj s príponou"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Upraviť  F7 Nové  F8 Odobrať  Esc Zavrieť"
+  },
   "scmd.checksum.method": {
     "message": "Metóda:"
   },

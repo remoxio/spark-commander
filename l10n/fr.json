@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Avec l’extension"
   },
+  "scmd.associations.keys": {
+    "message": "Entrée Modifier  F7 Nouvelle  F8 Retirer  Échap Fermer"
+  },
   "scmd.checksum.method": {
     "message": "Méthode :"
   },

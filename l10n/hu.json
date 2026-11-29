@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Kiterjesztéssel"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Szerkesztés  F7 Új  F8 Eltávolítás  Esc Bezárás"
+  },
   "scmd.checksum.method": {
     "message": "Módszer:"
   },

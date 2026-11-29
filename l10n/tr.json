@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Uzantıyla birlikte"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Düzenle  F7 Yeni  F8 Kaldır  Esc Kapat"
+  },
   "scmd.checksum.method": {
     "message": "Yöntem:"
   },

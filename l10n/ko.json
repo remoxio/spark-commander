@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "확장자 포함"
   },
+  "scmd.associations.keys": {
+    "message": "Enter 편집  F7 새로 만들기  F8 제거  Esc 닫기"
+  },
   "scmd.checksum.method": {
     "message": "방식:"
   },

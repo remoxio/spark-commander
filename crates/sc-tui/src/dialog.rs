@@ -341,6 +341,8 @@ pub enum List {
     Tools,
     /// Multi-Rename's old and new names.
     Renames,
+    /// The user's programs for file types.
+    Associations,
 }
 
 pub enum Choice {

@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "拡張子も含める"
   },
+  "scmd.associations.keys": {
+    "message": "Enter 編集  F7 新規  F8 削除  Esc 閉じる"
+  },
   "scmd.checksum.method": {
     "message": "方式:"
   },

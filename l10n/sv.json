@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Med filändelse"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Redigera  F7 Ny  F8 Ta bort  Esc Stäng"
+  },
   "scmd.checksum.method": {
     "message": "Metod:"
   },

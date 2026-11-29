@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "包括扩展名"
   },
+  "scmd.associations.keys": {
+    "message": "Enter 编辑  F7 新建  F8 移除  Esc 关闭"
+  },
   "scmd.checksum.method": {
     "message": "方法："
   },

@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Ar paplašinājumu"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Rediģēt  F7 Jauna  F8 Noņemt  Esc Aizvērt"
+  },
   "scmd.checksum.method": {
     "message": "Metode:"
   },

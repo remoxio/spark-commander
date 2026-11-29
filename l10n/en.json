@@ -4339,6 +4339,10 @@
     "description": "Multi-Rename Tool: a checkbox for Search for, the extension searched too. Keep it short.",
     "message": "With extension"
   },
+  "scmd.associations.keys": {
+    "description": "scmd: the keys under Internal Associations' list. Keep it short; the keys' names stay.",
+    "message": "Enter Edit  F7 New  F8 Remove  Esc Close"
+  },
   "scmd.checksum.method": {
     "description": "scmd: Create checksum files dialog, the choice of the method (MD5, SHA256…).",
     "message": "Method:"

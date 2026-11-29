@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Myös pääte"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Muokkaa  F7 Uusi  F8 Poista  Esc Sulje"
+  },
   "scmd.checksum.method": {
     "message": "Menetelmä:"
   },

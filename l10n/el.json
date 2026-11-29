@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Με την επέκταση"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Επεξεργασία  F7 Νέα  F8 Αφαίρεση  Esc Κλείσιμο"
+  },
   "scmd.checksum.method": {
     "message": "Μέθοδος:"
   },

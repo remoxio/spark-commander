@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Cu extensie"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Editează  F7 Nouă  F8 Elimină  Esc Închide"
+  },
   "scmd.checksum.method": {
     "message": "Metodă:"
   },

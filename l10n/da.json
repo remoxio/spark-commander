@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Med filendelse"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Redigér  F7 Ny  F8 Fjern  Esc Luk"
+  },
   "scmd.checksum.method": {
     "message": "Metode:"
   },

@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Včetně přípony"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Upravit  F7 Nové  F8 Odebrat  Esc Zavřít"
+  },
   "scmd.checksum.method": {
     "message": "Metoda:"
   },

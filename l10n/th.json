@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "รวมนามสกุล"
   },
+  "scmd.associations.keys": {
+    "message": "Enter แก้ไข  F7 ใหม่  F8 เอาออก  Esc ปิด"
+  },
   "scmd.checksum.method": {
     "message": "วิธี:"
   },

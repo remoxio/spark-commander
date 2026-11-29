@@ -1,6 +1,7 @@
 //! Spark Commander in the terminal: the window's panels, keys and core,
 //! drawn as Midnight Commander does.
 
+mod associations;
 mod compare;
 mod dialog;
 mod editor;
@@ -82,6 +83,8 @@ pub enum Purpose {
     Tool(tools::Asked),
     /// The Tools menu's own.
     UserTool(user_tools::Asked),
+    /// The user's programs for file types.
+    Association(associations::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -143,7 +146,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SynchronizeDirs | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SynchronizeDirs | InternalAssociations | AssociateWith | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -397,6 +400,9 @@ impl App {
     /// The saved tabs; folders given on the command line open on the left
     /// and right.
     fn new(settings: Settings, session: &Session, folders: impl Iterator<Item = PathBuf>) -> Self {
+        // Tests never write the user's settings, sessions or activity log.
+        #[cfg(test)]
+        sc_core::settings::sandbox(std::env::temp_dir().join(format!("sc-tui-tests-{}", std::process::id())));
         let home = std::env::home_dir().unwrap_or_else(|| "/".into());
         let filter = settings.filter();
         let fallback = || {
@@ -597,6 +603,9 @@ impl App {
     fn chose(&mut self, choice: Choice) {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Places(_))) {
             return self.chose_place(choice);
+        }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Associations)) {
+            return self.chose_association(choice);
         }
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Renames)) {
             return self.chose_renames(choice);
@@ -930,12 +939,13 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Tool(asked))) => self.tool_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::UserTool(asked))) => self.user_tool_answered(asked, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Association(asked))) => self.association_answered(asked, &form, answer == Answer::Ok),
                     _ => {}
                 }
                 return;
@@ -1014,7 +1024,7 @@ impl App {
             KeyCode::Home if plain && !typing => return self.panel_mut().set_cursor(0),
             KeyCode::End if plain && !typing => return self.panel_mut().set_cursor(usize::MAX),
             KeyCode::Enter if plain && typing => return self.run_line(),
-            KeyCode::Enter if plain => return self.navigate(|panel| panel.open().map(drop)),
+            KeyCode::Enter if plain => return self.enter(),
             KeyCode::Backspace if plain && !typing => return self.navigate(Panel::up),
             KeyCode::PageUp if key.modifiers == KeyModifiers::CONTROL => {
                 return self.navigate(Panel::up);
@@ -1164,7 +1174,7 @@ impl App {
                 self.clicked = Some((Instant::now(), ix, row));
                 if double {
                     self.clicked = None;
-                    self.navigate(|panel| panel.open().map(drop));
+                    self.enter();
                 }
             }
             _ => {}
@@ -1248,6 +1258,8 @@ impl App {
             Command::CompareByContent => self.compare_files(),
             Command::MultiRenameTool => self.multi_rename(),
             Command::SynchronizeDirs => self.ask_sync(),
+            Command::InternalAssociations => self.internal_associations(),
+            Command::AssociateWith => self.associate_with(),
             Command::Search | Command::SearchInSeparateProcess => self.ask_find(),
             Command::Website => self.website(),
             Command::CheckForUpdates => self.check_for_updates(),
@@ -1502,6 +1514,9 @@ impl App {
 
     /// F3: a server's or an archive's file is copied out first.
     fn view(&mut self) {
+        if self.associated(false) {
+            return;
+        }
         let panel = self.panel();
         let Some(origin) = panel.origin() else {
             return;
@@ -1535,6 +1550,9 @@ impl App {
     /// a server's or an archive's file is copied out first, and what the editor
     /// saves goes back.
     fn edit(&mut self) {
+        if self.associated(true) {
+            return;
+        }
         let Some(origin) = self.panel().origin() else {
             return;
         };

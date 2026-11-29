@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "एक्सटेंशन सहित"
   },
+  "scmd.associations.keys": {
+    "message": "Enter संपादित करें  F7 नया  F8 हटाएँ  Esc बंद करें"
+  },
   "scmd.checksum.method": {
     "message": "विधि:"
   },

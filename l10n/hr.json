@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "S nastavkom"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Uredi  F7 Nova  F8 Ukloni  Esc Zatvori"
+  },
   "scmd.checksum.method": {
     "message": "Metoda:"
   },

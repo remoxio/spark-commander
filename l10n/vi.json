@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Kèm phần mở rộng"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Sửa  F7 Mới  F8 Gỡ  Esc Đóng"
+  },
   "scmd.checksum.method": {
     "message": "Phương pháp:"
   },

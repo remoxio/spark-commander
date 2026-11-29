@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Amb l’extensió"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Edita  F7 Nova  F8 Elimina  Esc Tanca"
+  },
   "scmd.checksum.method": {
     "message": "Mètode:"
   },

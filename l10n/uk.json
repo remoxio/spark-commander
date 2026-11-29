@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "З розширенням"
   },
+  "scmd.associations.keys": {
+    "message": "Enter Змінити  F7 Нове  F8 Прибрати  Esc Закрити"
+  },
   "scmd.checksum.method": {
     "message": "Метод:"
   },

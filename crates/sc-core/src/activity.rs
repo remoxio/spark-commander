@@ -38,6 +38,9 @@ impl Entry {
 const KEPT: usize = 1000;
 
 fn file() -> Option<PathBuf> {
+    if let Some(dir) = crate::settings::sandboxed() {
+        return Some(dir.join("activity.jsonl"));
+    }
     Some(dirs::data_local_dir()?.join("sparkcommander/activity.jsonl"))
 }
 

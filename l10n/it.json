@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Con estensione"
   },
+  "scmd.associations.keys": {
+    "message": "Invio Modifica  F7 Nuova  F8 Rimuovi  Esc Chiudi"
+  },
   "scmd.checksum.method": {
     "message": "Metodo:"
   },
