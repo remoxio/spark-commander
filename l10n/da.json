@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Med filendelse"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Kun denne computers filer kan lægges i udklipsholderen."
+  },
   "scmd.column.modified": {
     "message": "Ændret"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Fjern markering af gruppe"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Annullér  Ctrl+↑↓ Flyt  C Ryd færdige  Esc Luk"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopiér"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Åbn  F8 Fjern fra Bogmærker  Esc Luk"
+  },
+  "scmd.quit.running": {
+    "message": "Der kører stadig handlinger. Vil du afslutte og stoppe dem?"
   },
   "scmd.shell.press_enter": {
     "message": "Tryk på Enter for at vende tilbage til Spark Commander..."

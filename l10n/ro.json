@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Cu extensie"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Doar fișierele acestui computer intră în clipboard."
+  },
   "scmd.column.modified": {
     "message": "Modificat"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Deselectați un grup"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Anulează  Ctrl+↑↓ Mută  C Șterge cele terminate  Esc Închide"
+  },
   "scmd.key_bar.copy": {
     "message": "Copie"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Deschide  F8 Eliminați din Marcaje  Esc Închideți"
+  },
+  "scmd.quit.running": {
+    "message": "Operațiile încă rulează. Ieșiți și le opriți?"
   },
   "scmd.shell.press_enter": {
     "message": "Apăsați Enter pentru a reveni la Spark Commander..."

@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "З розширенням"
   },
+  "scmd.clipboard.only_local": {
+    "message": "До буфера обміну потрапляють лише файли цього комп'ютера."
+  },
   "scmd.column.modified": {
     "message": "Змінено"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Зняти виділення з групи"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Скасувати  Ctrl+↑↓ Перемістити  C Прибрати завершені  Esc Закрити"
+  },
   "scmd.key_bar.copy": {
     "message": "Копія"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Відкрити  F8 Вилучити із закладок  Esc Закрити"
+  },
+  "scmd.quit.running": {
+    "message": "Операції ще виконуються. Вийти й зупинити їх?"
   },
   "scmd.shell.press_enter": {
     "message": "Натисніть Enter, щоб повернутися до Spark Commander..."

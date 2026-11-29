@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Su plėtiniu"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Į iškarpinę dedami tik šio kompiuterio failai."
+  },
   "scmd.column.modified": {
     "message": "Pakeista"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Atžymėti grupę"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Atšaukti  Ctrl+↑↓ Perkelti  C Išvalyti baigtas  Esc Uždaryti"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopij."
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Atidaryti  F8 Šalinti iš žymelių  Esc Uždaryti"
+  },
+  "scmd.quit.running": {
+    "message": "Operacijos dar vykdomos. Išeiti ir jas sustabdyti?"
   },
   "scmd.shell.press_enter": {
     "message": "Paspauskite Enter, kad grįžtumėte į Spark Commander..."

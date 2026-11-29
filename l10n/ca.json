@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Amb l’extensió"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Només els fitxers d'aquest ordinador van al porta-retalls."
+  },
   "scmd.column.modified": {
     "message": "Modificat"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Desselecciona un grup"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Cancel·la  Ctrl+↑↓ Mou  C Neteja les acabades  Esc Tanca"
+  },
   "scmd.key_bar.copy": {
     "message": "Copia"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Obre  F8 Elimina de les adreces d’interès  Esc Tanca"
+  },
+  "scmd.quit.running": {
+    "message": "Encara s'estan fent operacions. Voleu sortir i aturar-les?"
   },
   "scmd.shell.press_enter": {
     "message": "Prem Enter per tornar a Spark Commander..."

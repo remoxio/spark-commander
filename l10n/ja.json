@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "拡張子も含める"
   },
+  "scmd.clipboard.only_local": {
+    "message": "クリップボードに入れられるのはこのコンピューターのファイルだけです。"
+  },
   "scmd.column.modified": {
     "message": "更新日時"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "グループの選択解除"
   },
+  "scmd.jobs.keys": {
+    "message": "Del 中止  Ctrl+↑↓ 移動  C 完了分を消去  Esc 閉じる"
+  },
   "scmd.key_bar.copy": {
     "message": "コピー"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter 開く  F8 ブックマークから削除  Esc 閉じる"
+  },
+  "scmd.quit.running": {
+    "message": "操作がまだ実行中です。終了して中止しますか?"
   },
   "scmd.shell.press_enter": {
     "message": "Enter キーを押すと Spark Commander に戻ります..."

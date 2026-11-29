@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Včetně přípony"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Do schránky jdou jen soubory tohoto počítače."
+  },
   "scmd.column.modified": {
     "message": "Změněno"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Odznačit skupinu"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Zrušit  Ctrl+↑↓ Posunout  C Vymazat dokončené  Esc Zavřít"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopír"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Otevřít  F8 Odebrat ze záložek  Esc Zavřít"
+  },
+  "scmd.quit.running": {
+    "message": "Operace stále probíhají. Ukončit a zastavit je?"
   },
   "scmd.shell.press_enter": {
     "message": "Stiskněte Enter pro návrat do aplikace Spark Commander..."

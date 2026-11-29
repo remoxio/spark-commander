@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "包含副檔名"
   },
+  "scmd.clipboard.only_local": {
+    "message": "只有本機的檔案可以放到剪貼簿上。"
+  },
   "scmd.column.modified": {
     "message": "修改時間"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "取消選取群組"
   },
+  "scmd.jobs.keys": {
+    "message": "Del 取消  Ctrl+↑↓ 移動  C 清除已完成  Esc 關閉"
+  },
   "scmd.key_bar.copy": {
     "message": "複製"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter 開啟  F8 從書籤中移除  Esc 關閉"
+  },
+  "scmd.quit.running": {
+    "message": "仍有操作在進行。要結束並停止它們嗎？"
   },
   "scmd.shell.press_enter": {
     "message": "按 Enter 返回 Spark Commander..."

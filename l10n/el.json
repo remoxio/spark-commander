@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Με την επέκταση"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Στο πρόχειρο μπαίνουν μόνο αρχεία αυτού του υπολογιστή."
+  },
   "scmd.column.modified": {
     "message": "Τροποποίηση"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Αποεπιλογή ομάδας"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Ακύρωση  Ctrl+↑↓ Μετακίνηση  C Εκκαθάριση ολοκληρωμένων  Esc Κλείσιμο"
+  },
   "scmd.key_bar.copy": {
     "message": "Αντιγρ"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Άνοιγμα  F8 Αφαίρεση από τους σελιδοδείκτες  Esc Κλείσιμο"
+  },
+  "scmd.quit.running": {
+    "message": "Εκτελούνται ακόμη λειτουργίες. Έξοδος και διακοπή τους;"
   },
   "scmd.shell.press_enter": {
     "message": "Πατήστε Enter για επιστροφή στο Spark Commander..."

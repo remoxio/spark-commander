@@ -27,6 +27,12 @@ pub enum Field {
     },
     /// Text to read, as a server's fingerprint; never focused.
     Note(String),
+    /// One of `options`: Left, Right and Space go round them.
+    Choice {
+        label: String,
+        options: Vec<String>,
+        at: usize,
+    },
 }
 
 pub struct Form {
@@ -111,6 +117,19 @@ impl Form {
         self
     }
 
+    pub fn choice(mut self, label: &str, options: Vec<String>, at: usize) -> Self {
+        self.fields.push(Field::Choice { label: label.into(), options, at });
+        self
+    }
+
+    /// A choice's option.
+    pub fn chosen(&self, ix: usize) -> usize {
+        match self.fields.get(ix) {
+            Some(Field::Choice { at, .. }) => *at,
+            _ => 0,
+        }
+    }
+
     /// A line's text; none for a box or a question without fields.
     pub fn value(&self, ix: usize) -> &str {
         match self.fields.get(ix) {
@@ -181,6 +200,8 @@ impl Form {
             (_, KeyCode::Down) => self.focus = forward,
             (_, KeyCode::Up) => self.focus = back,
             (Field::Check { on, .. }, KeyCode::Char(' ')) => *on = !*on,
+            (Field::Choice { options, at, .. }, KeyCode::Right | KeyCode::Char(' ')) => *at = (*at + 1) % options.len().max(1),
+            (Field::Choice { options, at, .. }, KeyCode::Left) => *at = (*at + options.len().max(1) - 1) % options.len().max(1),
             (Field::Text { input, .. }, _) => {
                 input.handle(key);
             }
@@ -194,16 +215,17 @@ impl Form {
         let width = 60.min(area.width.saturating_sub(4)).max(20);
         // Within the frame and its padding.
         let room = width.saturating_sub(4) as usize;
+        let buttons = button_rows(&self.buttons, room);
         let rows: u16 = self
             .fields
             .iter()
             .map(|field| match field {
                 Field::Text { .. } => 2,
-                Field::Check { .. } => 1,
+                Field::Check { .. } | Field::Choice { .. } => 1,
                 Field::Note(text) => wrap(text, room).len() as u16,
             })
             .sum();
-        let height = (rows + 4).min(area.height);
+        let height = (rows + 3 + buttons.len().max(1) as u16).min(area.height);
         let at = Rect::new(
             area.x + area.width.saturating_sub(width) / 2,
             area.y + area.height.saturating_sub(height) / 2,
@@ -256,24 +278,33 @@ impl Form {
                     }
                     continue;
                 }
+                Field::Choice { label, options, at } => {
+                    let option = options.get(*at).map_or("", String::as_str);
+                    let style = if focused { skin().focus } else { skin().dialog };
+                    buf.set_string(inner.x, y, fit(&format!("{label} ‹ {option} ›"), room), style);
+                }
             }
             y += 1;
         }
-        let y = inner.bottom().saturating_sub(1);
         match self.buttons.is_empty() {
             true => {
+                let y = inner.bottom().saturating_sub(1);
                 let buttons = t!("scmd.dialog.buttons");
                 let x = inner.x + inner.width.saturating_sub(buttons.width() as u16) / 2;
                 frame.buffer_mut().set_stringn(x, y, &buttons, room, skin().dialog);
             }
             false => {
-                let shown: Vec<String> = self.buttons.iter().map(|label| format!("[ {label} ]")).collect();
-                let width = shown.iter().map(|button| button.width() + 1).sum::<usize>().saturating_sub(1);
-                let mut x = inner.x + inner.width.saturating_sub(width as u16) / 2;
-                for (ix, button) in shown.iter().enumerate() {
-                    let style = if ix == self.button { skin().focus } else { skin().dialog };
-                    let left = (inner.right().saturating_sub(x)) as usize;
-                    x += frame.buffer_mut().set_stringn(x, y, button, left, style).0.saturating_sub(x) + 1;
+                // Rows of buttons that fit, the last row at the bottom.
+                let first = inner.bottom().saturating_sub(buttons.len() as u16);
+                for (line, row) in buttons.iter().enumerate() {
+                    let width = row.iter().map(|&ix| format!("[ {} ]", self.buttons[ix]).width() + 1).sum::<usize>().saturating_sub(1);
+                    let mut x = inner.x + inner.width.saturating_sub(width as u16) / 2;
+                    for &ix in row {
+                        let button = format!("[ {} ]", self.buttons[ix]);
+                        let style = if ix == self.button { skin().focus } else { skin().dialog };
+                        let left = (inner.right().saturating_sub(x)) as usize;
+                        x += frame.buffer_mut().set_stringn(x, first + line as u16, &button, left, style).0.saturating_sub(x) + 1;
+                    }
                 }
             }
         }
@@ -368,6 +399,26 @@ impl Chooser {
     }
 }
 
+/// The buttons' indices in rows that fit `width` columns.
+fn button_rows(labels: &[String], width: usize) -> Vec<Vec<usize>> {
+    let mut rows: Vec<Vec<usize>> = Vec::new();
+    let mut used = 0;
+    for (ix, label) in labels.iter().enumerate() {
+        let button = label.width() + 4;
+        match rows.last_mut() {
+            Some(row) if used + 1 + button <= width => {
+                row.push(ix);
+                used += 1 + button;
+            }
+            _ => {
+                rows.push(vec![ix]);
+                used = button;
+            }
+        }
+    }
+    rows
+}
+
 /// `text`'s lines, each broken between words to fit `width` columns (a longer word anywhere).
 fn wrap(text: &str, width: usize) -> Vec<String> {
     let mut lines = Vec::new();
@@ -414,6 +465,18 @@ mod tests {
         assert!(form.checked(1));
         assert_eq!(form.key(&key(KeyCode::Enter)), Answer::Ok);
         assert_eq!(form.value(0), "last!");
+    }
+
+    #[test]
+    fn chooses_and_wraps_buttons() {
+        let key = |code| KeyEvent::new(code, KeyModifiers::NONE);
+        let mut form = Form::new("Copy").choice("If it exists:", vec!["Ask".into(), "Skip".into(), "Older".into()], 0);
+        form.key(&key(KeyCode::Left));
+        assert_eq!(form.chosen(0), 2);
+        form.key(&key(KeyCode::Char(' ')));
+        assert_eq!(form.chosen(0), 0);
+        let labels: Vec<String> = ["Overwrite", "Overwrite all", "Skip", "Skip all", "Rename", "Cancel"].map(String::from).to_vec();
+        assert_eq!(button_rows(&labels, 56), [vec![0, 1, 2, 3], vec![4, 5]]);
     }
 
     #[test]

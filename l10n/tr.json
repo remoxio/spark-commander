@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Uzantıyla birlikte"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Panoya yalnızca bu bilgisayarın dosyaları konur."
+  },
   "scmd.column.modified": {
     "message": "Değiştirilme"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Grup seçimini kaldır"
   },
+  "scmd.jobs.keys": {
+    "message": "Del İptal  Ctrl+↑↓ Taşı  C Bitenleri temizle  Esc Kapat"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopya"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Aç  F8 Yer imlerinden kaldır  Esc Kapat"
+  },
+  "scmd.quit.running": {
+    "message": "İşlemler hâlâ sürüyor. Çıkıp durdurulsun mu?"
   },
   "scmd.shell.press_enter": {
     "message": "Spark Commander’a dönmek için Enter tuşuna basın..."

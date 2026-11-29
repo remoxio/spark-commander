@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Met extensie"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Alleen bestanden van deze computer gaan naar het klembord."
+  },
   "scmd.column.modified": {
     "message": "Gewijzigd"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Groep deselecteren"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Annuleren  Ctrl+↑↓ Verplaatsen  C Voltooide wissen  Esc Sluiten"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopie"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Openen  F8 Uit Bladwijzers verwijderen  Esc Sluiten"
+  },
+  "scmd.quit.running": {
+    "message": "Er lopen nog bewerkingen. Afsluiten en ze stoppen?"
   },
   "scmd.shell.press_enter": {
     "message": "Druk op Enter om terug te gaan naar Spark Commander..."

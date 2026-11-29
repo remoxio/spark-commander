@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Med filändelse"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Bara den här datorns filer kan läggas i urklipp."
+  },
   "scmd.column.modified": {
     "message": "Ändrad"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Avmarkera grupp"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Avbryt  Ctrl+↑↓ Flytta  C Rensa klara  Esc Stäng"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopia"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Öppna  F8 Ta bort från Bokmärken  Esc Stäng"
+  },
+  "scmd.quit.running": {
+    "message": "Åtgärder pågår fortfarande. Avsluta och stoppa dem?"
   },
   "scmd.shell.press_enter": {
     "message": "Tryck på Enter för att återgå till Spark Commander..."

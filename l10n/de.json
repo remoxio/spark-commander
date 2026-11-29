@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Mit Endung"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Nur Dateien dieses Computers kommen in die Zwischenablage."
+  },
   "scmd.column.modified": {
     "message": "Geändert"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Gruppe abwählen"
   },
+  "scmd.jobs.keys": {
+    "message": "Entf Abbrechen  Strg+↑↓ Verschieben  C Erledigte entfernen  Esc Schließen"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopier"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Öffnen  F8 Aus Lesezeichen entfernen  Esc Schließen"
+  },
+  "scmd.quit.running": {
+    "message": "Es laufen noch Vorgänge. Beenden und sie abbrechen?"
   },
   "scmd.shell.press_enter": {
     "message": "Drücke Enter, um zu Spark Commander zurückzukehren..."

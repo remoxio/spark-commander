@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Dengan ekstensi"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Hanya berkas komputer ini yang masuk papan klip."
+  },
   "scmd.column.modified": {
     "message": "Diubah"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Batalkan pilihan grup"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Batal  Ctrl+↑↓ Pindah  C Hapus yang selesai  Esc Tutup"
+  },
   "scmd.key_bar.copy": {
     "message": "Salin"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Buka  F8 Hapus dari Markah  Esc Tutup"
+  },
+  "scmd.quit.running": {
+    "message": "Operasi masih berjalan. Keluar dan hentikan?"
   },
   "scmd.shell.press_enter": {
     "message": "Tekan Enter untuk kembali ke Spark Commander..."

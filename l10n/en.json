@@ -4339,6 +4339,10 @@
     "description": "Multi-Rename Tool: a checkbox for Search for, the extension searched too. Keep it short.",
     "message": "With extension"
   },
+  "scmd.clipboard.only_local": {
+    "description": "scmd: Ctrl+C or Ctrl+X on a server's or an archive's files.",
+    "message": "Only this computer's files go on the clipboard."
+  },
   "scmd.column.modified": {
     "description": "scmd (the terminal app), a panel's column title over the files' last modified time; centred in 16 columns, longer is cut: keep it short.",
     "message": "Modified"
@@ -4507,6 +4511,10 @@
     "description": "scmd (the terminal app), title of the dialog that unselects the files matching patterns (the - key, as in Midnight Commander).",
     "message": "Unselect group"
   },
+  "scmd.jobs.keys": {
+    "description": "scmd: the keys under the operations' list (copies, moves, deletes). Keep it short; the keys' names stay.",
+    "message": "Del Cancel  Ctrl+↑↓ Move  C Clear finished  Esc Close"
+  },
   "scmd.key_bar.copy": {
     "description": "F5: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",
     "message": "Copy"
@@ -4578,6 +4586,10 @@
   "scmd.places.keys": {
     "description": "scmd (the terminal app), the line of keys under the list of bookmarks and saved connections (Ctrl+D). Enter, F8 and Esc are key names: keep them and their order; translate the words after each (Open: go to the bookmark or connect; Remove from Bookmarks; Close the list).",
     "message": "Enter Open  F8 Remove from Bookmarks  Esc Close"
+  },
+  "scmd.quit.running": {
+    "description": "scmd: F10 while copies or deletes still run.",
+    "message": "Operations are still running. Quit and stop them?"
   },
   "scmd.shell.press_enter": {
     "description": "scmd (the terminal app), printed after a command typed in its command line has run in the terminal; Enter is the key's name.",

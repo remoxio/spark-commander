@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Ar paplašinājumu"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Starpliktuvē var likt tikai šī datora failus."
+  },
   "scmd.column.modified": {
     "message": "Mainīts"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Noņemt atlasi grupai"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Atcelt  Ctrl+↑↓ Pārvietot  C Notīrīt pabeigtās  Esc Aizvērt"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopēt"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Atvērt  F8 Noņemt no grāmatzīmēm  Esc Aizvērt"
+  },
+  "scmd.quit.running": {
+    "message": "Darbības vēl notiek. Iziet un tās apturēt?"
   },
   "scmd.shell.press_enter": {
     "message": "Nospiediet Enter, lai atgrieztos Spark Commander..."

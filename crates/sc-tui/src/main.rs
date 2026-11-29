@@ -7,6 +7,7 @@ mod input;
 mod keys;
 mod menu;
 mod music;
+mod ops;
 mod picture;
 mod skin;
 #[cfg(unix)]
@@ -63,6 +64,8 @@ pub type Done = Box<dyn FnOnce(&mut App) + Send>;
 /// What a dialog's answer is for.
 pub enum Purpose {
     Find,
+    /// The file operations'.
+    Ops(ops::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// sedit's.
@@ -106,6 +109,8 @@ enum Foreground {
     Subshell,
     /// sedit's text, staged, written over a file as administrator; then whether sedit closes.
     Admin(PathBuf, PathBuf, bool),
+    /// What permission refused, done as administrator.
+    Elevated(sc_core::system::elevate::Action),
 }
 
 /// The window's own: scmd has one shell, Ctrl+O's.
@@ -115,9 +120,9 @@ const NOT_HERE: [Command; 1] = [Command::NewTerminal];
 fn lacks(command: Command) -> Option<&'static str> {
     use Command::*;
     match command {
-        Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard => Some("file_operations"),
         ConnectToServer => Some("servers"),
-        Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard | RenameInPlace | NewTextFile
+        | Undo | Redo | OperationQueue | BackgroundTransferManager | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -168,6 +173,8 @@ pub struct App {
     done: (mpsc::Sender<Done>, mpsc::Receiver<Done>),
     /// sview's and sedit's: no panels, closing the viewer or the editor quits.
     alone: bool,
+    /// Copies, moves and deletes in the background.
+    pub transfers: ops::Transfers,
     quit: bool,
 }
 
@@ -387,6 +394,7 @@ impl App {
             picker: None,
             done: mpsc::channel(),
             alone: false,
+            transfers: ops::Transfers::default(),
             quit: false,
         };
         for (ix, folder) in folders.take(2).enumerate() {
@@ -466,6 +474,9 @@ impl App {
             }
             while let Ok(done) = self.done.1.try_recv() {
                 done(self);
+                redraw = true;
+            }
+            if self.watch_queue() {
                 redraw = true;
             }
             if let Some(foreground) = self.foreground.take() {
@@ -844,6 +855,12 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_)))) {
+                if let Some((form, Purpose::Ops(asked))) = self.form.take() {
+                    self.ops_answered(asked, &form, answer == Answer::Ok);
+                }
+                return;
+            }
             if answer != Answer::Open
                 && let Some((form, purpose)) = self.form.take()
                 && answer == Answer::Ok
@@ -876,6 +893,9 @@ impl App {
             let choice = chooser.key(&key);
             return self.chose(choice);
         }
+        if self.transfers.listed.is_some() {
+            return self.jobs_key(&key);
+        }
         if self.menus.is_open() {
             if let Some(picked) = self.menus.key(&key) {
                 self.picked(picked);
@@ -907,7 +927,7 @@ impl App {
                 return self.navigate(Panel::up);
             }
             KeyCode::Esc => return self.command.clear(),
-            KeyCode::F(10) if plain => return self.quit = true,
+            KeyCode::F(10) if plain => return self.want_quit(),
             KeyCode::F(9) if plain => {
                 self.make_menus();
                 return self.menus.open(0);
@@ -969,7 +989,7 @@ impl App {
             }
             return;
         }
-        if self.form.is_some() || self.chooser.is_some() {
+        if self.form.is_some() || self.chooser.is_some() || self.transfers.listed.is_some() {
             return;
         }
         let at = ratatui::layout::Position::new(mouse.column, mouse.row);
@@ -1043,7 +1063,20 @@ impl App {
         }
         let side = self.active;
         match command {
-            Command::Quit => self.quit = true,
+            Command::Quit => self.want_quit(),
+            Command::Copy => self.transfer(sc_core::ops::Kind::Copy),
+            Command::Move => self.transfer(sc_core::ops::Kind::Move),
+            Command::NewFolder => self.new_folder(),
+            Command::Delete => self.ask_delete(true),
+            Command::DeletePermanently => self.ask_delete(false),
+            Command::RenameInPlace => self.rename(),
+            Command::NewTextFile => self.new_text_file(),
+            Command::Undo => self.undo(false),
+            Command::Redo => self.undo(true),
+            Command::CopyToClipboard => self.clip(false),
+            Command::CutToClipboard => self.clip(true),
+            Command::PasteFromClipboard => self.paste(),
+            Command::OperationQueue | Command::BackgroundTransferManager => self.list_jobs(),
             Command::ToggleMark => self.panel_mut().toggle_mark(),
             Command::MarkInPlace => self.panel_mut().mark_in_place(),
             Command::SelectAll => self.panel_mut().mark_all(true),
@@ -1205,6 +1238,10 @@ impl App {
             }
             Foreground::Subshell => self.subshell(),
             Foreground::Admin(staged, file, then_close) => self.save_as_admin(staged, file, then_close),
+            Foreground::Elevated(action) => {
+                self.run_elevated(&action);
+                self.panel().folder().to_owned()
+            }
         };
         for side in &mut self.sides {
             side.tabs.reload_folder(&folder);

@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Kèm phần mở rộng"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Chỉ tệp của máy tính này mới vào được bảng nhớ tạm."
+  },
   "scmd.column.modified": {
     "message": "Ngày sửa"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Bỏ chọn nhóm"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Hủy  Ctrl+↑↓ Di chuyển  C Xóa mục đã xong  Esc Đóng"
+  },
   "scmd.key_bar.copy": {
     "message": "Chép"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Mở  F8 Xóa khỏi Dấu trang  Esc Đóng"
+  },
+  "scmd.quit.running": {
+    "message": "Các thao tác vẫn đang chạy. Thoát và dừng chúng?"
   },
   "scmd.shell.press_enter": {
     "message": "Nhấn Enter để quay lại Spark Commander..."

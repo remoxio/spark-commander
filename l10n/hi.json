@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "एक्सटेंशन सहित"
   },
+  "scmd.clipboard.only_local": {
+    "message": "क्लिपबोर्ड पर केवल इस कंप्यूटर की फ़ाइलें जाती हैं।"
+  },
   "scmd.column.modified": {
     "message": "बदला गया"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "समूह का चयन हटाएं"
   },
+  "scmd.jobs.keys": {
+    "message": "Del रद्द करें  Ctrl+↑↓ खिसकाएँ  C पूरे हटाएँ  Esc बंद करें"
+  },
   "scmd.key_bar.copy": {
     "message": "कॉपी"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter खोलें  F8 बुकमार्क से हटाएं  Esc बंद करें"
+  },
+  "scmd.quit.running": {
+    "message": "कार्य अभी चल रहे हैं। बंद करें और उन्हें रोकें?"
   },
   "scmd.shell.press_enter": {
     "message": "Spark Commander पर लौटने के लिए Enter दबाएं..."

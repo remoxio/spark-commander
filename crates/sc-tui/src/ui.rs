@@ -13,11 +13,11 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use crate::App;
 use crate::skin::skin;
 
-/// The panels' function keys; F1 and F2 have none yet.
+/// The panels' function keys; F1 has none yet.
 fn keys() -> [String; 10] {
     [
         String::new(),
-        String::new(),
+        sc_core::menu::button_label(sc_core::menu::Command::RenameInPlace),
         t!("scmd.key_bar.view"),
         t!("scmd.key_bar.edit"),
         t!("scmd.key_bar.copy"),
@@ -54,6 +54,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         }
         (None, None) => draw_panels(frame, app),
     }
+    crate::ops::draw_jobs(frame, app);
     if let Some(chooser) = &app.chooser {
         chooser.draw(frame);
     }
@@ -374,9 +375,11 @@ fn command_line(frame: &mut Frame, area: Rect, app: &App) {
         return;
     }
     // What runs meanwhile, at the row's end.
-    let room = match &app.busy {
+    let busy = app.busy.clone().or_else(|| app.transfer_status());
+    let room = match &busy {
         Some(busy) => {
-            let busy = tail(busy, room / 2);
+            // Its start: how far it is.
+            let busy = fit(busy, (room / 2).min(busy.width()));
             let at = area.right().saturating_sub(busy.width() as u16);
             buf.set_string(at, area.y, &busy, Style::new().add_modifier(ratatui::style::Modifier::BOLD));
             room.saturating_sub(busy.width() + 1)

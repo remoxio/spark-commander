@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Koos laiendiga"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Lõikelauale saab panna ainult selle arvuti faile."
+  },
   "scmd.column.modified": {
     "message": "Muudetud"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Tühista rühma valik"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Tühista  Ctrl+↑↓ Liiguta  C Eemalda lõpetatud  Esc Sulge"
+  },
   "scmd.key_bar.copy": {
     "message": "Koopia"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Ava  F8 Eemalda järjehoidjatest  Esc Sulge"
+  },
+  "scmd.quit.running": {
+    "message": "Toimingud on veel pooleli. Kas väljuda ja need peatada?"
   },
   "scmd.shell.press_enter": {
     "message": "Vajuta Enter, et naasta Spark Commanderisse..."

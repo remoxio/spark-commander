@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "S končnico"
   },
+  "scmd.clipboard.only_local": {
+    "message": "V odložišče gredo le datoteke tega računalnika."
+  },
   "scmd.column.modified": {
     "message": "Spremenjeno"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Odstrani skupino iz izbora"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Prekliči  Ctrl+↑↓ Premakni  C Počisti končana  Esc Zapri"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopir."
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Odpri  F8 Odstrani iz zaznamkov  Esc Zapri"
+  },
+  "scmd.quit.running": {
+    "message": "Opravila še tečejo. Želite končati in jih ustaviti?"
   },
   "scmd.shell.press_enter": {
     "message": "Pritisnite Enter za vrnitev v Spark Commander..."

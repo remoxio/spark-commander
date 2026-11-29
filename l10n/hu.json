@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Kiterjesztéssel"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Csak ennek a gépnek a fájljai kerülhetnek a vágólapra."
+  },
   "scmd.column.modified": {
     "message": "Módosítva"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Csoport kijelölésének megszüntetése"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Megszakítás  Ctrl+↑↓ Mozgatás  C Befejezettek törlése  Esc Bezárás"
+  },
   "scmd.key_bar.copy": {
     "message": "Másol"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Megnyitás  F8 Eltávolítás a Könyvjelzők közül  Esc Bezárás"
+  },
+  "scmd.quit.running": {
+    "message": "Még futnak műveletek. Kilépés, leállítva őket?"
   },
   "scmd.shell.press_enter": {
     "message": "Nyomd meg az Entert a Spark Commanderhez való visszatéréshez..."

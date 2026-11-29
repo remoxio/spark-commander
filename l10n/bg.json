@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "С разширението"
   },
+  "scmd.clipboard.only_local": {
+    "message": "В клипборда се слагат само файлове от този компютър."
+  },
   "scmd.column.modified": {
     "message": "Променен"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Премахване на избора на група"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Отказ  Ctrl+↑↓ Премести  C Изчисти завършените  Esc Затвори"
+  },
   "scmd.key_bar.copy": {
     "message": "Копир."
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Отваряне  F8 Премахване от отметките  Esc Затваряне"
+  },
+  "scmd.quit.running": {
+    "message": "Още се изпълняват операции. Изход и спиране?"
   },
   "scmd.shell.press_enter": {
     "message": "Натиснете Enter, за да се върнете в Spark Commander..."

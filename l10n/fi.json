@@ -3254,6 +3254,9 @@
   "rename.with_extension": {
     "message": "Myös pääte"
   },
+  "scmd.clipboard.only_local": {
+    "message": "Leikepöydälle voi viedä vain tämän tietokoneen tiedostoja."
+  },
   "scmd.column.modified": {
     "message": "Muokattu"
   },
@@ -3380,6 +3383,9 @@
   "scmd.group.unselect_title": {
     "message": "Poista ryhmän valinta"
   },
+  "scmd.jobs.keys": {
+    "message": "Del Peruuta  Ctrl+↑↓ Siirrä  C Poista valmiit  Esc Sulje"
+  },
   "scmd.key_bar.copy": {
     "message": "Kopioi"
   },
@@ -3433,6 +3439,9 @@
   },
   "scmd.places.keys": {
     "message": "Enter Avaa  F8 Poista kirjanmerkeistä  Esc Sulje"
+  },
+  "scmd.quit.running": {
+    "message": "Toimintoja on yhä käynnissä. Lopetetaanko ja keskeytetäänkö ne?"
   },
   "scmd.shell.press_enter": {
     "message": "Palaa Spark Commanderiin painamalla Enter..."
