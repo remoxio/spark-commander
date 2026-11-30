@@ -3366,7 +3366,7 @@
     "message": "Не вдалося зберегти відкриті вкладки: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Який файл? Вкажіть його назву, наприклад: sview notes.txt"
+    "message": "Який файл? Вкажіть його назву, наприклад: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Назад"
@@ -3486,7 +3486,7 @@
     "message": "Як-от sftp://user@host:22/path; також ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 редагує у $VISUAL або $EDITOR, а не в sedit"
+    "message": "F4 редагує у $VISUAL або $EDITOR, а не в scedit"
   },
   "scmd.settings.skin": {
     "message": "Кольори (скін)"

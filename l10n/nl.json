@@ -3366,7 +3366,7 @@
     "message": "Kan de geopende tabbladen niet opslaan: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Welk bestand? Geef de naam op, bijvoorbeeld: sview notes.txt"
+    "message": "Welk bestand? Geef de naam op, bijvoorbeeld: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Achterwaarts"
@@ -3486,7 +3486,7 @@
     "message": "Zoals sftp://user@host:22/path; ook ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 bewerkt in $VISUAL of $EDITOR, niet in sedit"
+    "message": "F4 bewerkt in $VISUAL of $EDITOR, niet in scedit"
   },
   "scmd.settings.skin": {
     "message": "Kleuren (skin)"

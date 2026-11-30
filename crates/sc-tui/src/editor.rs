@@ -1,4 +1,4 @@
-//! sedit, and scmd's F4: an editor as Midnight Commander's mcedit, over the
+//! scedit, and scmd's F4: an editor as Midnight Commander's mcedit, over the
 //! core's text (`edit::buffer`). mcedit's keys, the common ones beside them:
 //! F2 or Ctrl+S saves, F3 marks a block (F5 copies it to the caret, F6 moves
 //! it there, F8 deletes it), F7 finds, F4 replaces, F9 its menus, F10 quits.
@@ -810,7 +810,7 @@ impl App {
             Act::Reload => self.reload_editor(true),
             Act::Close => self.close_editor(),
             Act::Cut | Act::Copy => self.copy_out(act == Act::Cut),
-            // The desktop's clipboard where the terminal reaches it, else sedit's own.
+            // The desktop's clipboard where the terminal reaches it, else scedit's own.
             Act::Paste => {
                 let text = sc_core::system::clipboard::text().filter(|text| !text.is_empty()).unwrap_or_else(|| self.clipboard.clone());
                 if let Some(editor) = self.editor.as_mut() {
@@ -858,7 +858,7 @@ impl App {
         }
     }
 
-    /// Copy and Cut: to sedit's own clipboard, the terminal's (OSC 52) where it
+    /// Copy and Cut: to scedit's own clipboard, the terminal's (OSC 52) where it
     /// takes it, and the desktop's where the terminal reaches it.
     fn copy_out(&mut self, cut: bool) {
         let Some(editor) = self.editor.as_mut() else { return };

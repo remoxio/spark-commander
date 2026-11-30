@@ -1,4 +1,4 @@
-//! F9's menus, the window's (the core's `MENUS`), or sedit's: their names on
+//! F9's menus, the window's (the core's `MENUS`), or scedit's: their names on
 //! the top line, each dropping down under its name, as Midnight Commander's.
 //! Every menu and item has its letter: Alt+letter opens a menu, the letter
 //! alone picks in it.

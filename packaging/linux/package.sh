@@ -31,8 +31,8 @@ rm -rf "$DIR"
 mkdir -p "$DIR/share/applications" "$DIR/share/icons"
 cp "$BIN/sparkcommander" "$BIN/scmd" "$DIR/"
 # scmd's viewer and editor alone, as mc's mcview and mcedit are mc by other names.
-ln -s scmd "$DIR/sview"
-ln -s scmd "$DIR/sedit"
+ln -s scmd "$DIR/scview"
+ln -s scmd "$DIR/scedit"
 # The desktop's look through its toolkit, KDE's Qt style, the GTK 3 theme
 # of Xfce, MATE and Cinnamon, GNOME's libadwaita: built with the oldest Qt 6,
 # GTK 3 and libadwaita the release is for.

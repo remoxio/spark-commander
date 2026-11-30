@@ -3366,7 +3366,7 @@
     "message": "Nem sikerült menteni a megnyitott lapokat: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Melyik fájl? Adja meg a nevét, például: sview notes.txt"
+    "message": "Melyik fájl? Adja meg a nevét, például: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Visszafelé"

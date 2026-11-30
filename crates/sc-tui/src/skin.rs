@@ -43,7 +43,7 @@ pub struct Skin {
     pub status: Style,
     pub viewer: Style,
     pub found: Style,
-    /// sedit's text, its selection, the whitespace it shows, control characters, line numbers.
+    /// scedit's text, its selection, the whitespace it shows, control characters, line numbers.
     pub editor: Style,
     pub editor_marked: Style,
     pub editor_whitespace: Style,

@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File packaging\windows\package.ps1 -Arch aar
 
 | In the folder | From |
 |---|---|
-| `sparkcommander.exe` (the app), `scmd.exe` (in the terminal), `sview.cmd` and `sedit.cmd` (scmd's viewer and editor alone: `scmd -v`, `scmd -e`) | `cargo build --release`; the C runtime is linked in |
+| `sparkcommander.exe` (the app), `scmd.exe` (in the terminal), `scview.cmd` and `scedit.cmd` (scmd's viewer and editor alone: `scmd -v`, `scmd -e`) | `cargo build --release`; the C runtime is linked in |
 | `7zip\` | `vendor/7zip`, with its license |
 | `pdfium\` | `vendor/pdfium`, with its licenses |
 

@@ -19,7 +19,7 @@ ratatui-image = { version = "11.1", default-features = false, features = ["cross
 image = { version = "0.25", default-features = false }
 # Column widths of names; ratatui builds it already.
 unicode-width = "0.2"
-# sedit's copies to the terminal's clipboard (OSC 52); the core builds it already.
+# scedit's copies to the terminal's clipboard (OSC 52); the core builds it already.
 base64 = "0.22"
 
 # Ctrl+O's shell in a pty of its own; the app builds it already.

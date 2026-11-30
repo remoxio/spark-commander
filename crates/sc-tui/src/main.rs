@@ -95,7 +95,7 @@ pub enum Purpose {
     Settings(usize),
     /// Select (true) or Unselect Group.
     Group(bool),
-    /// sedit's.
+    /// scedit's.
     Edit(editor::Asked),
     /// The name taken when none is typed.
     NewWorkspace(String),
@@ -134,7 +134,7 @@ enum Foreground {
     Editor(PathBuf, Option<Upload>),
     /// Ctrl+O's shell, as Midnight Commander's.
     Subshell,
-    /// sedit's text, staged, written over a file as administrator; then whether sedit closes.
+    /// scedit's text, staged, written over a file as administrator; then whether scedit closes.
     Admin(PathBuf, PathBuf, bool),
     /// What permission refused, done as administrator.
     Elevated(sc_core::system::elevate::Action),
@@ -178,9 +178,9 @@ pub struct App {
     pub message: Option<Message>,
     pub places: Places,
     pub viewer: Option<Viewer>,
-    /// sedit, or F4's.
+    /// scedit, or F4's.
     pub editor: Option<editor::Editor>,
-    /// What sedit copied or cut.
+    /// What scedit copied or cut.
     clipboard: String,
     pub form: Option<(Form, Purpose)>,
     /// Alt+W's list of the workspaces, Ctrl+D's of the bookmarks and connections.
@@ -208,7 +208,7 @@ pub struct App {
     /// How the terminal draws pictures; asked at the start.
     picker: Option<Picker>,
     done: (mpsc::Sender<Done>, mpsc::Receiver<Done>),
-    /// sview's and sedit's: no panels, closing the viewer or the editor quits.
+    /// scview's and scedit's: no panels, closing the viewer or the editor quits.
     alone: bool,
     /// Copies, moves and deletes in the background.
     pub transfers: ops::Transfers,
@@ -266,10 +266,10 @@ fn main() -> io::Result<()> {
     settings.apply_globally();
     // Folders to open, and as mc's: -S or --skin and the skin's name; -v or
     // --view and files to view, -e or --edit and a file to edit, as when
-    // started as sview or sedit (links to scmd), mc's mcview and mcedit.
+    // started as scview or scedit (links to scmd), mc's mcview and mcedit.
     let called = std::env::args_os().next().map(PathBuf::from);
     let stem = called.as_deref().and_then(Path::file_stem);
-    let (mut view, mut edit) = (stem.is_some_and(|stem| stem == "sview"), stem.is_some_and(|stem| stem == "sedit"));
+    let (mut view, mut edit) = (stem.is_some_and(|stem| stem == "scview"), stem.is_some_and(|stem| stem == "scedit"));
     let (mut paths, mut skin) = (Vec::new(), settings.scmd_skin.clone());
     let mut args = std::env::args_os().skip(1);
     while let Some(arg) = args.next() {
@@ -324,7 +324,7 @@ fn main() -> io::Result<()> {
     ran
 }
 
-/// sview: the viewer alone, N and P going through the files given; closing it
+/// scview: the viewer alone, N and P going through the files given; closing it
 /// ends scmd. Its tabs and workspaces stay as they were.
 fn view_alone(settings: Settings, files: Vec<PathBuf>, problems: Vec<String>) -> io::Result<()> {
     let Some(first) = files.first().cloned() else {
@@ -347,7 +347,7 @@ fn view_alone(settings: Settings, files: Vec<PathBuf>, problems: Vec<String>) ->
     ran
 }
 
-/// sedit: the editor alone, on the file given (a new one where there is
+/// scedit: the editor alone, on the file given (a new one where there is
 /// none); closing it ends scmd.
 fn edit_alone(settings: Settings, file: Option<PathBuf>, problems: Vec<String>) -> io::Result<()> {
     let options = settings.editor.clone();
@@ -403,7 +403,7 @@ fn start() -> DefaultTerminal {
         EnableMouseCapture,
         SetTitle("Spark Commander")
     );
-    // Pasted text comes whole, not as keys: Enter in it does not indent in sedit.
+    // Pasted text comes whole, not as keys: Enter in it does not indent in scedit.
     let _ = execute!(io::stdout(), EnableBracketedPaste);
     terminal
 }
@@ -1640,7 +1640,7 @@ impl App {
         });
     }
 
-    /// F4 in sedit, or in the terminal's editor (Settings' scmd_external_editor);
+    /// F4 in scedit, or in the terminal's editor (Settings' scmd_external_editor);
     /// a server's or an archive's file is copied out first, and what the editor
     /// saves goes back.
     fn edit(&mut self) {
@@ -1672,7 +1672,7 @@ impl App {
         });
     }
 
-    /// Pasted into a dialog's line, sedit, or the command line.
+    /// Pasted into a dialog's line, scedit, or the command line.
     fn pasted(&mut self, text: &str) {
         let text = text.replace("\r\n", "\n").replace('\r', "\n");
         if let Some((form, _)) = self.form.as_mut() {

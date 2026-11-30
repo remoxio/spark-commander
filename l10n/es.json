@@ -3366,7 +3366,7 @@
     "message": "No se pudieron guardar las pestañas abiertas: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "¿Qué archivo? Indique su nombre, por ejemplo: sview notes.txt"
+    "message": "¿Qué archivo? Indique su nombre, por ejemplo: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Hacia atrás"
@@ -3486,7 +3486,7 @@
     "message": "Como sftp://user@host:22/path; también ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 edita con $VISUAL o $EDITOR, no con sedit"
+    "message": "F4 edita con $VISUAL o $EDITOR, no con scedit"
   },
   "scmd.settings.skin": {
     "message": "Colores (tema)"

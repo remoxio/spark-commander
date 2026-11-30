@@ -3366,7 +3366,7 @@
     "message": "Açık sekmeler kaydedilemedi: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Hangi dosya? Adını belirtin, örneğin: sview notes.txt"
+    "message": "Hangi dosya? Adını belirtin, örneğin: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Geriye doğru"
@@ -3486,7 +3486,7 @@
     "message": "Örneğin sftp://user@host:22/path; ayrıca ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4, sedit yerine $VISUAL veya $EDITOR ile düzenler"
+    "message": "F4, scedit yerine $VISUAL veya $EDITOR ile düzenler"
   },
   "scmd.settings.skin": {
     "message": "Renkler (tema)"

@@ -3366,7 +3366,7 @@
     "message": "Nepavyko įrašyti atvertų kortelių: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Kuris failas? Nurodykite jo pavadinimą, pavyzdžiui: sview notes.txt"
+    "message": "Kuris failas? Nurodykite jo pavadinimą, pavyzdžiui: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Atgal"
@@ -3486,7 +3486,7 @@
     "message": "Pvz., sftp://user@host:22/path; taip pat ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 redaguoja per $VISUAL arba $EDITOR, ne per sedit"
+    "message": "F4 redaguoja per $VISUAL arba $EDITOR, ne per scedit"
   },
   "scmd.settings.skin": {
     "message": "Spalvos (apvalkalas)"

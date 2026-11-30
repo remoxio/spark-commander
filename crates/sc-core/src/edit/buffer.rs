@@ -1,4 +1,4 @@
-//! sedit's text: its lines, the caret and the selection's other end, and
+//! scedit's text: its lines, the caret and the selection's other end, and
 //! undo and redo, a run of typing one step.
 
 use std::ops::Range;

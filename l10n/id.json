@@ -3366,7 +3366,7 @@
     "message": "Tidak dapat menyimpan tab yang terbuka: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "File yang mana? Berikan namanya, misalnya: sview notes.txt"
+    "message": "File yang mana? Berikan namanya, misalnya: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Mundur"
@@ -3486,7 +3486,7 @@
     "message": "Seperti sftp://user@host:22/path; juga ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 menyunting dengan $VISUAL atau $EDITOR, bukan sedit"
+    "message": "F4 menyunting dengan $VISUAL atau $EDITOR, bukan scedit"
   },
   "scmd.settings.skin": {
     "message": "Warna (skin)"

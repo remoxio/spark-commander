@@ -3366,7 +3366,7 @@
     "message": "Kunne ikke lagre de åpne fanene: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Hvilken fil? Oppgi navnet på den, for eksempel: sview notes.txt"
+    "message": "Hvilken fil? Oppgi navnet på den, for eksempel: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Bakover"
@@ -3486,7 +3486,7 @@
     "message": "Som sftp://user@host:22/path; også ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 redigerer i $VISUAL eller $EDITOR, ikke i sedit"
+    "message": "F4 redigerer i $VISUAL eller $EDITOR, ikke i scedit"
   },
   "scmd.settings.skin": {
     "message": "Farger (skin)"

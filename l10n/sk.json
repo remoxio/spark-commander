@@ -3366,7 +3366,7 @@
     "message": "Otvorené karty sa nepodarilo uložiť: {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Ktorý súbor? Zadajte jeho názov, napríklad: sview notes.txt"
+    "message": "Ktorý súbor? Zadajte jeho názov, napríklad: scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Dozadu"
@@ -3486,7 +3486,7 @@
     "message": "Napr. sftp://user@host:22/path; aj ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 upravuje v $VISUAL alebo $EDITOR, nie v sedit"
+    "message": "F4 upravuje v $VISUAL alebo $EDITOR, nie v scedit"
   },
   "scmd.settings.skin": {
     "message": "Farby (vzhľad)"

@@ -3366,7 +3366,7 @@
     "message": "Impossible d’enregistrer les onglets ouverts : {err}"
   },
   "scmd.error.view_nothing": {
-    "message": "Quel fichier ? Indiquez son nom, par exemple : sview notes.txt"
+    "message": "Quel fichier ? Indiquez son nom, par exemple : scview notes.txt"
   },
   "scmd.find.backwards": {
     "message": "Vers l’arrière"
@@ -3486,7 +3486,7 @@
     "message": "Comme sftp://user@host:22/path ; aussi ftp://, ftps://, smb://, nfs://, webdav://, s3://"
   },
   "scmd.settings.external_editor": {
-    "message": "F4 modifie avec $VISUAL ou $EDITOR, pas avec sedit"
+    "message": "F4 modifie avec $VISUAL ou $EDITOR, pas avec scedit"
   },
   "scmd.settings.skin": {
     "message": "Couleurs (thème)"
