@@ -63,7 +63,12 @@ pub struct Side {
     pub tabs: Tabs,
     /// The first entry in sight.
     pub top: usize,
+    /// A move still reading in the background (a big or slow folder); Esc drops it.
+    pub pending: Option<sc_core::TabMark>,
 }
+
+/// How long a move is waited for before the panel goes on without it.
+const QUICK: Duration = Duration::from_millis(250);
 
 pub struct Message {
     pub text: String,
@@ -465,6 +470,7 @@ impl App {
                 None => Tabs::new(fallback()),
             },
             top: 0,
+            pending: None,
         };
         let bindings = (settings.keys.bindings().into_iter())
             .filter(|(_, command)| !NOT_HERE.contains(command))
@@ -960,14 +966,43 @@ impl App {
         (self.places.rows[self.active].height as isize - 1).max(1)
     }
 
-    fn navigate(&mut self, go: impl FnOnce(&mut Panel) -> io::Result<()>) {
+    fn navigate(&mut self, go: impl FnOnce(&mut Panel) -> io::Result<()> + Send + 'static) {
         self.navigate_on(self.active, go);
     }
 
-    fn navigate_on(&mut self, ix: usize, go: impl FnOnce(&mut Panel) -> io::Result<()>) {
+    /// The move runs on a copy of the tab, in a thread of its own: it lands at
+    /// once when quick, else when done, the panel usable meanwhile.
+    fn navigate_on(&mut self, ix: usize, go: impl FnOnce(&mut Panel) -> io::Result<()> + Send + 'static) {
         let tabs = &mut self.sides[ix].tabs;
         let before = tabs.current().spot();
-        if let Err(err) = tabs.navigate(go) {
+        let mut moved = tabs.start_move();
+        let mark = moved.mark();
+        let (quick, now) = mpsc::sync_channel(0);
+        let (later, from) = (self.done.0.clone(), before.clone());
+        std::thread::spawn(move || {
+            // Not taken in time: it lands from the loop, unless dropped since.
+            if let Err(mpsc::SendError(went)) = quick.send(go(&mut moved).map(|()| moved)) {
+                let _ = later.send(Box::new(move |app: &mut App| {
+                    if app.sides[ix].pending.take_if(|pending| *pending == mark).is_some() {
+                        app.land(ix, mark, from, went);
+                    }
+                }));
+            }
+        });
+        self.sides[ix].pending = None;
+        match now.recv_timeout(QUICK) {
+            Ok(went) => self.land(ix, mark, before, went),
+            Err(_) => self.sides[ix].pending = Some(mark),
+        }
+    }
+
+    /// A move made on a copy of a tab takes its place, unless the tab closed or moved again since.
+    fn land(&mut self, ix: usize, mark: sc_core::TabMark, before: Option<(Option<String>, PathBuf)>, went: io::Result<Panel>) {
+        let tabs = &mut self.sides[ix].tabs;
+        let Some(tab) = tabs.place_of(mark) else {
+            return;
+        };
+        if let Err(err) = went.map(|moved| tabs.navigated(tab, moved)) {
             let text = format!("{}: {err}", tabs.current().location());
             return self.say(text, true);
         }
@@ -975,6 +1010,7 @@ impl App {
         let after = self.sides[ix].tabs.current().spot();
         if self.sync_browsing
             && ix == self.active
+            && tab == self.sides[ix].tabs.active()
             && self.sides[1 - ix].tabs.current().spot().is_some()
             && let (Some((_, from)), Some((_, to))) = (before, after)
             && from != to
@@ -1086,6 +1122,7 @@ impl App {
                 return self.navigate(Panel::up);
             }
             KeyCode::Esc if self.stop_search() => return,
+            KeyCode::Esc if self.sides[self.active].pending.take().is_some() => return,
             KeyCode::Esc => return self.command.clear(),
             KeyCode::F(10) if plain => return self.want_quit(),
             KeyCode::F(9) if plain => {
@@ -1756,6 +1793,37 @@ mod tests {
     }
 
     #[test]
+    fn a_slow_move_lands_later_unless_esc_drops_it() {
+        let root = std::env::temp_dir().join(format!("sc-tui-slow-{}", std::process::id()));
+        for dir in ["a", "b"] {
+            std::fs::create_dir_all(root.join(dir)).unwrap();
+        }
+        let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
+        let slow = |to: PathBuf| {
+            move |panel: &mut Panel| {
+                std::thread::sleep(QUICK * 2);
+                panel.go_to_folder(to)
+            }
+        };
+        let screen = |app: &mut App| {
+            let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
+            terminal.draw(|frame| ui::draw(frame, app)).unwrap();
+            terminal.backend().buffer().content().iter().map(|cell| cell.symbol()).collect::<String>()
+        };
+        app.navigate(slow(root.join("a")));
+        assert_eq!(app.panel().folder(), root, "the panel goes on meanwhile");
+        assert!(screen(&mut app).contains("Reading…  Esc Cancel"));
+        app.done.1.recv_timeout(Duration::from_secs(5)).unwrap()(&mut app);
+        assert_eq!(app.panel().folder(), root.join("a"));
+        app.navigate(slow(root.join("b")));
+        app.key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
+        app.done.1.recv_timeout(Duration::from_secs(5)).unwrap()(&mut app);
+        assert_eq!(app.panel().folder(), root.join("a"), "dropped by Esc");
+        assert!(!screen(&mut app).contains("Reading…"));
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
     fn other_panel_follows_with_synchronized_browsing() {
         let root = std::env::temp_dir().join(format!("sc-tui-sync-{}", std::process::id()));
         for dir in ["a/x", "a/only", "b/x"] {
@@ -1766,11 +1834,12 @@ mod tests {
         app.command(Command::SyncBrowsing);
         assert!(app.sync_browsing);
         let other = |app: &App| app.sides[1].tabs.current().path();
-        app.navigate(|panel| panel.go_to_folder(root.join("a/x")));
+        let (a_x, a_only) = (root.join("a/x"), root.join("a/only"));
+        app.navigate(move |panel| panel.go_to_folder(a_x));
         assert_eq!(other(&app), root.join("b/x"));
         app.navigate(Panel::up);
         assert_eq!(other(&app), root.join("b"));
-        app.navigate(|panel| panel.go_to_folder(root.join("a/only")));
+        app.navigate(move |panel| panel.go_to_folder(a_only));
         assert_eq!(other(&app), root.join("b"));
         assert!(!app.sync_browsing, "off where the other panel cannot follow");
         let saved = Session { sync_browsing: true, ..Session::default() };

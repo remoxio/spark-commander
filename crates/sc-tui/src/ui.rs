@@ -165,7 +165,7 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
     let panel = side.tabs.current();
     app.places.brief[ix] = (0, 0);
     if brief {
-        let status = take_width(panel.status_text().chars(), inner.width as usize);
+        let status = take_width(status(side).chars(), inner.width as usize);
         app.places.brief[ix] = brief_rows(buf, rows, side, &columns, active);
         buf.set_string(inner.x, status_y, status, skin.panel);
         return rows;
@@ -189,9 +189,17 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         buf.set_style(Rect::new(rows.x, y, rows.width, 1), style);
         columns.row(buf, rows.x, y, entry.map(|entry| (panel, entry)), style);
     }
-    let status = take_width(panel.status_text().chars(), inner.width as usize);
+    let status = take_width(status(side).chars(), inner.width as usize);
     buf.set_string(inner.x, status_y, status, skin.panel);
     rows
+}
+
+/// The panel's counts, or that a move reads on and Esc drops it.
+fn status(side: &crate::Side) -> String {
+    match side.pending {
+        Some(_) => format!("{}  Esc {}", t!("panel.opening.reading"), t!("panel.opening.cancel")),
+        None => side.tabs.current().status_text(),
+    }
 }
 
 /// Gives where each label is.
