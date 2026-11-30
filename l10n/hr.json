@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "skriva ono što se ne podudara; Escape prikazuje sve"
   },
+  "panel.quick_search.hint": {
+    "message": "ide na upisano ime; Escape završava"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

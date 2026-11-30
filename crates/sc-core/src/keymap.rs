@@ -91,8 +91,7 @@ const DEFAULT: Table = &[
     (CopyNamesWithPathToClipboard, "ctrl-shift-c", ""),
     (Search, "secondary-f", ""),
     (SearchInSeparateProcess, "alt-shift-f7", ""),
-    // Midnight Commander's.
-    (QuickSearch, "alt-s", ""),
+    (QuickSearch, "ctrl-s", ""),
     (Bookmarks, "secondary-d", ""),
     (BookmarkFolder, "secondary-b", ""),
     (ManageBookmarks, "secondary-alt-b", ""),
@@ -120,7 +119,7 @@ const DEFAULT: Table = &[
     (AllFiles, "ctrl-shift-f10", ""),
     (Programs, "ctrl-shift-f11", ""),
     (CustomFilter, "ctrl-shift-f12", ""),
-    (QuickFilter, "ctrl-s", ""),
+    (QuickFilter, "alt-s", ""),
     (Settings, "secondary-,", ""),
     (SortByName, "secondary-1", ""),
     (SortByExtension, "secondary-2", ""),

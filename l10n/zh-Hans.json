@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "隐藏不匹配的项；按 Escape 显示全部"
   },
+  "panel.quick_search.hint": {
+    "message": "跳到输入的名称；按 Escape 结束"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

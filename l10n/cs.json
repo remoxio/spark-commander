@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "skryje, co neodpovídá; Escape zobrazí vše"
   },
+  "panel.quick_search.hint": {
+    "message": "přejde na napsaný název; Escape ukončí"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

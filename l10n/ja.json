@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "一致しない項目を非表示。Escape ですべて表示"
   },
+  "panel.quick_search.hint": {
+    "message": "入力した名前へ移動。Escape で終了"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

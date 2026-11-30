@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "κρύβει ό,τι δεν ταιριάζει· το Escape εμφανίζει όλα"
   },
+  "panel.quick_search.hint": {
+    "message": "πηγαίνει στο όνομα που πληκτρολογείται· το Escape τερματίζει"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

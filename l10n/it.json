@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "nasconde ciò che non corrisponde; Escape mostra tutto"
   },
+  "panel.quick_search.hint": {
+    "message": "va al nome digitato; Escape termina"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

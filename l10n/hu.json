@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "elrejti, ami nem illeszkedik; az Escape mindent mutat"
   },
+  "panel.quick_search.hint": {
+    "message": "a beírt névre ugrik; az Escape befejezi"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

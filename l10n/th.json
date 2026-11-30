@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "ซ่อนรายการที่ไม่ตรงกัน Escape เพื่อแสดงทั้งหมด"
   },
+  "panel.quick_search.hint": {
+    "message": "ไปยังชื่อที่พิมพ์ Escape เพื่อจบ"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

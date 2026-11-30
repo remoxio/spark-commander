@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "ukrywa niepasujące; Escape pokazuje wszystko"
   },
+  "panel.quick_search.hint": {
+    "message": "przechodzi do wpisanej nazwy; Escape kończy"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

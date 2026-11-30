@@ -195,11 +195,14 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
     rows
 }
 
-/// The panel's counts; what Alt+S's search has; or that a move reads on and Esc drops it.
+/// The panel's counts; what Quick Search has; or that a move reads on and Esc drops it.
 fn status(side: &crate::Side, quick: Option<&str>) -> String {
     match (side.pending, quick) {
         (Some(_), _) => format!("{}  Esc {}", t!("panel.opening.reading"), t!("panel.opening.cancel")),
-        (None, Some(typed)) => format!("{}: {typed}", sc_core::menu::name(sc_core::menu::Command::QuickSearch)),
+        (None, Some(typed)) => {
+            let shown = if typed.is_empty() { t!("panel.quick_search.hint") } else { typed.to_owned() };
+            format!("{}: {shown}", sc_core::menu::name(sc_core::menu::Command::QuickSearch))
+        }
         (None, None) => side.tabs.current().status_text(),
     }
 }

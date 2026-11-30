@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "piilottaa muut kuin vastaavat; Escape näyttää kaikki"
   },
+  "panel.quick_search.hint": {
+    "message": "siirtyy kirjoitettuun nimeen; Escape lopettaa"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

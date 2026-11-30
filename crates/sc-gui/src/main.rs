@@ -2725,9 +2725,10 @@ impl Commander {
                                 true => Icon::new(gpui_kit::assets::IconName::Funnel),
                                 false => Icon::new(IconName::Search),
                             };
-                            let text = match typed.is_empty() && filter {
-                                true => div().truncate().child(sc_core::t!("panel.quick_filter.hint")),
-                                false => div().truncate().text_color(theme.foreground).child(typed.to_owned()),
+                            let text = match (typed.is_empty(), filter) {
+                                (true, true) => div().truncate().child(sc_core::t!("panel.quick_filter.hint")),
+                                (true, false) => div().truncate().child(sc_core::t!("panel.quick_search.hint")),
+                                (false, _) => div().truncate().text_color(theme.foreground).child(typed.to_owned()),
                             };
                             h_flex().gap_1p5().child(icon.small().text_color(theme.muted_foreground)).child(text).into_any_element()
                         }

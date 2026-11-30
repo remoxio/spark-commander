@@ -1004,7 +1004,7 @@
     "message": "Quick Open..."
   },
   "command.quick_search": {
-    "description": "Menu item: Commands, Alt+S (Midnight Commander's key). Opens a small search box under the panel: a name's first letters typed move the cursor to it.",
+    "description": "Menu item: Commands, Ctrl+S. Opens a small search box under the panel: a name's first letters typed move the cursor to it.",
     "message": "Quick Search"
   },
   "command.quick_view_panel": {
@@ -3666,6 +3666,10 @@
   "panel.quick_filter.hint": {
     "description": "Hint in the empty quick filter field under a panel. Escape is the key's name. Lowercase, short.",
     "message": "hides what does not match; Escape shows all"
+  },
+  "panel.quick_search.hint": {
+    "description": "Hint in the empty quick search field under a panel (Ctrl+S): letters typed move the cursor to the first name starting with them. Escape is the key's name. Lowercase, short, as the quick filter's hint.",
+    "message": "goes to the name typed; Escape ends"
   },
   "panel.size.app": {
     "description": "Size column of a macOS application bundle, in place of a size, as Total Commander's <DIR>. Keep it short; the angle brackets may stay.",

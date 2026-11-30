@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "隱藏不符合的項目；按 Escape 顯示全部"
   },
+  "panel.quick_search.hint": {
+    "message": "跳到輸入的名稱；按 Escape 結束"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "paslēpj neatbilstošos; Escape rāda visus"
   },
+  "panel.quick_search.hint": {
+    "message": "pāriet uz ierakstīto nosaukumu; Escape beidz"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

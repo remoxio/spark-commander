@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "जो मेल नहीं खाता, उसे छिपाता है; Escape सब दिखाता है"
   },
+  "panel.quick_search.hint": {
+    "message": "टाइप किए गए नाम पर जाता है; Escape समाप्त करता है"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },

@@ -225,7 +225,7 @@ pub struct App {
     pub preview: Option<preview::Preview>,
     /// Quick Open's line and list.
     pub palette: Option<palette::Palette>,
-    /// Alt+S's search in the active panel: what is typed so far.
+    /// Quick Search's in the active panel (Ctrl+S): what is typed so far.
     pub quick_search: Option<String>,
     /// Compare By Content, over the panels.
     pub compare: Option<compare::CompareView>,
@@ -1027,7 +1027,7 @@ impl App {
         }
     }
 
-    /// Alt+S's search: letters typed move the cursor to the first name starting so, Backspace
+    /// Quick Search (Ctrl+S): letters typed move the cursor to the first name starting so, Backspace
     /// takes one back, Escape ends it, as does any other key, which then does its own.
     fn quick_search_key(&mut self, key: &KeyEvent) -> bool {
         let Some(mut typed) = self.quick_search.clone() else {
@@ -1830,7 +1830,7 @@ mod tests {
     }
 
     #[test]
-    fn alt_s_finds_a_name_by_its_first_letters() {
+    fn ctrl_s_finds_a_name_by_its_first_letters() {
         let root = std::env::temp_dir().join(format!("sc-tui-quick-search-{}", std::process::id()));
         for name in ["apple", "banana", "blue", "cherry"] {
             std::fs::create_dir_all(root.join(name)).unwrap();
@@ -1838,7 +1838,7 @@ mod tests {
         let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
         let key = |code, modifiers| KeyEvent::new(code, modifiers);
         let at = |app: &App| app.panel().current_entry().map(|entry| entry.display_name()).unwrap_or_default();
-        app.key(key(KeyCode::Char('s'), KeyModifiers::ALT));
+        app.key(key(KeyCode::Char('s'), KeyModifiers::CONTROL));
         assert_eq!(app.quick_search.as_deref(), Some(""), "its box, empty");
         app.key(key(KeyCode::Char('b'), KeyModifiers::NONE));
         app.key(key(KeyCode::Char('l'), KeyModifiers::NONE));

@@ -2750,6 +2750,9 @@
   "panel.quick_filter.hint": {
     "message": "peidab mittesobivad; Escape näitab kõiki"
   },
+  "panel.quick_search.hint": {
+    "message": "liigub trükitud nimele; Escape lõpetab"
+  },
   "panel.size.app": {
     "message": "<RAKENDUS>"
   },
