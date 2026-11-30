@@ -1003,6 +1003,10 @@
     "description": "Menu item: Go. \"...\" means a dialog opens.",
     "message": "Quick Open..."
   },
+  "command.quick_search": {
+    "description": "Menu item: Commands, Alt+S (Midnight Commander's key). Opens a small search box under the panel: a name's first letters typed move the cursor to it.",
+    "message": "Quick Search"
+  },
   "command.quick_view_panel": {
     "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Quick View Panel"

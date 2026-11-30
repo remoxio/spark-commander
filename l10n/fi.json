@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Pika-avaus..."
   },
+  "command.quick_search": {
+    "message": "Pikahaku"
+  },
   "command.quick_view_panel": {
     "message": "Pikanäkymäpaneeli"
   },

@@ -161,11 +161,12 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         buf.set_string(x, line, if joins { joint } else { horiz }, skin.panel);
     }
 
+    let quick = app.quick_search.clone().filter(|_| ix == app.active);
     let side = &mut app.sides[ix];
     let panel = side.tabs.current();
     app.places.brief[ix] = (0, 0);
     if brief {
-        let status = take_width(status(side).chars(), inner.width as usize);
+        let status = take_width(status(side, quick.as_deref()).chars(), inner.width as usize);
         app.places.brief[ix] = brief_rows(buf, rows, side, &columns, active);
         buf.set_string(inner.x, status_y, status, skin.panel);
         return rows;
@@ -189,16 +190,17 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         buf.set_style(Rect::new(rows.x, y, rows.width, 1), style);
         columns.row(buf, rows.x, y, entry.map(|entry| (panel, entry)), style);
     }
-    let status = take_width(status(side).chars(), inner.width as usize);
+    let status = take_width(status(side, quick.as_deref()).chars(), inner.width as usize);
     buf.set_string(inner.x, status_y, status, skin.panel);
     rows
 }
 
-/// The panel's counts, or that a move reads on and Esc drops it.
-fn status(side: &crate::Side) -> String {
-    match side.pending {
-        Some(_) => format!("{}  Esc {}", t!("panel.opening.reading"), t!("panel.opening.cancel")),
-        None => side.tabs.current().status_text(),
+/// The panel's counts; what Alt+S's search has; or that a move reads on and Esc drops it.
+fn status(side: &crate::Side, quick: Option<&str>) -> String {
+    match (side.pending, quick) {
+        (Some(_), _) => format!("{}  Esc {}", t!("panel.opening.reading"), t!("panel.opening.cancel")),
+        (None, Some(typed)) => format!("{}: {typed}", sc_core::menu::name(sc_core::menu::Command::QuickSearch)),
+        (None, None) => side.tabs.current().status_text(),
     }
 }
 

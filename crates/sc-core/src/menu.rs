@@ -53,6 +53,8 @@ pub enum Command {
     CdTree,
     Search,
     SearchInSeparateProcess,
+    /// A name's first letters typed move the cursor to it.
+    QuickSearch,
     SynchronizeDirs,
     /// Total Commander's Directory Hotlist: the bookmarks in a list over the panel.
     #[serde(alias = "DirectoryHotlist")]
@@ -437,6 +439,7 @@ pub const MENUS: &[Menu] = &[
         items: &[
             cmd("Search...", Search),
             cmd("Search in Separate Window...", SearchInSeparateProcess),
+            cmd("Quick Search", QuickSearch),
             cmd("Synchronize Dirs...", SynchronizeDirs),
             SEP,
             cmd("Undo", Undo),

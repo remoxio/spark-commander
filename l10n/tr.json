@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Hızlı aç..."
   },
+  "command.quick_search": {
+    "message": "Hızlı arama"
+  },
   "command.quick_view_panel": {
     "message": "Hızlı görünüm paneli"
   },

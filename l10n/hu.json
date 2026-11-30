@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Gyors megnyitás..."
   },
+  "command.quick_search": {
+    "message": "Gyorskeresés"
+  },
   "command.quick_view_panel": {
     "message": "Gyorsnézet panel"
   },

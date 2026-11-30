@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "クイックオープン..."
   },
+  "command.quick_search": {
+    "message": "クイック検索"
+  },
   "command.quick_view_panel": {
     "message": "クイックビューパネル"
   },

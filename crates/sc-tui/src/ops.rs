@@ -55,6 +55,8 @@ pub enum Asked {
     Admin(Action),
     /// F10 while operations run.
     Quit,
+    /// F10 with nothing under way, as Settings' Exit asks (its check: never again).
+    Exit,
 }
 
 /// What goes: a side's chosen entries.
@@ -299,6 +301,13 @@ impl App {
                 self.transfers.queue.stop_all();
                 self.quit = true;
             }
+            Asked::Exit => {
+                if form.checked(1) {
+                    self.settings.confirm_exit = sc_core::settings::ConfirmExit(false);
+                    let _ = self.change_settings(|settings| settings.confirm_exit = sc_core::settings::ConfirmExit(false));
+                }
+                self.quit = true;
+            }
         }
     }
 
@@ -457,14 +466,19 @@ impl App {
         Some(format!("{}{more} · {}", state(job), job.title))
     }
 
-    /// F10 and Quit: with operations under way, asked first.
+    /// F10 and Quit: with operations under way, asked first; else as the window, unless Settings says not to.
     pub(crate) fn want_quit(&mut self) {
-        if self.transfers.queue.jobs().iter().all(|job| job.status.finished()) {
+        let quit = t!("scmd.key_bar.quit");
+        let buttons = vec![quit.clone(), t!("alert.cancel")];
+        if !self.transfers.queue.jobs().iter().all(|job| job.status.finished()) {
+            let form = Form::new(quit).note(&t!("scmd.quit.running")).buttons(buttons);
+            self.form = Some((form, Purpose::Ops(Asked::Quit)));
+        } else if self.settings.confirm_exit.0 {
+            let form = Form::new(quit).note(&t!("exit.question")).check(&t!("exit.dont_ask"), false).buttons(buttons);
+            self.form = Some((form, Purpose::Ops(Asked::Exit)));
+        } else {
             self.quit = true;
-            return;
         }
-        let form = Form::new(t!("scmd.key_bar.quit")).note(&t!("scmd.quit.running")).buttons(vec![t!("scmd.key_bar.quit"), t!("alert.cancel")]);
-        self.form = Some((form, Purpose::Ops(Asked::Quit)));
     }
 
     /// F7.

@@ -83,7 +83,7 @@ include!(concat!(env!("OUT_DIR"), "/material_icons.rs"));
 // Lucide icons beyond GPUI Kit's own set.
 gpui_kit::assets::icon_assets!(ExtraIcons, [Bookmark, HardDrive, FolderClock, Wrench, SquareTerminal, Layers, PanelsTopLeft, Type, CalendarClock, Languages, FilePen, Puzzle, Server, Smartphone, Tablet, Laptop, Monitor, Tv, Usb, Menu, Cloud, CaseSensitive, WholeWord, Regex, Replace, ReplaceAll, CaseUpper, SquareDashedText, X, Funnel, Link, Pencil, FilePlus, FolderPlus, FolderInput, TextCursorInput, Trash, Diff, Package, PackageOpen, Split, Merge, Hash, ShieldCheck, LogOut, ListChecks, Scissors, ClipboardPaste, House, BookmarkPlus, Zap, FolderSync, GitCompareArrows, ListOrdered, ScrollText, ArrowLeftRight, Equal, Keyboard, Unplug, Rows2, Columns3, List, LayoutGrid, ListTree, Link2, FolderTree, PanelTop, KeyRound, Terminal, Lock, Download, Clock, AudioLines, Music, Files,
     // Every menu command's, a toolbar button's.
-    SquareArrowOutUpRight, CircleFadingArrowUp, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
+    SquareArrowOutUpRight, CircleFadingArrowUp, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, TextSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
     // Submenus' toolbar buttons'.
     Archive, FileDigit, Combine, FileSymlink, SquareDashed, Clipboard, GitCompare, LayoutPanelLeft, SlidersHorizontal, ArrowDownNarrowWide]);
 
@@ -814,7 +814,7 @@ impl Commander {
         let focus = cx.focus_handle();
         window.focus(&focus, cx);
         let (this, main) = (cx.entity().downgrade(), window.window_handle());
-        // Before the key bindings: the quick filter takes every character typed (*, + and - are commands).
+        // Before the key bindings: an open search or filter box takes every character typed (*, + and - are commands).
         let filter_keys = cx.intercept_keystrokes(move |event, window, cx| {
             let key = &event.keystroke;
             let (plain, altgr) = (!key.modifiers.control && !key.modifiers.alt, key.modifiers.control && key.modifiers.alt);
@@ -823,9 +823,9 @@ impl Commander {
                 return;
             };
             let _ = this.update(cx, |this, cx| {
-                if this.focus.is_focused(window) && this.filtering(this.active) {
+                if this.focus.is_focused(window) && this.typed(this.active).is_some() {
                     cx.stop_propagation();
-                    this.type_filter(&text, window, cx);
+                    this.type_text(&text, window, cx);
                 }
             });
         });
@@ -1006,6 +1006,14 @@ impl Commander {
         self.typed(ix).is_some() && self.typing.as_ref().is_some_and(|typing| typing.filter)
     }
 
+    /// Alt+S: the quick search's box, empty, as a letter typed opens it.
+    fn quick_search_box(&mut self, cx: &mut Context<Self>) {
+        let side = self.active;
+        let panel = self.panels[side].tabs.current();
+        self.typing = Some(Typing { side, typed: String::new(), row: panel.cursor(), place: panel.location(), filter: false });
+        cx.notify();
+    }
+
     /// Ctrl+I: the quick filter, on what it had if it is on.
     fn quick_filter(&mut self, cx: &mut Context<Self>) {
         let side = self.active;
@@ -1070,10 +1078,17 @@ impl Commander {
             }
             return;
         };
-        if filtering {
-            cx.stop_propagation();
+        cx.stop_propagation();
+        self.type_text(text, window, cx);
+    }
+
+    /// `text` typed into the open box: the filter's, or the search's (a new one where none is).
+    fn type_text(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let side = self.active;
+        if self.filtering(side) {
             return self.type_filter(text, window, cx);
         }
+        let typed = self.typed(side).unwrap_or_default().to_owned();
         let wanted = format!("{typed}{text}");
         let panel = self.panels[side].tabs.current();
         // A new search starts below the cursor; typing on may stay on its row.
@@ -1085,7 +1100,6 @@ impl Commander {
             let place = found.tabs.current().location();
             self.typing = Some(Typing { side, typed: wanted, row, place, filter: false });
         }
-        cx.stop_propagation();
         cx.notify();
     }
 
@@ -3126,6 +3140,7 @@ impl Render for Commander {
                     }
                     Command::CustomFilter => this.custom_filter(window, cx),
                     Command::QuickFilter => this.quick_filter(cx),
+                    Command::QuickSearch => this.quick_search_box(cx),
                     Command::Undo => this.undo(false, window, cx),
                     Command::Redo => this.undo(true, window, cx),
                     Command::ActivityLog => dialogs::activity_dialog::open(window, cx),

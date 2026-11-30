@@ -91,6 +91,8 @@ const DEFAULT: Table = &[
     (CopyNamesWithPathToClipboard, "ctrl-shift-c", ""),
     (Search, "secondary-f", ""),
     (SearchInSeparateProcess, "alt-shift-f7", ""),
+    // Midnight Commander's.
+    (QuickSearch, "alt-s", ""),
     (Bookmarks, "secondary-d", ""),
     (BookmarkFolder, "secondary-b", ""),
     (ManageBookmarks, "secondary-alt-b", ""),

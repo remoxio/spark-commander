@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Kiiravamine..."
   },
+  "command.quick_search": {
+    "message": "Kiirotsing"
+  },
   "command.quick_view_panel": {
     "message": "Kiirvaate paneel"
   },

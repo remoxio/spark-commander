@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Hurtigåpning..."
   },
+  "command.quick_search": {
+    "message": "Hurtigsøk"
+  },
   "command.quick_view_panel": {
     "message": "Hurtigvisningspanel"
   },

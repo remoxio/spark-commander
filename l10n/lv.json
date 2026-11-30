@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Ātrā atvēršana..."
   },
+  "command.quick_search": {
+    "message": "Ātrā meklēšana"
+  },
   "command.quick_view_panel": {
     "message": "Ātrā skata panelis"
   },

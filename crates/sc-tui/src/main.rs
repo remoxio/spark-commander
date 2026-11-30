@@ -154,7 +154,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
-        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | CompareByContent | MultiRenameTool | SynchronizeDirs | InternalAssociations | AssociateWith | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
+        | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | QuickSearch | CompareByContent | MultiRenameTool | SynchronizeDirs | InternalAssociations | AssociateWith | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
@@ -225,6 +225,8 @@ pub struct App {
     pub preview: Option<preview::Preview>,
     /// Quick Open's line and list.
     pub palette: Option<palette::Palette>,
+    /// Alt+S's search in the active panel: what is typed so far.
+    pub quick_search: Option<String>,
     /// Compare By Content, over the panels.
     pub compare: Option<compare::CompareView>,
     /// Multi-Rename's last rules, and the names it worked out.
@@ -510,6 +512,7 @@ impl App {
             quick_view: false,
             preview: None,
             palette: None,
+            quick_search: None,
             compare: None,
             rename_rules: None,
             renames: None,
@@ -1024,6 +1027,36 @@ impl App {
         }
     }
 
+    /// Alt+S's search: letters typed move the cursor to the first name starting so, Backspace
+    /// takes one back, Escape ends it, as does any other key, which then does its own.
+    fn quick_search_key(&mut self, key: &KeyEvent) -> bool {
+        let Some(mut typed) = self.quick_search.clone() else {
+            return false;
+        };
+        let plain = key.modifiers.difference(KeyModifiers::SHIFT).is_empty();
+        match key.code {
+            KeyCode::Backspace if plain => {
+                typed.pop();
+                self.quick_search = Some(typed);
+            }
+            KeyCode::Char(c) if plain => {
+                // A new search starts below the cursor; typing on may stay on its row.
+                let wanted = format!("{typed}{c}");
+                let from = self.panel().cursor() + usize::from(typed.is_empty());
+                if let Some(row) = self.panel().quick_find(&wanted, from) {
+                    self.panel_mut().set_cursor(row);
+                    self.quick_search = Some(wanted);
+                }
+            }
+            KeyCode::Esc => self.quick_search = None,
+            _ => {
+                self.quick_search = None;
+                return false;
+            }
+        }
+        true
+    }
+
     fn key(&mut self, key: KeyEvent) {
         if self.message.take().is_some() {
             return;
@@ -1099,6 +1132,9 @@ impl App {
             return self.sync_key(&key);
         }
         if self.sidebar_key(&key) {
+            return;
+        }
+        if self.quick_search_key(&key) {
             return;
         }
         let typing = !self.command.is_empty();
@@ -1347,6 +1383,7 @@ impl App {
             Command::About => self.about(),
             Command::QuickViewPanel => self.quick_view = !self.quick_view,
             Command::QuickOpen => self.quick_open(),
+            Command::QuickSearch => self.quick_search = Some(String::new()),
             Command::ManageTools => self.manage_tools(),
             Command::CompareByContent => self.compare_files(),
             Command::MultiRenameTool => self.multi_rename(),
@@ -1790,6 +1827,44 @@ mod tests {
             "for the shell"
         );
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn alt_s_finds_a_name_by_its_first_letters() {
+        let root = std::env::temp_dir().join(format!("sc-tui-quick-search-{}", std::process::id()));
+        for name in ["apple", "banana", "blue", "cherry"] {
+            std::fs::create_dir_all(root.join(name)).unwrap();
+        }
+        let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
+        let key = |code, modifiers| KeyEvent::new(code, modifiers);
+        let at = |app: &App| app.panel().current_entry().map(|entry| entry.display_name()).unwrap_or_default();
+        app.key(key(KeyCode::Char('s'), KeyModifiers::ALT));
+        assert_eq!(app.quick_search.as_deref(), Some(""), "its box, empty");
+        app.key(key(KeyCode::Char('b'), KeyModifiers::NONE));
+        app.key(key(KeyCode::Char('l'), KeyModifiers::NONE));
+        assert_eq!(at(&app), "blue");
+        let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
+        terminal.draw(|frame| ui::draw(frame, &mut app)).unwrap();
+        let shown: String = terminal.backend().buffer().content().iter().map(|cell| cell.symbol()).collect();
+        assert!(shown.contains("Quick Search: bl"), "in the status line");
+        app.key(key(KeyCode::Char('+'), KeyModifiers::NONE));
+        assert!(app.panel().marked_names().is_empty(), "+ typed, not Select Group");
+        app.key(key(KeyCode::Esc, KeyModifiers::NONE));
+        assert!(app.quick_search.is_none() && app.command.is_empty());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn f10_asks_before_exit_as_settings_say() {
+        let mut app = App::new(Settings::default(), &Session::default(), [std::env::temp_dir()].into_iter());
+        app.key(KeyEvent::new(KeyCode::F(10), KeyModifiers::NONE));
+        assert!(!app.quit && matches!(app.form, Some((_, Purpose::Ops(crate::ops::Asked::Exit)))), "asked first");
+        app.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(app.quit, "Enter: Exit");
+        let settings = Settings { confirm_exit: sc_core::settings::ConfirmExit(false), ..Settings::default() };
+        let mut app = App::new(settings, &Session::default(), [std::env::temp_dir()].into_iter());
+        app.key(KeyEvent::new(KeyCode::F(10), KeyModifiers::NONE));
+        assert!(app.quit, "not asked");
     }
 
     #[test]

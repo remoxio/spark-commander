@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Mở nhanh..."
   },
+  "command.quick_search": {
+    "message": "Tìm nhanh"
+  },
   "command.quick_view_panel": {
     "message": "Khung xem nhanh"
   },

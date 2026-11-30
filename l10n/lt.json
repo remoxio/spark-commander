@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Greitasis atidarymas..."
   },
+  "command.quick_search": {
+    "message": "Greitoji paieška"
+  },
   "command.quick_view_panel": {
     "message": "Greitosios peržiūros skydelis"
   },

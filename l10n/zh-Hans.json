@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "快速打开..."
   },
+  "command.quick_search": {
+    "message": "快速搜索"
+  },
   "command.quick_view_panel": {
     "message": "快速查看面板"
   },

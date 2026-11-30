@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Hitro odpiranje..."
   },
+  "command.quick_search": {
+    "message": "Hitro iskanje"
+  },
   "command.quick_view_panel": {
     "message": "Plošča hitrega ogleda"
   },

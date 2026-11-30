@@ -189,6 +189,7 @@ pub fn toolbar_icon(command: Command) -> Option<Lucide> {
         BranchView => Lucide::ListTree,
         SyncBrowsing => Lucide::Link2,
         QuickFilter => Lucide::Funnel,
+        QuickSearch => Lucide::TextSearch,
         // The sidebar's tabs'.
         SidebarPlaces => Lucide::Bookmark,
         SidebarTree => Lucide::FolderTree,

@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "क्विक ओपन..."
   },
+  "command.quick_search": {
+    "message": "क्विक सर्च"
+  },
   "command.quick_view_panel": {
     "message": "क्विक व्यू पैनल"
   },

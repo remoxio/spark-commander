@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Apertura rápida..."
   },
+  "command.quick_search": {
+    "message": "Búsqueda rápida"
+  },
   "command.quick_view_panel": {
     "message": "Panel de vista rápida"
   },

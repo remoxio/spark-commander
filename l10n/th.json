@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "เปิดด่วน..."
   },
+  "command.quick_search": {
+    "message": "ค้นหาด่วน"
+  },
   "command.quick_view_panel": {
     "message": "แผงมุมมองด่วน"
   },

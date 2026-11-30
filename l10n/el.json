@@ -752,6 +752,9 @@
   "command.quick_open": {
     "message": "Γρήγορο άνοιγμα..."
   },
+  "command.quick_search": {
+    "message": "Γρήγορη αναζήτηση"
+  },
   "command.quick_view_panel": {
     "message": "Πάνελ γρήγορης προβολής"
   },
