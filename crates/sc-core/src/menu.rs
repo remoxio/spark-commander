@@ -505,7 +505,7 @@ pub const BUTTON_BAR: &[Item] = &[
 /// keys' bar leaves out and is used often.
 pub const TOOLBAR: &[ToolbarItem] = {
     use ToolbarItem::{Button as B, Separator as S};
-    &[B(GoBack), B(GoForward), S, B(RereadSource), B(Search), S, B(SynchronizeDirs), B(MultiRenameTool), B(Pack), S, B(TerminalPanel)]
+    &[B(GoBack), B(GoForward), S, B(RereadSource), B(Search), S, B(SynchronizeDirs), B(MultiRenameTool), B(Pack), S, B(TerminalPanel), ToolbarItem::Spacer, ToolbarItem::Menu("Workspaces")]
 };
 
 /// A toolbar's button, or a separator between its groups: a line, on macOS
