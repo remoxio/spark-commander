@@ -706,6 +706,8 @@ struct Side {
     brief: ScrollHandle,
     /// The entries' area at the last frame: Brief's and Thumbnails' layout.
     area: Rc<Cell<Size<Pixels>>>,
+    /// A move still reading in the background (a big or slow folder); Esc or Cancel drops it.
+    pending: Option<sc_core::TabMark>,
 }
 
 impl Commander {
@@ -758,7 +760,7 @@ impl Commander {
         let mut side = |ix: usize| {
             let (tabs, found) = restore_side(session.open.sides.get(ix), settings.filter());
             servers[ix] = found;
-            Side { tabs, scroll: UniformListScrollHandle::new(), brief: ScrollHandle::new(), area: Rc::default() }
+            Side { tabs, scroll: UniformListScrollHandle::new(), brief: ScrollHandle::new(), area: Rc::default(), pending: None }
         };
         let panels = [side(0), side(1)];
         // Closing the window drops this view before the app quits, so both save.
@@ -1027,6 +1029,9 @@ impl Commander {
                 self.typing = None;
             }
             return;
+        }
+        if key == "escape" && self.drop_move(side, cx) {
+            return cx.stop_propagation();
         }
         // Escape ends either; the filter's, left on or open, shows all again.
         let filtered = matches!(self.panels[side].tabs.current().file_filter(), FileFilter::Quick(_));
@@ -2251,6 +2256,7 @@ impl Commander {
         let before = side.tabs.current().spot();
         let (switches, mut moved) = (self.switches, side.tabs.start_move());
         let mark = moved.mark();
+        side.pending = None;
         let went = move || go(&mut moved).map(|()| moved);
         let later = match background {
             true => cx.background_executor().spawn(async move { Ok::<_, futures::channel::oneshot::Canceled>(went()) }),
@@ -2259,18 +2265,30 @@ impl Commander {
                 Err(later) => cx.background_executor().spawn(later),
             },
         };
+        self.panels[ix].pending = Some(mark);
+        cx.notify();
         cx.spawn_in(window, async move |this, cx| {
             let Ok(went) = later.await else {
                 return;
             };
             let _ = this.update_in(cx, |this, window, cx| {
-                if this.switches == switches {
+                // Not dropped by Esc, Cancel or a newer move; its side, wherever Swap Panels put it, reads no more.
+                let wanted = this.panels.iter_mut().any(|side| side.pending.take_if(|pending| *pending == mark).is_some());
+                if wanted && this.switches == switches {
                     this.land(ix, mark, before, went, named, window, cx);
                 }
+                cx.notify();
             });
         })
         .detach();
         None
+    }
+
+    /// Esc or Cancel while a move reads: the panel stays where it is.
+    fn drop_move(&mut self, ix: usize, cx: &mut Context<Self>) -> bool {
+        let dropped = self.panels[ix].pending.take().is_some();
+        cx.notify();
+        dropped
     }
 
     /// A move made on a copy of panel `ix`'s tab takes the tab's place, unless
@@ -2675,6 +2693,21 @@ impl Commander {
                             };
                             h_flex().gap_1p5().child(icon.small().text_color(theme.muted_foreground)).child(text).into_any_element()
                         }
+                        None if self.panels[ix].pending.is_some() => h_flex()
+                            .gap_2()
+                            .child(div().truncate().child(sc_core::t!("panel.opening.reading")))
+                            .child(
+                                Button::new(("drop-move", ix))
+                                    .link()
+                                    .xsmall()
+                                    .label(sc_core::t!("panel.opening.cancel"))
+                                    .tooltip("Esc")
+                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                        cx.stop_propagation();
+                                        this.drop_move(ix, cx);
+                                    })),
+                            )
+                            .into_any_element(),
                         None => div().truncate().child(match panel.view() {
                         // Names only: the line tells the rest, as Total Commander's.
                         View::Brief => panel.current_entry().map_or_else(String::new, |entry| {
