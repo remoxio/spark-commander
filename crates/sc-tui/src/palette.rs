@@ -1,6 +1,7 @@
 //! Quick Open: one line to find a bookmark, a recent folder, a drive, a
 //! connection, a workspace or a command, and go there or run it; a path or a
 //! server's address typed goes there, as the window's; a command's keys beside it.
+//! Configuration › Shortcuts is one too: every command's keys, to look at.
 
 use std::path::PathBuf;
 
@@ -29,9 +30,14 @@ enum Pick {
     Command(Command),
     /// Typed: a path or an address.
     Location(String),
+    /// Shortcuts' rows: shown, not run.
+    Nothing,
 }
 
 pub struct Palette {
+    title: String,
+    /// In the empty line.
+    placeholder: String,
     input: Input,
     /// Each row's group, label, keys and pick.
     rows: Vec<(String, String, String, Pick)>,
@@ -80,6 +86,28 @@ impl App {
         keys.map(|key| crate::keys::shown(&sc_core::keymap::normalize(&key, false))).collect::<Vec<_>>().join(", ")
     }
 
+    /// Configuration › Shortcuts: each command scmd runs, as the window's lists them, its
+    /// shortcut and alternate in columns; found by words or keys, changed in the window.
+    pub(crate) fn shortcuts(&mut self) {
+        let shown = |key: &String| crate::keys::shown(&sc_core::keymap::normalize(key, false));
+        let mut rows = Vec::new();
+        for (group, commands) in sc_core::menu::groups() {
+            for (name, command) in commands.into_iter().filter(|(_, command)| crate::works_here(*command)) {
+                let [shortcut, alternate] = self.settings.keys.keys_of(command);
+                rows.push((group.clone(), name, [shown(&shortcut), shown(&alternate)]));
+            }
+        }
+        let widest = |slot: usize| rows.iter().map(|(_, _, keys)| keys[slot].width()).max().unwrap_or(0);
+        let (first, second) = (widest(0), widest(1));
+        let pad = |text: &str, width: usize| format!("{text}{}", " ".repeat(width.saturating_sub(text.width())));
+        let rows = rows.into_iter().map(|(group, name, [shortcut, alternate])| {
+            (group, name, format!("{}  {}", pad(&shortcut, first), pad(&alternate, second)), Pick::Nothing)
+        });
+        let mut palette = Palette { title: t!("keys.title"), placeholder: t!("keys.search.placeholder"), input: Input::default(), rows: rows.collect(), shown: Vec::new(), typed: None, at: 0 };
+        palette.filter();
+        self.palette = Some(palette);
+    }
+
     pub(crate) fn quick_open(&mut self) {
         let mut rows: Vec<(String, String, String, Pick)> = Vec::new();
         let group = t!("quick_open.group.bookmarks");
@@ -117,7 +145,7 @@ impl App {
             let works = commands.into_iter().filter(|(_, command)| *command != Command::QuickOpen && crate::works_here(*command));
             rows.extend(works.map(|(name, command)| (group.clone(), name, self.keys_text(command), Pick::Command(command))));
         }
-        let mut palette = Palette { input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
+        let mut palette = Palette { title: t!("quick_open.title"), placeholder: t!("quick_open.placeholder"), input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
         palette.filter();
         self.palette = Some(palette);
     }
@@ -170,6 +198,7 @@ impl App {
                 let path = command::resolve(&text, self.panel().folder());
                 go_local(self, path);
             }
+            Pick::Nothing => {}
         }
     }
 }
@@ -183,7 +212,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(Clear, place);
     let block = Block::bordered()
         .border_set(skin().frame)
-        .title(format!(" {} ", t!("quick_open.title")))
+        .title(format!(" {} ", palette.title))
         .title_style(skin().title)
         .style(skin().dialog)
         .padding(Padding::horizontal(1));
@@ -191,7 +220,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(block, place);
     let room = inner.width as usize;
     let text = palette.input.text();
-    let line = if text.is_empty() { t!("quick_open.placeholder") } else { text.to_owned() };
+    let line = if text.is_empty() { palette.placeholder.clone() } else { text.to_owned() };
     frame.buffer_mut().set_string(inner.x, inner.y, fit(&line, room), skin().input);
     let before: String = text.chars().take(palette.input.cursor()).collect();
     frame.set_cursor_position(Position::new(inner.x + (before.width() as u16).min(inner.width.saturating_sub(1)), inner.y));
@@ -244,6 +273,27 @@ mod tests {
         let palette = app.palette.as_ref().expect("F1, as Ctrl+Shift+P");
         let reread = sc_core::menu::name(Command::RereadSource);
         assert!(palette.rows.iter().any(|(_, label, keys, _)| *label == reread && keys == "Ctrl+R"), "its key beside it");
+    }
+
+    #[test]
+    fn shortcuts_shows_each_commands_keys_and_runs_none() {
+        let root = std::env::temp_dir().join(format!("sc-tui-shortcuts-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("a")).unwrap();
+        std::fs::create_dir_all(root.join("b")).unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), [root.join("a"), root.join("b")].into_iter());
+        app.command(Command::Shortcuts);
+        let list = app.palette.as_ref().expect("its list");
+        let reread = sc_core::menu::name(Command::RereadSource);
+        assert!(list.rows.iter().any(|(_, label, keys, _)| *label == reread && keys.trim() == "Ctrl+R"), "its key beside it");
+        assert!(list.rows.iter().all(|(_, _, _, pick)| matches!(pick, Pick::Nothing)));
+        for c in "ctrl+u".chars() {
+            app.key(KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE));
+        }
+        assert!(app.palette.as_ref().is_some_and(|list| !list.shown.is_empty()), "found by its key");
+        app.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(app.palette.is_none());
+        assert_eq!(app.sides[0].tabs.current().folder(), root.join("a"), "Swap Panels (Ctrl+U) not run");
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

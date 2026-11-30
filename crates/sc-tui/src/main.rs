@@ -159,7 +159,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
         | GoHome | DuplicateTab | LockTab | CloseTab | NextTab | PreviousTab | CloseAllTabs | CloseDuplicateTabs | TerminalPanel | View
         | Edit | EditExternally | Disconnect | Bookmarks | ManageBookmarks | SidebarConnections | BookmarkFolder | ManageWorkspaces
-        | NewWorkspace | DuplicateWorkspace | Command::Settings => None,
+        | NewWorkspace | DuplicateWorkspace | Command::Settings | Shortcuts => None,
         command if command.workspace().is_some() => None,
         _ => Some("command"),
     }
@@ -1383,6 +1383,7 @@ impl App {
             Command::About => self.about(),
             Command::QuickViewPanel => self.quick_view = !self.quick_view,
             Command::QuickOpen => self.quick_open(),
+            Command::Shortcuts => self.shortcuts(),
             Command::QuickSearch => self.quick_search = Some(String::new()),
             Command::ManageTools => self.manage_tools(),
             Command::CompareByContent => self.compare_files(),

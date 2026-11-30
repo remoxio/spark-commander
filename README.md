@@ -69,8 +69,8 @@ GPL.
   the archive, checksum, split, link and attribute tools, Find Files,
   Synchronize Dirs, Multi-Rename, Compare By Content, Quick View, Quick Open,
   the user's tools and associations; the sidebar's sections open in a panel.
-  Its Settings has the pages that matter in a terminal; shortcuts are set in
-  the window for now.
+  Its Settings has the pages that matter in a terminal; its Shortcuts lists
+  every key, which are set in the window for now.
 - scmd has two skins of its own, Pastel Night (the default) and Pastel Gray
   (Settings › Display, or `scmd -S pastel-gray`); they are Midnight Commander
   skins too (`crates/sc-tui/skins/`), and mc's own load with `scmd -S <name>`
