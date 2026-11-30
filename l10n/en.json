@@ -620,8 +620,8 @@
     "message": "New Folder"
   },
   "button_bar.quick_open": {
-    "description": "The window's function key bar at the bottom, F1: opens Quick Open (as Ctrl+Shift+P), where any command or place is found.",
-    "message": "Help"
+    "description": "The window's function key bar at the bottom, F1: opens Quick Open (as Ctrl+Shift+P), where any command or place is found. As Quick Open's own title.",
+    "message": "Quick Open"
   },
   "button_bar.quit": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",

@@ -493,7 +493,7 @@ pub const TAB_MENU: &[Item] = &[
 
 /// The function key buttons under the panels.
 pub const BUTTON_BAR: &[Item] = &[
-    cmd("Help", QuickOpen),
+    cmd("Quick Open", QuickOpen),
     cmd("Rename", RenameInPlace),
     cmd("View", View),
     cmd("Edit", Edit),
