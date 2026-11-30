@@ -153,13 +153,9 @@ pub fn set(skin: Skin) {
     *SKIN.write().unwrap_or_else(PoisonError::into_inner) = Some(Box::leak(Box::new(skin)));
 }
 
-/// Ours, mc's own look ("default"), then the skins in mc's folders.
+/// What Settings offers: ours. mc's still load by name (`-S`, the settings file).
 pub fn names() -> Vec<String> {
-    let files = folders().into_iter().filter_map(|folder| std::fs::read_dir(folder).ok()).flatten().flatten();
-    let mut found: Vec<String> = files.filter_map(|file| file.file_name().to_str()?.strip_suffix(".ini").map(str::to_owned)).filter(|name| name != "default").collect();
-    found.sort();
-    found.dedup();
-    BUILT_IN.iter().map(|(name, _)| (*name).to_owned()).chain(["default".to_owned()]).chain(found).collect()
+    BUILT_IN.iter().map(|(name, _)| (*name).to_owned()).collect()
 }
 
 /// Ours by name ("Pastel Night" too), else mc's `<name>.ini` in its skins

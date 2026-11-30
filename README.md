@@ -71,10 +71,10 @@ GPL.
   the user's tools and associations; the sidebar's sections open in a panel.
   Its Settings has the pages that matter in a terminal; shortcuts are set in
   the window for now.
-- scmd wears Midnight Commander's skins, and two of its own, Pastel Night (the
-  default) and Pastel Gray (`scmd -S pastel-gray`, or Settings › Display;
-  `default` is mc's classic blue); they are mc skins too
-  (`crates/sc-tui/skins/`).
+- scmd has two skins of its own, Pastel Night (the default) and Pastel Gray
+  (Settings › Display, or `scmd -S pastel-gray`); they are Midnight Commander
+  skins too (`crates/sc-tui/skins/`), and mc's own load with `scmd -S <name>`
+  (`default` is mc's classic blue).
 - It follows the desktop's look: light or dark, the KDE, GNOME, Windows 11 or
   macOS style of controls, and the sidebar's blur on KDE Plasma and GNOME.
 - Folders and files from other programs open in it (`sparkcommander FOLDER`,
