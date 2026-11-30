@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Editar"
   },
-  "button_bar.help": {
-    "message": "Ayuda"
-  },
   "button_bar.menu_bar": {
     "message": "Menú"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Nueva carpeta"
+  },
+  "button_bar.quick_open": {
+    "message": "Ayuda"
   },
   "button_bar.quit": {
     "message": "Salir"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Carpeta raíz"
-  },
-  "command.help": {
-    "message": "Atajos de teclado"
   },
   "command.hidden_files": {
     "message": "Archivos ocultos"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Solo palabras completas"
-  },
-  "help.panels": {
-    "message": "En los paneles"
-  },
-  "help.parent_folder": {
-    "message": "Sobre \"..\": la carpeta en el gestor de archivos del sistema"
-  },
-  "help.quick_search": {
-    "message": "Escriba las primeras letras de un nombre: el cursor va a él"
-  },
-  "help.stop_reading": {
-    "message": "Mientras una carpeta aún se lee: se queda donde está"
   },
   "keys.apply": {
     "message": "Aplicar"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Deseleccionar grupo"
-  },
-  "scmd.help.keys": {
-    "message": "Escriba para buscar  Intro Ejecutar  Esc Cerrar"
   },
   "scmd.jobs.keys": {
     "message": "Supr Cancelar  Ctrl+↑↓ Mover  C Quitar terminadas  Esc Cerrar"

@@ -607,10 +607,6 @@
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "Edit"
   },
-  "button_bar.help": {
-    "description": "The window's function key bar at the bottom, F1: opens the list of every command and its keys.",
-    "message": "Help"
-  },
   "button_bar.menu_bar": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "Menu"
@@ -622,6 +618,10 @@
   "button_bar.new_folder": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
     "message": "New Folder"
+  },
+  "button_bar.quick_open": {
+    "description": "The window's function key bar at the bottom, F1: opens Quick Open (as Ctrl+Shift+P), where any command or place is found.",
+    "message": "Help"
   },
   "button_bar.quit": {
     "description": "Function key button under the panels (as Total Commander's F3 View, F5 Copy): keep it short.",
@@ -862,10 +862,6 @@
   "command.go_to_root": {
     "description": "Menu item: Go. \"...\" means a dialog opens.",
     "message": "Root Folder"
-  },
-  "command.help": {
-    "description": "Menu item: Help, F1. Opens a list of every command and its keys as they are now.",
-    "message": "Keyboard Shortcuts"
   },
   "command.hidden_files": {
     "description": "Menu item: View. \"...\" means a dialog opens.",
@@ -2478,22 +2474,6 @@
   "find.whole_words": {
     "description": "Viewer's Find dialog (F7 in the viewer): checkbox.",
     "message": "Whole words only"
-  },
-  "help.panels": {
-    "description": "Help › Keyboard Shortcuts: the heading over a few keys that run no command and work in the file panels.",
-    "message": "In the panels"
-  },
-  "help.parent_folder": {
-    "description": "Help › Keyboard Shortcuts, under \"In the panels\", beside the key Ctrl+Enter: on the \"..\" line (the parent folder), it opens the panel's folder in the system's own file manager (Explorer, Finder, Dolphin…). \"..\" stays as it is.",
-    "message": "On \"..\": the folder in the system's file manager"
-  },
-  "help.quick_search": {
-    "description": "Help › Keyboard Shortcuts, under \"In the panels\", beside the key A–Z: typing a name's first letters in a panel moves the cursor to it (quick search).",
-    "message": "Type a name's first letters: the cursor goes to it"
-  },
-  "help.stop_reading": {
-    "description": "Help › Keyboard Shortcuts, under \"In the panels\", beside the key Esc: while a folder that was opened is still being read (a big or slow one), Esc leaves the panel where it was.",
-    "message": "While a folder is still being read: stay where you are"
   },
   "keys.apply": {
     "description": "Configuration › Shortcuts dialog: button applying the changes, the dialog staying open. Keep it short.",
@@ -4558,10 +4538,6 @@
   "scmd.group.unselect_title": {
     "description": "scmd (the terminal app), title of the dialog that unselects the files matching patterns (the - key, as in Midnight Commander).",
     "message": "Unselect group"
-  },
-  "scmd.help.keys": {
-    "description": "scmd: the keys under its list of commands and keys (F1): typing finds, Enter runs the command, Esc closes. Keep it short; the keys' names stay.",
-    "message": "Type to find  Enter Run  Esc Close"
   },
   "scmd.jobs.keys": {
     "description": "scmd: the keys under the operations' list (copies, moves, deletes). Keep it short; the keys' names stay.",

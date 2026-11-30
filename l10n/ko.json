@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "편집"
   },
-  "button_bar.help": {
-    "message": "도움말"
-  },
   "button_bar.menu_bar": {
     "message": "메뉴"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "새 폴더"
+  },
+  "button_bar.quick_open": {
+    "message": "도움말"
   },
   "button_bar.quit": {
     "message": "끝내기"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "루트 폴더"
-  },
-  "command.help": {
-    "message": "키보드 단축키"
   },
   "command.hidden_files": {
     "message": "숨김 파일"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "전체 단어만"
-  },
-  "help.panels": {
-    "message": "패널에서"
-  },
-  "help.parent_folder": {
-    "message": "\"..\" 위에서: 시스템 파일 관리자에서 이 폴더 열기"
-  },
-  "help.quick_search": {
-    "message": "이름의 첫 글자 입력: 커서가 그 이름으로 이동"
-  },
-  "help.stop_reading": {
-    "message": "폴더를 아직 읽는 중일 때: 그 자리에 머무름"
   },
   "keys.apply": {
     "message": "적용"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "그룹 선택 해제"
-  },
-  "scmd.help.keys": {
-    "message": "입력하여 찾기  Enter 실행  Esc 닫기"
   },
   "scmd.jobs.keys": {
     "message": "Del 취소  Ctrl+↑↓ 이동  C 완료 항목 지우기  Esc 닫기"

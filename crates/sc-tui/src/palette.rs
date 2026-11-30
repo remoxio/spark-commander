@@ -1,7 +1,6 @@
 //! Quick Open: one line to find a bookmark, a recent folder, a drive, a
 //! connection, a workspace or a command, and go there or run it; a path or a
-//! server's address typed goes there, as the window's. F1's list of every
-//! command and its keys is one too.
+//! server's address typed goes there, as the window's; a command's keys beside it.
 
 use std::path::PathBuf;
 
@@ -30,14 +29,9 @@ enum Pick {
     Command(Command),
     /// Typed: a path or an address.
     Location(String),
-    /// A key that runs no command.
-    Nothing,
 }
 
 pub struct Palette {
-    title: String,
-    /// In the empty line.
-    placeholder: String,
     input: Input,
     /// Each row's group, label, keys and pick.
     rows: Vec<(String, String, String, Pick)>,
@@ -86,27 +80,6 @@ impl App {
         keys.map(|key| crate::keys::shown(&sc_core::keymap::normalize(&key, false))).collect::<Vec<_>>().join(", ")
     }
 
-    /// Each command scmd runs in the menus' groups, its keys beside it.
-    fn command_rows(&self, but: Command) -> Vec<(String, String, String, Pick)> {
-        let mut rows = Vec::new();
-        for (group, commands) in sc_core::menu::groups() {
-            let works = commands.into_iter().filter(|(_, command)| *command != but && crate::works_here(*command));
-            rows.extend(works.map(|(name, command)| (group.clone(), name, self.keys_text(command), Pick::Command(command))));
-        }
-        rows
-    }
-
-    /// F1: every command and its keys, then the panels' keys that run none.
-    pub(crate) fn help(&mut self) {
-        let mut rows = self.command_rows(Command::Help);
-        let group = t!("help.panels");
-        let panels = [("ctrl-enter", t!("help.parent_folder")), ("escape", t!("help.stop_reading"))];
-        rows.extend(panels.into_iter().map(|(key, what)| (group.clone(), what, crate::keys::shown(key), Pick::Nothing)));
-        let mut palette = Palette { title: sc_core::menu::label(Command::Help), placeholder: t!("scmd.help.keys"), input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
-        palette.filter();
-        self.palette = Some(palette);
-    }
-
     pub(crate) fn quick_open(&mut self) {
         let mut rows: Vec<(String, String, String, Pick)> = Vec::new();
         let group = t!("quick_open.group.bookmarks");
@@ -140,8 +113,11 @@ impl App {
         }
         let group = t!("quick_open.group.workspaces");
         rows.extend(self.workspaces.list.iter().enumerate().map(|(ix, workspace)| (group.clone(), workspace.name.clone(), String::new(), Pick::Workspace(ix))));
-        rows.extend(self.command_rows(Command::QuickOpen));
-        let mut palette = Palette { title: t!("quick_open.title"), placeholder: t!("quick_open.placeholder"), input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
+        for (group, commands) in sc_core::menu::groups() {
+            let works = commands.into_iter().filter(|(_, command)| *command != Command::QuickOpen && crate::works_here(*command));
+            rows.extend(works.map(|(name, command)| (group.clone(), name, self.keys_text(command), Pick::Command(command))));
+        }
+        let mut palette = Palette { input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
         palette.filter();
         self.palette = Some(palette);
     }
@@ -194,7 +170,6 @@ impl App {
                 let path = command::resolve(&text, self.panel().folder());
                 go_local(self, path);
             }
-            Pick::Nothing => {}
         }
     }
 }
@@ -208,7 +183,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(Clear, place);
     let block = Block::bordered()
         .border_set(skin().frame)
-        .title(format!(" {} ", palette.title))
+        .title(format!(" {} ", t!("quick_open.title")))
         .title_style(skin().title)
         .style(skin().dialog)
         .padding(Padding::horizontal(1));
@@ -216,7 +191,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(block, place);
     let room = inner.width as usize;
     let text = palette.input.text();
-    let line = if text.is_empty() { palette.placeholder.clone() } else { text.to_owned() };
+    let line = if text.is_empty() { t!("quick_open.placeholder") } else { text.to_owned() };
     frame.buffer_mut().set_string(inner.x, inner.y, fit(&line, room), skin().input);
     let before: String = text.chars().take(palette.input.cursor()).collect();
     frame.set_cursor_position(Position::new(inner.x + (before.width() as u16).min(inner.width.saturating_sub(1)), inner.y));
@@ -263,23 +238,12 @@ mod tests {
     use sc_core::settings::Settings;
 
     #[test]
-    fn f1_lists_every_command_with_its_keys() {
-        let root = std::env::temp_dir().join(format!("sc-tui-help-{}", std::process::id()));
-        std::fs::create_dir_all(root.join("a")).unwrap();
-        std::fs::create_dir_all(root.join("b")).unwrap();
-        let mut app = App::new(Settings::default(), &Session::default(), [root.join("a"), root.join("b")].into_iter());
+    fn f1_opens_it_with_each_commands_keys() {
+        let mut app = App::new(Settings::default(), &Session::default(), [std::env::temp_dir()].into_iter());
         app.key(KeyEvent::new(KeyCode::F(1), KeyModifiers::NONE));
-        let help = app.palette.as_ref().expect("F1's list");
+        let palette = app.palette.as_ref().expect("F1, as Ctrl+Shift+P");
         let reread = sc_core::menu::name(Command::RereadSource);
-        assert!(help.rows.iter().any(|(_, label, keys, _)| *label == reread && keys == "Ctrl+R"), "its key beside it");
-        assert!(matches!(help.rows.last(), Some((_, _, keys, Pick::Nothing)) if keys == "Esc"), "the panels' keys last");
-        for c in sc_core::menu::name(Command::SwapPanels).to_lowercase().chars() {
-            app.key(KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE));
-        }
-        app.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
-        assert!(app.palette.is_none());
-        assert_eq!(app.sides[0].tabs.current().folder(), root.join("b"), "Enter runs it");
-        std::fs::remove_dir_all(&root).unwrap();
+        assert!(palette.rows.iter().any(|(_, label, keys, _)| *label == reread && keys == "Ctrl+R"), "its key beside it");
     }
 
     #[test]

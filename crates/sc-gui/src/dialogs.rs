@@ -2,7 +2,6 @@
 
 pub mod about;
 pub mod activity_dialog;
-pub mod help_dialog;
 pub mod associations_dialog;
 pub mod attributes_dialog;
 pub mod bookmarks_dialog;

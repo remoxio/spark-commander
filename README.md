@@ -61,7 +61,7 @@ GPL.
 **Fitting in**
 - Total Commander's keys; every shortcut can be changed, and sets of them
   saved (Configuration › Shortcuts).
-- F1 lists every command and its keys as they are set now, in both apps.
+- F1 opens Quick Open, as Ctrl+Shift+P does: any command, its keys beside it, or a place.
 - Every menu and menu item has a letter to press (underlined): Alt and the
   letter opens a menu, the letter alone picks in it, on Windows and Linux and
   in scmd, whose F9 opens the same menus.

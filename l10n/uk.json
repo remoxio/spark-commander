@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Правка"
   },
-  "button_bar.help": {
-    "message": "Довідка"
-  },
   "button_bar.menu_bar": {
     "message": "Меню"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Нова тека"
+  },
+  "button_bar.quick_open": {
+    "message": "Довідка"
   },
   "button_bar.quit": {
     "message": "Вихід"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Коренева тека"
-  },
-  "command.help": {
-    "message": "Сполучення клавіш"
   },
   "command.hidden_files": {
     "message": "Приховані файли"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Лише цілі слова"
-  },
-  "help.panels": {
-    "message": "На панелях"
-  },
-  "help.parent_folder": {
-    "message": "На \"..\": тека у файловому менеджері системи"
-  },
-  "help.quick_search": {
-    "message": "Введіть перші літери назви: курсор перейде до неї"
-  },
-  "help.stop_reading": {
-    "message": "Поки теку ще читають: ви лишаєтеся там, де були"
   },
   "keys.apply": {
     "message": "Застосувати"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Зняти виділення з групи"
-  },
-  "scmd.help.keys": {
-    "message": "Пишіть для пошуку  Enter Запустити  Esc Закрити"
   },
   "scmd.jobs.keys": {
     "message": "Del Скасувати  Ctrl+↑↓ Перемістити  C Прибрати завершені  Esc Закрити"

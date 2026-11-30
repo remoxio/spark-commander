@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Upraviť"
   },
-  "button_bar.help": {
-    "message": "Pomocník"
-  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Nový priečinok"
+  },
+  "button_bar.quick_open": {
+    "message": "Pomocník"
   },
   "button_bar.quit": {
     "message": "Koniec"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Koreňový priečinok"
-  },
-  "command.help": {
-    "message": "Klávesové skratky"
   },
   "command.hidden_files": {
     "message": "Skryté súbory"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Iba celé slová"
-  },
-  "help.panels": {
-    "message": "V paneloch"
-  },
-  "help.parent_folder": {
-    "message": "Na \"..\": priečinok v správcovi súborov systému"
-  },
-  "help.quick_search": {
-    "message": "Napíšte prvé písmená názvu: kurzor naň prejde"
-  },
-  "help.stop_reading": {
-    "message": "Kým sa priečinok ešte načítava: zostanete, kde ste"
   },
   "keys.apply": {
     "message": "Použiť"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Zrušiť výber skupiny"
-  },
-  "scmd.help.keys": {
-    "message": "Píšte na hľadanie  Enter Spustiť  Esc Zavrieť"
   },
   "scmd.jobs.keys": {
     "message": "Del Zrušiť  Ctrl+↑↓ Posunúť  C Vymazať dokončené  Esc Zavrieť"

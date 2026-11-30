@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Redigera"
   },
-  "button_bar.help": {
-    "message": "Hjälp"
-  },
   "button_bar.menu_bar": {
     "message": "Meny"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Ny mapp"
+  },
+  "button_bar.quick_open": {
+    "message": "Hjälp"
   },
   "button_bar.quit": {
     "message": "Avsluta"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Rotmapp"
-  },
-  "command.help": {
-    "message": "Kortkommandon"
   },
   "command.hidden_files": {
     "message": "Dolda filer"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Endast hela ord"
-  },
-  "help.panels": {
-    "message": "I panelerna"
-  },
-  "help.parent_folder": {
-    "message": "På \"..\": mappen i systemets filhanterare"
-  },
-  "help.quick_search": {
-    "message": "Skriv de första bokstäverna i ett namn: markören går dit"
-  },
-  "help.stop_reading": {
-    "message": "Medan en mapp fortfarande läses: du stannar där du är"
   },
   "keys.apply": {
     "message": "Verkställ"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Avmarkera grupp"
-  },
-  "scmd.help.keys": {
-    "message": "Skriv för att söka  Enter Kör  Esc Stäng"
   },
   "scmd.jobs.keys": {
     "message": "Del Avbryt  Ctrl+↑↓ Flytta  C Rensa klara  Esc Stäng"

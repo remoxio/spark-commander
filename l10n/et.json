@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Redigeeri"
   },
-  "button_bar.help": {
-    "message": "Abi"
-  },
   "button_bar.menu_bar": {
     "message": "Menüü"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Uus kaust"
+  },
+  "button_bar.quick_open": {
+    "message": "Abi"
   },
   "button_bar.quit": {
     "message": "Välju"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Juurkaust"
-  },
-  "command.help": {
-    "message": "Kiirklahvid"
   },
   "command.hidden_files": {
     "message": "Peidetud failid"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Ainult terved sõnad"
-  },
-  "help.panels": {
-    "message": "Paneelides"
-  },
-  "help.parent_folder": {
-    "message": "\"..\" peal: kaust süsteemi failihalduris"
-  },
-  "help.quick_search": {
-    "message": "Tippige nime esimesed tähed: kursor liigub selle juurde"
-  },
-  "help.stop_reading": {
-    "message": "Kuni kausta veel loetakse: jääte sinna, kus olete"
   },
   "keys.apply": {
     "message": "Rakenda"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Tühista rühma valik"
-  },
-  "scmd.help.keys": {
-    "message": "Tippige otsimiseks  Enter Käivita  Esc Sulge"
   },
   "scmd.jobs.keys": {
     "message": "Del Tühista  Ctrl+↑↓ Liiguta  C Eemalda lõpetatud  Esc Sulge"

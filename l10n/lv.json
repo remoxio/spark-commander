@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Rediģēt"
   },
-  "button_bar.help": {
-    "message": "Palīdzība"
-  },
   "button_bar.menu_bar": {
     "message": "Izvēlne"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Jauna mape"
+  },
+  "button_bar.quick_open": {
+    "message": "Palīdzība"
   },
   "button_bar.quit": {
     "message": "Iziet"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Saknes mape"
-  },
-  "command.help": {
-    "message": "Īsinājumtaustiņi"
   },
   "command.hidden_files": {
     "message": "Slēptie faili"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Tikai veseli vārdi"
-  },
-  "help.panels": {
-    "message": "Paneļos"
-  },
-  "help.parent_folder": {
-    "message": "Uz \"..\": mape sistēmas failu pārvaldniekā"
-  },
-  "help.quick_search": {
-    "message": "Ierakstiet nosaukuma pirmos burtus: kursors pāriet uz to"
-  },
-  "help.stop_reading": {
-    "message": "Kamēr mape vēl tiek nolasīta: paliekat, kur esat"
   },
   "keys.apply": {
     "message": "Lietot"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Noņemt atlasi grupai"
-  },
-  "scmd.help.keys": {
-    "message": "Rakstiet, lai meklētu  Enter Palaist  Esc Aizvērt"
   },
   "scmd.jobs.keys": {
     "message": "Del Atcelt  Ctrl+↑↓ Pārvietot  C Notīrīt pabeigtās  Esc Aizvērt"

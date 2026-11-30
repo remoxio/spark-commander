@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Sửa"
   },
-  "button_bar.help": {
-    "message": "Trợ giúp"
-  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Thư mục mới"
+  },
+  "button_bar.quick_open": {
+    "message": "Trợ giúp"
   },
   "button_bar.quit": {
     "message": "Thoát"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Thư mục gốc"
-  },
-  "command.help": {
-    "message": "Phím tắt bàn phím"
   },
   "command.hidden_files": {
     "message": "Tệp ẩn"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Chỉ khớp cả từ"
-  },
-  "help.panels": {
-    "message": "Trong các khung"
-  },
-  "help.parent_folder": {
-    "message": "Trên \"..\": thư mục trong trình quản lý tệp của hệ thống"
-  },
-  "help.quick_search": {
-    "message": "Gõ các chữ cái đầu của tên: con trỏ chuyển đến đó"
-  },
-  "help.stop_reading": {
-    "message": "Khi thư mục vẫn đang được đọc: bạn ở yên chỗ cũ"
   },
   "keys.apply": {
     "message": "Áp dụng"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Bỏ chọn nhóm"
-  },
-  "scmd.help.keys": {
-    "message": "Gõ để tìm  Enter Chạy  Esc Đóng"
   },
   "scmd.jobs.keys": {
     "message": "Del Hủy  Ctrl+↑↓ Di chuyển  C Xóa mục đã xong  Esc Đóng"

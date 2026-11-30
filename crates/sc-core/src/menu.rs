@@ -147,8 +147,6 @@ pub enum Command {
     Settings,
     Shortcuts,
     // Help
-    /// F1: every command and its keys.
-    Help,
     Website,
     CheckForUpdates,
     About,
@@ -469,7 +467,7 @@ pub const MENUS: &[Menu] = &[
     },
     Menu {
         label: "Help",
-        items: &[cmd("Keyboard Shortcuts", Help), SEP, cmd("Spark Commander Website", Website), cmd("Check for Updates", CheckForUpdates), SEP, cmd("About Spark Commander", About)],
+        items: &[cmd("Spark Commander Website", Website), cmd("Check for Updates", CheckForUpdates), SEP, cmd("About Spark Commander", About)],
     },
 ];
 
@@ -492,7 +490,7 @@ pub const TAB_MENU: &[Item] = &[
 
 /// The function key buttons under the panels.
 pub const BUTTON_BAR: &[Item] = &[
-    cmd("Help", Help),
+    cmd("Help", QuickOpen),
     cmd("Rename", RenameInPlace),
     cmd("View", View),
     cmd("Edit", Edit),

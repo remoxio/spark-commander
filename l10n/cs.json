@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Upravit"
   },
-  "button_bar.help": {
-    "message": "Nápověda"
-  },
   "button_bar.menu_bar": {
     "message": "Nabídka"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Nová složka"
+  },
+  "button_bar.quick_open": {
+    "message": "Nápověda"
   },
   "button_bar.quit": {
     "message": "Konec"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Kořenová složka"
-  },
-  "command.help": {
-    "message": "Klávesové zkratky"
   },
   "command.hidden_files": {
     "message": "Skryté soubory"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Jen celá slova"
-  },
-  "help.panels": {
-    "message": "V panelech"
-  },
-  "help.parent_folder": {
-    "message": "Na \"..\": složka ve správci souborů systému"
-  },
-  "help.quick_search": {
-    "message": "Napište první písmena názvu: kurzor na něj přejde"
-  },
-  "help.stop_reading": {
-    "message": "Dokud se složka ještě čte: zůstanete, kde jste"
   },
   "keys.apply": {
     "message": "Použít"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Odznačit skupinu"
-  },
-  "scmd.help.keys": {
-    "message": "Pište pro hledání  Enter Spustit  Esc Zavřít"
   },
   "scmd.jobs.keys": {
     "message": "Del Zrušit  Ctrl+↑↓ Posunout  C Vymazat dokončené  Esc Zavřít"

@@ -45,7 +45,7 @@ const fn mac(key: &'static str) -> &'static str {
 
 /// Total Commander's keys as the user had them on 29 November 2026; `secondary` where macOS has its own.
 const DEFAULT: Table = &[
-    (QuickOpen, "secondary-shift-p", ""),
+    (QuickOpen, "f1", "secondary-shift-p"),
     (LeftDrives, "shift-f1", ""),
     (RightDrives, "shift-f2", ""),
     (ManageWorkspaces, "alt-w", ""),
@@ -146,10 +146,10 @@ const DEFAULT: Table = &[
     (Quit, "f10", mac("cmd-q")),
 ];
 
-/// The button bar's function keys, shortcuts no preset or user changes (everyone's F1, Explorer's
-/// F2, Midnight Commander's F9 and F10); their alternates are the user's.
+/// The button bar's function keys, shortcuts no preset or user changes (F1 Quick Open as VS Code's
+/// Command Palette, Explorer's F2, Midnight Commander's F9 and F10); their alternates are the user's.
 const FIXED: &[(Command, &str)] = &[
-    (Help, "f1"),
+    (QuickOpen, "f1"),
     (RenameInPlace, "f2"),
     (View, "f3"),
     (Edit, "f4"),

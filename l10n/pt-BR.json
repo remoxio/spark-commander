@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Editar"
   },
-  "button_bar.help": {
-    "message": "Ajuda"
-  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Nova pasta"
+  },
+  "button_bar.quick_open": {
+    "message": "Ajuda"
   },
   "button_bar.quit": {
     "message": "Sair"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Pasta raiz"
-  },
-  "command.help": {
-    "message": "Atalhos de teclado"
   },
   "command.hidden_files": {
     "message": "Arquivos ocultos"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Somente palavras inteiras"
-  },
-  "help.panels": {
-    "message": "Nos painéis"
-  },
-  "help.parent_folder": {
-    "message": "Em \"..\": a pasta no gerenciador de arquivos do sistema"
-  },
-  "help.quick_search": {
-    "message": "Digite as primeiras letras de um nome: o cursor vai até ele"
-  },
-  "help.stop_reading": {
-    "message": "Enquanto uma pasta ainda está sendo lida: você fica onde está"
   },
   "keys.apply": {
     "message": "Aplicar"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Desmarcar grupo"
-  },
-  "scmd.help.keys": {
-    "message": "Digite para buscar  Enter Executar  Esc Fechar"
   },
   "scmd.jobs.keys": {
     "message": "Del Cancelar  Ctrl+↑↓ Mover  C Limpar concluídas  Esc Fechar"

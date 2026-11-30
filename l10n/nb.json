@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "Rediger"
   },
-  "button_bar.help": {
-    "message": "Hjelp"
-  },
   "button_bar.menu_bar": {
     "message": "Meny"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "Ny mappe"
+  },
+  "button_bar.quick_open": {
+    "message": "Hjelp"
   },
   "button_bar.quit": {
     "message": "Avslutt"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "Rotmappe"
-  },
-  "command.help": {
-    "message": "Hurtigtaster"
   },
   "command.hidden_files": {
     "message": "Skjulte filer"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "Bare hele ord"
-  },
-  "help.panels": {
-    "message": "I panelene"
-  },
-  "help.parent_folder": {
-    "message": "På \"..\": mappen i systemets filbehandler"
-  },
-  "help.quick_search": {
-    "message": "Skriv de første bokstavene i et navn: markøren går dit"
-  },
-  "help.stop_reading": {
-    "message": "Mens en mappe fortsatt leses: du blir der du er"
   },
   "keys.apply": {
     "message": "Bruk"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "Fjern merking av gruppe"
-  },
-  "scmd.help.keys": {
-    "message": "Skriv for å søke  Enter Kjør  Esc Lukk"
   },
   "scmd.jobs.keys": {
     "message": "Del Avbryt  Ctrl+↑↓ Flytt  C Fjern fullførte  Esc Lukk"

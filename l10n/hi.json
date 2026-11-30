@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "एडिट"
   },
-  "button_bar.help": {
-    "message": "सहायता"
-  },
   "button_bar.menu_bar": {
     "message": "मेन्यू"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "नया फ़ोल्डर"
+  },
+  "button_bar.quick_open": {
+    "message": "सहायता"
   },
   "button_bar.quit": {
     "message": "बाहर निकलें"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "रूट फ़ोल्डर"
-  },
-  "command.help": {
-    "message": "कीबोर्ड शॉर्टकट"
   },
   "command.hidden_files": {
     "message": "छिपी फ़ाइलें"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "सिर्फ़ पूरे शब्द"
-  },
-  "help.panels": {
-    "message": "पैनलों में"
-  },
-  "help.parent_folder": {
-    "message": "\"..\" पर: सिस्टम के फ़ाइल मैनेजर में यह फ़ोल्डर"
-  },
-  "help.quick_search": {
-    "message": "किसी नाम के पहले अक्षर टाइप करें: कर्सर उस पर पहुँच जाता है"
-  },
-  "help.stop_reading": {
-    "message": "जब तक फ़ोल्डर पढ़ा जा रहा है: आप जहाँ हैं वहीं रहते हैं"
   },
   "keys.apply": {
     "message": "लागू करें"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "समूह का चयन हटाएं"
-  },
-  "scmd.help.keys": {
-    "message": "खोजने के लिए टाइप करें  Enter चलाएँ  Esc बंद करें"
   },
   "scmd.jobs.keys": {
     "message": "Del रद्द करें  Ctrl+↑↓ खिसकाएँ  C पूरे हटाएँ  Esc बंद करें"

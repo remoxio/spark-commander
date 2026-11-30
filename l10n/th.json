@@ -455,9 +455,6 @@
   "button_bar.edit": {
     "message": "แก้ไข"
   },
-  "button_bar.help": {
-    "message": "ความช่วยเหลือ"
-  },
   "button_bar.menu_bar": {
     "message": "เมนู"
   },
@@ -466,6 +463,9 @@
   },
   "button_bar.new_folder": {
     "message": "โฟลเดอร์ใหม่"
+  },
+  "button_bar.quick_open": {
+    "message": "ความช่วยเหลือ"
   },
   "button_bar.quit": {
     "message": "ออก"
@@ -646,9 +646,6 @@
   },
   "command.go_to_root": {
     "message": "โฟลเดอร์ราก"
-  },
-  "command.help": {
-    "message": "ปุ่มลัดแป้นพิมพ์"
   },
   "command.hidden_files": {
     "message": "ไฟล์ที่ซ่อน"
@@ -1858,18 +1855,6 @@
   },
   "find.whole_words": {
     "message": "เฉพาะทั้งคำ"
-  },
-  "help.panels": {
-    "message": "ในแผง"
-  },
-  "help.parent_folder": {
-    "message": "บน \"..\": โฟลเดอร์ในตัวจัดการไฟล์ของระบบ"
-  },
-  "help.quick_search": {
-    "message": "พิมพ์อักษรแรกของชื่อ: เคอร์เซอร์จะไปที่ชื่อนั้น"
-  },
-  "help.stop_reading": {
-    "message": "ขณะที่โฟลเดอร์ยังอ่านอยู่: อยู่ที่เดิม"
   },
   "keys.apply": {
     "message": "นำไปใช้"
@@ -3418,9 +3403,6 @@
   },
   "scmd.group.unselect_title": {
     "message": "ยกเลิกการเลือกกลุ่ม"
-  },
-  "scmd.help.keys": {
-    "message": "พิมพ์เพื่อค้นหา  Enter เรียกใช้  Esc ปิด"
   },
   "scmd.jobs.keys": {
     "message": "Del ยกเลิก  Ctrl+↑↓ ย้าย  C ล้างที่เสร็จแล้ว  Esc ปิด"
