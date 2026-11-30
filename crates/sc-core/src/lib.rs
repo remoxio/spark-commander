@@ -98,6 +98,8 @@ impl FileFilter {
         match self {
             FileFilter::All => true,
             FileFilter::Selected(names) => names.contains(&entry.name),
+            // With * or ?, masks as the custom filter's (*.jpg); else the text anywhere in the name.
+            FileFilter::Quick(text) if text.contains(['*', '?']) => associations::matches(text, &entry.name.to_string_lossy()),
             FileFilter::Quick(text) => entry.name.to_string_lossy().to_lowercase().contains(&text.to_lowercase()),
             _ if entry.is_dir && !entry.is_app() => true,
             FileFilter::Programs if cfg!(windows) => PROGRAMS.contains(&extension(entry).as_str()),
@@ -119,6 +121,7 @@ impl FileFilter {
             FileFilter::Programs => Some(crate::t!("panel.filter.programs")),
             FileFilter::Masks(masks) => Some(masks.clone()),
             FileFilter::Selected(_) => Some(crate::t!("panel.filter.selected_files")),
+            FileFilter::Quick(text) if text.contains(['*', '?']) => Some(text.clone()),
             FileFilter::Quick(text) => Some(format!("*{text}*")),
         }
     }
@@ -2466,6 +2469,8 @@ mod tests {
         };
         assert_eq!(shown(&mut panel, FileFilter::Masks("*.txt *.md".into())), ["..", "docs", "a.txt", "b.md"], "folders stay");
         assert_eq!(shown(&mut panel, FileFilter::Masks("*.txt* | *.bak".into())), ["..", "docs", "a.txt"]);
+        assert_eq!(shown(&mut panel, FileFilter::Quick("txt".into())), ["..", "a.txt", "c.txt.bak"], "the text anywhere");
+        assert_eq!(shown(&mut panel, FileFilter::Quick("*.TXT".into())), ["..", "a.txt"], "a mask, whole");
         let programs = shown(&mut panel, FileFilter::Programs);
         assert_eq!(programs[2..], [if cfg!(windows) { "run.exe" } else { "run.sh" }]);
         panel.go_to_folder(root.join("docs")).unwrap();

@@ -654,6 +654,8 @@ struct Commander {
     split: f32,
     _quit: Subscription,
     _command: Subscription,
+    /// The quick filter's: what is typed while it is open, before keys run commands.
+    _filter_keys: Subscription,
     transfers: transfer::Transfers,
     /// Save Selection's names, for Restore Selection.
     saved_selection: Vec<std::ffi::OsString>,
@@ -811,6 +813,22 @@ impl Commander {
         });
         let focus = cx.focus_handle();
         window.focus(&focus, cx);
+        let (this, main) = (cx.entity().downgrade(), window.window_handle());
+        // Before the key bindings: the quick filter takes every character typed (*, + and - are commands).
+        let filter_keys = cx.intercept_keystrokes(move |event, window, cx| {
+            let key = &event.keystroke;
+            let (plain, altgr) = (!key.modifiers.control && !key.modifiers.alt, key.modifiers.control && key.modifiers.alt);
+            let text = key.key_char.clone().filter(|text| !text.is_empty() && !text.chars().any(char::is_control));
+            let Some(text) = text.filter(|_| window.window_handle() == main && (plain || altgr) && !key.modifiers.platform) else {
+                return;
+            };
+            let _ = this.update(cx, |this, cx| {
+                if this.focus.is_focused(window) && this.filtering(this.active) {
+                    cx.stop_propagation();
+                    this.type_filter(&text, window, cx);
+                }
+            });
+        });
         // The window's root, which paints its background, comes after this.
         let (shown, terminals, terminal_tab) = (session.open.terminal, session.open.terminals.clone(), session.open.terminal_tab);
         cx.defer_in(window, move |this, window, cx| {
@@ -856,6 +874,7 @@ impl Commander {
             command,
             _quit: quit,
             _command: command_entered,
+            _filter_keys: filter_keys,
             transfers: transfer::Transfers::default(),
             saved_selection: Vec::new(),
             file_clip: None,
@@ -1051,15 +1070,11 @@ impl Commander {
             }
             return;
         };
-        let wanted = format!("{typed}{text}");
         if filtering {
-            if let Some(typing) = self.typing.as_mut() {
-                typing.typed = wanted.clone();
-            }
-            self.filter_by(wanted, window, cx);
             cx.stop_propagation();
-            return cx.notify();
+            return self.type_filter(text, window, cx);
         }
+        let wanted = format!("{typed}{text}");
         let panel = self.panels[side].tabs.current();
         // A new search starts below the cursor; typing on may stay on its row.
         let from = panel.cursor() + usize::from(typed.is_empty());
@@ -1071,6 +1086,15 @@ impl Commander {
             self.typing = Some(Typing { side, typed: wanted, row, place, filter: false });
         }
         cx.stop_propagation();
+        cx.notify();
+    }
+
+    /// `text` typed into the open quick filter.
+    fn type_filter(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(typing) = self.typing.as_mut() else { return };
+        typing.typed.push_str(text);
+        let wanted = typing.typed.clone();
+        self.filter_by(wanted, window, cx);
         cx.notify();
     }
 
