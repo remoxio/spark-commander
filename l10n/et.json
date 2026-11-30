@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Kaustades on samad failid."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Kas kustutada ühendus {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Ava  F7 Uus  F4 Muuda  F8 Kustuta  Esc Sulge"
+  },
   "scmd.copying": {
     "message": "Faili {name} kopeerimine..."
   },

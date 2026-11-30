@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Priečinky obsahujú rovnaké súbory."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Odstrániť pripojenie {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Otvoriť  F7 Nové  F4 Upraviť  F8 Odstrániť  Esc Zavrieť"
+  },
   "scmd.copying": {
     "message": "Kopíruje sa {name}..."
   },

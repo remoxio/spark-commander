@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Οι φάκελοι έχουν τα ίδια αρχεία."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Διαγραφή της σύνδεσης {name};"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Άνοιγμα  F7 Νέα  F4 Επεξεργασία  F8 Διαγραφή  Esc Κλείσιμο"
+  },
   "scmd.copying": {
     "message": "Αντιγραφή του {name}..."
   },

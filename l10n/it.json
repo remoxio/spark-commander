@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Le cartelle contengono gli stessi file."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Eliminare la connessione {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Invio Apri  F7 Nuova  F4 Modifica  F8 Elimina  Esc Chiudi"
+  },
   "scmd.copying": {
     "message": "Copia di {name}..."
   },

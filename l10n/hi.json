@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "फ़ोल्डरों में एक जैसी फ़ाइलें हैं।"
   },
+  "scmd.connections.delete_confirm": {
+    "message": "कनेक्शन {name} डिलीट करें?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter खोलें  F7 नया  F4 संपादित करें  F8 हटाएँ  Esc बंद करें"
+  },
   "scmd.copying": {
     "message": "{name} कॉपी हो रहा है..."
   },

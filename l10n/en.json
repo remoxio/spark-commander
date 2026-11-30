@@ -4407,6 +4407,14 @@
     "description": "scmd (the terminal app), message after Compare Directories found no file to mark.",
     "message": "The folders have the same files."
   },
+  "scmd.connections.delete_confirm": {
+    "description": "scmd: asked before a saved connection is deleted (F8 in the sidebar's Connections list). {name} is the connection's name.",
+    "message": "Delete the connection {name}?"
+  },
+  "scmd.connections.keys": {
+    "description": "scmd: the keys under the sidebar's Connections list. Keep it short; the keys' names stay.",
+    "message": "Enter Open  F7 New  F4 Edit  F8 Delete  Esc Close"
+  },
   "scmd.copying": {
     "description": "scmd (the terminal app), message while a server's or an archive's file is copied out to be viewed or edited. {name} is the file's name, e.g. \"report.pdf\".",
     "message": "Copying {name}..."

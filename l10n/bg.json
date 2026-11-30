@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Папките съдържат еднакви файлове."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Да се изтрие ли връзката {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Отвори  F7 Нова  F4 Редактирай  F8 Изтрий  Esc Затвори"
+  },
   "scmd.copying": {
     "message": "Копиране на {name}..."
   },

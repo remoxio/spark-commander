@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Aplankuose yra tie patys failai."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Ištrinti ryšį {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Atverti  F7 Naujas  F4 Taisyti  F8 Šalinti  Esc Uždaryti"
+  },
   "scmd.copying": {
     "message": "Kopijuojama {name}..."
   },

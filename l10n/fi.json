@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Kansioissa on samat tiedostot."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Poistetaanko yhteys {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Avaa  F7 Uusi  F4 Muokkaa  F8 Poista  Esc Sulje"
+  },
   "scmd.copying": {
     "message": "Kopioidaan {name}..."
   },

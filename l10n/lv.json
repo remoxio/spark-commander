@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Mapēs ir vienādi faili."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Dzēst savienojumu {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Atvērt  F7 Jauns  F4 Rediģēt  F8 Dzēst  Esc Aizvērt"
+  },
   "scmd.copying": {
     "message": "Kopē {name}..."
   },

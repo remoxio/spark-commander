@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Složky obsahují stejné soubory."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Smazat připojení {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Otevřít  F7 Nové  F4 Upravit  F8 Smazat  Esc Zavřít"
+  },
   "scmd.copying": {
     "message": "Kopírování {name}..."
   },

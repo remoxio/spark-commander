@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "兩個資料夾中的檔案相同。"
   },
+  "scmd.connections.delete_confirm": {
+    "message": "刪除連線「{name}」？"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter 開啟  F7 新增  F4 編輯  F8 刪除  Esc 關閉"
+  },
   "scmd.copying": {
     "message": "正在複製 {name}..."
   },

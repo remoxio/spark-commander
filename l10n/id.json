@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Kedua folder berisi berkas yang sama."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Hapus koneksi {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Buka  F7 Baru  F4 Sunting  F8 Hapus  Esc Tutup"
+  },
   "scmd.copying": {
     "message": "Menyalin {name}..."
   },

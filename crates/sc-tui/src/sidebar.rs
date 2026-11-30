@@ -5,14 +5,15 @@ use std::path::PathBuf;
 use ratatui::buffer::Buffer;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::Rect;
-use sc_core::remote::Address;
-use sc_core::remote::connections::{self, Connections};
+use sc_core::remote::connections::{self, Connection, Connections};
+use sc_core::remote::{Address, Scheme};
 use sc_core::sidebar::{FolderTree, Group, SidebarTab};
 use sc_core::system::devices::{self, Device, Volume, VolumeKind};
 use sc_core::t;
 
-use crate::App;
+use crate::dialog::{Choice, Chooser, Form, List};
 use crate::skin::skin;
+use crate::{App, Purpose};
 use crate::ui::{fit, tilde};
 
 /// A line of a section.
@@ -22,7 +23,8 @@ enum Row {
     Folder(PathBuf, String),
     Volume(Volume),
     Device(Device),
-    Server(Address, String, String),
+    /// Its address, name and detail, and its place among the saved (none: ~/.ssh/config's).
+    Server(Address, String, String, Option<usize>),
     /// The tree's: its path, name, depth, open, and without subfolders.
     Node(PathBuf, String, usize, bool, bool),
     Job(u64),
@@ -32,6 +34,13 @@ impl Row {
     fn takes_cursor(&self) -> bool {
         !matches!(self, Row::Heading(_))
     }
+}
+
+/// Asked about saved connections.
+pub enum Asked {
+    /// New (none) or saved one `ix`, its protocol and folder kept.
+    Edit(Option<usize>, Connection),
+    Delete(usize),
 }
 
 /// A section open on a side.
@@ -107,7 +116,7 @@ impl App {
                         Group::Folder(name) => rows.push(Row::Heading(name)),
                         Group::SshConfig => rows.push(Row::Heading("~/.ssh/config".into())),
                     }
-                    rows.extend(servers.into_iter().map(|server| Row::Server(server.address, server.name, server.detail)));
+                    rows.extend(servers.into_iter().map(|server| Row::Server(server.address, server.name, server.detail, server.saved)));
                 }
             }
             SidebarTab::Operations => rows.extend(self.transfers.queue.jobs().iter().map(|job| Row::Job(job.id))),
@@ -161,6 +170,9 @@ impl App {
                     self.transfers.queue.cancel(*id);
                 }
             }
+            KeyCode::F(7) | KeyCode::Insert if sidebar.tab == SidebarTab::Connections => self.new_connection(),
+            KeyCode::F(4) if sidebar.tab == SidebarTab::Connections => self.edit_connection(),
+            KeyCode::Delete | KeyCode::F(8) if sidebar.tab == SidebarTab::Connections => self.ask_delete_connection(),
             _ => return false,
         }
         true
@@ -233,6 +245,123 @@ impl App {
     }
 
     /// A click opens its row.
+    /// The saved connection at the cursor, by its place among the saved.
+    fn picked_connection(&self) -> Option<(usize, Connection)> {
+        let sidebar = self.sidebar.as_ref()?;
+        let Some(Row::Server(.., Some(ix))) = sidebar.rows.get(sidebar.at) else { return None };
+        Some((*ix, Connections::load().ok()?.saved.get(*ix)?.clone()))
+    }
+
+    /// F7: its protocol first, as each names its fields its own way; in the folder at the cursor.
+    fn new_connection(&mut self) {
+        let folder = self.picked_connection().and_then(|(_, connection)| connection.folder);
+        let items = Scheme::ALL.iter().map(|scheme| scheme.label().to_owned()).collect();
+        let title = t!("connections.new").trim_end_matches(['.', '…']).to_owned();
+        self.chooser = Some(Chooser { title, items, at: 0, checked: None, keys: t!("scmd.list.keys"), list: List::Protocols(folder) });
+    }
+
+    pub(crate) fn chose_protocol(&mut self, choice: Choice) {
+        match choice {
+            Choice::Cancel => self.chooser = None,
+            Choice::Pick(ix) => {
+                let Some(Chooser { list: List::Protocols(folder), .. }) = self.chooser.take() else { return };
+                if let Some(&scheme) = Scheme::ALL.get(ix) {
+                    self.connection_form(None, Connection { scheme, folder, ..Connection::default() });
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// F4: the saved connection at the cursor; ~/.ssh/config's hosts are edited there.
+    fn edit_connection(&mut self) {
+        match self.picked_connection() {
+            Some((ix, connection)) => self.connection_form(Some(ix), connection),
+            None => self.say(t!("connections.ssh_config.read_only"), false),
+        }
+    }
+
+    /// Its fields as its protocol names them; the password is asked when connecting.
+    fn connection_form(&mut self, ix: Option<usize>, connection: Connection) {
+        let names = match connection.scheme {
+            Scheme::S3 => ["name", "endpoint", "port", "access_key", "bucket"],
+            Scheme::B2 => ["name", "server", "port", "key_id", "bucket"],
+            Scheme::Swift => ["name", "server", "port", "user", "container"],
+            _ => ["name", "server", "port", "user", "start_folder"],
+        };
+        let label = |at: usize| sc_core::l10n::tr(&format!("connections.field.{}", names[at]));
+        let port = connection.port.map(|port| port.to_string()).unwrap_or_default();
+        let values = [connection.name.as_str(), &connection.host, &port, connection.user.as_deref().unwrap_or(""), connection.path.as_deref().unwrap_or("")];
+        let title = format!("{} › {}", t!("connections.dialog.title"), connection.scheme.label());
+        let mut form = (0..5).fold(Form::new(title), |form, at| form.text(&label(at), values[at], Vec::new()));
+        if connection.scheme == Scheme::S3 {
+            form = form.text(&t!("connections.field.region"), connection.region.as_deref().unwrap_or(""), Vec::new());
+        }
+        self.form = Some((form, Purpose::Connection(Asked::Edit(ix, connection))));
+    }
+
+    /// F8: the saved connection at the cursor, once asked.
+    fn ask_delete_connection(&mut self) {
+        let Some((ix, connection)) = self.picked_connection() else { return };
+        let delete = t!("connections.delete");
+        let form = Form::new(delete.clone()).note(&t!("scmd.connections.delete_confirm", name = connection.name)).buttons(vec![delete, t!("alert.cancel")]);
+        self.form = Some((form, Purpose::Connection(Asked::Delete(ix))));
+    }
+
+    pub(crate) fn connection_answered(&mut self, asked: Asked, form: &Form, ok: bool) {
+        let changed = match asked {
+            Asked::Edit(ix, mut connection) if ok => {
+                let value = |at: usize| form.value(at).trim().to_owned();
+                let some = |text: String| (!text.is_empty()).then_some(text);
+                let port = value(2);
+                let port = match port.parse() {
+                    _ if port.is_empty() => Ok(None),
+                    Ok(port) => Ok(Some(port)),
+                    Err(_) => Err(t!("connections.error.port", text = port)),
+                };
+                (connection.name, connection.host, connection.user, connection.path) = (value(0), value(1), some(value(3)), some(value(4)));
+                if connection.scheme == Scheme::S3 {
+                    connection.region = some(value(5));
+                }
+                // Asked again with what was typed.
+                let wrong = if connection.host.is_empty() { Some(t!("connections.error.no_server")) } else { port.clone().err() };
+                if let Some(wrong) = wrong {
+                    self.connection_form(ix, connection);
+                    return self.say(wrong, true);
+                }
+                connection.port = port.ok().flatten();
+                Connections::load().and_then(|mut all| {
+                    match ix.filter(|&ix| ix < all.saved.len()) {
+                        Some(ix) => all.saved[ix] = connection,
+                        None => {
+                            let folder = connection.folder.clone();
+                            all.saved.push(connection);
+                            all.move_connection(all.saved.len() - 1, folder, None);
+                        }
+                    }
+                    all.save()
+                })
+            }
+            Asked::Delete(ix) if ok && form.button() == 0 => Connections::load().and_then(|mut all| {
+                if ix < all.saved.len() {
+                    let gone = all.saved.remove(ix);
+                    connections::forget_password(&all.saved, &gone);
+                }
+                all.save()
+            }),
+            _ => return,
+        };
+        if let Err(err) = changed {
+            self.say(err.to_string(), true);
+        }
+        let rows = self.section_rows(SidebarTab::Connections);
+        if let Some(sidebar) = self.sidebar.as_mut().filter(|sidebar| sidebar.tab == SidebarTab::Connections) {
+            let at = (sidebar.at..rows.len()).find(|&at| rows[at].takes_cursor());
+            sidebar.at = at.or_else(|| rows.iter().rposition(Row::takes_cursor)).unwrap_or(0);
+            sidebar.rows = rows;
+        }
+    }
+
     pub(crate) fn sidebar_click(&mut self, column: u16, row: u16) -> bool {
         let Some(sidebar) = self.sidebar.as_mut() else {
             return false;
@@ -291,7 +420,7 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
                 (true, false) => format!("  {}   {}", device.name, t!("sidebar.device.no_files")),
                 (true, true) => format!("  {}", device.name),
             },
-            Row::Server(_, name, detail) => format!("  {name}   {detail}"),
+            Row::Server(_, name, detail, _) => format!("  {name}   {detail}"),
             Row::Node(_, name, depth, expanded, leaf) => {
                 let mark = match (leaf, expanded) {
                     (true, _) => ' ',
@@ -314,6 +443,7 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
     }
     let keys = match sidebar.tab {
         SidebarTab::Tree => t!("scmd.sidebar.tree_keys"),
+        SidebarTab::Connections => t!("scmd.connections.keys"),
         SidebarTab::Operations => t!("scmd.jobs.keys"),
         _ => t!("scmd.list.keys"),
     };
@@ -337,6 +467,34 @@ mod tests {
     use super::*;
     use sc_core::session::Session;
     use sc_core::settings::Settings;
+
+    #[test]
+    fn connections_are_made_changed_and_asked_before_going() {
+        let mut app = App::new(Settings::default(), &Session::default(), [std::env::temp_dir()].into_iter());
+        let key = |code| KeyEvent::new(code, KeyModifiers::NONE);
+        let typed = |app: &mut App, text: &str| text.chars().for_each(|c| app.key(key(KeyCode::Char(c))));
+        let saved = || Connections::load().unwrap().saved;
+        app.command(sc_core::menu::Command::SidebarConnections);
+        app.key(key(KeyCode::F(7)));
+        assert!(matches!(app.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Protocols(None))), "its protocol first");
+        app.key(key(KeyCode::Enter));
+        typed(&mut app, "nas");
+        app.key(key(KeyCode::Tab));
+        typed(&mut app, "nas.local");
+        app.key(key(KeyCode::Enter));
+        let ix = saved().iter().position(|connection| connection.name == "nas").expect("saved");
+        assert_eq!((saved()[ix].scheme, saved()[ix].host.as_str()), (Scheme::Sftp, "nas.local"));
+        let sidebar = app.sidebar.as_mut().unwrap();
+        sidebar.at = sidebar.rows.iter().position(|row| matches!(row, Row::Server(.., Some(at)) if *at == ix)).expect("listed");
+        app.key(key(KeyCode::F(4)));
+        typed(&mut app, "2");
+        app.key(key(KeyCode::Enter));
+        assert_eq!(saved()[ix].name, "nas2", "changed in its place");
+        app.key(key(KeyCode::F(8)));
+        assert!(matches!(app.form, Some((_, Purpose::Connection(Asked::Delete(at)))) if at == ix), "asked first");
+        app.key(key(KeyCode::Esc));
+        assert!(saved().iter().any(|connection| connection.name == "nas2"), "kept when not confirmed");
+    }
 
     #[test]
     fn folders_open_in_the_panels_place_and_enter_goes_there() {

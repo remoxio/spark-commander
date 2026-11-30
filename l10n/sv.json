@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Mapparna har samma filer."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Ta bort anslutningen {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Öppna  F7 Ny  F4 Redigera  F8 Ta bort  Esc Stäng"
+  },
   "scmd.copying": {
     "message": "Kopierar {name}..."
   },

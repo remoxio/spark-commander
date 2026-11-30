@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "A mappákban ugyanazok a fájlok vannak."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Törli ezt a kapcsolatot: {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Megnyitás  F7 Új  F4 Szerkesztés  F8 Törlés  Esc Bezárás"
+  },
   "scmd.copying": {
     "message": "{name} másolása..."
   },

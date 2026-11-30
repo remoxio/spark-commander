@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Folderele au aceleași fișiere."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Ștergeți conexiunea {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Deschide  F7 Nouă  F4 Editează  F8 Șterge  Esc Închide"
+  },
   "scmd.copying": {
     "message": "Se copiază {name}..."
   },

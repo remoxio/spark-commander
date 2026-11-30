@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Mappene har de samme filene."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Slette tilkoblingen {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Åpne  F7 Ny  F4 Rediger  F8 Slett  Esc Lukk"
+  },
   "scmd.copying": {
     "message": "Kopierer {name}..."
   },

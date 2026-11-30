@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "두 폴더의 파일이 같습니다."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "연결 {name}을(를) 삭제할까요?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter 열기  F7 새로 만들기  F4 편집  F8 삭제  Esc 닫기"
+  },
   "scmd.copying": {
     "message": "{name} 복사 중..."
   },

@@ -93,6 +93,8 @@ pub enum Purpose {
     Association(associations::Asked),
     /// A page of the settings.
     Settings(usize),
+    /// The sidebar's saved connections.
+    Connection(sidebar::Asked),
     /// Select (true) or Unselect Group.
     Group(bool),
     /// scedit's.
@@ -671,6 +673,9 @@ impl App {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Settings)) {
             return self.chose_settings_page(choice);
         }
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Protocols(_))) {
+            return self.chose_protocol(choice);
+        }
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Renames)) {
             return self.chose_renames(choice);
         }
@@ -1063,7 +1068,7 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_) | Purpose::Settings(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_) | Purpose::Settings(_) | Purpose::Connection(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
@@ -1071,6 +1076,7 @@ impl App {
                     Some((form, Purpose::UserTool(asked))) => self.user_tool_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Association(asked))) => self.association_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Settings(page))) => self.settings_answered(page, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Connection(asked))) => self.connection_answered(asked, &form, answer == Answer::Ok),
                     _ => {}
                 }
                 return;

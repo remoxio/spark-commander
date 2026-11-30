@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Фасцикле садрже исте датотеке."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Обрисати везу {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Отвори  F7 Нова  F4 Уреди  F8 Обриши  Esc Затвори"
+  },
   "scmd.copying": {
     "message": "Копирање {name}..."
   },

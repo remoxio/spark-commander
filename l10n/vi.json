@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Hai thư mục có các tệp giống nhau."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Xóa kết nối {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Mở  F7 Mới  F4 Sửa  F8 Xóa  Esc Đóng"
+  },
   "scmd.copying": {
     "message": "Đang sao chép {name}..."
   },

@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Mape sadrže iste datoteke."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Izbrisati vezu {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Otvori  F7 Nova  F4 Uredi  F8 Izbriši  Esc Zatvori"
+  },
   "scmd.copying": {
     "message": "Kopiranje {name}..."
   },

@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "Foldery zawierają te same pliki."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "Usunąć połączenie {name}?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Otwórz  F7 Nowe  F4 Edytuj  F8 Usuń  Esc Zamknij"
+  },
   "scmd.copying": {
     "message": "Kopiowanie {name}..."
   },

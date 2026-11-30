@@ -3305,6 +3305,12 @@
   "scmd.compare.same": {
     "message": "De mappen bevatten dezelfde bestanden."
   },
+  "scmd.connections.delete_confirm": {
+    "message": "De verbinding {name} verwijderen?"
+  },
+  "scmd.connections.keys": {
+    "message": "Enter Openen  F7 Nieuw  F4 Bewerken  F8 Verwijderen  Esc Sluiten"
+  },
   "scmd.copying": {
     "message": "{name} kopiëren..."
   },

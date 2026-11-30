@@ -344,6 +344,8 @@ pub enum List {
     Associations,
     /// The settings' pages.
     Settings,
+    /// A new connection's protocols, and the folder it goes in.
+    Protocols(Option<String>),
 }
 
 pub enum Choice {
