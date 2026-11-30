@@ -18,8 +18,7 @@ const fn part(name: &'static str, what: fn() -> String, licence: &'static str, w
     Part { name, what, licence, website }
 }
 
-/// What comes with it besides the add-ons (`addons::Builtin`) and the
-/// libraries it is built on; Cargo.lock lists every crate.
+/// Shipped parts besides add-ons (`addons::Builtin`) and libraries; Cargo.lock has every crate.
 pub const SHIPPED: &[Part] = &[
     part("Material Icon Theme", || crate::t!("about.part.material_icons"), "MIT", "https://github.com/material-extensions/vscode-material-icon-theme"),
     part("Lucide", || crate::t!("about.part.lucide"), "ISC", "https://lucide.dev"),

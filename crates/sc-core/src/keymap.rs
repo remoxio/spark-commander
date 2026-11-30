@@ -1,7 +1,4 @@
-//! The commands' keys: a preset's, with the user's changes. Keys are in
-//! GPUI's syntax (`ctrl-shift-f4`, a chord as `ctrl-x d`); `secondary` is
-//! Cmd on macOS and Ctrl elsewhere; numpad keys are `add`, `subtract`,
-//! `multiply`, `divide`.
+//! Commands' keys: a preset's plus the user's, in GPUI's syntax; `secondary` is Cmd on macOS.
 
 use std::collections::BTreeMap;
 
@@ -43,7 +40,7 @@ const fn mac(key: &'static str) -> &'static str {
     if cfg!(target_os = "macos") { key } else { "" }
 }
 
-/// Total Commander's keys as the user had them on 29 November 2026; `secondary` where macOS has its own.
+/// Total Commander's keys as the user had them (29 Nov 2026); `secondary` where macOS differs.
 const DEFAULT: Table = &[
     (QuickOpen, "f1", "secondary-shift-p"),
     (LeftDrives, "shift-f1", ""),
@@ -147,8 +144,7 @@ const DEFAULT: Table = &[
     (Quit, "f10", mac("cmd-q")),
 ];
 
-/// The button bar's function keys, shortcuts no preset or user changes (F1 Quick Open as VS Code's
-/// Command Palette, Explorer's F2, Midnight Commander's F9 and F10); their alternates are the user's.
+/// The button bar's keys, fixed for every preset and user; their alternates are the user's.
 const FIXED: &[(Command, &str)] = &[
     (QuickOpen, "f1"),
     (RenameInPlace, "f2"),
@@ -307,8 +303,7 @@ impl KeySettings {
         found.map(|(_, command)| *command)
     }
 
-    /// Puts `key` in a command's slot (0 shortcut, 1 alternate), taking it
-    /// from the command that had it, which this returns. Fixed keys stay.
+    /// Puts `key` in slot 0 (shortcut) or 1 (alternate), returning who had it; fixed keys stay.
     pub fn set(&mut self, command: Command, slot: usize, key: String) -> Option<Command> {
         if (slot == 0 && is_fixed(command)) || fixed_for(&key).is_some() {
             return None;
@@ -342,8 +337,7 @@ impl KeySettings {
     }
 }
 
-/// A key the same way however written: modifiers as `ctrl-alt-shift-cmd-`,
-/// `secondary` as this platform's (`mac`). The terminal names keys so too.
+/// One spelling per key: modifiers as `ctrl-alt-shift-cmd-`, `secondary` per platform (`mac`).
 pub fn normalize(keys: &str, mac: bool) -> String {
     let strokes = keys.split_whitespace().map(|stroke| {
         let (mut ctrl, mut alt, mut shift, mut cmd) = (false, false, false, false);
@@ -395,8 +389,7 @@ impl Desktop {
 /// What a system does with a key, said with the system's name.
 type Why = fn(&str) -> String;
 
-/// Keys a system takes before programs see them, or gives a meaning every
-/// program keeps; `allows` is the command that may have it all the same.
+/// Keys a system takes or gives a fixed meaning; `allows` the command that may have it anyway.
 const RESERVED: &[(&str, Desktop, Why, Option<Command>)] = &[
     ("alt-f4", Desktop::Windows, |s| crate::t!("keys.reserved.close_window", system = s), Some(Quit)),
     ("alt-tab", Desktop::Windows, |s| crate::t!("keys.reserved.switch_windows", system = s), None),

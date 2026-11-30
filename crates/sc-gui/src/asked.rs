@@ -1,5 +1,4 @@
-//! What other programs ask the app to show: a later start's folders and
-//! files, the desktop's "Show in folder", Finder's Open With.
+//! What other programs ask the app to show: a later start's paths, "Show in folder", Open With.
 
 use gpui_kit::*;
 use sc_core::Panel;
@@ -52,7 +51,7 @@ impl Commander {
                     None => panel.go_to_folder(folder),
                 }
             };
-            // shortcut: properties only once the folder is read within a quarter second, as this computer's are.
+            // shortcut: properties only if the folder reads within a quarter second, as local ones do.
             if self.move_tab(self.active, false, go, Some(named), window, cx) == Some(true) && properties == Some(true) {
                 self.own_properties(window, cx);
             }

@@ -7,8 +7,7 @@ use serde::de::DeserializeOwned;
 use crate::Filter;
 use serde::{Deserialize, Serialize};
 
-/// How much the sidebar covers the desktop behind it, in percent, where it
-/// can be see-through (macOS's blur, Windows' acrylic): 100 is solid.
+/// The sidebar's cover over the desktop in percent, where it can be see-through: 100 is solid.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct SidebarOpacity(pub u8);
@@ -42,9 +41,7 @@ impl Default for Blur {
     }
 }
 
-/// How the sidebar's sections are chosen: their icons in a row at its top, as
-/// macOS's apps have them, or their names one under another, each opening
-/// under its own; each system's own until chosen.
+/// The sidebar's sections as a row of icons or a list of names; each system's own until chosen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SidebarLayout {
     Horizontal,
@@ -60,7 +57,7 @@ pub enum ToolbarStyle {
     Text,
 }
 
-/// Windows: where the sidebar's button is, WinUI's navigation button (☰) in the title bar or the toolbar's.
+/// Windows: where the sidebar's ☰ button is, in the title bar or on the toolbar.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SidebarButton {
     #[default]
@@ -171,11 +168,9 @@ pub struct Settings {
     pub queue: QueueSettings,
     /// The app's language, a tag of `l10n/`; the system's when none.
     pub language: Option<String>,
-    /// scmd's colours: a Midnight Commander skin's name (its own pastel-night and
-    /// pastel-gray, or mc's, "default" its own look), or a skin file; Pastel Night when none.
+    /// scmd's colours: an mc skin's name ("default": mc's look) or file; Pastel Night when none.
     pub scmd_skin: Option<String>,
-    /// scmd's F4 in `$VISUAL` or `$EDITOR` (else nano or vi), not in scedit, its
-    /// own; as Midnight Commander's use_internal_edit off.
+    /// scmd's F4 in `$VISUAL`, `$EDITOR`, else nano or vi, not scedit; mc's use_internal_edit off.
     pub scmd_external_editor: bool,
 }
 
@@ -213,8 +208,7 @@ pub struct FontChoice {
     pub size: f32,
 }
 
-/// Whether the menus go behind a ☰ button in the window's own title bar, as
-/// GNOME's apps have them; a bar under the title elsewhere.
+/// Menus behind a ☰ button in the title bar, as GNOME's apps; a menu bar elsewhere.
 pub fn menu_button() -> bool {
     cfg!(any(target_os = "linux", target_os = "freebsd")) && crate::system::theme::on_gnome()
 }
@@ -223,8 +217,7 @@ pub fn menu_button() -> bool {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct EditorSettings {
-    /// The largest file the built-in editor opens, in MB: it takes about
-    /// eight times as much memory.
+    /// The largest file the editor opens, in MB: it takes about eight times as much memory.
     pub limit_mb: u64,
     /// Ctrl+Shift+F4's command line: `%1` is the file, else the file goes last.
     pub external: String,
@@ -312,8 +305,7 @@ impl Default for ViewerSettings {
 /// The settings dialog's pages.
 pub const PAGES: &[&str] = &["Layout", "Toolbar", "Display", "Font", "Date", "Language", "Edit/View", "Terminal", "Operations", "Passwords", "Add-ons"];
 
-/// A folder of this computer's own: not a server's, as kio-fuse, gvfs or
-/// Windows' `\\server\share` show them.
+/// This computer's own folder, not a server's as kio-fuse, gvfs or `\\server\share` show them.
 pub fn bookmarkable(path: &Path) -> bool {
     use std::path::{Component, Prefix};
     let unc = matches!(path.components().next(), Some(Component::Prefix(p)) if matches!(p.kind(), Prefix::UNC(..) | Prefix::VerbatimUNC(..)));
@@ -329,9 +321,7 @@ pub fn config_dir() -> Option<PathBuf> {
 
 static SANDBOX: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-/// The tests of the programs on this crate: their settings, sessions, servers
-/// and activity under `dir`, never the user's (`cfg(test)` is this crate's own
-/// tests only). Set once, before any is read.
+/// Tests beyond this crate's `cfg(test)` keep their settings under `dir`; set before any read.
 pub fn sandbox(dir: PathBuf) {
     let _ = SANDBOX.set(dir);
 }
@@ -381,8 +371,7 @@ impl Settings {
         Ok(settings)
     }
 
-    /// The bookmarks it starts with, their own names gone: Home, Desktop,
-    /// Documents and Downloads; on macOS Applications first, as Finder's.
+    /// Back to Home, Desktop, Documents and Downloads, names reset; macOS: Applications first.
     pub fn reset_bookmarks(&mut self) {
         let home = std::env::home_dir().unwrap_or_default();
         // Without the desktop's user-dirs file, the English names.

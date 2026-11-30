@@ -1,8 +1,4 @@
-//! The Files, Mark, Commands and Help menus' tools, as the window's: Pack,
-//! Unpack, Test, checksums, Split and Combine, links, attributes, Properties,
-//! occupied space, Download, names onto the clipboard, the selection in a
-//! file, the activity log, a terminal, a server's address, About and updates.
-//! Their work runs in the queue, as the copies'.
+//! The Files, Mark, Commands and Help menus' tools as the window's; their work runs queued.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -68,7 +64,7 @@ impl App {
         }
     }
 
-    /// The chosen entries on this computer, outside archives; else says why not, `what` naming the work.
+    /// The chosen local entries outside archives; else says why not, `what` naming the work.
     fn local_chosen(&mut self, what: &str) -> Option<(PathBuf, Vec<OsString>)> {
         let panel = self.panel();
         if panel.remote().is_some() || panel.in_archive() {
@@ -362,7 +358,7 @@ impl App {
         self.form = Some((form, Purpose::Tool(Asked::Download(folder))));
     }
 
-    /// Mark › Copy Names: the chosen names, with their path and details as asked, on the system's clipboard.
+    /// Mark › Copy Names: the chosen names, with path and details as asked, onto the clipboard.
     pub(crate) fn copy_names(&mut self, path: bool, details: bool) {
         let text = self.panel().names_text(path, details);
         if !text.is_empty() && !clipboard::set_text(&text) {

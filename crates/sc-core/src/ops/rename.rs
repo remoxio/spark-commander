@@ -1,6 +1,4 @@
-//! The Multi-Rename Tool (Ctrl+M): new names from masks as Total
-//! Commander's — `[N]`, `[E]`, `[C]`, `[Y][M][D]`… — then search and
-//! replace, then upper or lower case; checked, done and undone as a batch.
+//! The Multi-Rename Tool (Ctrl+M): Total Commander's masks, replace and case, as one batch.
 
 use std::collections::HashSet;
 use std::ffi::{OsStr, OsString};
@@ -196,9 +194,7 @@ fn change_case(text: &str, case: Case) -> String {
     }
 }
 
-/// A mask filled for one entry: `[N]`, `[N2-5]`, `[N3,2]`, `[N-3-]`,
-/// `[E]`, `[C]`, `[P]`, `[G]`, `[Y]`, `[M]`, `[D]`, `[h]`, `[m]`, `[s]`;
-/// `[[` is a `[`. Anything else stays as written.
+/// A mask filled for one entry; `[[` is a `[`, anything unknown stays as written.
 fn expand(mask: &str, source: &Source, counter: &str, parent: &str, grandparent: &str) -> String {
     let (name, ext) = source.split();
     let time = |format: &str| {
@@ -246,8 +242,7 @@ fn expand(mask: &str, source: &Source, counter: &str, parent: &str, grandparent:
     out + rest
 }
 
-/// Characters of `text` by a range: `` all, `3` one, `2-5` from to,
-/// `2-` to the end, `2,3` three from the second; negative counts from the end.
+/// Characters by range: `3`, `2-5`, `2-`, `2,3` (three from 2nd); negative ones from the end.
 fn part(text: &str, range: &str) -> Option<String> {
     let chars: Vec<char> = text.chars().collect();
     let len = chars.len() as i64;
@@ -284,8 +279,7 @@ fn part(text: &str, range: &str) -> Option<String> {
     })
 }
 
-/// Why a new name cannot be: empty, with a slash, twice in the batch, or
-/// taken by an entry the batch leaves alone. `taken` is the folder's names.
+/// Why each new name cannot be: empty, slashed, doubled, or taken by an entry left alone.
 pub fn problems(old: &[String], new: &[String], taken: &HashSet<String>) -> Vec<Option<String>> {
     let leaving: HashSet<&String> = old.iter().collect();
     let mut seen = HashSet::new();
@@ -320,9 +314,7 @@ pub fn problems(old: &[String], new: &[String], taken: &HashSet<String>) -> Vec<
         .collect()
 }
 
-/// Whether renaming `from` to `to` in `dir` would go over another entry:
-/// `to` is there, and is not `from` itself under a name differing in case
-/// only, as the folder's `names` show (a case-sensitive one lists both).
+/// Whether `to` exists apart from `from` in another case (a case-sensitive folder lists both).
 pub fn in_the_way(fs: &dyn Fs, dir: &Path, from: &OsStr, to: &OsStr, names: &[OsString]) -> bool {
     if fs.metadata(&dir.join(to)).is_err() {
         return false;
@@ -331,10 +323,7 @@ pub fn in_the_way(fs: &dyn Fs, dir: &Path, from: &OsStr, to: &OsStr, names: &[Os
     !case_only || names.iter().any(|name| name == to && name != from)
 }
 
-/// Renames `pairs` (old, new) in `folder`, by way of temporary names when
-/// one takes another's; gives back what it did, to undo it. Each new name is
-/// checked against the folder as it is then. Stops at the first error,
-/// having undone the half-done, or saying what could not be undone.
+/// Renames via temporary names where names swap; gives the undo; on error undoes the half-done.
 pub fn rename_all(
     fs: &dyn Fs,
     folder: &Path,
@@ -487,7 +476,7 @@ mod tests {
             2,
             "no temporary names left"
         );
-        // A name taken since the preview, or by another case on a case-sensitive disk: nothing gone over.
+        // Taken since the preview, or by another case on a case-sensitive disk: nothing gone over.
         std::fs::write(root.join("e"), "E").unwrap();
         assert!(rename_all(&Local, &root, &[("a".into(), "e".into())]).is_err());
         if cfg!(target_os = "linux") {

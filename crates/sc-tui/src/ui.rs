@@ -1,5 +1,4 @@
-//! Drawing, in Midnight Commander's colors: its default look in the terminal's
-//! own palette, so its theme decides the shades, or a skin's (see `skin`).
+//! Drawing in mc's colors, from the terminal's palette so its theme decides, or a skin's.
 
 use sc_core::t;
 use sc_core::{Entry, Panel, archive};
@@ -403,8 +402,7 @@ fn size_text(panel: &Panel, entry: &Entry, width: usize) -> String {
     }
 }
 
-/// `text` in exactly `width` columns: padded, or cut in the middle with
-/// `~` so both ends (an extension) stay, as Midnight Commander does.
+/// `text` in exactly `width` columns, cut mid-way with `~` as mc does, so the extension stays.
 pub fn fit(text: &str, width: usize) -> String {
     let len = text.width();
     if len <= width {

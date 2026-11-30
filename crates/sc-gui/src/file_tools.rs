@@ -1,5 +1,4 @@
-//! Create Checksum Files, Verify Checksums, Split File, Combine Files and
-//! Create Link: their dialogs; the work runs in the queue, links here.
+//! The checksum, split, combine and link tools' dialogs; work runs in the queue, links here.
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};

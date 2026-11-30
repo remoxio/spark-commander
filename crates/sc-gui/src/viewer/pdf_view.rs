@@ -1,5 +1,4 @@
-//! PDF pages, rendered by PDFium as they scroll into view, as wide as the
-//! window; beside them the minimap's page thumbnails.
+//! PDF pages by PDFium as they scroll in, window-wide, beside the minimap's thumbnails.
 
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
@@ -174,8 +173,7 @@ impl PdfView {
         (offset.clamp(0., (total - shown).max(0.)), marked, height)
     }
 
-    /// A press on the strip: the marked part held where it is pressed, else
-    /// centred there, as the text minimap's.
+    /// A press on the strip holds the marked part there, else centres it, as the text minimap's.
     fn grab(&mut self, position: Point<Pixels>, cx: &mut Context<Self>) {
         if self.sizes.is_empty() {
             return;
@@ -188,8 +186,7 @@ impl PdfView {
         self.jump(y - grab, cx);
     }
 
-    /// The marked part's top at `top` on the strip: as the scrollbar's thumb,
-    /// the strip's whole height goes through all the pages, however fast it moves.
+    /// As a scrollbar thumb: the strip's whole height spans all pages, however fast it moves.
     fn jump(&mut self, top: f32, cx: &mut Context<Self>) {
         let tops = self.thumb_tops();
         let (_, _, height) = self.strip_geometry(&tops);
@@ -306,8 +303,7 @@ impl PdfView {
     }
 }
 
-/// The list's scrollbar by every page's height: the list's own knows only the pages
-/// drawn so far, so its thumb stood halfway down a long document's second page.
+/// A scrollbar by every page's height: the list's own knows only pages drawn so far.
 #[derive(Clone)]
 struct PageScroll(ListState, Rc<[f32]>);
 

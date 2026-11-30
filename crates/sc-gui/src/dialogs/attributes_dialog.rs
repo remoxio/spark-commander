@@ -1,5 +1,4 @@
-//! Change Attributes: the permission bits of the chosen entries, each on,
-//! off or mixed; only the bits clicked change. Runs in the queue.
+//! Change Attributes: permission bits of the chosen entries; only the bits clicked change.
 
 use crate::dialogs::Role;
 use std::path::PathBuf;

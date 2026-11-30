@@ -49,8 +49,7 @@ impl Member {
         self.found(dir.join(&self.name))
     }
 
-    /// Extracts it with its folders, as `update` takes it back: the
-    /// folder it went to, and the file.
+    /// Extracted with its folders, as `update` takes it back: the target folder, and the file.
     pub fn extract_with_folders(&self) -> io::Result<(PathBuf, PathBuf)> {
         let dir = fresh_scratch()?;
         extract(&self.archive, &[&self.listed], &dir, true)?;
@@ -125,9 +124,7 @@ fn change(args: &[&str], archive: &Path, dir: Option<&Path>, names: &[&OsStr]) -
     }
 }
 
-/// `sources`, this computer's, into `archive`'s folder `dir` (empty: its top),
-/// replacing what has their names there. 7-Zip names them by where they
-/// are, so they are linked (Windows: copied) into that folder's path first.
+/// `sources` into `archive`'s `dir`, linked (Windows: copied) there first as 7-Zip names by path.
 pub fn add(archive: &Path, sources: &[PathBuf], dir: &Path) -> io::Result<()> {
     if dir.as_os_str().is_empty() {
         let names: Vec<&OsStr> = sources.iter().map(|source| source.as_os_str()).collect();
@@ -197,8 +194,7 @@ const LOCK: &str = ".lock";
 static HELD: Mutex<Option<File>> = Mutex::new(None);
 static HELD_TARS: Mutex<Option<File>> = Mutex::new(None);
 
-/// Compressed tars' tars, unpacked once a run: on disk, as a big one would
-/// fill a /tmp that is memory (Fedora's).
+/// Compressed tars' inner tars, unpacked once a run, on disk: a big one would fill a RAM /tmp.
 fn tars() -> PathBuf {
     let cache = dirs::cache_dir().unwrap_or_else(std::env::temp_dir);
     cache.join(format!("{SCRATCH}{}", std::process::id()))
@@ -228,9 +224,7 @@ fn claim_in(dir: PathBuf, held: &Mutex<Option<File>>) -> io::Result<PathBuf> {
     Ok(dir)
 }
 
-/// `dir` made for this user alone: /tmp is everyone's, and another user
-/// could make the name first to read what is taken out of archives. One
-/// there already must be this user's own folder, not a link, shut to others.
+/// Private `dir`: in a shared /tmp, another user could make it first to read what is extracted.
 fn make_private(dir: &Path) -> io::Result<()> {
     #[cfg(unix)]
     {
@@ -257,7 +251,7 @@ fn make_private(dir: &Path) -> io::Result<()> {
     fs::create_dir_all(dir)
 }
 
-/// Removes `scratch()` and `tars()` as the app quits; Windows deletes no open file, so unlocked first.
+/// Removes `scratch()` and `tars()` on quit; unlocked first, as Windows deletes no open file.
 pub fn remove_scratch() {
     HELD.lock().unwrap().take();
     let _ = fs::remove_dir_all(scratch());
@@ -297,8 +291,7 @@ fn remove_stale(temp: &Path, ours: &Path) {
     }
 }
 
-/// `listed` out of `archive` into `dir`, with their folders or without.
-/// A folder named comes with all in it.
+/// `listed` from `archive` into `dir`, folders kept or not; a folder named brings all it holds.
 pub(crate) fn extract(
     archive: &Path,
     listed: &[&str],
@@ -366,8 +359,7 @@ pub(crate) fn list(archive: &Path) -> io::Result<Vec<Item>> {
     list_watched(archive, &Watch::default())
 }
 
-/// A listing that can take a while (a compressed tar is unpacked whole):
-/// how far it is, and a request to stop it, shared with the front end.
+/// A slow listing's progress and stop request, shared with the front end.
 #[derive(Clone, Default)]
 pub struct Watch {
     /// 0 to 100; 0 while 7-Zip tells none.
@@ -379,7 +371,7 @@ pub struct Watch {
 pub(crate) fn list_watched(archive: &Path, watch: &Watch) -> io::Result<Vec<Item>> {
     let name = archive.file_name().unwrap_or_default().to_string_lossy();
     let fail = |err: String| io::Error::other(format!("{name}: {err}"));
-    // A compressed tar is unpacked whole, once: its tar is listed, and files are taken from it at once.
+    // A compressed tar is unpacked once, whole; its tar is listed and read from at once.
     let listed = match is_compressed_tar(archive) {
         true => unpack_tar(archive, watch)?,
         false => archive.to_owned(),
@@ -426,8 +418,7 @@ fn unpacked_tar(archive: &Path) -> Option<PathBuf> {
     is_compressed_tar(archive).then(|| tars().join(format!("{key}.tar")))
 }
 
-/// The tar inside `archive`, unpacked into `tars()` unless it is already,
-/// 7-Zip's percentage in `watch`; stopped, or failing, it leaves none.
+/// The inner tar unpacked into `tars()` once, 7-Zip's percentage in `watch`; none left on failure.
 fn unpack_tar(archive: &Path, watch: &Watch) -> io::Result<PathBuf> {
     let name = archive.file_name().unwrap_or_default().to_string_lossy();
     let tar = unpacked_tar(archive).ok_or_else(|| io::Error::other(crate::t!("archive.cannot_read", name = name)))?;
@@ -642,8 +633,7 @@ fn parse_time(text: &str) -> Option<SystemTime> {
 pub(crate) mod tests {
     use super::*;
 
-    /// The run's folders (`scratch()`, `tars()`) are the whole test process's,
-    /// and one test removes them: those using them take turns.
+    /// `scratch()` and `tars()` are the test process's, and a test removes them: users take turns.
     pub(crate) fn shared() -> std::sync::MutexGuard<'static, ()> {
         static TURNS: Mutex<()> = Mutex::new(());
         TURNS.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
@@ -703,8 +693,7 @@ pub(crate) mod tests {
         assert!(guide[1].modified.is_some());
     }
 
-    /// Into a folder inside a zip: files and folders added, a folder made,
-    /// one renamed, two deleted; a compressed tar says it cannot be changed.
+    /// Into a zip's folder: add, make a folder, rename, delete two; a compressed tar refuses changes.
     #[test]
     fn edits_archives() {
         let _alone = shared();

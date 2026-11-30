@@ -1,5 +1,4 @@
-//! VS Code's find widget over the editor, in its top right corner: find, and
-//! replace when expanded; by case, whole word or regular expression; in the whole text or the selection only.
+//! VS Code's find widget in the editor's top right: find, and replace when expanded.
 
 use std::ops::Range;
 
@@ -40,9 +39,7 @@ const EXPAND_WIDTH: f32 = 26.;
 const COUNT_WIDTH: f32 = 72.;
 const HISTORY: usize = 50;
 
-/// Bound in the bar's inputs: keys without a context rank as deep as the
-/// focused input, so only these, bound later, come before them; and before
-/// the inputs' own Up and Down.
+/// Bound later in the bar's inputs to beat context-free keys and the inputs' own Up and Down.
 pub fn bind_keys(cx: &mut App) {
     let keys = Some("FindBar > Input");
     cx.bind_keys([
@@ -207,8 +204,7 @@ impl FindBar {
         cx.notify();
     }
 
-    /// F3 and Shift+F3: the next or previous match, opening the bar first
-    /// with the last search, or the word at the caret.
+    /// F3, Shift+F3: next or previous match, opening the bar with the last search or caret's word.
     pub fn find_again(&mut self, forward: bool, window: &mut Window, cx: &mut Context<Self>) {
         if !self.open {
             match self.query.read(cx).value().is_empty() {
@@ -292,8 +288,7 @@ impl FindBar {
         }
     }
 
-    /// Finds the matches again; `jump` selects the first one from where the
-    /// search started, as typing a query does.
+    /// Finds the matches again; `jump` selects the first from the search's start, as typing does.
     fn search(&mut self, jump: bool, window: &mut Window, cx: &mut Context<Self>) {
         let (text, selection) = self.text_and_selection(cx);
         let query = self.query.read(cx).value().to_string();
@@ -412,8 +407,7 @@ impl FindBar {
         self.search(false, window, cx);
     }
 
-    /// Ctrl+Shift+L: every match selected; with none, every place of the
-    /// word at the caret, as VS Code's Select All Occurrences.
+    /// Ctrl+Shift+L: selects every match, else every place of the caret's word, as VS Code does.
     pub fn select_all(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.matches.is_empty() {
             self.find_word_at_caret(window, cx);
@@ -441,8 +435,7 @@ impl FindBar {
         });
     }
 
-    /// Replaces the current match and moves on; with the selection not on a
-    /// match, it only moves to the next one.
+    /// Replaces the current match and moves on; off a match, it only moves to the next one.
     fn replace_one(&mut self, _: &ReplaceOne, window: &mut Window, cx: &mut Context<Self>) {
         let (text, selection) = self.text_and_selection(cx);
         let query = self.query.read(cx).value().to_string();

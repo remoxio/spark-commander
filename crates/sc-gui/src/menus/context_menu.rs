@@ -1,5 +1,4 @@
-//! Right-click on files, which every system's menu shares: what it is for,
-//! and Rename. Windows: Explorer's own menu, as Total Commander shows it.
+//! The files' right-click menu; on Windows, Explorer's own, as Total Commander shows it.
 
 use std::path::Path;
 
@@ -10,9 +9,7 @@ use gpui_kit::*;
 use crate::{Commander, dialogs::name_dialog};
 
 impl Commander {
-    /// The right-clicked row of panel `ix` is what the menu is for: the
-    /// marked ones if it is one of them, else it alone, as Finder and
-    /// Explorer select.
+    /// The menu is for the row, or the marked ones when it is one of them, as Finder and Explorer.
     pub(crate) fn right_click(&mut self, ix: usize, row: usize, window: &mut Window, cx: &mut Context<Self>) {
         self.active = ix;
         self.menu_on_row = true;

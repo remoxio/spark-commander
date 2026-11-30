@@ -1,5 +1,4 @@
-//! Files › Download from Link: an HTTP(S) or FTP(S) link's file into the
-//! active panel's folder, this computer's only.
+//! Files › Download from Link: an HTTP(S) or FTP(S) file into the active local folder.
 
 use crate::dialogs::Role;
 use std::path::PathBuf;
@@ -40,8 +39,7 @@ impl Commander {
     }
 }
 
-/// The link (the clipboard's, if it holds one) and the name to save as;
-/// `done` gets them once they will do.
+/// The link (the clipboard's, if one) and the name to save as; `done` gets them when valid.
 fn open(dir: PathBuf, window: &mut Window, cx: &mut App, done: impl Fn(String, Option<String>, &mut Window, &mut App) + 'static) {
     let clipboard = cx.read_from_clipboard().and_then(|item| item.text()).filter(|text| download::is_link(text));
     let done: Done = Rc::new(done);

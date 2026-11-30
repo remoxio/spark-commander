@@ -1,7 +1,4 @@
-//! F9's menus, the window's (the core's `MENUS`), or scedit's: their names on
-//! the top line, each dropping down under its name, as Midnight Commander's.
-//! Every menu and item has its letter: Alt+letter opens a menu, the letter
-//! alone picks in it.
+//! F9's menus (the window's or scedit's), as mc's: Alt+letter opens one, the letter picks in it.
 
 use ratatui::buffer::Buffer;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
@@ -314,8 +311,7 @@ impl<A: Copy> Menus<A> {
     }
 }
 
-/// The menu's items as scmd shows them: the window's own left out, what scmd
-/// does not do yet dimmed.
+/// The items as scmd shows them: the window's own left out, what scmd lacks yet dimmed.
 fn entries(items: &[Item], making: &Making) -> Vec<Entry> {
     let entry = |label: String, key: String, does: Does<Command>| Entry { label, hot: None, key, checked: false, does };
     let mut made: Vec<Entry> = Vec::new();

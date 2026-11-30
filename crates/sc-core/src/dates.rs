@@ -1,7 +1,4 @@
-//! How dates and times are shown in the file lists and dialogs: the system's
-//! formats (its locale's, or Windows' region settings), or the user's own
-//! date pattern and clock (Settings > Date). Fields people type dates into
-//! keep the ISO form, which they are read back in.
+//! Dates in the system's or the user's format; typed date fields keep ISO, to read them back.
 
 use std::sync::RwLock;
 use std::time::SystemTime;
@@ -160,10 +157,7 @@ fn platform() -> Option<(String, String)> {
     None
 }
 
-/// Windows' and Qt's date patterns ("yyyy. MM. dd.", "h:mm tt") as strftime:
-/// y year, M month (MMM its short name, MMMM its name), d day (ddd, dddd
-/// the weekday's), H 24 hours, h 12, m minutes, s seconds, tt or AP AM/PM;
-/// 'quoted' text as it is.
+/// Windows' and Qt's date patterns ("yyyy. MM. dd.", "h:mm tt") as strftime.
 pub fn from_pattern(pattern: &str) -> String {
     let chars: Vec<char> = pattern.chars().collect();
     let mut out = String::new();

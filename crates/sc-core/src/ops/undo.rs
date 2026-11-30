@@ -1,7 +1,4 @@
-//! Commands > Undo (Ctrl+Z): the last copies, moves, renames and moves to the
-//! trash, undone newest first; Redo (Ctrl+Shift+Z) does the undone again. What
-//! a copy or move went over on this computer went to the trash, and comes back
-//! from there; on a server it is gone.
+//! Undo/Redo of copies, moves, renames, trashing; overwritten local files return from the trash.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -12,8 +9,7 @@ use crate::ops::{Kind, Operation, Overwrite, Queue, Target, Task};
 use crate::remote::{Address, Ask};
 use crate::vfs::{self, Fs};
 
-/// Where a step's files are: this computer, or a server kept by its address,
-/// so Undo holds no connection open; the one a tab still keeps is used.
+/// A step's file system; a server is kept by address so Undo holds no connection open.
 #[derive(Clone)]
 pub enum Place {
     Here,
@@ -29,8 +25,7 @@ impl Place {
         }
     }
 
-    /// The file system: the connection a tab still keeps, else a new one,
-    /// `ask` answering its login. Blocks.
+    /// A tab's open connection, else a new one, `ask` answering its login. Blocks.
     fn open(&self, ask: &Ask) -> io::Result<Arc<dyn Fs>> {
         match self {
             Place::Here => Ok(Arc::new(vfs::Local)),
@@ -48,12 +43,9 @@ impl Place {
 
 #[derive(Clone)]
 pub enum Step {
-    /// New copies: removed again, to the trash on this computer; what they
-    /// went over, `replaced`, back from the trash, where it went since `at`.
+    /// Undone: copies trashed, `replaced` back from the trash, where it went since `at`.
     Copied { fs: Place, made: Vec<PathBuf>, replaced: Vec<PathBuf>, at: SystemTime },
-    /// Moved or renamed, `(was, now)`: back, from `to`'s file system to
-    /// `from`'s; then `restore`, which they went over, back from the trash
-    /// (since `at`). `replaces`: what doing them again goes over.
+    /// Undone: `(was, now)` moved back, `restore` out of the trash; `replaces`: what Redo goes over.
     Moved { from: Place, to: Place, moves: Vec<(PathBuf, PathBuf)>, restore: Vec<PathBuf>, replaces: Vec<PathBuf>, at: SystemTime },
     /// Moved to the trash at `at`: restored, once `displaced`, in their place since, went to the trash.
     Trashed { paths: Vec<PathBuf>, at: SystemTime, displaced: Vec<PathBuf> },
@@ -159,11 +151,7 @@ fn reverse(step: &Step) -> Option<Step> {
     })
 }
 
-/// Undoes `undo`, or does again what was undone (`redo`): moves go through
-/// `queue`, as a copy goes, unrecorded (false: queued, not done yet); the
-/// trash here, which blocks. A server no tab keeps open is connected again,
-/// `ask` answering its login. Its reverse is kept for the other, Redo or
-/// Undo; failed, it is kept to try again.
+/// Undoes or redoes `undo`, moves via `queue` unrecorded; false when queued, not done yet.
 pub fn run(undo: Undo, queue: &Queue, redo: bool, ask: Ask) -> io::Result<bool> {
     let Undo { title: what, step, .. } = undo;
     let reversed = reverse(&step);
@@ -247,8 +235,7 @@ fn make_dirs(fs: &dyn Fs, dir: &Path) -> io::Result<()> {
     fs.mkdir(dir)
 }
 
-/// Moves `path` to this computer's trash, as F8 does. On macOS by the
-/// system's call, not Finder's, which says where it put it: Undo finds it by that.
+/// Trashes `path` as F8; macOS's variant uses the system call, which says where, for Undo.
 #[cfg(all(not(test), not(target_os = "macos")))]
 pub fn to_trash(path: &Path) -> io::Result<()> {
     trash::delete(path).map_err(io::Error::other)
@@ -291,8 +278,7 @@ pub fn take_back(path: &Path, at: SystemTime) -> io::Result<()> {
     put_back(in_trash_newest(&[path.to_owned()], at, true)?)
 }
 
-/// What `paths` became in the trash, put there since `at`: the first of each
-/// since, as a later one of the same name was put there by something else.
+/// `paths`' trash items since `at`, the first of each (a later same-named one is another's).
 fn in_trash(paths: &[PathBuf], at: SystemTime) -> io::Result<Vec<TrashedItem>> {
     in_trash_newest(paths, at, false)
 }
@@ -304,8 +290,7 @@ type TrashedItem = (PathBuf, PathBuf);
 #[cfg(all(not(test), not(any(windows, unix))))]
 type TrashedItem = ();
 
-/// What `paths` became in the trash since `at`, the newest or the first of
-/// each; none of one no longer there.
+/// `paths`' trash items since `at`, the newest or first of each; gone ones left out.
 #[cfg(all(not(test), any(windows, all(unix, not(target_os = "macos")))))]
 fn in_trash_newest(paths: &[PathBuf], at: SystemTime, newest: bool) -> io::Result<Vec<trash::TrashItem>> {
     if paths.is_empty() {

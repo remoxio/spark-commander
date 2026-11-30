@@ -1,6 +1,4 @@
-//! What Full view's further columns show of a file of this computer: its
-//! creation, owner, type, a picture's size and a recording's length. Read
-//! when a row shows them (a picture's or a recording's header), not with the folder.
+//! Full view's further columns for local files, read per shown row, not with the folder.
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -169,7 +167,7 @@ fn mp4(file: &mut File) -> Option<Duration> {
     seconds(length as f64, f64::from(scale))
 }
 
-/// An EBML variable-length number at `at`: its value (the length marker kept for an ID) and its length.
+/// An EBML variable-length number at `at`: value (marker kept for an ID) and length.
 fn ebml_number(file: &mut File, at: u64, id: bool) -> Option<(u64, u64)> {
     let [first] = bytes::<1>(file, at)?;
     let length = u64::from(first.leading_zeros()) + 1;
@@ -255,7 +253,7 @@ fn after_id3(file: &mut File) -> Option<u64> {
     Some(10 + size + if head[5] & 0x10 != 0 { 10 } else { 0 })
 }
 
-/// The first frame's header; a Xing, Info or VBRI one counts the frames, else the bit rate is constant.
+/// First frame header; a Xing, Info or VBRI one counts frames, else the bit rate is constant.
 fn mp3(file: &mut File) -> Option<Duration> {
     let start = after_id3(file)?;
     let mut window = vec![0u8; 64 * 1024];
@@ -329,7 +327,7 @@ fn wav(file: &mut File) -> Option<Duration> {
     }
 }
 
-/// The last page's granule position over the first page's sample rate (Opus: always 48 kHz, less its pre-skip).
+/// Last page's granule over the first page's sample rate (Opus: 48 kHz, less its pre-skip).
 fn ogg(file: &mut File) -> Option<Duration> {
     let first: [u8; 64] = bytes(file, 0)?;
     if &first[..4] != b"OggS" {

@@ -1,5 +1,4 @@
-//! Pictures and PDF pages in the viewer: Sixel, kitty or iTerm2 images
-//! where the terminal draws them, else half blocks, which any terminal can.
+//! Pictures and PDF pages in the viewer: Sixel, kitty or iTerm2 where drawn, else half blocks.
 
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -29,8 +28,7 @@ pub static PICTURES: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
         .collect()
 });
 
-/// How the terminal draws pictures. Asked before any key is read, as its
-/// answers come on the same line.
+/// How the terminal draws pictures; asked before keys are read, as answers share the input.
 pub fn ask_terminal() -> Picker {
     // tmux answers only part of the query, which then waits two seconds.
     if std::env::var_os("TMUX").is_some() {
@@ -38,9 +36,7 @@ pub fn ask_terminal() -> Picker {
     }
     let konsole = konsole_version();
     let mut picker = Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks());
-    // The library takes Konsole's Sixel for broken (24.12); 26.08 and 26.11
-    // draw it right, as the viewer clears the screen between pictures.
-    // Konsole's kitty images leave their placeholders on the screen.
+    // Konsole draws Sixel right from 26.08 (the library deems it broken); kitty leaves placeholders.
     match konsole {
         Some(version) if version >= 260800 => picker.set_protocol_type(ProtocolType::Sixel),
         Some(_) => picker.set_protocol_type(ProtocolType::Halfblocks),
@@ -49,8 +45,7 @@ pub fn ask_terminal() -> Picker {
     picker
 }
 
-/// Konsole's version as its KONSOLE_VERSION gives it (260802); over SSH,
-/// which does not pass that on, as Konsole answers.
+/// Konsole's version from KONSOLE_VERSION (260802); over SSH, which drops it, as Konsole answers.
 fn konsole_version() -> Option<u32> {
     match std::env::var("KONSOLE_VERSION") {
         Ok(version) => version.parse().ok(),
@@ -59,8 +54,7 @@ fn konsole_version() -> Option<u32> {
     }
 }
 
-/// The terminal's name and version (XTVERSION), in raw mode already; the
-/// status report every terminal answers ends the reply.
+/// XTVERSION name and version, in raw mode; the status report every terminal answers ends it.
 #[cfg(unix)]
 fn ask_name() -> Option<String> {
     use std::io::{Read, Write};
@@ -220,7 +214,7 @@ impl App {
         });
     }
 
-    /// Loads `key`'s picture off the UI thread, then gives it to `done` with the document's page count.
+    /// Loads `key`'s picture off the UI thread, then `done` gets it and the document's page count.
     pub fn load_picture(&self, key: Key, done: impl FnOnce(&mut App, Picture, usize) + Send + 'static) {
         let font = self.picker.as_ref().expect("asked before loading").font_size();
         self.background(move || {
@@ -238,8 +232,7 @@ impl App {
     }
 }
 
-/// Shrunk by less than a cell to whole cells: Konsole draws a part cell's rest
-/// with a stray colour, which stays behind when the picture goes.
+/// Shrunk to whole cells: Konsole fills a part cell's rest with a stray colour that stays behind.
 fn whole_cells(image: DynamicImage, font: FontSize) -> DynamicImage {
     let (width, height) = (u32::from(font.width.max(1)), u32::from(font.height.max(1)));
     let (width, height) = (image.width() / width * width, image.height() / height * height);

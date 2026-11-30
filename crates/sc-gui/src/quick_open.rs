@@ -1,6 +1,4 @@
-//! Quick Open: one box to find a bookmark, a recent folder, a drive, a
-//! connection, a workspace, a tool or any command in, and go there or run it;
-//! or a path or a server's address typed, as in the path bar.
+//! Quick Open: one box to find any place, tool or command, or go to a typed path or server.
 
 use std::path::PathBuf;
 use std::rc::Rc;

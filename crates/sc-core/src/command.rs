@@ -9,8 +9,7 @@ pub enum Outcome {
     Started,
 }
 
-/// Runs a command line typed in `dir`, on its own; `failed` gets why when
-/// the shell found no such program, or could not run it.
+/// Runs a typed command line in `dir`; `failed` gets why the shell could not run it.
 pub fn run(line: &str, dir: &Path, failed: impl FnOnce(String) + Send + 'static) -> io::Result<Outcome> {
     if let Some(target) = change_dir(line, dir) {
         return Ok(Outcome::ChangeDir(target));

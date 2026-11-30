@@ -1,6 +1,4 @@
-//! A sound's spectrum as bars, for the players to draw: a second, silent mpv
-//! writes the sound as plain samples, as fast as it decodes, into a pipe read
-//! here, its bands' levels 50 times for each second of sound.
+//! A sound's spectrum as bars: a silent second mpv pipes raw samples here, 50 levels a second.
 
 use std::ffi::{c_char, c_int};
 use std::fs::File;
@@ -58,8 +56,7 @@ impl Drop for Spectrum {
     }
 }
 
-/// What is drawn: bars that rise at once and fall slowly, and each one's
-/// peak, held a moment.
+/// Bars that rise at once and fall slowly, each with its peak held a moment.
 #[derive(Clone, Default)]
 pub struct Meter {
     pub bars: [f32; BANDS],
@@ -155,7 +152,7 @@ impl Pipe {
                 return Err(io::Error::last_os_error());
             }
         }
-        // shortcut: elsewhere a file, holding the whole sound's samples (4 MB a minute) till read; a named pipe if long ones matter.
+        // shortcut: elsewhere a file holds all samples (4 MB/min); use a named pipe if long ones matter.
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         File::create(&path)?;
         Ok(Pipe(path))

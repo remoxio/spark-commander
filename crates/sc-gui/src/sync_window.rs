@@ -1,6 +1,4 @@
-//! Commands > Synchronize Dirs in a window of its own, as Total Commander's:
-//! the left and right panels' folders compared, each difference's action
-//! changed by a click on it, then done as one job of the queue.
+//! Commands > Synchronize Dirs in its own window, as Total Commander's; run as one queue job.
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};

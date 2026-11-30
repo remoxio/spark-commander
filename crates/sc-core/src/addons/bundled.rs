@@ -1,10 +1,8 @@
-//! What Spark Commander ships with or adds (vendor/): 7-Zip and PDFium, and
-//! the add-ons: libmpv, rclone and the Craft tools.
+//! What Spark Commander ships with or adds from vendor/: 7-Zip, PDFium and the add-ons.
 
 use std::path::{Path, PathBuf};
 
-/// `name` of `vendor/<dir>`: shipped with the app, else an installed add-on
-/// (`addons`), else built from source; the source tree's path when none is.
+/// `name` of `vendor/<dir>`: shipped, else an installed add-on, else the source tree's path.
 pub fn path(dir: &str, name: impl AsRef<Path>) -> PathBuf {
     let name = name.as_ref();
     shipped(dir, name)
@@ -18,8 +16,7 @@ pub fn builtin(dir: &str, name: impl AsRef<Path>) -> Option<PathBuf> {
     shipped(dir, name).or_else(|| Some(source(dir, name)).filter(|path| path.exists()))
 }
 
-/// A macOS app has libraries in `Contents/Frameworks` and programs beside the
-/// executable; other releases have `<dir>/` beside it.
+/// macOS apps keep libraries in `Contents/Frameworks`, programs by the binary; others `<dir>/`.
 fn shipped(dir: &str, name: &Path) -> Option<PathBuf> {
     let library = name.extension().is_some_and(|extension| extension == "dylib");
     let exe = std::env::current_exe().ok()?;

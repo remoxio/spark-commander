@@ -1,7 +1,4 @@
-//! The panels' commands the window has: swapping them, Target = Source, a
-//! folder in the other or a new tab, the tabs' list and names, the folder
-//! history, the drives, file filters, hidden files, Brief view, panels one above
-//! the other, the key bar, and the path or name onto the command line.
+//! The window's panel commands in scmd: swaps, tabs, history, drives, filters, views.
 
 use sc_core::system::devices::{self, Volume, VolumeKind};
 use sc_core::{FileFilter, Panel, View, t};
@@ -118,7 +115,7 @@ impl App {
         self.chooser = Some(Chooser { title: sc_core::menu::name(sc_core::menu::Command::FolderHistory), items, at, checked: Some(at), keys: t!("scmd.list.keys"), list: List::History(order) });
     }
 
-    /// Alt+F1 or Alt+F2: this computer's drives and mounted shares for that side, the one its folder is on checked.
+    /// Alt+F1/Alt+F2: drives and mounted shares for that side, the one its folder is on checked.
     pub(crate) fn list_drives(&mut self, side: usize) {
         self.active = side;
         let local = devices::volumes().into_iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable | VolumeKind::Network));
@@ -173,7 +170,7 @@ impl App {
         }
     }
 
-    /// A drive's folder; not mounted, the system mounts it first, a passphrase asked for an encrypted one.
+    /// A drive's folder, mounted first if need be, asking an encrypted one's passphrase.
     pub(crate) fn open_volume(&mut self, side: usize, volume: Volume) {
         if let Some(path) = volume.path.clone() {
             return self.navigate_on(side, move |panel| match panel.remote() {
@@ -198,8 +195,7 @@ impl App {
         });
     }
 
-    /// Ctrl+P, Ctrl+Enter and Ctrl+Shift+Enter: the folder, the name at the
-    /// cursor or both onto the command line, quoted with a space in them.
+    /// Ctrl+P, Ctrl+Enter, Ctrl+Shift+Enter: folder, name or both onto the command line, quoted.
     pub(crate) fn to_command_line(&mut self, folder: bool, name: bool) {
         let panel = self.panel();
         let entry = panel.current_entry().filter(|entry| !entry.is_parent()).map(|entry| entry.display_name());
@@ -276,7 +272,7 @@ impl App {
         self.panel_mut().set_view(view);
     }
 
-    /// The settings as saved, changed and saved, the window's changes since kept; says why when they cannot be.
+    /// The saved settings changed and saved, the window's since kept; says why when they cannot be.
     pub(crate) fn change_settings(&mut self, change: impl FnOnce(&mut sc_core::settings::Settings)) -> Option<sc_core::settings::Settings> {
         let saved = sc_core::settings::Settings::load().and_then(|mut fresh| {
             change(&mut fresh);

@@ -1,7 +1,4 @@
-//! Entries' icons: those with one of their own show it, as the system's
-//! file manager draws it (macOS's applications as Finder, Windows' programs
-//! and shortcuts as Explorer, Linux's launchers from the icon theme), made
-//! in the background; everything else the Material theme's.
+//! Entries' own icons as the file manager draws them, made in the background; else Material's.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -97,8 +94,7 @@ fn make(path: &Path, _: u32) -> Option<Made> {
     sc_core::system::desktop::launcher_icon(path).map(Made::File)
 }
 
-/// The icon Finder shows for `path`, `pixels` square, in BGRA as GPUI
-/// takes images.
+/// The icon Finder shows for `path`, `pixels` square, in BGRA as GPUI takes images.
 #[cfg(target_os = "macos")]
 fn finder_icon(path: &Path, pixels: u32) -> Option<Arc<RenderImage>> {
     use objc2::rc::autoreleasepool;

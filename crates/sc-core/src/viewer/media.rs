@@ -1,7 +1,4 @@
-//! Video and sound by libmpv, loaded when there as PDFium is: mpv draws each
-//! frame with OpenGL into a hidden framebuffer at the viewer's size, read
-//! back for the front end to show, and plays the sound itself. Also the
-//! pictures only FFmpeg reads here (HEIC, AVIF), drawn once on the CPU.
+//! Video and sound by libmpv, drawn offscreen with OpenGL and read back; HEIC and AVIF too.
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::path::Path;
@@ -35,14 +32,9 @@ pub fn is_still(path: &Path) -> bool {
     extension.is_some_and(|extension| STILLS.contains(&extension.as_str()))
 }
 
-/// Such a picture, or a video's frame a tenth in (Thumbnails), drawn by
-/// libmpv at its own size, or smaller to fit a square `within` pixels a side;
-/// turned as the file says: a HEIF by `heif`, which mpv leaves out for tiled
-/// pictures, so it turns those none; a video by mpv. Blocks.
+/// Still within `within` px, video a tenth in; HEIF turned by `heif`, as mpv skips tiled ones.
 pub fn still(path: &Path, within: u32) -> Result<Frame, String> {
-    // glibc served the decoder's tiles and frames, after the first big one,
-    // from pools that fragmented: memory grew with each picture. Past 1 MB
-    // they are the system's, given back when freed.
+    // Decoder tiles fragmented glibc's pools per picture; past 1 MB they are mmapped instead.
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     {
         static FIXED: std::sync::Once = std::sync::Once::new();
@@ -99,7 +91,7 @@ fn draw_still(path: &Path, within: u32) -> Result<(Frame, u32), String> {
     let scale = (f64::from(within) / width.max(height)).min(1.);
     let size = ((width * scale).round().max(1.) as u32, (height * scale).round().max(1.) as u32);
     player.set_size(size.0, size.1);
-    // The last frame at that size, once no newer one comes: the first may be drawn before the picture.
+    // The last frame at that size, once none newer comes: the first may come before the picture.
     let (mut last, mut since) = (None, Instant::now());
     while last.is_none() || since.elapsed() < Duration::from_millis(150) {
         if let Some(frame) = player.take_frame().filter(|frame| (frame.width, frame.height) == size) {
@@ -127,8 +119,7 @@ pub fn is_media(path: &Path) -> bool {
 /// TypeScript's too: these are video only as a transport stream.
 const TYPESCRIPT: [&str; 2] = ["ts", "mts"];
 
-/// MPEG transport stream packets: 0x47 every 188 bytes, or every 192 after
-/// a time code of 4 (a camera's .mts). Reads the file's start.
+/// MPEG-TS packets: 0x47 every 188 bytes, or 192 after a 4-byte time code (.mts); reads the start.
 fn transport_stream(path: &Path) -> bool {
     use std::io::Read;
     let mut head = Vec::with_capacity(197);
@@ -184,7 +175,7 @@ pub struct Player {
 }
 
 impl Player {
-    /// Starts playing, or `paused`; `notify`, called on other threads, says a frame or the state changed.
+    /// Starts playing, or `paused`; `notify`, on other threads, says a frame or the state changed.
     pub fn open(path: &Path, paused: bool, notify: impl Fn() + Send + Sync + 'static) -> Result<Player, String> {
         Self::start(path, paused, false, notify)
     }
@@ -460,8 +451,7 @@ unsafe extern "C" fn on_update(shared: *mut c_void) {
     shared.poke(|wake| wake.frame = true);
 }
 
-/// Draws frames on a thread of its own, where its OpenGL context is current;
-/// on the CPU where OpenGL is too old for mpv (Windows' own 1.1, in Remote Desktop).
+/// Draws on its own thread, where its GL context is current; on the CPU if GL is too old (RDP).
 fn render(mpv: &'static Mpv, handle: Raw, shared: Arc<Shared>, ready: mpsc::Sender<Result<(), String>>, software: bool) {
     let mut context = null_mut();
     let opengl = match software {
@@ -759,8 +749,7 @@ fn load() -> Result<Mpv, String> {
     })
 }
 
-/// OpenGL with no window, EGL's on Linux, CGL's on macOS, WGL's on Windows;
-/// a framebuffer to draw in.
+/// Windowless OpenGL (EGL, CGL or WGL) and a framebuffer to draw in.
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 mod gl {
     use std::ffi::{CStr, c_char, c_void};
@@ -833,8 +822,7 @@ mod gl {
         }
     }
 
-    /// Apple deprecated OpenGL for Metal, but every Mac still has it, as mpv
-    /// draws with it: a context of its core profile, with no window.
+    /// OpenGL is deprecated on macOS but still there for mpv: a windowless core-profile context.
     #[cfg(target_os = "macos")]
     mod cgl {
         use std::ffi::{c_int, c_void};

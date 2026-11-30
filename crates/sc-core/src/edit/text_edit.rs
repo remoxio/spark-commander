@@ -1,11 +1,9 @@
-//! The editor's own commands on the text: its language by the file's name,
-//! its indentation, and changes to lines and case, as VS Code makes them.
+//! The editor's text commands, as VS Code's: language by name, indentation, lines and case.
 
 use std::ops::Range;
 use std::path::Path;
 
-/// The Language menu: GPUI Kit's highlighters, by their names, and XML's,
-/// which the app adds.
+/// The Language menu: GPUI Kit's highlighters by name, and XML's, which the app adds.
 pub const LANGUAGES: &[(&str, &str)] = &[
     ("Plain Text", "text"),
     ("Astro", "astro"),
@@ -108,8 +106,7 @@ pub fn line_comment(language: &str) -> Option<&'static str> {
     }
 }
 
-/// How the text indents, as VS Code guesses it: tabs, or the spaces most
-/// steps in (2, 4 or 8); none when no line is indented.
+/// As VS Code guesses: tabs, or the commonest step of spaces (2, 4, 8); none if nothing indents.
 pub fn detect_indent(text: &str) -> Option<(usize, bool)> {
     let (mut tabs, mut spaces, mut steps) = (0, 0, [0usize; 3]);
     let mut previous = 0;
@@ -161,8 +158,7 @@ fn eol(text: &str) -> &'static str {
     if text.contains("\r\n") { "\r\n" } else { "\n" }
 }
 
-/// The whole lines `selection` touches, their last line end left out; a
-/// selection that ends where a line starts leaves that line out.
+/// Whole lines touched, last line end out; one where the selection ends at its start left out.
 fn lines_around(text: &str, selection: &Range<usize>) -> Range<usize> {
     let mut end = selection.end;
     if end > selection.start && text[..end].ends_with('\n') {
@@ -215,8 +211,7 @@ pub fn delete_lines(text: &str, selection: Range<usize>) -> TextEdit {
     TextEdit { range, text: String::new(), selection: caret..caret }
 }
 
-/// The lines moved above the line before them, or below the one after; none
-/// at the text's start or end.
+/// Lines moved above the one before or below the one after; none at the text's start or end.
 pub fn move_lines(text: &str, selection: Range<usize>, up: bool) -> Option<TextEdit> {
     let block = lines_around(text, &selection);
     let eol = eol(text);
@@ -291,8 +286,7 @@ fn map_through_trim(text: &str, offset: usize) -> usize {
     offset - removed
 }
 
-/// The lines commented out with `prefix` at their least indent, or, where
-/// every one not blank is already, uncommented.
+/// Lines commented out with `prefix` at their least indent, or uncommented if all already are.
 pub fn toggle_comment(text: &str, selection: Range<usize>, prefix: &str) -> TextEdit {
     let block = lines_around(text, &selection);
     let original = &text[block.clone()];
@@ -332,8 +326,7 @@ pub enum TextCase {
     Title,
 }
 
-/// The selection, or the word at the caret, in `case`; none where there is
-/// neither.
+/// The selection, or the word at the caret, in `case`; none where there is neither.
 pub fn change_case(text: &str, selection: Range<usize>, case: TextCase) -> Option<TextEdit> {
     let range = match selection.is_empty() {
         true => crate::edit::text_find::word_at(text, selection.start),
@@ -367,8 +360,7 @@ pub fn change_case(text: &str, selection: Range<usize>, case: TextCase) -> Optio
     Some(TextEdit { range, text: changed, selection })
 }
 
-/// The lines `selection` touches indented by `unit` (a tab, or spaces),
-/// blank ones left as they are; the lines selected.
+/// The lines touched indented by `unit` (a tab or spaces), blank ones kept; the lines selected.
 pub fn indent_lines(text: &str, selection: Range<usize>, unit: &str) -> TextEdit {
     let block = lines_around(text, &selection);
     let indent = |line: &str| match line.trim().is_empty() {
@@ -379,8 +371,7 @@ pub fn indent_lines(text: &str, selection: Range<usize>, unit: &str) -> TextEdit
     TextEdit { selection: block.start..block.start + changed.len(), range: block, text: changed }
 }
 
-/// The lines a step less indented: a tab, or up to `size` spaces; none
-/// where none is.
+/// The lines a step less indented: a tab or up to `size` spaces; none where none is.
 pub fn outdent_lines(text: &str, selection: Range<usize>, size: usize) -> Option<TextEdit> {
     let block = lines_around(text, &selection);
     let outdent = |line: &'_ str| -> usize {

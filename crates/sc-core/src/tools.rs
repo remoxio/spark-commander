@@ -1,5 +1,4 @@
-//! The Tools menu: the user's own command lines, on keys too, with Total
-//! Commander's placeholders for the panels' folders and files.
+//! The Tools menu: the user's command lines with Total Commander's placeholders.
 
 use std::ffi::OsString;
 use std::path::{MAIN_SEPARATOR, Path};
@@ -36,10 +35,7 @@ pub fn missing(command: &str, places: &Places) -> Option<String> {
     (named && places.name.is_none()).then(|| crate::t!("main.tool.needs_file"))
 }
 
-/// `command` filled in: %P this panel's folder and %T the other's, each ending
-/// in a separator, so "%P%N" is a path; %N the name under the cursor, %O
-/// it without its extension, %E its extension; %S the selected names (else
-/// the cursor's), each quoted; %% a %. Only %S is quoted: quote the rest.
+/// `command` with Total Commander's %P %T %N %O %E %S %% filled in; only %S comes quoted.
 pub fn expand(command: &str, places: &Places) -> String {
     let folder = |path: &Path| {
         let text = path.display().to_string();

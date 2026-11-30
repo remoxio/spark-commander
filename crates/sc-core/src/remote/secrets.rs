@@ -1,11 +1,4 @@
-//! Saved passwords (servers', shares', encrypted drives'): each sealed with
-//! AES-256-GCM in the settings folder's `passwords.json`, so they go along
-//! when the folder is copied. The key that opens them stays in this
-//! computer's keyring, never in the folder: made from the master password
-//! (PBKDF2), without which nothing is saved, so another computer opens them
-//! once it is typed there. The keyring keeps the key, not the master password,
-//! which may be in use elsewhere too. Calls may wait on the keyring (KWallet
-//! asks to open the wallet): not on the UI thread.
+//! Passwords: AES-256-GCM in passwords.json, its key from the master password (PBKDF2) in the keyring.
 
 use std::collections::BTreeMap;
 use std::io;
@@ -60,8 +53,7 @@ static KEY: Mutex<Option<Key>> = Mutex::new(None);
 /// One change of the file at a time.
 static CHANGING: Mutex<()> = Mutex::new(());
 
-/// The password kept for `what` (`sftp://user@host:22`), if any. One an
-/// earlier version kept in the keyring moves into the folder.
+/// The password for `what` (`sftp://user@host:22`); an older version's keyring one moves over.
 pub fn password(what: &str) -> Option<String> {
     let vault = load().ok()?;
     if let Some(sealed) = vault.passwords.get(what) {
@@ -109,14 +101,12 @@ pub fn has_master() -> bool {
     load().is_ok_and(|vault| vault.master.is_some())
 }
 
-/// The saved passwords wait for the master password here: the folder came
-/// from another computer, or this one keeps no keyring.
+/// Saved passwords wait for the master password: folder from elsewhere, or no keyring here.
 pub fn locked() -> bool {
     load().is_ok_and(|vault| vault.master.is_some() && !vault.passwords.is_empty() && !matches!(key_for(&vault), Ok(Some(_))))
 }
 
-/// Opens the saved passwords with the master password; this computer's
-/// keyring keeps the key from then on (without one, this run does).
+/// Opens them with the master password; the keyring keeps the key from then on, else this run.
 pub fn unlock(master: &str) -> io::Result<()> {
     let vault = load()?;
     let (salt, rounds) = vault.master.clone().ok_or_else(|| io::Error::other(crate::t!("passwords.error.no_master")))?;
@@ -130,9 +120,7 @@ pub fn unlock(master: &str) -> io::Result<()> {
     Ok(())
 }
 
-/// Sets or changes the master password; every saved password is sealed
-/// again under the new key. This computer's keyring keeps it; without one,
-/// the master password opens them each run.
+/// Sets the master password, resealing all; without a keyring it is asked each run.
 pub fn set_master(master: &str) -> io::Result<()> {
     let _one = CHANGING.lock().unwrap();
     let mut vault = load()?;
@@ -172,10 +160,7 @@ fn save(vault: &Vault) -> io::Result<()> {
     crate::settings::write_json(FILE, vault)
 }
 
-/// The key that opens `vault`: this run's, else this computer's; none when
-/// neither does (none kept yet, or the folder came from elsewhere). A
-/// keyring that cannot be read fails, so that no new key replaces one only
-/// out of reach.
+/// This run's or this computer's key; an unreadable keyring fails so no new key replaces it.
 fn key_for(vault: &Vault) -> io::Result<Option<Key>> {
     let fits = |key: &Key| vault.check.is_empty() || vault.opens_with(key);
     let mut held = KEY.lock().unwrap();
@@ -230,8 +215,7 @@ fn derive(master: &str, salt: &[u8], rounds: u32) -> Key {
     key
 }
 
-/// `plain` sealed under `key`, bound to `what` (a password moved to another
-/// entry does not open): the nonce, then the sealed bytes, in hex.
+/// Sealed, bound to `what` so it opens for no other entry: the nonce, then the bytes, in hex.
 fn seal(key: &Key, what: &str, plain: &[u8]) -> io::Result<String> {
     let failed = |_| io::Error::other(crate::t!("passwords.error.not_sealed"));
 

@@ -1,5 +1,4 @@
-//! Tools: the user's own command lines run from the Tools menu or their keys;
-//! Tools > Manage Tools adds, changes, deletes, orders them and gives keys.
+//! Tools > Manage Tools: the user's command lines for the Tools menu, and their keys.
 
 use std::path::PathBuf;
 
@@ -46,8 +45,7 @@ impl Commander {
         }
     }
 
-    /// In the shown terminal, shown first; a new shell where there is none of
-    /// this computer, which reads the line once it starts.
+    /// In the terminal, shown first; else a new local shell, which reads the line once started.
     fn run_in_terminal_tab(&mut self, line: String, folder: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         if !self.terminals.is_empty() && !self.terminal_shown {
             self.toggle_terminal(window, cx);

@@ -1,7 +1,4 @@
-//! The Tools menu's own command lines, with Total Commander's placeholders,
-//! as the window's: run from the menu or by their key; one set to run in the
-//! terminal gets scmd's screen until it ends, another starts on its own.
-//! Manage Tools lists them: Enter runs, F7 adds, F2 edits, F8 deletes.
+//! The Tools menu's own command lines, with Total Commander's placeholders, as the window's.
 
 use sc_core::command::{self, Outcome};
 use sc_core::tools::{self, Places, Tool};

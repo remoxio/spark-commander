@@ -1,8 +1,4 @@
-//! The desktop's toolkit draws the controls into images the GUI shows: on
-//! KDE the user's Qt style (System Settings' Application Style), through
-//! `sc-qtstyle`; on Xfce, MATE and Cinnamon their GTK 3 theme, through
-//! `sc-gtkstyle`, which also says the GTK theme's colours; on GNOME libadwaita's
-//! colours through `sc-adwstyle`; all beside the app.
+//! Controls drawn by the desktop's toolkit into images, via `sc-*style` helpers beside the app.
 
 use std::collections::HashMap;
 use std::io::{self, BufRead, BufReader};
@@ -39,8 +35,7 @@ pub fn helper() -> Option<&'static str> {
     }
 }
 
-/// The controls as the toolkit draws them, `scale` device pixels to a pixel,
-/// buttons `button_height` pixels high. Blocks, some 70 ms.
+/// The toolkit's controls at `scale`, buttons `button_height` px high; blocks some 70 ms.
 pub fn draw(scale: f32, button_height: u32) -> io::Result<Drawn> {
     let drawn = run(&[&scale.to_string(), &button_height.to_string()])?;
     // Qt 6 without the user's style draws Fusion: Plasma 5's styles are Qt 5's.
@@ -53,26 +48,21 @@ pub fn draw(scale: f32, button_height: u32) -> io::Result<Drawn> {
     Ok(drawn)
 }
 
-/// The GTK 3 theme's colours, without images, on Xfce, MATE and Cinnamon;
-/// asked once until the look changes, some 40 ms.
+/// The GTK 3 theme's colours alone; asked once until the look changes, some 40 ms.
 pub fn gtk_colors() -> Option<&'static Drawn> {
     static COLORS: LookCache<Option<Drawn>> = LookCache::new();
     let ask = || (helper() == Some("sc-gtkstyle")).then(|| run(&["colors"]).ok()).flatten();
     COLORS.get(ask).as_ref()
 }
 
-/// libadwaita's colours on GNOME, light and dark (`light.window_bg_color`, …),
-/// as its apps get them (Yaru, high contrast, the accent); asked once until the look changes, some 150 ms.
+/// libadwaita's light and dark colours, as GNOME's apps get them; once per look, some 150 ms.
 pub fn adwaita_colors() -> Option<&'static Drawn> {
     static COLORS: LookCache<Option<Drawn>> = LookCache::new();
     let ask = || crate::system::theme::on_gnome().then(|| run_helper("sc-adwstyle", &["colors"]).ok()).flatten();
     COLORS.get(ask).as_ref()
 }
 
-/// Calls `changed`, from a thread of its own, each time the desktop's look changes (theme, icons,
-/// fonts, colours): on Xfce, MATE, Cinnamon and GNOME as GTK's apps learn it (`sc-gtkstyle watch`);
-/// on KDE when Plasma writes `kdeglobals`, on COSMIC when it writes its colours for GTK's apps,
-/// looked at every 2 s. Elsewhere never.
+/// Calls `changed` on a thread as the desktop's look changes; KDE and COSMIC polled every 2 s.
 pub fn watch(changed: impl Fn() + Send + 'static) {
     if ["XFCE", "MATE", "X-Cinnamon", "GNOME"].into_iter().any(on_desktop) {
         let spawned = std::env::current_exe().and_then(|exe| {

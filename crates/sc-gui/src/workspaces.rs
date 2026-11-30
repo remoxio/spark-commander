@@ -1,5 +1,4 @@
-//! View > Workspaces: named sets of both panels' tabs and the terminal's. What
-//! changes goes into the open one; there is nothing to save. There is always one.
+//! View > Workspaces: named sets of both panels' and the terminal's tabs, kept as changed.
 
 use std::mem;
 
@@ -40,7 +39,7 @@ impl Commander {
         }
     }
 
-    /// Into the menu and the files; the session too, else a crash would start the open one with another's tabs.
+    /// Into the menu and the files; the session too, or a crash restores another's tabs.
     fn workspaces_changed(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         menus::set_workspaces(&self.workspaces);
         self.reload_menus(cx);
@@ -91,8 +90,7 @@ impl Commander {
         self.open_workspace(at, window, cx);
     }
 
-    /// View > Workspaces > one: the open tabs and shells put aside as they are,
-    /// its own back as they were left, or as saved.
+    /// View > Workspaces > one: open tabs and shells put aside as they are, its own back as left.
     pub(crate) fn open_workspace(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
         if ix >= self.workspaces.list.len() || self.workspaces.current == ix {
             return;

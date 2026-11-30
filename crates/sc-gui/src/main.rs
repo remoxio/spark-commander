@@ -119,7 +119,7 @@ impl AssetSource for AppAssets {
     }
 }
 
-/// A Material file icon's asset: on a dark theme its colours lightened where they would not show (`for_dark`).
+/// A Material file icon's asset; on a dark theme its colours lightened to show (`for_dark`).
 pub(crate) fn material_icon(icon: &str, dark: bool) -> String {
     match dark {
         true => format!("material-dark/{icon}"),
@@ -127,9 +127,7 @@ pub(crate) fn material_icon(icon: &str, dark: bool) -> String {
     }
 }
 
-/// A Material icon for a dark ground: a colour under 4.5:1 on VS Code's dark grey
-/// (#1e1e1e, the theme's own ground) lighter until it is not, hue and saturation kept;
-/// its dark blues (Word's) vanish on a near-black panel.
+/// Colours under 4.5:1 on VS Code's #1e1e1e lightened until they pass, hue and saturation kept.
 fn for_dark(svg: &str) -> String {
     const GROUND: f32 = 0.0130;
     let luminance = |c: Rgba| {
@@ -173,10 +171,7 @@ fn for_dark(svg: &str) -> String {
 
 const CONTEXT: &str = "Commander";
 const ROW: Pixels = px(22.);
-/// Refused for want of rights, as the system says it (the trash's errors keep only the text).
-/// What permission refused, offered as administrator over `window`: the
-/// system asks for the password (polkit, UAC, macOS's). `done` hears whether
-/// it was done; declined at the system's prompt, nothing is said.
+/// A refused `what` retried as administrator (polkit, UAC, macOS's); declined, nothing is said.
 pub(crate) fn offer_admin_in(
     what: String,
     action: sc_core::system::elevate::Action,
@@ -232,7 +227,7 @@ const REPEAT: Duration = Duration::from_millis(1200);
 
 /// The path title's height, typing a path or not.
 const PATH_HEIGHT: Pixels = px(30.);
-/// Each column's at first, in `Column::ALL`'s order; they keep their widths whatever the window or sidebar do.
+/// Each column's first width, in `Column::ALL`'s order; kept whatever the window or sidebar do.
 const COLUMN_WIDTHS: [f32; 10] = [240., 56., 100., 132., 92., 132., 90., 150., 100., 64.];
 const COLUMN_MIN: f32 = 24.;
 /// Row and header padding plus border, left of Name and right of Attr.
@@ -319,9 +314,7 @@ fn main() {
             KeyBinding::new("escape", CancelRename, Some("RenameInPlace > Input")),
         ]);
         menus::init(cx);
-        // Settings and Shortcuts where the panels do not take them, as from
-        // the menu bar over another window: over the main window. Other
-        // commands from a window working for the main one go to its panels.
+        // Settings and Shortcuts open over the main window; other lent commands go to its panels.
         cx.on_action(|Run(command): &Run, cx| {
             let page = match command {
                 Command::Settings => Some(0),
@@ -367,7 +360,7 @@ fn main() {
             display_id,
             titlebar: Some(TitlebarOptions {
                 title: Some("Spark Commander".into()),
-                // macOS: the toolbar in a taller title bar, as Finder's and ForkLift's; Windows: ours (`render_header`).
+                // macOS: the toolbar in a taller title bar, as Finder's; Windows: our own (`render_header`).
                 appears_transparent: cfg!(any(target_os = "macos", windows)),
                 traffic_light_position: cfg!(target_os = "macos").then_some(header::MAC_LIGHTS),
             }),
@@ -402,8 +395,7 @@ fn main() {
     });
 }
 
-/// macOS's menu bar and Dock show a bundle's name; an executable without
-/// one is named after its file. Before the app starts, which reads it.
+/// macOS names an executable without a bundle after its file; set before the app reads it.
 #[cfg(target_os = "macos")]
 fn name_the_app() {
     use objc2::rc::Retained;
@@ -476,11 +468,7 @@ struct Forwarding;
 
 impl Global for Forwarding {}
 
-/// A command of the main window's, chosen in a window that works for it
-/// (menus::lend), to its panels, without leaving that window; false when the
-/// active window does not work for the main one.
-/// Phones whose files stopped answering, connected again, from a window
-/// that found out (Quick View's viewer).
+/// Phones that stopped answering, connected again for a window that found out (Quick View's).
 pub(crate) fn reconnect_devices(cx: &mut App) {
     let Some(MainWindow(main, commander)) = cx.try_global::<MainWindow>().cloned() else {
         return;
@@ -539,8 +527,7 @@ fn configure(page: Option<usize>, cx: &mut App) {
     });
 }
 
-/// Exit: from F10, the menus, the button bar, the title bar's close; asked
-/// first over the main window unless Settings says not to.
+/// Exit, from any of its places; asked first over the main window unless Settings says not to.
 pub(crate) fn quit(cx: &mut App) {
     let Some(MainWindow(main, commander)) = cx.try_global::<MainWindow>().cloned() else {
         return cx.quit();
@@ -617,8 +604,7 @@ struct Typing {
     row: usize,
     /// The folder it was typed in.
     place: String,
-    /// The quick filter (Ctrl+I), open while the panel stays here: what is
-    /// typed hides the names without it, arrows move among the rest.
+    /// The quick filter is open: what is typed hides the names without it.
     filter: bool,
 }
 
@@ -634,8 +620,7 @@ struct Commander {
     colors: PanelColors,
     /// Show list of all tabs: the side and its popup.
     panel_list: Option<(usize, Entity<PopupMenu>, Subscription)>,
-    /// Its items a letter reaches: the letter, the item, and whether typing it
-    /// opens it (Windows' drive letters, as Total Commander's) or highlights it.
+    /// Items a letter reaches: letter, item, and whether it opens (Windows' drives) or highlights.
     panel_letters: Vec<(char, usize, bool)>,
     /// The command line's last lines, the latest first, and their list when shown.
     commands: Vec<String>,
@@ -814,7 +799,7 @@ impl Commander {
         let focus = cx.focus_handle();
         window.focus(&focus, cx);
         let (this, main) = (cx.entity().downgrade(), window.window_handle());
-        // Before the key bindings: an open search or filter box takes every character typed (*, + and - are commands).
+        // Before the bindings, so an open search or filter box gets *, + and - as text, not commands.
         let filter_keys = cx.intercept_keystrokes(move |event, window, cx| {
             let key = &event.keystroke;
             let (plain, altgr) = (!key.modifiers.control && !key.modifiers.alt, key.modifiers.control && key.modifiers.alt);
@@ -1035,10 +1020,7 @@ impl Commander {
         self.show_files(filter, window, cx);
     }
 
-    /// Quick search, with no key to start it: a name's first letters typed in
-    /// a panel move the cursor to it (Total Commander's).
-    /// Backspace takes a letter back (`quick_back`, by Parent's binding), Escape
-    /// or another key ends it; a key with a command of its own keeps it.
+    /// Letters typed in a panel move the cursor to the name they start, as Total Commander's.
     fn quick_search(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
         // Not while a field in the panels takes the keys: the path's, a name's.
         if !self.focus.is_focused(window) {
@@ -1142,9 +1124,7 @@ impl Commander {
         let _ = self.workspaces.save();
     }
 
-    /// F3 views, F4 edits the file under the cursor.
-    /// F3, F4 and Ctrl+Shift+F4. A server's or an archive's file is copied
-    /// out in the background; what the editors save goes back.
+    /// F3, F4: a server's or archive's file copied out first; what the editors save goes back.
     fn open_file(&mut self, how: remote::Open, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         let Some(origin) = panel.origin() else {
@@ -1356,8 +1336,7 @@ impl Commander {
         .detach();
     }
 
-    /// Permission refused `what`: asked whether as administrator, the system
-    /// asking for the password, in the background; then the panels read again.
+    /// `what` refused: offered as administrator in the background, then the panels read again.
     pub(crate) fn offer_admin(&mut self, what: String, action: sc_core::system::elevate::Action, window: &mut Window, cx: &mut Context<Self>) {
         let commander = cx.entity().downgrade();
         offer_admin_in(what, action, window, cx, move |_, window, cx| {
@@ -1370,10 +1349,7 @@ impl Commander {
         });
     }
 
-    /// Every tab on `folder`, on both sides, reads it again.
-    /// Ctrl+Z: the newest copy, move, rename or move to the trash undone, or
-    /// with `redo` (Ctrl+Shift+Z) the newest undone done again; a move goes
-    /// through the queue, the rest in the background.
+    /// Ctrl+Z, or Ctrl+Shift+Z with `redo`: a move goes by the queue, the rest in the background.
     fn undo(&mut self, redo: bool, window: &mut Window, cx: &mut Context<Self>) {
         let (taken, way) = match redo {
             false => (sc_core::ops::undo::take(), "undo"),
@@ -1455,8 +1431,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// The path, each folder in it a link there, as Total Commander's and
-    /// WinUI's BreadcrumbBar; a click on the last or past the end edits it.
+    /// The path as links, as WinUI's BreadcrumbBar; a click on the last or past it edits it.
     fn render_crumbs(&self, ix: usize, location: &str, cx: &mut Context<Self>) -> Div {
         let crumbs = crumbs(location);
         let last = crumbs.len().saturating_sub(1);
@@ -1480,8 +1455,7 @@ impl Commander {
         h_flex().flex_1().min_w_0().overflow_hidden().justify_end().children(parts).child(div().flex_1())
     }
 
-    /// Windows: the terminal's shell (Settings), else Windows PowerShell, in a
-    /// console of its own in the active panel's folder; Windows 11 shows it in its default terminal.
+    /// Windows: Settings' shell or PowerShell, in a console of its own at the active panel's folder.
     #[cfg(windows)]
     fn open_terminal(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         use std::os::windows::process::CommandExt;
@@ -1511,9 +1485,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Goes where `typed` says, as the path bar takes it: a server, a share,
-    /// a folder on this computer or on the panel's server. False, said why,
-    /// where it cannot.
+    /// Goes where `typed` says, as the path bar takes it; false, with why said, where it cannot.
     fn open_location(&mut self, ix: usize, typed: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let panel = self.panels[ix].tabs.current();
         // The panel's own server: no new connection.
@@ -1656,8 +1628,7 @@ impl Commander {
         window.focus(&self.focus, cx);
     }
 
-    /// Total Commander's command line drop-down: the last lines, the latest
-    /// first; the one picked is put in the line, to run with Enter.
+    /// Command line history, latest first, as Total Commander's; the pick goes in the line to run.
     fn show_command_history(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let (lines, input) = (self.commands.clone(), self.command.clone());
         let list = PopupMenu::build(window, cx, move |mut menu, _, _| {
@@ -1775,8 +1746,7 @@ impl Commander {
             return None;
         }
         let mac = cfg!(target_os = "macos");
-        // Text only: macOS's (Finder's) alone.
-        // GNOME's header bar: icons alone, as its apps' (`toolbar_styles` offers no other).
+        // Text only on macOS (Finder's); GNOME's header bar has icons alone, as its apps'.
         let style = match self.settings.toolbar_style {
             _ if settings::menu_button() => settings::ToolbarStyle::Icons,
             settings::ToolbarStyle::Text if !mac => settings::ToolbarStyle::Icons,
@@ -1820,7 +1790,7 @@ impl Commander {
             };
             let button = shaped(button.when(text, |button| button.label(label)));
             let button = button.on_click(cx.listener(move |this, _, window, cx| {
-                // Pressed, the terminal's button hides it; the command would give it the keys, the panels having them.
+                // Shown, the terminal's button hides it; its command would only move the keys to it.
                 if command == Command::TerminalPanel && this.terminal_shown {
                     return this.hide_terminal(window, cx);
                 }
@@ -1843,8 +1813,7 @@ impl Commander {
         };
         // The buttons in groups, as the separators part them.
         let mut groups: Vec<Vec<(ToolbarItem, AnyElement)>> = vec![Vec::new()];
-        // Windows and Linux: the sidebar's button first, apart (macOS has its own by the window's buttons,
-        // Windows the title bar's unless chosen here).
+        // Sidebar button first, apart; macOS has its own, Windows its title bar's unless chosen here.
         let sidebar = [ToolbarItem::Button(Command::ToggleSidebar), ToolbarItem::Separator];
         let title_bar = cfg!(windows) && self.settings.sidebar_button == sc_core::settings::SidebarButton::TitleBar;
         let first = if mac || title_bar || shown.contains(&sidebar[0]) { &[][..] } else { &sidebar[..] };
@@ -1859,8 +1828,7 @@ impl Commander {
         }
         groups.retain(|group| !group.is_empty());
         let bar = h_flex().id("toolbar").when(mac, |bar| bar.gap_2()).when(!mac, |bar| bar.gap_0p5()).px_1().py_0p5();
-        // macOS: each group a capsule, as AppKit's; elsewhere a line between the groups.
-        // What does not fit goes behind "…", as WinUI's CommandBar; a capsule whole.
+        // macOS: each group a capsule, else a line between; overflow behind "…", a capsule whole.
         let mut items: Vec<(Vec<ToolbarItem>, AnyElement)> = Vec::new();
         // No line beside the spacer.
         let mut after_spacer = false;
@@ -1896,7 +1864,7 @@ impl Commander {
         let view = cx.entity_id();
         let spaced = items[..shown].iter().any(|(kind, _)| *kind == [ToolbarItem::Spacer]);
         let buttons = items.into_iter().take(shown).enumerate().map(|(at, (kind, button))| {
-            // The spacer takes what room is left; it counts for none (`ToolbarFit::shown`), and the window moves by it.
+            // The spacer fills the rest, counted as none (`ToolbarFit::shown`); the window drags by it.
             if kind == [ToolbarItem::Spacer] {
                 return button;
             }
@@ -1960,7 +1928,7 @@ impl Commander {
         );
         let group = h_flex().id("toolbar-buttons").when(spaced, |group| group.flex_1()).when(!spaced, |group| group.flex_none()).when(mac, |group| group.gap_2()).when(!mac, |group| group.gap_0p5());
         let group = group.children(buttons).children(more);
-        // In GNOME's title bar its menu on the buttons alone, not the window's too; beside them the window's.
+        // On GNOME's title bar only the buttons have the toolbar's menu; the rest the window's.
         let group = match !mac && self.menus_behind_button(window) {
             true => group.on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation()).context_menu(toolbar_menu(cx.entity().downgrade())).into_any_element(),
             false => group.into_any_element(),
@@ -1974,7 +1942,7 @@ impl Commander {
         self.display = display_uuid(window, cx);
     }
 
-    /// The desktop's look changed (its theme, icons, fonts, colours): read again, every window drawn anew, no restart.
+    /// The desktop's look changed: read again and every window redrawn, no restart.
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     fn watch_look(window: &mut Window, cx: &mut Context<Self>) {
         use futures::StreamExt as _;
@@ -2106,8 +2074,7 @@ impl Commander {
         self.show_panel_list(list, window, cx);
     }
 
-    /// A letter typed in a list over a panel: the next item of that letter
-    /// highlighted, round to the first; a Windows drive letter opens the drive.
+    /// A letter over a panel's list: its next item highlighted, wrapping; a Windows drive opens.
     fn panel_list_key(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
         let keystroke = &event.keystroke;
         let held = keystroke.modifiers;
@@ -2175,7 +2142,6 @@ impl Commander {
         cx.notify();
     }
 
-    /// On a server, in the background.
     /// Enter: into folders and archives; files open with their program.
     fn enter(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
@@ -2192,8 +2158,7 @@ impl Commander {
         }
     }
 
-    /// The archive at panel `ix`'s cursor lists in the background: a big compressed
-    /// tar is unpacked whole for it. One that takes a while shows its progress, to cancel.
+    /// In the background: a big compressed tar unpacks whole; a slow one shows progress, to cancel.
     fn open_archive(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[ix].tabs.current();
         let name = panel.current_entry().map(|e| e.name.to_string_lossy().into_owned()).unwrap_or_default();
@@ -2265,9 +2230,7 @@ impl Commander {
         self.navigate_on(self.active, remote, go, window, cx);
     }
 
-    /// The move runs on a copy of the panel, which then takes the tab's place.
-    /// `background` for a server; locally it lands at once when quick (keys
-    /// pressed meanwhile wait for it), else when done (a network mount that hangs).
+    /// Moves a copy that then takes the tab's place: locally at once if quick, else when done.
     fn navigate_on(
         &mut self,
         ix: usize,
@@ -2279,8 +2242,7 @@ impl Commander {
         self.move_tab(ix, background, go, None, window, cx);
     }
 
-    /// As `navigate_on`, a failure named by `named` if given, else by the panel's place.
-    /// Whether it went, once it landed here; none while it goes on.
+    /// As `navigate_on`, a failure named by `named` or the place; whether it went, once landed.
     fn move_tab(
         &mut self,
         ix: usize,
@@ -2329,8 +2291,7 @@ impl Commander {
         dropped
     }
 
-    /// A move made on a copy of panel `ix`'s tab takes the tab's place, unless
-    /// the tab closed or moved again since (the newer move stands). Whether it went.
+    /// A move on a copy of tab `ix` lands unless the tab closed or moved since; whether it went.
     #[allow(clippy::too_many_arguments)]
     fn land(
         &mut self,
@@ -2385,8 +2346,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Synchronized browsing: the other panel makes panel `ix`'s move from
-    /// `before` too, when both show folders on the same computer or server.
+    /// Synchronized browsing: the other panel repeats `ix`'s move on the same computer or server.
     fn follow(&mut self, ix: usize, before: Option<(Option<String>, PathBuf)>, window: &mut Window, cx: &mut Context<Self>) {
         if !self.sync_browsing || ix != self.active {
             return;
@@ -2400,7 +2360,7 @@ impl Commander {
         if server != server_now || from == to {
             return;
         }
-        // shortcut: on a server it follows from where it was before its last follow ended; fine unless keys outrun the server.
+        // shortcut: a server follows from where its last follow ended, fine unless keys outrun it.
         let remote = other.remote().is_some();
         self.navigate_on(1 - ix, remote, move |panel| panel.follow(&from, &to), window, cx);
     }
@@ -2416,8 +2376,7 @@ impl Commander {
         }
     }
 
-    /// Panel `ix`'s folder tabs, when it has more than one or the setting
-    /// shows them always; above Quick View too, as Total Commander's.
+    /// Panel `ix`'s tabs, if several or always shown; above Quick View too, as Total Commander's.
     fn render_tab_bar(&self, ix: usize, cx: &mut Context<Self>) -> Option<AnyElement> {
         let side = &self.panels[ix];
         if side.tabs.panels().len() < 2 && !self.settings.tab_header_always.0 {
@@ -2636,8 +2595,7 @@ impl Commander {
                 this.drop_paths(paths, ix, None, window, cx)
             }))
             .children(tab_bar)
-            // Under the tabs, as Total Commander's drive list: an overlay alone
-            // starts at the panel's top, so a box of no height holds its place.
+            // Under the tabs: an overlay starts at the panel's top, so a zero-height box holds its place.
             .when_some(panel_list, |el, (_, list, _)| {
                 el.child(div().h_0().child(deferred(
                     anchored()
@@ -2717,8 +2675,7 @@ impl Commander {
                     .text_color(theme.muted_foreground)
                     .truncate()
                     .child(match self.typed(ix) {
-                        // Quick search, or the quick filter, where the status was: its icon and
-                        // what was typed, as Water Data Studio's.
+                        // Quick search or filter where the status was: its icon and what was typed.
                         Some(typed) => {
                             let filter = self.filtering(ix);
                             let icon = match filter {
@@ -2808,7 +2765,7 @@ impl Commander {
             .h(ROW)
             .px_1()
             .children(cells)
-            // Scrolled sideways, the last column clear of the scrollbar: the list's padding is out of its scroll range.
+            // Scrolled sideways, the last column clears the scrollbar: padding is out of the scroll range.
             .child(div().w(SCROLLBAR).flex_none())
     }
 
@@ -2821,7 +2778,7 @@ impl Commander {
         }
     }
 
-    /// What the further columns show of the row's file, once read; none for a server's, an archive's, `..`.
+    /// The further columns' details, once read; none on a server, in an archive, or for `..`.
     fn details_of(&mut self, ix: usize, row: usize) -> Option<sc_core::details::Details> {
         let panel = self.panels[ix].tabs.current();
         let entry = &panel.entries()[row];
@@ -2833,8 +2790,7 @@ impl Commander {
         self.details.get(path, modified, size, is_dir)
     }
 
-    /// An entry as every view has it: clicked, dragged, dropped onto; the
-    /// cursor's frame, marked names' colour; `striped` every other one.
+    /// Every view's entry: clicks, drag and drop, the cursor's frame, marked colour, stripes.
     fn entry_base(&self, ix: usize, row: usize, striped: bool, cx: &mut Context<Self>) -> Stateful<Div> {
         let panel = self.panels[ix].tabs.current();
         let entry = &panel.entries()[row];
@@ -2896,7 +2852,7 @@ impl Commander {
                     this.enter(window, cx);
                 }
             }))
-            // The menu is for the row right-clicked: Finder's (file_menu), Explorer's (context_menu), the desktop's (desktop_menu).
+            // The right-clicked row's menu: file_menu (macOS), context_menu (Windows) or desktop_menu.
             .map(|el| {
                 let el = el.on_mouse_down(
                     MouseButton::Right,
@@ -2941,8 +2897,7 @@ impl Render for Commander {
                 self.typing = None;
             }
         }
-        // Go > Back and Forward list the active tab's places, wherever it went; Branch View's tick
-        // follows its tab too, however the branch view came (walked in the background) or went.
+        // Go > Back/Forward and Branch View's tick follow the active tab, however it moved.
         let history = menus::set_history(&self.panels[self.active].tabs.current().history);
         let branch = self.checked(Command::BranchView);
         let branch_changed = branch != std::mem::replace(&mut self.branch_ticked, branch);
@@ -2955,8 +2910,7 @@ impl Render for Commander {
         self.window_active = window.is_window_active();
         self.trim_thumbnails(window);
         let vertical = self.vertical;
-        // Keeps panel keys out of the menu bar.
-        // Typing a path, the panels' keys rest.
+        // Panel keys stay out of the menu bar and rest while a path is typed.
         let panels = div()
             .flex()
             .map(|el| if vertical { el.flex_col() } else { el.flex_row() })
@@ -3246,7 +3200,7 @@ impl Render for Commander {
         let header = self.render_header(&mut toolbar, window, cx);
         // macOS shows the menus on the system's menu bar.
         let menu_bar = !cfg!(target_os = "macos") && !self.menus_behind_button(window);
-        // macOS, and GNOME with the sidebar shown: the title bar beside the sidebar, which runs the window's height.
+        // macOS, and GNOME with the sidebar: the title bar beside the sidebar, which runs full height.
         let beside_sidebar = cfg!(target_os = "macos") || self.menus_behind_button(window) && self.sidebar.drawn();
         let (header, beside) = match beside_sidebar {
             true => (None, header),
@@ -3337,8 +3291,7 @@ struct ToolbarFit {
 }
 
 impl ToolbarFit {
-    /// How many fit, the rest behind "…"; all until each is measured. macOS's
-    /// are capsules 8 px apart, its "…" one too.
+    /// How many fit, the rest behind "…"; all until measured. macOS: capsules 8 px apart, "…" too.
     fn shown(&self, mac: bool) -> usize {
         let (gap, more) = if mac { (8., 42.) } else { (2., 34.) };
         const EDGES: f32 = 8.;
@@ -3370,8 +3323,7 @@ impl ToolbarFit {
     }
 }
 
-/// What the toolbar's buttons can show, each with its name; text only on macOS, as Finder's.
-/// None on GNOME: icons alone, as its apps' header bars (a choice made elsewhere is kept).
+/// Toolbar styles; text only on macOS (Finder's), none on GNOME (icons alone, as its apps').
 pub(crate) fn toolbar_styles() -> Vec<(settings::ToolbarStyle, String)> {
     use settings::ToolbarStyle::*;
     if settings::menu_button() {
@@ -3384,8 +3336,7 @@ pub(crate) fn toolbar_styles() -> Vec<(settings::ToolbarStyle, String)> {
     styles
 }
 
-/// The toolbar's right-click menu: what its buttons show, Customize Toolbar, Settings on its page.
-/// A column's header: its id, title, sort key (the further ones sort not) and whether it is right-aligned.
+/// A column's header: id, title, sort key (none for the further ones), right-aligned.
 fn column_heading(column: Column) -> (&'static str, String, Option<SortKey>, bool) {
     use sc_core::t;
     match column {
@@ -3454,9 +3405,7 @@ pub(crate) fn toolbar_menu(commander: WeakEntity<Commander>) -> impl Fn(PopupMen
     }
 }
 
-/// Where a window opens over another: its bounds, on its display. A
-/// window's bounds are its display's; without the display they would be
-/// taken as the primary display's, another monitor.
+/// Bounds and display to open over another window; bounds alone would mean the primary display.
 #[derive(Clone, Copy)]
 pub(crate) struct Over {
     bounds: WindowBounds,
@@ -3479,8 +3428,7 @@ impl Over {
 /// How long the UI waits for a folder's reading before it goes on without it.
 const QUICK: Duration = Duration::from_millis(250);
 
-/// `work`, which may hang (a folder on a network mount that does not answer), on a
-/// thread of its own: its result if done within `QUICK`, else `later` brings it; only that thread waits.
+/// `work` that may hang (a dead mount) on its own thread: done within `QUICK`, else via `later`.
 pub(crate) fn quick_or_later<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Result<T, futures::channel::oneshot::Receiver<T>> {
     let (quick, now) = std::sync::mpsc::sync_channel(0);
     let (done, later) = futures::channel::oneshot::channel();
@@ -3493,10 +3441,7 @@ pub(crate) fn quick_or_later<T: Send + 'static>(work: impl FnOnce() -> T + Send 
     now.recv_timeout(QUICK).map_err(|_| later)
 }
 
-/// The viewer's and editor's windows: where the main one is. Wayland lets
-/// no app place its windows; as the main window's child, the compositor
-/// centres it over the main window. On GNOME they draw their own frame, as
-/// the main one: the same shadow around it, so the main one's bounds are theirs.
+/// Child of the main window: Wayland lets no app place windows, so the compositor centres it.
 pub(crate) fn over_main_window(title: String, over: Over, cx: &App) -> WindowOptions {
     WindowOptions {
         window_bounds: Some(over.bounds),
@@ -3521,9 +3466,7 @@ pub(crate) fn over_main_window(title: String, over: Over, cx: &App) -> WindowOpt
     }
 }
 
-/// The app's icon on its windows: X11's, and Wayland's where the compositor
-/// takes a window's icon (KWin); other Wayland desktops find it by the app id,
-/// through the installed `sparkcommander.desktop`.
+/// For X11 and KWin's Wayland; other compositors find it by app id via `sparkcommander.desktop`.
 pub(crate) fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
     static ICON: std::sync::OnceLock<Option<std::sync::Arc<image::RgbaImage>>> = std::sync::OnceLock::new();
     let png = include_bytes!("../../../packaging/linux/hicolor/256x256/apps/sparkcommander.png");
@@ -3531,8 +3474,6 @@ pub(crate) fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
     ICON.get_or_init(|| decode().map(|icon| std::sync::Arc::new(icon.into_rgba8()))).clone()
 }
 
-/// The system's look, light or dark as chosen; on Xfce, MATE and Cinnamon
-/// always their theme's, which GTK draws only as it is.
 /// The saved window place, if a display still shows it; else none.
 fn placed(place: WindowPlace, cx: &App) -> Option<(WindowBounds, Option<DisplayId>)> {
     let bounds = Bounds {
@@ -3565,9 +3506,7 @@ fn window_place(bounds: WindowBounds, display: Option<String>) -> WindowPlace {
     WindowPlace { x: origin.x.into(), y: origin.y.into(), width: size.width.into(), height: size.height.into(), maximized, display }
 }
 
-/// The window's place to open at again: on X11 without the shadow of a frame
-/// it draws, as the window manager grows it by that once it is open; Wayland's
-/// keeps the size it opens at.
+/// The place to reopen at: on X11 without the frame's shadow, which the WM adds again.
 fn kept_bounds(window: &Window, cx: &App) -> WindowBounds {
     match cx.compositor_name() {
         "X11" => window.inner_window_bounds(),
@@ -3575,8 +3514,7 @@ fn kept_bounds(window: &Window, cx: &App) -> WindowBounds {
     }
 }
 
-/// The main window's place as saved (its frame, `kept_bounds`) with the shadow of the frame it draws
-/// around it: GNOME on X11, where the window names its shadow before it shows (gpui-pre-linux patch).
+/// The saved place plus its drawn frame's shadow, for GNOME on X11 (gpui-pre-linux patch).
 fn with_shadow(bounds: WindowBounds, cx: &App) -> WindowBounds {
     if !settings::menu_button() || cx.compositor_name() != "X11" {
         return bounds;
@@ -3594,9 +3532,6 @@ fn display_uuid(window: &Window, cx: &App) -> Option<String> {
     Some(window.display(cx)?.uuid().ok()?.to_string())
 }
 
-/// A side's tabs as saved; without them, the home folder's (or /).
-/// A side's saved tabs; a server's is the home folder's until it is connected
-/// again: those, by where they are.
 /// A tab on the home folder, else on /.
 fn home_panel(filter: sc_core::Filter) -> Panel {
     let home = std::env::home_dir().unwrap_or_else(|| "/".into());
@@ -3629,8 +3564,7 @@ fn palette(settings: &Settings, window: &Window) -> theme::Palette {
     }
 }
 
-/// The path's folders, each its text and where its path ends in `location`:
-/// the root first with its separator (a drive, a share, a server, `/`).
+/// The path's folders, each its text and end in `location`, the root first with its separator.
 fn crumbs(location: &str) -> Vec<(&str, usize)> {
     let sep = |c: char| c == '/' || c == '\\';
     let after = |from: usize, n: usize| location[from..].match_indices(sep).nth(n).map_or(location.len(), |(at, _)| from + at + 1);
@@ -3663,8 +3597,7 @@ fn found_label(label: &str) -> String {
     }
 }
 
-/// The path line's end: the panel's filter, as Total Commander's
-/// `c:\docs\*.txt`; one in words in brackets.
+/// The path's end: the filter, as Total Commander's `c:\docs\*.txt`; one in words in brackets.
 fn filter_suffix(panel: &Panel) -> Option<String> {
     let filter = panel.file_filter().label()?;
     if !filter.contains(['*', '?']) {
@@ -3676,8 +3609,7 @@ fn filter_suffix(panel: &Panel) -> Option<String> {
     }
 }
 
-/// The Date column's least width, for the date format's longest text: an
-/// estimate, digits being about 0.58 of the text's size.
+/// The Date column's least width for the format's longest text, a digit being about 0.58 em.
 fn date_fits(cx: &App) -> Pixels {
     let text = f32::from(cx.theme().font_size) * 0.875;
     px(sc_core::dates::widest().chars().count() as f32 * text * 0.58 + 10.)
@@ -3708,7 +3640,7 @@ mod tests {
     fn dark_icons_lightened() {
         let word = r##"<path fill="#01579b" d="M6 2"/><path fill="url(#a)" stop-color="#ffca28" stroke="#000"/>"##;
         let out = super::for_dark(word);
-        // Word's blue lighter, as bright as it must be; the yellow as it was; black grey; the reference kept.
+        // Word's blue lightened enough; the yellow kept; black greyed; the reference kept.
         assert!(!out.contains("#01579b") && out.contains("fill=\"#0") && out.contains("url(#a)"), "{out}");
         assert!(out.contains("stop-color=\"#ffca28\"") && !out.contains("stroke=\"#000\""), "{out}");
         let svg = super::MATERIAL_ICONS.iter().find(|(name, _)| *name == "word.svg").expect("Word's icon").1;

@@ -1,5 +1,4 @@
-//! Deleting this computer's files: to the trash (Undo puts them back), else
-//! for good, one by one, so a task shows how far it got and stops when cancelled.
+//! Deleting local files one by one, so a task shows how far it got and stops when cancelled.
 
 use std::fs;
 use std::io;
@@ -19,9 +18,7 @@ pub fn title(paths: &[PathBuf], folder: &Path, to_trash: bool) -> String {
     }
 }
 
-/// Deletes `paths`, to the trash or for good; `each` hears every path
-/// before it goes, and stops the rest with an error. What went to the
-/// trash is remembered for Undo, also when it stopped.
+/// `each` hears every path first, an error stops the rest; trashed ones kept for Undo even then.
 pub fn remove(paths: &[PathBuf], to_trash: bool, title: &str, each: &mut dyn FnMut(&Path) -> io::Result<()>) -> io::Result<()> {
     let at = std::time::SystemTime::now();
     let mut trashed = Vec::new();
@@ -81,8 +78,7 @@ fn count(path: &Path, stop: &dyn Fn() -> io::Result<()>) -> io::Result<u64> {
     Ok(total)
 }
 
-/// Deletes `paths` as a task: each file counted (for good) or each item
-/// (to the trash) shown as it goes; `done` hears how it ended.
+/// Deletes `paths` as a task: progress per file (for good) or item (trash); `done` hears the end.
 pub fn task(title: String, paths: Vec<PathBuf>, to_trash: bool, done: impl FnOnce(Option<io::ErrorKind>) + Send + 'static) -> Task {
     Task {
         title: title.clone(),

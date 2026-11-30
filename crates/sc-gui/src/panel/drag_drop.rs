@@ -1,5 +1,4 @@
-//! Files by mouse and clipboard: dragged between panels, dropped in from
-//! other programs, dragged out to them; Ctrl+C, Ctrl+X and Ctrl+V.
+//! Files by mouse and clipboard: between panels, in from and out to other programs; Ctrl+C/X/V.
 
 use std::path::Path;
 
@@ -11,8 +10,7 @@ use sc_core::ops::{Kind, Overwrite, Target};
 use crate::Commander;
 use crate::transfer::{Batch, Place};
 
-/// A string entry's metadata saying the files are cut: as the vendored
-/// gpui-pre-linux reads and writes it for other programs.
+/// Clipboard metadata marking files cut, as the vendored gpui-pre-linux exchanges it.
 const CUT: &str = "cut";
 
 /// A drag from a panel's row; what it takes is the panel's at the drop.
@@ -22,8 +20,7 @@ pub(crate) struct Dragged {
     pub row: usize,
 }
 
-/// What follows the pointer, just below and right of it: GPUI places it
-/// where the row was grabbed, `grab` from its corner.
+/// The drag label, offset by `grab` as GPUI places it where the row was grabbed.
 pub(crate) struct DragLabel {
     pub text: SharedString,
     pub grab: Point<Pixels>,
@@ -50,8 +47,7 @@ impl Render for DragLabel {
     }
 }
 
-/// Files copied or cut with Ctrl+C or Ctrl+X, and the text put on the
-/// clipboard for them, which tells whether they are still what it holds.
+/// Ctrl+C/X files, with the clipboard text put for them, to tell if it still holds them.
 pub(crate) struct FileClip {
     batch: Batch,
     cut: bool,
@@ -221,8 +217,7 @@ impl Commander {
 }
 
 impl Commander {
-    /// Windows: files offered with no path (an Outlook attachment), saved
-    /// aside on a thread of their own, as the source may be slow, then moved in.
+    /// Windows: pathless files (an Outlook attachment), saved off-thread as a source may be slow.
     #[cfg(windows)]
     fn paste_virtual_files(&mut self, to: Place, window: &mut Window, cx: &mut Context<Self>) {
         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |since| since.as_nanos());

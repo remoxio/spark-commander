@@ -1,7 +1,4 @@
-//! Books for the viewer, read as one HTML document, as the UI kit's text view
-//! renders it: an EPUB's chapters in reading order, an FB2's sections, a
-//! Kindle book's text (MOBI, AZW, AZW3), their pictures inline as `data:`
-//! URLs. Books with DRM cannot be read.
+//! EPUB, FB2 and Kindle books as one HTML document, pictures as `data:` URLs; no DRM.
 
 use std::collections::HashMap;
 use std::fs;
@@ -20,8 +17,7 @@ pub fn is_book(path: &Path) -> bool {
     extension.is_some_and(|extension| EXTENSIONS.contains(&extension.as_str()))
 }
 
-/// The book's text for the minimap: its blocks wrapped at 100 columns, so a
-/// long paragraph takes as many rows as it takes room on the page.
+/// The minimap's text: blocks wrapped at 100 columns, so long paragraphs take their room.
 pub fn minimap_text(html: &str) -> String {
     let mut out = String::new();
     for line in crate::viewer::html::to_text(html).lines() {
@@ -116,8 +112,7 @@ impl Zip {
     }
 }
 
-/// `href` from the folder `base` (with its `/`), as a zip names it: `..`
-/// and `.` resolved, `%20` decoded, the `#fragment` gone.
+/// `href` from folder `base` (with its `/`) as a zip path: dots resolved, decoded, no fragment.
 fn resolve(base: &str, href: &str) -> String {
     let href = href.split('#').next().unwrap_or_default();
     let mut parts: Vec<String> = Vec::new();
@@ -250,8 +245,7 @@ fn chapter_html(zip: &Zip, chapter: &str, xhtml: &str, sheet: &mut style::Styles
     format!("{}\n<br/>\n", tidy(&body))
 }
 
-/// XHTML as HTML reads it: `<a id="x"/>` never ends as HTML, all that follows
-/// would be its link; links lead nowhere from the viewer, their text stays.
+/// XHTML made HTML: a self-closed `<a/>` would link all after it; links go, their text stays.
 fn tidy(html: &str) -> String {
     use std::sync::LazyLock;
     static SELF_CLOSED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?is)<([a-z][a-z0-9]*)\b([^<>]*?)/\s*>").unwrap());
@@ -266,9 +260,7 @@ fn tidy(html: &str) -> String {
     LINK.replace_all(&html, "").into_owned()
 }
 
-/// A Kindle book's text: a MOBI's one document, or an AZW3's parts in their
-/// order (their skeletons not filled in, which the reading order survives),
-/// pictures from the image records they number. As KindleUnpack reads them.
+/// Kindle text, as KindleUnpack reads it: MOBI's document or AZW3's parts (skeletons unfilled).
 fn kindle(data: Vec<u8>) -> io::Result<String> {
     use std::sync::LazyLock;
     let damaged = || invalid(crate::t!("viewer.book.error.damaged"));
@@ -293,8 +285,7 @@ fn kindle(data: Vec<u8>) -> io::Result<String> {
         return Err(invalid(crate::t!("viewer.book.error.huffman")));
     }
     let encoding = field32(28).unwrap_or(1252);
-    // Each text record ends in entries of the book's index, then the bytes of a
-    // character it splits with the next; the MOBI header says which.
+    // Text records end in index entries, then a split character's bytes, as the MOBI header says.
     let mobi_length = field32(20).unwrap_or(0);
     let flags = match mobi_length >= 0xE4 {
         true => field16(0xF2).unwrap_or(0),
@@ -375,8 +366,7 @@ fn kindle(data: Vec<u8>) -> io::Result<String> {
     Ok(sheet.apply(&html))
 }
 
-/// PalmDOC's LZ77: literals, runs of them, a space and a letter, and copies
-/// of up to ten bytes from up to 2047 back.
+/// PalmDOC's LZ77: literals, their runs, space plus letter, copies of up to 10 from 2047 back.
 fn palmdoc(data: &[u8], out: &mut Vec<u8>) {
     let start = out.len();
     let mut at = 0;

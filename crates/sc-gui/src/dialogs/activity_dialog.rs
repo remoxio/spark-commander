@@ -1,5 +1,4 @@
-//! Commands > Activity Log: what was done to files, newest first, and how
-//! each ended (`sc_core::activity`).
+//! Commands > Activity Log: file operations, newest first, and how each ended.
 
 use gpui_kit::component::button::Button;
 use gpui_kit::component::{ActiveTheme, WindowExt, h_flex, v_flex};

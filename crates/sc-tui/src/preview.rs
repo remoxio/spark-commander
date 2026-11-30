@@ -1,6 +1,4 @@
-//! Quick View (Ctrl+Q, or Alt+Shift+Q as the keys have it): the other
-//! panel shows the file at the cursor, its details and, for text, its first
-//! lines, a picture under them; a folder its contents' count. Read once for each file and time.
+//! Quick View: the cursor's file shown in the other panel, read once per file and time.
 
 use std::io::Read;
 use std::path::PathBuf;

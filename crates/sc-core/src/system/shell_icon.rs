@@ -10,8 +10,7 @@ use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUn
 use windows::Win32::UI::Shell::{IShellItemImageFactory, SHCreateItemFromParsingName, SIIGBF_ICONONLY};
 use windows::core::HSTRING;
 
-/// `path`'s icon, about `pixels` square: its width, height and straight
-/// (not premultiplied) BGRA, the top row first.
+/// `path`'s icon, about `pixels` square: width, height, straight BGRA, top row first.
 pub fn bgra(path: &Path, pixels: u32) -> Option<(u32, u32, Vec<u8>)> {
     // SAFETY: COM is ended only where it was started here; `draw` frees what it makes.
     unsafe {

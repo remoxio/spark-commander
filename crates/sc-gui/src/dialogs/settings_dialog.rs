@@ -47,7 +47,7 @@ fn fluent() -> bool {
     sc_core::system::theme::control_style() == Some(sc_core::system::theme::ControlStyle::Fluent)
 }
 
-/// The window's size as it opens, its heading and padding guessed (76 px at Xfce's 9 pt); Shortcuts' too, so both open in the same place.
+/// The opening size, heading guessed (76 px at Xfce's 9 pt); Shortcuts' too, so both open alike.
 pub(crate) fn opened() -> Size<Pixels> {
     size(px(WIDTH), px(HEIGHT + 76.))
 }
@@ -250,9 +250,7 @@ pub fn open(
     });
 }
 
-/// What a toolbar button can be, by menu as the menu bar has them (a submenu
-/// a button with its items), to put at `at` (none: added last); those on the
-/// toolbar already greyed.
+/// What a toolbar button can be, by menu, to put at `at` (none: last); ones shown greyed.
 fn choices(dialog: WeakEntity<SettingsDialog>, shown: Vec<ToolbarItem>, at: Option<usize>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
     move |menu, window, cx| {
         menu::toolbar_choices().into_iter().fold(menu, |menu, (group, items)| {
@@ -433,8 +431,7 @@ struct SettingsDialog {
     shells: Vec<sc_core::system::shells::Shell>,
     /// The system's language, where the app speaks it.
     system_language: Option<String>,
-    /// The saved passwords: how many, a master password set, locked here;
-    /// read as the page is shown.
+    /// Saved passwords: how many, a master password set, locked here; read as the page shows.
     passwords: (usize, bool, bool),
     _inputs: [Subscription; 7],
     _pickers: Vec<Subscription>,
@@ -511,7 +508,7 @@ impl SettingsDialog {
         let mac = cx.try_global::<MacControls>().copied();
         // Windows 11: a navigation pane, unframed; the selection a faint row with the accent's pill.
         let fluent = fluent();
-        // GNOME: libadwaita's navigation sidebar, the selection a tenth of the text, as Builder's preferences.
+        // GNOME: libadwaita's navigation sidebar, its selection a tenth of the text, as Builder's.
         let gnome = sc_core::system::theme::control_style() == Some(sc_core::system::theme::ControlStyle::Adwaita);
         let subtle = if theme.mode.is_dark() { hsla(0., 0., 1., 0.06) } else { hsla(0., 0., 0., 0.05) };
         let (pill, rail) = (theme.primary, theme.muted);
@@ -734,8 +731,7 @@ impl SettingsDialog {
         ]
     }
 
-    /// The app's languages in a list, as Total Commander's: the system's
-    /// first, then each in its own words and English.
+    /// Languages listed as Total Commander's: the system's first, each in its own words and English.
     fn render_language(&self, cx: &mut Context<Self>) -> Div {
         let theme = cx.theme();
         let system = sc_core::l10n::languages().into_iter().find(|language| Some(&language.tag) == self.system_language.as_ref());
@@ -931,8 +927,7 @@ impl SettingsDialog {
         )
     }
 
-    /// The toolbar's buttons in order: each replaced, moved or removed; more added.
-    /// Its style over the list of buttons, what adds to them under it (`render_toolbar_adding`).
+    /// The toolbar's buttons, each replaced, moved or removed; its style above, adding below.
     fn render_toolbar(&self, cx: &mut Context<Self>) -> Div {
         let shown = self.draft.toolbar.0.clone();
         let this = cx.weak_entity();
@@ -1021,8 +1016,7 @@ impl SettingsDialog {
             )))
     }
 
-    /// How many passwords are saved and whether a master password is set, at
-    /// once; whether they are locked here, from the keyring, in the background.
+    /// Count and master password at once; whether locked, from the keyring, in the background.
     fn read_passwords(&mut self, cx: &mut Context<Self>) {
         use sc_core::remote::secrets;
         self.passwords = (secrets::saved(), secrets::has_master(), self.passwords.2);
@@ -1037,8 +1031,7 @@ impl SettingsDialog {
         cx.notify();
     }
 
-    /// The saved passwords: where they are, and the master password that
-    /// takes them to another computer. Its buttons act at once, not by OK.
+    /// The saved passwords' place and master password; its buttons act at once, not by OK.
     fn render_passwords(&self, cx: &mut Context<Self>) -> GroupBox {
         use crate::dialogs::passwords_dialog::{Ask, ask};
         let (saved, master, locked) = self.passwords;
@@ -1093,8 +1086,7 @@ impl SettingsDialog {
         )
     }
 
-    /// The sidebar: its sections in a row or one under another; where the
-    /// desktop can show through it, how much.
+    /// The sidebar: its sections in a row or a column; how much the desktop shows through.
     fn render_sidebar(&self, cx: &mut Context<Self>) -> GroupBox {
         let layouts = [SidebarLayout::Horizontal, SidebarLayout::Vertical];
         let layout = v_flex().gap_2().child(t!("settings.sidebar.sections")).child(
@@ -1164,9 +1156,7 @@ impl SettingsDialog {
             .when(!blurs, |this| this.child(div().text_color(cx.theme().muted_foreground).child(t!("settings.backdrop.no_blur"))))
     }
 
-    /// Other projects' programs the app uses: the add-ons, each with its
-    /// files, versions and download; then those that come with it; then the
-    /// look-ups for updates.
+    /// Other projects' programs: add-ons (files, versions, download), bundled ones, update checks.
     fn render_addons(&self, cx: &mut Context<Self>) -> Vec<GroupBox> {
         let state = crate::addons::entity(cx).read(cx);
         let dim = cx.theme().muted_foreground;
@@ -1351,7 +1341,7 @@ impl SettingsDialog {
             _ => Vec::new(),
         };
         let lined = crate::dialogs::lined(cx);
-        // A list fills the page, its scrollbar in its frame; groups scroll, the scrollbar at the window's edge from line to line.
+        // A list fills the page, its scrollbar in its frame; groups scroll, it at the window's edge.
         let body = match list {
             Some(list) => v_flex().flex_1().min_h_0().pt_3().pr(gpui_kit::component::scroll::Scrollbar::width()).child(list),
             None => crate::dialogs::edge_scrolled(v_flex().id("settings-page-body").flex_1().min_h_0().gap_3().pt_3().when(lined, |el| el.pb_4()).children(groups))
@@ -1412,7 +1402,7 @@ impl Render for SettingsDialog {
             .text_sm()
             .child(self.render_rail(cx))
             .child(self.render_page(cx));
-        // In a window of its own: the buttons under it, all as tall as Shortcuts'; on Linux under a line across the window, as far under the rail.
+        // Own window: buttons under it, as tall as Shortcuts'; on Linux under a line across the window.
         let footer = self.owner.is_some().then(|| crate::dialogs::line_over(div().pt_4().child(buttons(&cx.entity(), self.draft != self.saved)), px(0.), cx));
         v_flex().w_full().when(self.owner.is_some(), |el| el.h(px(HEIGHT))).child(page).children(footer).into_any_element()
     }

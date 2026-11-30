@@ -1,5 +1,4 @@
-//! F5 and F6: their dialog, the queue's progress strip, the sidebar's
-//! Operations, and the questions a running job asks.
+//! F5 and F6: their dialog, the queue's progress strip, Operations, and a job's questions.
 use std::collections::HashSet;
 use std::ffi::OsString;
 use std::path::{MAIN_SEPARATOR, PathBuf};
@@ -106,8 +105,7 @@ pub(crate) struct Batch {
     pub summary: Summary,
 }
 
-/// What goes, as the dialog shows it: how many files and folders, the files'
-/// size, the one's time.
+/// What goes, as the dialog shows it: file and folder counts, size, and a lone file's time.
 #[derive(Clone, Default)]
 pub(crate) struct Summary {
     pub files: usize,
@@ -243,7 +241,7 @@ impl Commander {
                         .as_deref()
                         .and_then(|url| text.strip_prefix(url))
                         .unwrap_or(&text);
-                    // A server's path from its folder: from the local one, Windows put its drive before it (C:\home\…).
+                    // A server path from its own folder: from the local one, Windows prefixes its drive (C:\home\…).
                     let base = if server.is_some() { &folder } else { &batch.folder };
                     let target = Target::parse(text, base, batch.sources.len(), &*to);
                     this.enqueue(kind, batch.clone(), to.clone(), target, overwrite, window, cx);
@@ -252,8 +250,7 @@ impl Commander {
         );
     }
 
-    /// F5 or F6 into an archive: asked, then 7-Zip packs them into its
-    /// folder `dir` as a queued task; another archive's are taken out first.
+    /// F5/F6 into an archive: 7-Zip packs into its `dir`, queued; another archive's taken out first.
     fn pack_into(&mut self, kind: Kind, batch: Batch, archive: PathBuf, dir: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         if batch.from.id() != "local" {
             let text = sc_core::t!("transfer.archive.local_only");
@@ -341,7 +338,7 @@ impl Commander {
                     queue.push_task(Job {
                         title: sc_core::t!("transfer.remove_moved", name = name),
                         run: Box::new(move |_| {
-                            // Moved whole is gone from where it was taken out to; skipped, failed, cancelled or half-moved is still there.
+                            // Moved whole is gone from where it was extracted; skipped, failed or half-moved stays.
                             let gone: Vec<PathBuf> = inside.into_iter().zip(taken).filter(|(_, out)| std::fs::symlink_metadata(out).is_err()).map(|(inside, _)| inside).collect();
                             if !gone.is_empty() {
                                 sc_core::archive::delete(&archive, &gone)?;
@@ -403,8 +400,7 @@ impl Commander {
                     .await;
                 let watched = this.update_in(cx, |this, window, cx| {
                     this.queue_changed(window, cx);
-                    // After the finished were taken in (their notes, the panels read again);
-                    // failed and cancelled ones stay until cleared.
+                    // After the finished were taken in; failed and cancelled ones stay until cleared.
                     let minutes = u64::from(this.settings.queue.clear_after_minutes);
                     this.transfers.queue.forget_done(Duration::from_secs(minutes * 60));
                 });
@@ -964,8 +960,7 @@ fn running_text(job: &JobView) -> String {
 }
 
 impl Commander {
-    /// The Operations header's summary while jobs run or wait (or failed),
-    /// and how far the running ones are, 0 to 1.
+    /// The Operations header's summary while jobs run, wait or failed; and running progress, 0 to 1.
     pub(crate) fn operations_summary(&self) -> Option<(String, Option<f32>)> {
         let jobs = self.transfers.queue.jobs();
         let count = |status: Status| jobs.iter().filter(|job| job.status == status).count();
@@ -987,8 +982,7 @@ impl Commander {
         (!text.is_empty()).then(|| (text.join(" · "), done))
     }
 
-    /// The jobs: running and waiting ones in the queue's order (the waiting
-    /// dragged into another), then the finished ones, the newest first.
+    /// Running and waiting jobs in queue order, then finished ones, newest first.
     pub(crate) fn render_operations(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let jobs = self.transfers.queue.jobs();
         let waiting: Rc<Vec<u64>> = Rc::new(jobs.iter().filter(|job| job.status == Status::Waiting).map(|job| job.id).collect());

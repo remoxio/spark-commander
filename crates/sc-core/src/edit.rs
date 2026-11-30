@@ -1,4 +1,4 @@
-//! Text files for the editor: binary or other text shown only on request, as editing could change them by accident.
+//! The editor's files: binary or non-UTF-8 only on request, as editing could change them.
 
 pub mod buffer;
 pub mod syntax;
@@ -15,7 +15,7 @@ use std::process::{Child, Command, Stdio};
 #[derive(Debug, PartialEq)]
 pub enum Loaded {
     Text(String),
-    /// Editing it as text would change it: why (`binary`, `not_utf8`), and the text shown anyway on request.
+    /// Text editing would change it: why (`binary`, `not_utf8`), and the text shown on request.
     Unfit { why: &'static str, anyway: String },
 }
 
@@ -40,8 +40,7 @@ pub fn load_text(path: &Path, limit_mb: u64) -> io::Result<Loaded> {
     })
 }
 
-/// Bytes as text anyway, as VS Code shows them: what is not UTF-8 as `�`,
-/// control characters as their symbols (`␀`).
+/// As VS Code shows them: invalid UTF-8 as `�`, control characters as their symbols (`␀`).
 pub fn as_text_anyway(bytes: &[u8]) -> String {
     let shown = String::from_utf8_lossy(bytes);
     let symbol = |c: char| match c {
@@ -53,8 +52,7 @@ pub fn as_text_anyway(bytes: &[u8]) -> String {
     shown.chars().map(symbol).collect()
 }
 
-/// Written beside the file and renamed over it, with its permissions; a
-/// link's target is what gets saved; a new file is written as it is.
+/// Written beside and renamed over it, permissions kept; a link's target is saved.
 pub fn save_text(path: &Path, text: &str) -> io::Result<()> {
     let target = match fs::canonicalize(path) {
         Err(err) if err.kind() == io::ErrorKind::NotFound => return fs::write(path, text),
@@ -85,8 +83,7 @@ fn save_name(path: &Path) -> std::ffi::OsString {
     name
 }
 
-/// `text` in a new file only the user may read, to be written into `path`
-/// as administrator (`elevate::Action::Write`).
+/// `text` in a new user-only file, to be written into `path` as administrator.
 pub fn stage_text(path: &Path, text: &str) -> io::Result<std::path::PathBuf> {
     use std::io::Write as _;
     let staged = std::env::temp_dir().join(save_name(path));
@@ -106,8 +103,7 @@ pub fn edit_externally(line: &str, file: &Path) -> io::Result<()> {
     Ok(())
 }
 
-/// The external editor on `file`; waiting for it tells when editing ends,
-/// if the editor waits too (`code --wait`).
+/// Waiting on the child tells when editing ends only if the editor waits too (`code --wait`).
 pub fn start_editor(line: &str, file: &Path) -> io::Result<Child> {
     let (program, args) = command_line(line, file)
         .ok_or_else(|| io::Error::other(crate::t!("editor.external.not_set")))?;
@@ -127,8 +123,7 @@ const TERMINAL_EDITORS: &[&str] = if cfg!(windows) {
     &["nano", "vi"]
 };
 
-/// F4 in the terminal: `$VISUAL`, `$EDITOR`, else nano or vi, in this
-/// terminal until it ends.
+/// F4 in the terminal: `$VISUAL`, `$EDITOR`, else nano or vi, in this terminal until it ends.
 pub fn edit_in_terminal(file: &Path) -> io::Result<()> {
     let set = ["VISUAL", "EDITOR"].iter().find_map(|name| {
         std::env::var(name)
@@ -156,8 +151,7 @@ pub fn edit_in_terminal(file: &Path) -> io::Result<()> {
     Err(io::Error::new(io::ErrorKind::NotFound, why))
 }
 
-/// Words of `line`, `"quoted"` ones with their spaces; `%1` becomes `file`,
-/// which goes last when no word has it.
+/// Words of `line`, quotes keeping spaces; `%1` becomes `file`, which goes last when absent.
 fn command_line(line: &str, file: &Path) -> Option<(OsString, Vec<OsString>)> {
     let mut words = Vec::new();
     let (mut word, mut quoted, mut started) = (String::new(), false, false);

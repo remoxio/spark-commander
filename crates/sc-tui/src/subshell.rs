@@ -1,7 +1,4 @@
-//! Ctrl+O, as Midnight Commander's: the user's shell in a terminal of its own
-//! behind the panels, living on between switches. Shown, it has the screen and
-//! the keys; Ctrl+O at its prompt brings the panels back (a program running in
-//! it gets Ctrl+O, as nano's Write Out).
+//! Ctrl+O as mc's: the shell behind the panels lives on; Ctrl+O at its prompt brings them back.
 
 use std::ffi::CString;
 use std::fs::File;
@@ -15,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 const CTRL_O: u8 = 0x0f;
-// shortcut: what it writes behind the panels is kept up to 1 MB, the end; a cut escape sequence may garble a line.
+// shortcut: keeps the last 1 MB written behind the panels, a cut escape may garble a line
 const HELD: usize = 1 << 20;
 
 pub struct Subshell {
@@ -95,8 +92,7 @@ impl Subshell {
         unsafe { libc::tcgetpgrp(self.pty.as_raw_fd()) == self.child.id() as i32 }
     }
 
-    /// The screen and the keys are its own (the terminal raw, the panels'
-    /// screen left) until Ctrl+O at its prompt or its end; true when it ended.
+    /// Its screen and keys (terminal raw) till Ctrl+O at its prompt or its end; true if it ended.
     pub fn show(&mut self) -> io::Result<bool> {
         {
             let mut state = self.shown.lock().unwrap_or_else(|err| err.into_inner());

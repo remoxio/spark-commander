@@ -1,5 +1,4 @@
-//! How a HEIF picture (HEIC, AVIF) is to be turned: its main item's `irot`
-//! and `imir` properties, which mpv leaves out on iPhones' tiled photos.
+//! A HEIF picture's `irot` and `imir` turn, which mpv leaves out on iPhones' tiled photos.
 
 use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};

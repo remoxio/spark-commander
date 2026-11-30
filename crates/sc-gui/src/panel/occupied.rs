@@ -1,5 +1,4 @@
-//! Calculate Occupied Space (Ctrl+L): totals counted in the background and
-//! shown as they grow; measured folders then show their size in the panel.
+//! Calculate Occupied Space: totals counted in the background; measured folders show their size.
 
 use std::ffi::OsString;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -16,8 +15,7 @@ use sc_core::{grouped, human_size};
 
 use crate::Commander;
 
-/// What the counting thread found so far: the totals, each chosen
-/// folder's size, and whether it is done.
+/// The counting thread's findings so far: totals, each chosen folder's size, whether done.
 #[derive(Default)]
 struct Found {
     space: Space,
@@ -106,9 +104,7 @@ impl Commander {
 }
 
 impl Commander {
-    /// Alt+Shift+Enter, as Total Commander's: every folder shown gets its size
-    /// in the Size column, one after another in the background, no dialog;
-    /// the panel moving on stops it after the folder at hand.
+    /// Alt+Shift+Enter: each shown folder's size in the background, no dialog; moving away stops it.
     pub(crate) fn all_folder_sizes(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let side = self.active;
         let panel = self.panels[side].tabs.current();
@@ -120,8 +116,7 @@ impl Commander {
         self.measure_folders(side, folders, cx);
     }
 
-    /// Total Commander's Space: marked or unmarked, the cursor staying; a
-    /// folder's size then counted, as Alt+Shift+Enter counts each.
+    /// Total Commander's Space: marks or unmarks in place, then counts a folder's size.
     pub(crate) fn mark_in_place(&mut self, cx: &mut Context<Self>) {
         let side = self.active;
         let panel = self.panels[side].tabs.current_mut();
@@ -133,8 +128,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// `folders` of `side`'s folder measured one by one in the background,
-    /// each size shown once counted; going elsewhere stops it.
+    /// `folders` measured one by one in the background, each shown when counted; leaving stops it.
     fn measure_folders(&mut self, side: usize, folders: Vec<OsString>, cx: &mut Context<Self>) {
         let panel = self.panels[side].tabs.current();
         let (fs, folder) = (panel.fs(), panel.folder().to_owned());

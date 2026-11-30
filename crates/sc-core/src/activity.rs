@@ -1,6 +1,4 @@
-//! Commands > Activity Log: what was done to files, and how each ended,
-//! kept across runs as JSON lines in the app's data folder, the newest
-//! `KEPT`.
+//! Commands > Activity Log: file operations and how each ended, JSON lines, the newest `KEPT`.
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;

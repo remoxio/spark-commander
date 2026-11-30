@@ -1,6 +1,4 @@
-//! Find Files in a window of its own, as Total Commander's: the General,
-//! Advanced and Load/Save pages, the results below as they come, F3 and F4
-//! on them, Go to file and Feed to listbox.
+//! Find Files in a window of its own, as Total Commander's, results listed as they come.
 use gpui_kit::component::scroll::ScrollableElement as _;
 
 use std::path::PathBuf;
@@ -45,8 +43,7 @@ struct OpenSearch(AnyWindowHandle);
 impl Global for OpenSearch {}
 
 impl Commander {
-    /// Find Files from the active panel's folder; `separate`: one more
-    /// window, which stays when going to a file.
+    /// Find Files from the active folder; `separate`: another window, kept when going to a file.
     pub(crate) fn find_files(&mut self, separate: bool, window: &mut Window, cx: &mut Context<Self>) {
         if !separate
             && let Some(OpenSearch(open)) = cx.try_global::<OpenSearch>()

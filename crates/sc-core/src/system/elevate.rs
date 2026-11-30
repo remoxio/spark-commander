@@ -1,13 +1,10 @@
-//! What the user may not do, done as the system's administrator, as Total
-//! Commander and Double Commander offer: one password prompt for the lot,
-//! polkit's (pkexec) on Linux, AppleScript's on macOS, UAC on Windows.
+//! What the user may not do, done as administrator behind one password prompt for the lot.
 
 use std::io;
 use std::path::PathBuf;
 
 pub enum Action {
-    /// Each `(source, target)` whole, replacing what is there; with `remove`
-    /// the sources go after (a move).
+    /// Each `(source, target)` whole, replacing what is there; `remove` makes it a move.
     Copy { items: Vec<(PathBuf, PathBuf)>, remove: bool },
     /// For good: the administrator has no trash of the user's.
     Delete(Vec<PathBuf>),
@@ -15,13 +12,11 @@ pub enum Action {
     Rename(PathBuf, PathBuf),
     /// Each `(target, link)`.
     Link { kind: crate::ops::links::Kind, items: Vec<(PathBuf, PathBuf)> },
-    /// `from`'s bytes into `to`, which keeps its owner, permissions and ACL:
-    /// the editor saving a file the user may not write (the hosts file).
+    /// `from`'s bytes into `to`, keeping its owner, permissions and ACL (the editor saving hosts).
     Write { from: PathBuf, to: PathBuf },
 }
 
-/// Runs `action` as administrator, the system asking for the password;
-/// declined, it fails as `Interrupted`. Blocks.
+/// Blocks while the system asks the password; declined, it fails as `Interrupted`.
 pub fn run(action: &Action) -> io::Result<()> {
     platform::run(action)
 }
@@ -177,8 +172,7 @@ mod platform {
     }
 
     pub fn run(action: &Action) -> io::Result<()> {
-        // cmd reads %NAME% inside quotes too, and could make one path another.
-        // shortcut: such names are refused; a helper of ours taking the paths whole would do them.
+        // shortcut: % in paths refused (cmd expands it even quoted); a helper of ours if they matter.
         if let Some(path) = paths(action).into_iter().find(|path| path.as_os_str().to_string_lossy().contains('%')) {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, crate::t!("elevate.percent_name", path = path.display())));
         }

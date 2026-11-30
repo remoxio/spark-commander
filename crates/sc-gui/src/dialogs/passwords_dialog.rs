@@ -1,5 +1,4 @@
-//! The saved passwords' master password (sc_core's secrets): set or changed
-//! in Settings › Passwords, typed to unlock them on another computer.
+//! The saved passwords' master password: set in Settings › Passwords, typed on other computers.
 
 use crate::dialogs::Role;
 use std::rc::Rc;
@@ -31,8 +30,7 @@ type Done = Rc<dyn Fn(&mut Window, &mut App)>;
 /// The note that the saved passwords are locked, gone once they are open.
 struct Locked;
 
-/// Soon after the start: saved passwords locked here (the settings came from
-/// another computer) are offered to unlock.
+/// Soon after start: offers to unlock saved passwords whose settings came from another computer.
 pub fn init(cx: &mut App) {
     cx.spawn(async move |cx| {
         cx.background_executor().timer(Duration::from_secs(2)).await;
@@ -51,8 +49,7 @@ fn offer_unlock(cx: &mut App) {
     crate::notify_main(note, cx);
 }
 
-/// Keeps `password` for `key`, in the background (the keyring may wait); the
-/// first one asks for a master password before, cancelled, nothing is kept.
+/// Keeps it in the background, as the keyring may wait; the first needs a master password first.
 pub fn keep(key: String, password: String, window: &mut Window, cx: &mut App) {
     let save = move |cx: &mut App| {
         let (key, password) = (key.clone(), password.clone());
@@ -65,8 +62,7 @@ pub fn keep(key: String, password: String, window: &mut Window, cx: &mut App) {
     }
 }
 
-/// Asks for the master password (a new one twice) and unlocks or sets it in
-/// the background; `done` hears once that has worked.
+/// Asks the master password (a new one twice), unlocks or sets it in the background, then `done`.
 pub fn ask(what: Ask, window: &mut Window, cx: &mut App, done: impl Fn(&mut Window, &mut App) + 'static) {
     let done: Done = Rc::new(done);
     let ok_label = match what {

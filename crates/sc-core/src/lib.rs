@@ -70,9 +70,7 @@ impl Filter {
     }
 }
 
-/// The View menu's file filter, as Total Commander's: the files a panel
-/// lists, its folders always (but with Only Selected Files); it stays as the
-/// panel moves, Only Selected Files to the next folder.
+/// The View menu's file filter (Total Commander's): folders always shown; kept as panels move.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub enum FileFilter {
     #[default]
@@ -167,9 +165,7 @@ impl Sort {
         }
     }
 
-    /// `..` first, then folders by name (as Total Commander by default) or
-    /// as the files are (`set_folders_like_files`), then files; macOS's
-    /// applications among the files, as Finder has them.
+    /// `..`, folders by name unless `set_folders_like_files`, then files; macOS apps sort as files.
     fn compare(self, a: &Entry, b: &Entry) -> Ordering {
         self.compare_folders(a, b, FOLDERS_LIKE_FILES.load(std::sync::atomic::Ordering::Relaxed))
     }
@@ -199,8 +195,7 @@ impl Sort {
 
 static FOLDERS_LIKE_FILES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// Folders sorted by the files' column, also by time (Settings > Display);
-/// else always by name. Tabs' `resort` puts the lists in the new order.
+/// Folders by the files' sort column (Settings > Display), else by name; then `Tabs::resort`.
 pub fn set_folders_like_files(on: bool) {
     FOLDERS_LIKE_FILES.store(on, std::sync::atomic::Ordering::Relaxed);
 }
@@ -227,8 +222,7 @@ impl Entry {
         cfg!(target_os = "macos") && self.is_dir && extension.is_some_and(|e| e.eq_ignore_ascii_case("app"))
     }
 
-    /// It shows its own icon, as the system's file manager draws it: macOS's
-    /// applications, Windows' programs and shortcuts, Linux's launchers.
+    /// Shows its own icon, as the system's file manager draws it (apps, shortcuts, launchers).
     pub fn own_icon(&self) -> bool {
         let extension = Path::new(&self.name).extension().map(|e| e.to_ascii_lowercase());
         let one_of = |list: &[&str]| extension.as_ref().is_some_and(|e| list.iter().any(|x| e == x));
@@ -284,8 +278,7 @@ pub fn local_time(time: SystemTime, format: &str) -> String {
         .to_string()
 }
 
-/// Where a typed path leads: the panel's own file system, or this computer
-/// when it shows a server's.
+/// Where a typed path leads: the panel's own file system, or this computer from a server's.
 #[derive(Debug, PartialEq)]
 pub enum Typed {
     Here(PathBuf),
@@ -318,8 +311,7 @@ pub struct Panel {
     locked: bool,
     /// The tab's own name.
     name: Option<String>,
-    /// Which tab it is, and how many moves were started in it: a move made
-    /// on a copy elsewhere lands only in its tab, and only as its newest.
+    /// Tab id and moves started in it, so a move made on a copy lands only in its tab, if newest.
     tab: u64,
     moves: u64,
     filter: Filter,
@@ -337,8 +329,7 @@ pub struct Panel {
 /// How many places a tab's history keeps.
 const HISTORY: usize = 20;
 
-/// The places a tab has been, as the path bar says them, and the one it is
-/// at: Back and Forward go along them.
+/// A tab's places, as the path bar says them, and the current one, for Back and Forward.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct History {
@@ -347,8 +338,7 @@ pub struct History {
 }
 
 impl History {
-    /// A move from `before` to `after`; none for where there is no going
-    /// back to, as inside an archive. A new place drops those ahead.
+    /// A move `before` to `after` (none: no way back, as in an archive); drops the places ahead.
     pub fn moved(&mut self, before: Option<String>, after: Option<String>) {
         if self.places.is_empty()
             && let Some(before) = before
@@ -485,14 +475,12 @@ impl Panel {
         }
     }
 
-    /// Where it is, for the history: as the path bar says it, which it takes
-    /// back; none inside an archive or for search results.
+    /// Where it is for the history, as the path bar takes it back; none in archives or results.
     fn place(&self) -> Option<String> {
         (self.archive.is_none() && self.found.is_none()).then(|| self.location())
     }
 
-    /// The path as the title bar shows it: `sftp://user@host/dir` on a
-    /// server, `smb://nas/media` where the desktop mounted it.
+    /// The path as the title bar shows it: a URL on a server or a share the desktop mounted.
     pub fn location(&self) -> String {
         let path = self.path();
         match &self.remote {
@@ -501,8 +489,7 @@ impl Panel {
         }
     }
 
-    /// Where a path typed for this panel leads. On a server: the server's
-    /// path after its address, or relative; else this computer's.
+    /// Where a typed path leads: on a server, its path after the address or relative; else local.
     pub fn typed_location(&self, typed: &str) -> Typed {
         match &self.remote {
             Some(remote) => typed_on_server(&remote.url(), self.folder(), typed),
@@ -604,8 +591,7 @@ impl Panel {
         self.set_cursor(self.cursor.saturating_add_signed(rows));
     }
 
-    /// Quick search, as typing in a panel: the first entry from `from`, round
-    /// to the top, whose name starts with `typed`, any case; never `..`.
+    /// First entry from `from` on, wrapping, whose name starts with `typed` in any case; never `..`.
     pub fn quick_find(&self, typed: &str, from: usize) -> Option<usize> {
         let typed = typed.to_lowercase();
         let count = self.entries.len();
@@ -695,7 +681,7 @@ impl Panel {
         Ok(())
     }
 
-    /// `reload`'s reading of its folder, to do off the UI thread (a network mount may hang); none for an archive or search results.
+    /// `reload`'s read, to run off the UI thread as network mounts may hang; none in archives.
     pub fn reading(&self) -> Option<(PathBuf, impl FnOnce() -> io::Result<Vec<Entry>> + Send + 'static)> {
         if self.archive.is_some() || self.found.is_some() {
             return None;
@@ -711,7 +697,7 @@ impl Panel {
         Some((path, read))
     }
 
-    /// What `reading` read in `folder`, shown if the panel is still there, as `reload` would; the cursor stays on its entry.
+    /// Shows `reading`'s result if the panel is still in `folder`; the cursor keeps its entry.
     pub fn read_again(&mut self, folder: &Path, entries: Vec<Entry>) {
         if self.archive.is_none() && self.found.is_none() && self.path == folder {
             let select = self.entries.get(self.cursor).map(|e| e.name.clone());
@@ -812,8 +798,7 @@ impl Panel {
         (files, at.unwrap_or(0))
     }
 
-    /// Inside an archive: the chosen entries taken out with their folders
-    /// into a temporary folder, for F5 to copy from there. Blocks.
+    /// Extracts the chosen archive entries to a temporary folder for F5 to copy from. Blocks.
     pub fn extract_chosen(&self) -> io::Result<Vec<PathBuf>> {
         let names: Vec<OsString> = self.chosen().iter().map(|e| e.name.clone()).collect();
         self.extract(&names)
@@ -860,8 +845,7 @@ impl Panel {
         self.entries.get(self.cursor)
     }
 
-    /// Quick View's subject: the file or folder at the cursor, this folder on
-    /// `..`, and whether it is a folder; inside an archive, its path there.
+    /// Quick View's subject and if a folder: this folder on `..`, the inner path in an archive.
     pub fn quick_view(&self) -> Option<(PathBuf, bool)> {
         let entry = self.current_entry()?;
         Some(match entry.is_parent() {
@@ -910,8 +894,7 @@ impl Panel {
         self.marked = inverted.map(|e| e.name.clone()).collect();
     }
 
-    /// Select or Unselect Group: entries matching `masks` (`*.txt *.md`);
-    /// a mask ending in `/` or `\\` is for folders.
+    /// Select or Unselect Group by `masks`; a mask ending in `/` or `\\` matches folders.
     pub fn mark_group(&mut self, masks: &str, mark: bool) {
         let (mut files, mut dirs) = (Vec::new(), Vec::new());
         for mask in masks.split([' ', ';']).filter(|m| !m.is_empty()) {
@@ -960,8 +943,7 @@ impl Panel {
         self.marked.extend(found);
     }
 
-    /// The chosen entries for the clipboard, a line each: the name or the
-    /// path, and with details its size, date and attributes, tab apart.
+    /// The chosen entries for the clipboard, a line each; `details` adds size, date and attributes.
     pub fn names_text(&self, path: bool, details: bool) -> String {
         let mut text = String::new();
         for entry in self.chosen() {
@@ -978,9 +960,7 @@ impl Panel {
         text
     }
 
-    /// Compare Directories: marks here the files the other panel lacks or
-    /// has older, and there the other way round; with `hide_same`, files of
-    /// the same size and time leave both lists. Gives the files marked.
+    /// Compare Directories: marks newer or unmatched files both ways; `hide_same` hides equal ones.
     pub fn compare_with(&mut self, other: &mut Panel, hide_same: bool) -> usize {
         let files =
             |panel: &Panel| -> std::collections::HashMap<OsString, (u64, Option<SystemTime>)> {
@@ -1032,8 +1012,7 @@ impl Panel {
         count
     }
 
-    /// What a drag from `row` takes: the marked entries when it is one of
-    /// them, else it alone; never `..`.
+    /// What a drag from `row` takes: the marked entries if it is marked, else it alone; never `..`.
     pub fn dragged(&self, row: usize) -> Vec<&Entry> {
         match self.entries.get(row).filter(|entry| !entry.is_parent()) {
             Some(entry) if self.is_marked(entry) => self.chosen(),
@@ -1042,8 +1021,7 @@ impl Panel {
         }
     }
 
-    /// What an operation works on, as in Total Commander: the marked
-    /// entries, or else the one at the cursor.
+    /// What an operation works on: the marked entries, else the one at the cursor.
     pub fn chosen(&self) -> Vec<&Entry> {
         let marked: Vec<&Entry> = self.entries.iter().filter(|e| self.is_marked(e)).collect();
         match marked.is_empty() {
@@ -1107,8 +1085,7 @@ impl Panel {
         self.go_to(self.path.clone(), Some(OsString::from(name)))
     }
 
-    /// Renames an entry here or on a server (`name` may be a path, as in
-    /// search results); the cursor on it then.
+    /// Renames here or on a server (`name` may be a path, as in search results), cursor on it.
     pub fn rename_entry(&mut self, name: &OsStr, to: &str) -> io::Result<()> {
         let to = to.trim();
         if to.is_empty() || to.contains(['/', std::path::MAIN_SEPARATOR]) || to == "." || to == PARENT {
@@ -1189,8 +1166,7 @@ impl Panel {
         deleted
     }
 
-    /// The archive shown and its folder inside, where 7-Zip can change it:
-    /// this computer's 7z, zip and tar archives.
+    /// The archive shown and its inner folder, where 7-Zip can change it (local 7z, zip, tar).
     pub fn archive_place(&self) -> io::Result<(PathBuf, PathBuf)> {
         let Some(archive) = &self.archive else {
             return Err(io::Error::new(io::ErrorKind::NotFound, "not inside an archive"));
@@ -1228,8 +1204,7 @@ impl Panel {
         self.go_to(path, left)
     }
 
-    /// Where synchronized browsing follows it: its folder, with the server's
-    /// address on one; none in an archive or search results.
+    /// Where synced browsing follows it: folder and server address; none in archives or results.
     pub fn spot(&self) -> Option<(Option<String>, PathBuf)> {
         let server = self.remote.as_ref().map(|remote| remote.url());
         (self.archive.is_none() && self.found.is_none()).then(|| (server, self.path.clone()))
@@ -1267,8 +1242,7 @@ impl Panel {
         Ok(())
     }
 
-    /// Feed to listbox: the files a search found, by their path from the
-    /// folder they are all in; `..` leaves for that folder.
+    /// Feed to listbox: found files by their path from their common folder; `..` leaves for it.
     pub fn show_found(&mut self, paths: Vec<PathBuf>) {
         let Some(first) = paths.first() else {
             return;
@@ -1280,9 +1254,7 @@ impl Panel {
         self.show_listed(root, paths, "Search results:");
     }
 
-    /// Branch View (Total Commander's Ctrl+B): every file under this folder,
-    /// or under the marked folders, as one list by their paths from it; `..`
-    /// leaves it, and so does asking again. Hidden ones as the panel shows them.
+    /// Branch View (Ctrl+B): all files under here or the marked folders; `..` or again leaves.
     pub fn toggle_branch(&mut self, marked_only: bool) -> io::Result<()> {
         if self.found.is_some() {
             return self.go_to(self.path.clone(), None);
@@ -1359,8 +1331,7 @@ impl Panel {
         }
     }
 
-    /// As Total Commander's status bar: marked / all.
-    /// Measured folders count with their contents.
+    /// Total Commander's status bar, marked / all; measured folders count with their contents.
     pub fn status_text(&self) -> String {
         let listed = self.entries.iter().filter(|e| !e.is_parent());
         let (dirs, files): (Vec<&Entry>, Vec<&Entry>) = listed.partition(|e| e.is_dir);
@@ -1428,8 +1399,7 @@ impl Panel {
         self.entries = entries;
     }
 
-    /// Neither locked nor named.
-    /// To show elsewhere, another tab or the other panel: unlocked, unnamed, nothing marked.
+    /// For another tab or the other panel: unlocked, unnamed, nothing marked.
     pub fn copy_elsewhere(&self) -> Self {
         let mut copy = self.plain_copy();
         copy.marked.clear();
@@ -1440,6 +1410,7 @@ impl Panel {
         TabMark(self.tab, self.moves)
     }
 
+    /// Neither locked nor named.
     fn plain_copy(&self) -> Self {
         Self {
             locked: false,
@@ -1451,8 +1422,7 @@ impl Panel {
 
 const CLOSED_TABS: usize = 10;
 
-/// Which tab a panel is, and its newest move: where a copy of it made for a
-/// move elsewhere goes back (`Tabs::place_of`).
+/// A panel's tab and newest move: where a copy moved elsewhere goes back (`Tabs::place_of`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TabMark(u64, u64);
 
@@ -1463,8 +1433,7 @@ fn new_tab(mut panel: Panel) -> Panel {
     panel
 }
 
-/// A recently closed tab: this computer's kept whole, a server's as it is
-/// saved, so no connection stays open for it; reopened, it connects again.
+/// A closed tab: a local one kept whole, a server's as saved so no connection stays open.
 pub enum Closed {
     Here(Box<Panel>),
     Server(TabState),
@@ -1509,8 +1478,7 @@ impl Tabs {
         Self::restore_servers(state, filter, fallback).0
     }
 
-    /// As `restore`, but a server's tab is `fallback`'s for now, kept in its
-    /// place: those are given, by where they are, to connect again.
+    /// As `restore`, with server tabs `fallback`'s for now, returned by index to connect again.
     pub fn restore_servers(state: &SideState, filter: Filter, fallback: impl Fn() -> Panel) -> (Self, Vec<(usize, TabState)>) {
         let (mut panels, mut servers) = (Vec::new(), Vec::new());
         for tab in &state.tabs {
@@ -1611,8 +1579,6 @@ impl Tabs {
         Ok(())
     }
 
-    /// A move made on a copy of tab `ix` elsewhere, as for a server: the
-    /// tab takes it, or a locked one gets a new tab beside it.
     /// Tab `ix` becomes `panel`, as it is: a server's tab connected again.
     pub fn put(&mut self, ix: usize, mut panel: Panel) {
         if let Some(slot) = self.panels.get_mut(ix) {
@@ -1621,19 +1587,18 @@ impl Tabs {
         }
     }
 
-    /// The current tab, to move on a copy elsewhere (as for a server): its
-    /// move started, so that one started before it does not land.
+    /// The current tab to move on a copy elsewhere; counted so an older move does not land.
     pub fn start_move(&mut self) -> Panel {
         self.current_mut().moves += 1;
         self.current().clone()
     }
 
-    /// Where a copy marked `mark` goes back: its tab, if still here and not
-    /// moved since the copy was made.
+    /// Where a copy marked `mark` goes back: its tab, if still here and not moved since.
     pub fn place_of(&self, mark: TabMark) -> Option<usize> {
         self.panels.iter().position(|panel| panel.mark() == mark)
     }
 
+    /// A move made on a copy of tab `ix` elsewhere; a locked tab gets a new tab beside it.
     pub fn navigated(&mut self, ix: usize, mut moved: Panel) {
         let Some(panel) = self.panels.get(ix) else {
             return;
@@ -1660,7 +1625,6 @@ impl Tabs {
         }
     }
 
-    /// Every tab, closed ones too, lists again by `filter`.
     /// Every tab in the sort order of now, as after `set_folders_like_files`.
     pub fn resort(&mut self) {
         for panel in self.panels.iter_mut().chain(self.closed.iter_mut().filter_map(Closed::panel)) {
@@ -1668,6 +1632,7 @@ impl Tabs {
         }
     }
 
+    /// Every tab, closed ones too, lists again by `filter`.
     pub fn set_filter(&mut self, filter: Filter) {
         for panel in self.panels.iter_mut().chain(self.closed.iter_mut().filter_map(Closed::panel)) {
             panel.filter = filter;
@@ -1749,8 +1714,7 @@ impl Tabs {
         self.closed.truncate(CLOSED_TABS);
     }
 
-    /// A recently closed tab again, its folder read anew; a server's is
-    /// given back to be connected again.
+    /// Reopens a closed tab, its folder read anew; a server's state is returned to connect again.
     pub fn reopen(&mut self, ix: usize) -> io::Result<Option<TabState>> {
         if ix >= self.closed.len() {
             return Ok(None);
@@ -1766,11 +1730,7 @@ impl Tabs {
     }
 }
 
-/// Save Selection To File: a name a line.
-/// Synchronized browsing, as Krusader's: where a panel at `here` goes when the
-/// other moved from `from` to `to`: as many folders up (no higher than its
-/// root), then down by the same names. Only up, the folder it left gets the
-/// cursor, as Up's. None for a move to another drive.
+/// Synced browsing: `here` goes up as `from` did to reach `to`, then down by the same names.
 fn followed(from: &Path, to: &Path, here: &Path) -> Option<(PathBuf, Option<OsString>)> {
     let same = from.components().zip(to.components()).take_while(|(a, b)| a == b).count();
     if same == 0 {
@@ -1787,6 +1747,7 @@ fn followed(from: &Path, to: &Path, here: &Path) -> Option<(PathBuf, Option<OsSt
     Some((top.to_owned(), left.map(OsString::from)))
 }
 
+/// Save Selection To File: a name a line.
 pub fn save_selection(path: &Path, names: &[OsString]) -> io::Result<()> {
     let lines: Vec<String> = names
         .iter()
@@ -1814,7 +1775,7 @@ pub(crate) fn read_dir(path: &Path) -> io::Result<Vec<Entry>> {
             // Follow links; a broken link stays itself.
             let meta = fs::metadata(item.path()).or_else(|_| item.metadata()).ok();
             let name = item.file_name();
-            // Windows: a link's own attributes, as Explorer's (the profile's hidden "Application Data" junction).
+            // Windows: a link's own attributes, as Explorer's (hides the profile's "Application Data").
             let own = if cfg!(windows) { item.metadata().ok() } else { None };
             let (hidden, system, attributes) = attributes(&name, own.as_ref().or(meta.as_ref()));
             Entry {
@@ -1912,7 +1873,7 @@ fn attributes(name: &OsStr, meta: Option<&fs::Metadata>) -> (bool, bool, String)
     )
 }
 
-/// The files under `dir`, as `filter` shows hidden and system ones; links to folders are not followed.
+/// The files under `dir`, hidden ones as `filter` shows them; folder links not followed.
 fn files_under(dir: &Path, filter: Filter, out: &mut Vec<PathBuf>) {
     let Ok(read) = fs::read_dir(dir) else {
         return;
@@ -2376,7 +2337,7 @@ mod tests {
         fs::remove_dir_all(&root).unwrap();
     }
 
-    /// Ctrl+B: every file under the folder by its path from it; hidden ones as shown; again, the folder.
+    /// Ctrl+B: every file below by its path from the folder, hidden as shown; again goes back.
     #[test]
     fn shows_a_branch() {
         let root = std::env::temp_dir().join(format!("sc-branch-test-{}", std::process::id()));

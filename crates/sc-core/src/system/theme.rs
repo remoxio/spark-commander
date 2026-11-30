@@ -1,7 +1,4 @@
-//! The system's look, by platform: its light or dark colours, its accent
-//! and, where the desktop names one, its font. On KDE the user's own
-//! colour scheme (kdeglobals); on Xfce, MATE and Cinnamon their GTK 3
-//! theme's; elsewhere the platform's standard colours.
+//! The system's look: colours, accent and font from kdeglobals, GTK 3 themes or defaults.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -13,13 +10,13 @@ use serde::{Deserialize, Serialize};
 /// How many times the desktop's look has changed while the app runs.
 static LOOK: AtomicU32 = AtomicU32::new(0);
 
-/// The desktop's look changed (`toolkit_style::watch`): what was read of it is read again when next asked.
+/// The desktop's look changed: what was read of it is read again when next asked.
 pub fn look_changed() {
     LOOK.fetch_add(1, Ordering::Relaxed);
 }
 
 /// A part of the desktop's look, read once until it changes (`look_changed`).
-// shortcut: each change leaves the part read before allocated (a few KB, so it can be lent for good), fine while looks change by hand; a store of its own if they ever change often.
+// shortcut: each change leaks the last look read (a few KB); own store if looks change often.
 pub struct LookCache<T: 'static>(Mutex<Option<(u32, &'static T)>>);
 
 impl<T> LookCache<T> {
@@ -172,8 +169,7 @@ pub fn system(dark: bool) -> Palette {
     }
 }
 
-/// Whether the desktop's own look is dark, where its apps go by their
-/// theme's colours rather than a dark mode: Xfce's, MATE's, Cinnamon's.
+/// Desktop darkness where apps follow the theme, not a dark mode (Xfce, MATE, Cinnamon).
 pub fn desktop_dark() -> Option<bool> {
     gtk_theme().map(|theme| theme.dark)
 }
@@ -210,7 +206,7 @@ fn gtk(theme: &crate::system::toolkit_style::Drawn) -> Option<Palette> {
     })
 }
 
-/// A libadwaita colour as GNOME's apps draw it, light or dark (`popover_bg_color`, …); none off GNOME or without `sc-adwstyle`.
+/// A libadwaita colour as GNOME's apps draw it; none off GNOME or without `sc-adwstyle`.
 pub fn adwaita_color(dark: bool, name: &str) -> Option<u32> {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     return crate::system::toolkit_style::adwaita_colors()?.colors.get(&format!("{}.{name}", if dark { "dark" } else { "light" })).copied();
@@ -264,8 +260,7 @@ fn css_colors(css: &str) -> std::collections::HashMap<String, u32> {
         .collect()
 }
 
-/// A palette from libadwaita's named colours: the sidebar's in the bars, a
-/// button a tenth of the text, borders and dim text as libadwaita mixes them.
+/// Palette from libadwaita's named colours, mixed as libadwaita mixes borders and dim text.
 fn adwaita_named(dark: bool, color: impl Fn(&str) -> Option<u32>) -> Option<Palette> {
     let (window, view, text) = (color("window_bg_color")?, color("view_bg_color")?, color("window_fg_color")?);
     Some(Palette {
@@ -285,8 +280,7 @@ fn adwaita_named(dark: bool, color: impl Fn(&str) -> Option<u32>) -> Option<Pale
     })
 }
 
-/// GNOME's accent (GNOME 47's accent-color) as libadwaita draws it; its blue
-/// before, and elsewhere.
+/// GNOME 47+'s accent-color as libadwaita draws it; its blue before and elsewhere.
 fn gnome_accent(name: Option<&str>) -> u32 {
     match name.unwrap_or_default() {
         "teal" => 0x2190a4,
@@ -354,8 +348,7 @@ fn desktop_font() -> Option<(String, Option<f32>)> {
     FONT.get(|| find().map(|pango| (real_family(font_family(&pango)), pango_points(&pango)))).clone()
 }
 
-/// The desktop's fixed-width font, its family and size in points: KDE's
-/// "fixed", GNOME's, Cinnamon's and MATE's monospace font, Xfce's.
+/// The desktop's fixed-width font, family and size in points.
 pub fn desktop_fixed_font() -> Option<(String, f32)> {
     static FONT: LookCache<Option<(String, f32)>> = LookCache::new();
     let find = || -> Option<(String, f32)> {
@@ -386,9 +379,7 @@ fn real_family(family: String) -> String {
     matched.and_then(|out| String::from_utf8(out.stdout).ok()).filter(|f| !f.is_empty()).unwrap_or(family)
 }
 
-/// The families fontconfig picks for scripts a UI font often lacks (Han, kana,
-/// Hangul, Thai, Devanagari), `language`'s (the app's) first, so its characters
-/// take its own forms; none on Windows and macOS, whose text systems fall back.
+/// Fallback families for scripts a UI font lacks, the app's language first for its own forms.
 pub fn script_fonts(language: &str) -> Vec<String> {
     static FONTS: OnceLock<Vec<(&'static str, String)>> = OnceLock::new();
     let fonts = FONTS.get_or_init(|| {
@@ -422,8 +413,7 @@ fn ordered(fonts: &[(&str, String)], language: &str) -> Vec<String> {
     families
 }
 
-/// Whether menu items show icons: GNOME's apps' none, KDE's unless turned
-/// off (kdeglobals' ShowIconsInMenuItems), other desktops' and systems' do.
+/// Whether menu items show icons: not on GNOME, on KDE unless turned off, elsewhere yes.
 pub fn menu_icons() -> bool {
     if on_gnome() {
         return false;
@@ -458,7 +448,7 @@ pub enum Decoration {
     Other,
 }
 
-/// A window's outline: the frame's colour, the selection's, or one of its own (0xRRGGBB, opacity in percent).
+/// A window's outline: the frame's colour, the selection's, or its own (0xRRGGBB, opacity %).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Outline {
     Frame,
@@ -515,17 +505,12 @@ pub fn on_desktop(name: &str) -> bool {
     std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().split(':').any(|desktop| desktop == name)
 }
 
-/// How much of its colour the sidebar or the terminal paints over the
-/// system's own material behind it, macOS's blur, Windows' acrylic, a
-/// Wayland compositor's blur, from its opacity in percent. None: solid, at
-/// 100% and where nothing blurs what is behind.
+/// Sidebar/terminal tint over the system's blur, from opacity in percent; none when solid.
 pub fn backdrop_tint(opacity: u8) -> Option<f32> {
     (see_through() && opacity < 100).then_some(f32::from(opacity) / 100.)
 }
 
-/// Whether the desktop can show through the sidebar and the terminal,
-/// blurred: macOS, Windows, and Wayland compositors that blur on request
-/// (KWin, GNOME 51 and later…).
+/// Whether the desktop can show through blurred: macOS, Windows, Wayland compositors that blur.
 pub fn see_through() -> bool {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     return crate::system::desktop::compositor_blurs();
@@ -533,8 +518,7 @@ pub fn see_through() -> bool {
     cfg!(any(target_os = "macos", windows))
 }
 
-/// Whether what shows through is blurred: on Windows, not with Transparency
-/// effects off, nor over Remote Desktop, which never blurs.
+/// Not on Windows with Transparency effects off, nor over Remote Desktop, which never blurs.
 pub fn blurs() -> bool {
     #[cfg(windows)]
     {
@@ -558,8 +542,7 @@ pub enum ButtonOrder {
     Windows,
     /// Qt's on KDE Plasma and LXQt: as Windows', Apply before Cancel.
     Kde,
-    /// macOS's and GTK's (GNOME, Xfce, MATE, Cinnamon): Apply, the others,
-    /// Cancel, the main one last.
+    /// macOS and GTK: Apply, the others, Cancel, the main one last.
     MainLast,
 }
 
@@ -608,8 +591,7 @@ pub struct ControlColors {
     pub handle_middle: u32,
     /// Windows': the handle's frame.
     pub handle_frame: Option<u32>,
-    /// Push buttons' fill and frame, normal, hovered and pressed; the default
-    /// button's (a dialog's OK); their text.
+    /// Push buttons' fill and frame, normal, hovered and pressed; the default one's (OK); their text.
     pub button: [[u32; 2]; 3],
     pub default_button: [[u32; 2]; 3],
     pub button_text: u32,
@@ -665,8 +647,7 @@ impl Palette {
         }
     }
 
-    /// Windows 11's (WinUI's theme resources), its translucent colours laid
-    /// over the window; `accents` the user's, light to dark.
+    /// WinUI's theme resources, translucent ones laid over the window; `accents` light to dark.
     fn fluent(&self, accents: [u32; 7]) -> ControlColors {
         let over = |under: u32, argb: u32| mix(under, argb & 0xffffff, (argb >> 24) as f32 / 255.);
         let on = |argb: u32| over(self.window, argb);
@@ -709,8 +690,7 @@ impl Palette {
         }
     }
 
-    /// GNOME's (libadwaita's stylesheet): fills of the text over the window,
-    /// unframed; the selection is the accent.
+    /// libadwaita's: unframed fills of text over the window; the selection is the accent.
     fn adwaita(&self) -> ControlColors {
         let ink = |share: f32| mix(self.window, self.text, share);
         let accent = self.selection;
@@ -741,8 +721,7 @@ impl Palette {
     }
 }
 
-/// Windows' accent and its shades, light to dark (Light3 … Dark3), as the
-/// Explorer keeps them; Windows' default blue elsewhere, or unread.
+/// Windows' accent and shades, light to dark (Light3 … Dark3) from Explorer; else Windows' blue.
 fn windows_accents() -> [u32; 7] {
     #[cfg(windows)]
     if let Some(accents) = registry_binary(ACCENT_KEY, "AccentPalette").and_then(|bytes| accent_palette(&bytes)) {
@@ -776,9 +755,7 @@ fn registry_binary(key: &str, value: &str) -> Option<Vec<u8>> {
     })
 }
 
-/// GTK's header bar as the GTK theme draws it (measured with GTK 3, which
-/// GNOME Terminal is); libadwaita's, as GNOME's own apps draw it, for a theme
-/// not known.
+/// GTK 3's header bar as the theme draws it (as GNOME Terminal); libadwaita's for unknown themes.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct HeaderBar {
     pub height: f32,
@@ -822,9 +799,7 @@ pub fn header_bar() -> Option<HeaderBar> {
     *BAR.get(find)
 }
 
-/// libadwaita's, as GNOME's apps draw it whatever the GTK theme (Breeze's
-/// light colours stayed in dark mode); Ubuntu's Yaru restyles libadwaita.
-/// "Yaru-dark" draws as "Yaru" does.
+/// As libadwaita apps draw it whatever the GTK theme; Yaru (and Yaru-dark) restyles libadwaita.
 fn header_bar_of(theme: &str) -> HeaderBar {
     let bar = |height, radius, light, dark| HeaderBar { height, radius, light, dark };
     match theme.split('-').next().unwrap_or_default() {
@@ -833,8 +808,7 @@ fn header_bar_of(theme: &str) -> HeaderBar {
     }
 }
 
-/// The window buttons GTK draws, from the desktop's icon theme: minimize,
-/// maximize, restore and close, as SVG files. None without GNOME's settings.
+/// GTK's window buttons as SVGs from the icon theme (min, max, restore, close); none off GNOME.
 pub fn window_buttons() -> Option<&'static [PathBuf; 4]> {
     static BUTTONS: LookCache<Option<[PathBuf; 4]>> = LookCache::new();
     let find = || {
@@ -878,8 +852,7 @@ fn find_icon(bases: &[PathBuf], theme: &str, name: &str, depth: u8) -> Option<Pa
 /// Plasma's font where kdeglobals names none.
 const PLASMA_FONT: &str = "Noto Sans";
 
-/// The user's KDE colour scheme when it is as dark as asked; else Breeze,
-/// with the scheme's accent and font.
+/// The user's KDE scheme when as dark as asked; else Breeze with the scheme's accent and font.
 fn kde_or_breeze(kdeglobals: Option<&str>, dark: bool) -> Palette {
     let breeze = breeze(dark);
     let Some(scheme) = kdeglobals.and_then(kde) else {
@@ -940,8 +913,7 @@ fn kde(kdeglobals: &str) -> Option<Palette> {
     })
 }
 
-/// A Qt font entry's size in pixels: "Noto Sans,10,-1,5,…" is 10 points, at
-/// 96 pixels an inch; "…,-1,13,…" 13 pixels.
+/// A Qt font entry's size in pixels: "Noto Sans,10,-1,…" is 10 pt at 96 dpi; "…,-1,13,…" 13 px.
 fn qt_font_pixels(entry: &str) -> Option<f32> {
     let mut fields = entry.split(',').skip(1).map(|field| field.trim().parse::<f32>().ok());
     match (fields.next()??, fields.next().flatten()) {
@@ -1271,8 +1243,7 @@ mod tests {
     }
 }
 
-/// Windows 11: the title bar in this colour (0xRRGGBB), whatever the backdrop
-/// behind the window; a see-through one had turned it black.
+/// Windows 11: the title bar in this colour, as a see-through backdrop had turned it black.
 #[cfg(windows)]
 pub fn set_caption_color(hwnd: isize, rgb: u32) {
     use windows::Win32::Foundation::{COLORREF, HWND};
@@ -1283,9 +1254,7 @@ pub fn set_caption_color(hwnd: isize, rgb: u32) {
     let _ = unsafe { DwmSetWindowAttribute(HWND(hwnd as _), DWMWA_CAPTION_COLOR, (&raw const color).cast(), size) };
 }
 
-/// Windows: a dialog window as Windows' own (Total Commander's): the app's icon
-/// in its caption, and its Minimize takes the app down to the taskbar with it,
-/// where the app's button brings both back.
+/// A dialog as Windows' own: the app's icon, and Minimize takes the app down with it.
 #[cfg(windows)]
 pub fn native_dialog(hwnd: isize) {
     use windows::Win32::Foundation::HWND;
@@ -1312,9 +1281,7 @@ pub fn alt_held() -> bool {
     unsafe { GetAsyncKeyState(VK_MENU.0 as i32) as u16 & 0x8000 != 0 }
 }
 
-/// The window's own menu (Restore, Move, Size, Minimize, Maximize, Close) at the
-/// pointer, or `below` device pixels down the window's left edge (Alt+Space), as
-/// Windows opens it from a caption it draws; its choice done.
+/// The window menu at the pointer or `below` px down the left edge (Alt+Space), its choice done.
 #[cfg(windows)]
 pub fn system_menu(hwnd: isize, below: Option<i32>) {
     use windows::Win32::Foundation::{HWND, LPARAM, POINT, WPARAM};
@@ -1351,9 +1318,7 @@ pub fn system_menu(hwnd: isize, below: Option<i32>) {
     }
 }
 
-/// A dialog's Minimize minimizes the app's window instead, which hides the dialog
-/// with it; the app's window brought back (its taskbar button), the dialog takes
-/// the keys again, as Windows' own dialogs do.
+/// Dialog Minimize minimizes the app's window instead; restored, the dialog gets the keys again.
 #[cfg(windows)]
 unsafe extern "system" fn dialog_proc(
     hwnd: windows::Win32::Foundation::HWND,
@@ -1393,8 +1358,7 @@ unsafe extern "system" fn dialog_proc(
     }
 }
 
-/// Windows: the dialog window `hwnd` with a client area `width` by `height`
-/// device pixels, centred over the window that owns it.
+/// Windows: sizes dialog `hwnd` to a `width` by `height` client area, centred over its owner.
 #[cfg(windows)]
 pub fn fit_dialog(hwnd: isize, width: i32, height: i32) {
     use windows::Win32::Foundation::{HWND, RECT};

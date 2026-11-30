@@ -1,8 +1,4 @@
-// sc-qtstyle: the desktop's Qt style (KDE's Application Style) draws
-// SparkCommander's controls, each in every state, into images on stdout:
-//   sc-qtstyle <scale> <button height>
-// Header lines, then per image "image <name> <width> <height>" and its
-// straight RGBA pixels; sizes in device pixels, "end" last.
+// sc-qtstyle <scale> <button height>: Qt-drawn controls to stdout, "image" headers + RGBA.
 
 #include <QApplication>
 #include <QImage>
@@ -85,8 +81,7 @@ int main(int argc, char **argv) {
         }
     }
 
-    // A button four times as wide as high, cut into its ends (half its height
-    // each) and a strip of its middle, which the app stretches to any width.
+    // A button four times as wide as high, cut into its ends and a middle strip the app stretches.
     QSize button(button_height * 4, button_height);
     for (bool is_default : {false, true}) {
         for (State state : {Normal, Hovered, Pressed, Disabled}) {

@@ -1,5 +1,4 @@
-//! Help > About: the app's name, version, site and licence, and the other
-//! projects' work in it (`sc_core::about`).
+//! Help > About: name, version, site and licence, and the other projects' work in it.
 
 use std::sync::{Arc, OnceLock};
 

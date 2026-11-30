@@ -1,7 +1,4 @@
-//! Quick View (Total Commander's Ctrl+Q): the panel opposite the active one
-//! shows what the active one's cursor is on, as the viewer does; a folder,
-//! or `..`, shows the space it occupies. A server's or an archive's file is
-//! copied here first, once the cursor rests on it. Tab takes the keys to the viewer.
+//! Quick View (Ctrl+Q): the opposite panel views the cursor's file; remote ones once it rests.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -121,7 +118,6 @@ impl Commander {
         true
     }
 
-    /// Shows what the cursor is on, once it moved; opposite the active panel.
     /// What Quick View shows, read again at the next frame.
     pub(crate) fn reload_quick_view(&mut self) {
         if let Some(quick) = &mut self.quick {

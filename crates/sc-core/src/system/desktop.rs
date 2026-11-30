@@ -1,10 +1,4 @@
-//! Linux and the BSDs: what the desktop's file managers put on a file's
-//! right-click menu, read from the files every desktop shares: the
-//! applications that open a type (shared-mime-info, .desktop files,
-//! mimeapps.list), the desktop's own actions (KDE's service menus,
-//! Nautilus's, Nemo's and Caja's scripts, Thunar's custom actions, Nemo's
-//! actions, FileManager-Actions' for Caja), the templates for new
-//! files, the terminal, and the desktop's app chooser.
+//! Linux and the BSDs: the file managers' right-click menu, from the files every desktop shares.
 
 use std::collections::{HashMap, HashSet};
 use std::ffi::OsString;
@@ -153,8 +147,7 @@ impl Item {
     }
 }
 
-/// The applications that open all of `chosen` (path, is a folder), the
-/// desktop's default first.
+/// The apps that open all of `chosen` (path, is a folder), the desktop's default first.
 pub fn open_with(chosen: &[(PathBuf, bool)]) -> Vec<App> {
     let items: Vec<Item> = chosen.iter().map(|(path, is_dir)| Item::new(path, *is_dir)).collect();
     let lists = mimeapps_lists();
@@ -190,11 +183,7 @@ pub fn open_with(chosen: &[(PathBuf, bool)]) -> Vec<App> {
     ids.iter().filter_map(|id| app(index.get(id.as_str())?)).collect()
 }
 
-/// The desktop's own actions for `chosen` (path, is a folder), or for the
-/// folder shown when `background`: KDE's service menus, GNOME's Nautilus
-/// scripts, Xfce's Thunar actions, Cinnamon's Nemo actions and scripts,
-/// MATE's Caja scripts and FileManager-Actions, by the desktop running;
-/// all of them on others.
+/// The running desktop's actions for `chosen` (or the folder if `background`); all elsewhere.
 pub fn actions(chosen: &[(PathBuf, bool)], background: bool) -> Vec<Action> {
     let items: Vec<Item> = chosen.iter().map(|(path, is_dir)| Item::new(path, *is_dir)).collect();
     let folder = match (background, chosen.first()) {
@@ -225,8 +214,7 @@ pub fn actions(chosen: &[(PathBuf, bool)], background: bool) -> Vec<Action> {
     found
 }
 
-/// The files in the user's Templates folder (`XDG_TEMPLATES_DIR`), which
-/// GNOME's, KDE's and Xfce's "new document" menus offer.
+/// The files in `XDG_TEMPLATES_DIR`, which the desktops' "new document" menus offer.
 pub fn templates() -> Vec<PathBuf> {
     let Some(dir) = dirs::template_dir() else {
         return Vec::new();
@@ -254,8 +242,7 @@ pub fn open_terminal(dir: &Path) -> io::Result<()> {
     spawn(command.current_dir(dir))
 }
 
-/// The desktop's own "Open With" dialog (the portal's), which then opens
-/// the file in what is picked there.
+/// The portal's "Open With" dialog, which then opens the file in the app picked.
 pub fn choose_app(path: &Path) -> io::Result<()> {
     use std::os::fd::AsFd;
     use zbus::zvariant::{Fd, Value};
@@ -282,14 +269,12 @@ pub fn reveal(paths: &[PathBuf]) -> io::Result<()> {
 /// The app answering as the desktop's file manager (`serve_file_manager`).
 static SERVING: OnceLock<zbus::blocking::Connection> = OnceLock::new();
 
-/// Whether the app answers FileManager1 itself: then Properties is its own
-/// dialog and "Show in File Manager" would only come back to it.
+/// Whether the app serves FileManager1: Properties is then its own, Show in Folder a loop.
 pub fn serves_file_manager() -> bool {
     SERVING.get().is_some()
 }
 
-/// Browsers' "Show in folder" and other programs' (org.freedesktop.FileManager1)
-/// answered by the app while it runs, when it is the desktop's file manager for folders.
+/// Serves FileManager1 (browsers' "Show in folder") while the app is the folder handler.
 pub fn serve_file_manager(take: impl Fn(Vec<Show>) + Send + Sync + 'static) {
     std::thread::spawn(move || {
         let default = Command::new("xdg-mime").args(["query", "default", "inode/directory"]).stderr(Stdio::null()).output();
@@ -332,9 +317,7 @@ impl FileManager {
 
 // --- Launching -------------------------------------------------------------
 
-/// A desktop entry's Exec line on `paths`, as the spec has it: `%f` and
-/// `%u` run it once per file, `%F` and `%U` once for all; without either
-/// the files go last, as KDE does. A line using the shell runs in `sh`.
+/// Runs an Exec line on `paths`; with no file code the files go last, as KDE does.
 fn launch(line: &str, terminal: bool, name: &str, file: &Path, paths: &[PathBuf], folder: &Path) -> io::Result<()> {
     let has = |code: &str| line.contains(code);
     if !has("%F") && !has("%U") && (has("%f") || has("%u")) && paths.len() > 1 {
@@ -358,9 +341,7 @@ fn launch(line: &str, terminal: bool, name: &str, file: &Path, paths: &[PathBuf]
     start(argv, terminal, name, folder)
 }
 
-/// A command line's arguments, its `%x` codes replaced by `value`'s: a
-/// code alone gives an argument per value, one inside an argument its
-/// values joined. A line using the shell runs in `sh`, each value quoted.
+/// `line`'s arguments, `%x` filled: a lone code gives one per value, else they're joined.
 fn command_line(line: &str, value: impl Fn(char) -> Option<Vec<String>>) -> Vec<String> {
     let Some(args) = split_exec(line) else {
         let script = codes(line, |code| value(code).map(|v| v.iter().map(|v| quote(v)).collect::<Vec<_>>().join(" ")));
@@ -424,8 +405,7 @@ fn quote(text: &str) -> String {
     format!("'{}'", text.replace('\'', r"'\''"))
 }
 
-/// An Exec line's arguments by the Desktop Entry spec's quoting; `None`
-/// when it needs the shell (redirections, pipes, variables).
+/// An Exec line's arguments by the spec's quoting; `None` when it needs the shell.
 fn split_exec(line: &str) -> Option<Vec<String>> {
     let (mut args, mut arg, mut quoted, mut started) = (Vec::new(), String::new(), false, false);
     let mut chars = line.chars();
@@ -455,8 +435,7 @@ fn split_exec(line: &str) -> Option<Vec<String>> {
     Some(args)
 }
 
-/// The desktop's terminal: its name, how it is told a folder (`--flag=`
-/// or `--flag`), and how a command is given to it.
+/// The desktop's terminal, its folder flag (`--flag=` or `--flag`) and how it takes a command.
 fn terminal() -> Option<(OsString, &'static str, Option<&'static str>)> {
     const KNOWN: &[(&str, &str, Option<&str>)] = &[
         ("konsole", "--workdir", Some("-e")),
@@ -520,8 +499,7 @@ pub fn launcher_icon(file: &Path) -> Option<PathBuf> {
     icon(read_desktop(file)?.get("Desktop Entry")?.get("Icon")?)
 }
 
-/// An application's entry, unless it hides, belongs to another desktop or
-/// its program is missing.
+/// An application's entry, unless hidden, another desktop's, or its program missing.
 fn app(file: &Path) -> Option<App> {
     let groups = read_desktop(file)?;
     let entry = groups.get("Desktop Entry")?;
@@ -547,8 +525,7 @@ fn shown_here(entry: &HashMap<String, String>) -> bool {
     any("OnlyShowIn").unwrap_or(true) && !any("NotShowIn").unwrap_or(false)
 }
 
-/// Desktop file ids (`org.kde.kate.desktop`) and their files, the first
-/// data folder's winning.
+/// Desktop file ids and their files, the first data folder's winning.
 fn desktop_index() -> HashMap<String, PathBuf> {
     fn walk(root: &Path, dir: &Path, depth: u8, index: &mut HashMap<String, PathBuf>) {
         for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
@@ -675,8 +652,7 @@ fn bus_name_taken(name: &str) -> bool {
         .unwrap_or(false)
 }
 
-/// Nautilus's, Nemo's or Caja's scripts: every program in its scripts
-/// folder, a subfolder's under its name.
+/// The scripts folder's programs (Nautilus, Nemo, Caja), a subfolder's under its name.
 fn scripts(root: Option<PathBuf>, manager: &'static str, found: &mut Vec<Action>) {
     let Some(root) = root else { return };
     let mut scripts: Vec<(PathBuf, String)> = Vec::new();
@@ -754,8 +730,7 @@ fn lang<'a>(node: &roxmltree::Node<'a, '_>) -> Option<&'a str> {
     node.attribute(("http://www.w3.org/XML/1998/namespace", "lang"))
 }
 
-/// Cinnamon's Nemo actions (`.nemo_action`), the user's hiding the
-/// system's of a name, in their files' order, as Nemo lists them.
+/// Nemo's `.nemo_action`s in Nemo's order, a user's one hiding the system's of its name.
 fn nemo_actions(items: &[Item], background: bool, folder: &Path, found: &mut Vec<Action>) {
     let mut files: Vec<(OsString, PathBuf)> = Vec::new();
     for dir in data_dirs() {
@@ -857,7 +832,7 @@ fn nemo_applies(entry: &HashMap<String, String>, items: &[Item], folder: &Path, 
         && items.iter().all(type_fits)
 }
 
-/// Nemo's `gsettings <schema> <key>` (a true boolean) and `gsettings <schema> <key> <type> <eq|ne|gt|lt> <value>`.
+/// Nemo's gsettings conditions: `<schema> <key>` (true) or `… <type> <eq|ne|gt|lt> <value>`.
 fn gsettings_condition(words: &[&str]) -> bool {
     use std::cmp::Ordering::*;
     match words {
@@ -896,7 +871,7 @@ fn nemo_value(code: char, paths: &[PathBuf], folder: &Path, separator: Option<&s
         'p' => vec![base_name(folder)],
         'e' => vec![first.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()],
         '%' => vec!["%".into()],
-        // shortcut: %D (the drive's device) and %X (the window) give nothing; fill them when an action needs them.
+        // shortcut: %D (device) and %X (window) give nothing, fill them when an action needs them.
         'D' | 'X' => Vec::new(),
         _ => return None,
     })
@@ -906,8 +881,7 @@ fn base_name(path: &Path) -> String {
     path.file_name().unwrap_or(path.as_os_str()).to_string_lossy().into_owned()
 }
 
-/// FileManager-Actions (`file-manager/actions`, Caja's caja-actions): each
-/// action by its first profile that fits, a menu's in its submenu, by name.
+/// FileManager-Actions (Caja's): each by its first fitting profile, a menu's in its submenu.
 fn file_manager_actions(items: &[Item], background: bool, folder: &Path, found: &mut Vec<Action>) {
     let mut entries: Vec<(String, Groups)> = Vec::new();
     for dir in data_dirs() {
@@ -961,8 +935,7 @@ fn file_manager_actions(items: &[Item], background: bool, folder: &Path, found: 
     found.extend(actions);
 }
 
-/// An action's or a profile's conditions: the desktop, programs, services,
-/// how many, the scheme, the folder, the types and the names.
+/// Whether an action's or profile's conditions hold for `items` in `folder`.
 fn fma_applies(entry: &HashMap<String, String>, items: &[Item], folder: &Path) -> bool {
     let list = |key: &str, default: &str| -> Vec<String> {
         split_list(entry.get(key).map_or(default, String::as_str)).map(str::to_owned).collect()
@@ -990,7 +963,7 @@ fn fma_applies(entry: &HashMap<String, String>, items: &[Item], folder: &Path) -
         let output = Command::new("sh").arg("-c").arg(command).stdin(Stdio::null()).stderr(Stdio::null()).output();
         output.is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "true")
     };
-    // shortcut: Capabilities (Owner, Readable, Writable, Executable) go unchecked; check them when an action needs it.
+    // shortcut: Capabilities (Owner, Readable…) go unchecked, check them when an action needs it.
     shown_here(entry)
         && entry.get("TryExec").is_none_or(|program| on_path(program).is_some())
         && entry.get("ShowIfRegistered").is_none_or(|name| bus_name_taken(name))
@@ -1067,8 +1040,7 @@ pub fn type_name(path: &Path, is_dir: bool) -> Option<String> {
     name
 }
 
-/// Its `<comment>` in `language`, a variant of it (zh-Hans-CN for zh-Hans), its base language (pt
-/// for pt-PT), else the untagged English one.
+/// Its `<comment>` in `language`, a variant of it, its base language, else the untagged English.
 fn comment(xml: &str, language: &str) -> Option<String> {
     let comments: Vec<(Option<&str>, &str)> = xml
         .split("<comment")
@@ -1130,8 +1102,7 @@ fn mime_db() -> &'static MimeDb {
 }
 
 impl MimeDb {
-    /// By name, the heaviest and then longest pattern winning, the first listed of equals
-    /// (*.ogg: audio/ogg, not Theora video); else by a look inside.
+    /// By name (heaviest, then longest pattern, then first listed: *.ogg is audio); else by content.
     fn type_of(&self, path: &Path, name: &str, is_dir: bool) -> String {
         if is_dir {
             return "inode/directory".into();
@@ -1143,8 +1114,7 @@ impl MimeDb {
         }
     }
 
-    /// The type, then what it is a kind of: text/plain for any text, and
-    /// application/octet-stream for any file.
+    /// The type, then its parents: text/plain for text, application/octet-stream for any file.
     fn ancestry(&self, kind: &str) -> Vec<String> {
         let mut all = vec![kind.to_owned()];
         let mut at = 0;
@@ -1191,8 +1161,7 @@ fn sniff(path: &Path) -> &'static str {
 
 // --- Icons -----------------------------------------------------------------
 
-/// An icon's file by its name in the desktop's icon theme (or hicolor),
-/// the size nearest 32 px or scalable; or the path given.
+/// An icon's file in the icon theme (or hicolor), nearest 32 px or scalable; or the path given.
 pub fn icon(name: &str) -> Option<PathBuf> {
     if name.starts_with('/') {
         return Some(PathBuf::from(name)).filter(|p| p.is_file());
@@ -1257,9 +1226,7 @@ fn icon_theme() -> String {
         .clone()
 }
 
-/// Whether the Wayland compositor blurs behind a window on request: the
-/// standard ext-background-effect-v1 with its blur (KWin 6.8, GNOME 51…), or
-/// KWin's own older protocol. Asked once; never on X11.
+/// Whether the Wayland compositor blurs on request (ext-background-effect-v1 or KWin's).
 pub(crate) fn compositor_blurs() -> bool {
     static BLURS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *BLURS.get_or_init(|| std::env::var_os("WAYLAND_DISPLAY").is_some() && ask_compositor().unwrap_or(false))
@@ -1303,9 +1270,7 @@ pub(crate) fn kde_setting(group: &str, key: &str) -> Option<String> {
     read_desktop(&path)?.get(group)?.get(key).cloned().filter(|v| !v.is_empty())
 }
 
-/// One of Xfce's look settings (xsettings): as xfconfd has it now (it writes
-/// its files a while after a change), else the user's file, else the
-/// distribution's defaults.
+/// Xfce's xsettings value: xfconfd's (its files lag), else the user's file, else the distro's.
 pub(crate) fn xfce_setting(name: &str) -> Option<String> {
     let group = if name.ends_with("FontName") { "Gtk" } else { "Net" };
     let asked = Command::new("xfconf-query").args(["-c", "xsettings", "-p", &format!("/{group}/{name}")]).stderr(Stdio::null()).output();
@@ -1322,8 +1287,7 @@ pub(crate) fn xfce_setting(name: &str) -> Option<String> {
 
 // --- Files every desktop shares --------------------------------------------
 
-/// A .desktop-style file's groups: key → value, unescaped, a key's value
-/// in the user's language where it has one.
+/// A .desktop-style file's groups: key → unescaped value, localized where the file has it.
 type Groups = HashMap<String, HashMap<String, String>>;
 
 fn read_desktop(path: &Path) -> Option<Groups> {

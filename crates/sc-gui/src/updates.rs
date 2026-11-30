@@ -1,5 +1,4 @@
-//! Help › Check for Updates, and at start and daily when Settings › Add-ons
-//! says so: a newer Spark Commander offered in a notification, its page a click away.
+//! Help › Check for Updates, also run at start and daily per Settings › Add-ons.
 
 use std::time::Duration;
 

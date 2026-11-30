@@ -29,10 +29,7 @@ pub struct Properties {
     pub group: Option<String>,
 }
 
-/// A server's entry has what its listing tells; this computer's, more.
-/// The system's own properties dialog for files of this computer: the
-/// file manager's (Dolphin, Nautilus) by its D-Bus interface on Linux,
-/// Finder's on macOS. Blocks until it is asked; elsewhere, unsupported.
+/// The system's properties dialog (a file manager's by D-Bus, Finder's); blocks until asked.
 #[cfg_attr(windows, allow(unused_variables))]
 pub fn show_in_system(paths: &[std::path::PathBuf]) -> io::Result<()> {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
@@ -129,8 +126,7 @@ pub fn of(fs: &dyn Fs, local: bool, path: &Path) -> io::Result<Properties> {
     })
 }
 
-/// The name of user or group `id` in `/etc/passwd` or `/etc/group`; its
-/// number where it is not there (as from a directory service).
+/// `id`'s name in `file` (passwd or group), else its number, as for a directory service's.
 #[cfg(unix)]
 pub(crate) fn name_of(file: &str, id: u32) -> String {
     let listed = std::fs::read_to_string(file).unwrap_or_default();

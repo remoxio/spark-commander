@@ -1,9 +1,4 @@
-//! The protocols our own clients do not speak (SMB, WebDAV, NFS, MTP, Google
-//! Drive…), through the desktop's own bridge: KDE's kio-fuse on KDE, GNOME's
-//! gvfs elsewhere when it is there. Either mounts the address as a folder,
-//! which the panels browse as they do this computer's. Neither asks for a
-//! password on its own: the login is passed in. On Windows and macOS the
-//! system's own SMB and NFS clients do it (`system`).
+//! Protocols our clients don't speak, mounted as folders by kio-fuse or gvfs, the login passed in.
 #![cfg_attr(any(windows, target_os = "macos"), allow(dead_code))]
 
 use std::io;
@@ -28,8 +23,7 @@ pub struct Login {
     pub password: String,
 }
 
-/// Mounts `url`, as `login` if given, else as a guest; the folder it is at.
-/// Blocks while the server answers: run it off the UI thread.
+/// Mounts `url` as `login` or a guest; blocks on the server, so run it off the UI thread.
 pub fn mount(url: &str, login: Option<&Login>) -> io::Result<PathBuf> {
     #[cfg(not(any(windows, target_os = "macos")))]
     return desktop(url.trim(), login);
@@ -62,8 +56,7 @@ enum Root {
     Gvfs(PathBuf),
 }
 
-/// The address a mounted folder came from, for the path bar; none for
-/// this computer's own folders.
+/// The address a mounted folder came from, for the path bar; none for local folders.
 pub fn url_of(path: &Path) -> Option<String> {
     ROOTS.lock().unwrap().get_or_insert_with(read_roots).iter().find_map(|root| address_in(root, path))
 }
@@ -74,10 +67,7 @@ fn read_roots() -> Vec<Root> {
     find_roots(&mounts, runtime.as_deref())
 }
 
-/// The folder of the share `path` is in, as this app mounts shares:
-/// kio-fuse's or gvfs's on Linux, `\\server\share` on Windows, a NetFS
-/// mount under /Volumes on macOS; none for this computer's own folders.
-/// Asks no server, so it may run as the window draws.
+/// The share folder `path` is in, or none; asks no server, so it may run as the window draws.
 pub fn share_root(path: &Path) -> Option<PathBuf> {
     #[cfg(not(any(windows, target_os = "macos")))]
     return ROOTS.lock().unwrap().get_or_insert_with(read_roots).iter().find_map(|root| share_in(root, path));
@@ -85,9 +75,7 @@ pub fn share_root(path: &Path) -> Option<PathBuf> {
     return system::share_root(path);
 }
 
-/// Leaves the share at `root` (`share_root`'s): gvfs, Windows and macOS
-/// let it go; kio-fuse serves every share from one mount of its own and
-/// drops one nothing uses, so there is nothing to do.
+/// Leaves the share at `root`; kio-fuse drops unused shares itself, so nothing to do there.
 pub fn leave(root: &Path) -> io::Result<()> {
     #[cfg(any(windows, target_os = "macos"))]
     return system::leave(root);
@@ -199,8 +187,7 @@ mod kio_fuse {
         found().unwrap_or(false)
     }
 
-    /// The password goes in the address: kio-fuse asks for none. It keeps it
-    /// out of the folder's name and its messages.
+    /// Password in the address, as kio-fuse asks for none (it keeps it out of names and messages).
     pub fn mount(url: &str, login: Option<&super::Login>) -> io::Result<PathBuf> {
         let url = match login {
             Some(login) => super::with_user(url, &login.user, Some(&login.password)),
@@ -274,9 +261,7 @@ mod gvfs {
             .ok_or_else(|| io::Error::other(crate::t!("remote.mount.no_fuse")))
     }
 
-    /// Answers gio's prompts (`User [me]: `, `Domain [WORKGROUP]: `,
-    /// `Password: `) from `login`, once: asked again, the login was wrong.
-    /// True if it asked for what it was not given.
+    /// Answers gio's prompts once from `login` (asked again: wrong login); true if it lacked one.
     pub(super) fn answer(gio: &mut Child, login: Option<&Login>) -> io::Result<bool> {
         let (mut input, mut output) = (gio.stdin.take(), gio.stdout.take().expect("piped"));
         let (mut said, mut byte, mut passwords) = (Vec::new(), [0u8], 0);
@@ -308,8 +293,7 @@ mod gvfs {
     }
 }
 
-/// `\\server\share\folder` for `smb://server/share/folder` (NFS's alike), and
-/// the share, `\\server\share`, which a login is for.
+/// UNC path for an smb:// or nfs:// address, and its `\\server\share`, which a login is for.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn unc(url: &str) -> Option<(String, String)> {
     let address = crate::remote::Address::parse(url)?;
@@ -319,8 +303,7 @@ fn unc(url: &str) -> Option<(String, String)> {
     Some((format!(r"\\{}\{}", address.host, parts.join(r"\")), share))
 }
 
-/// Windows' own clients: the address as a UNC path; a login given is
-/// Windows' for the share until the user logs off. NFS needs Windows' Client for NFS.
+/// Windows' clients via UNC paths, a login kept till log-off; NFS needs Windows' Client for NFS.
 #[cfg(windows)]
 mod system {
     use std::io;
@@ -451,8 +434,7 @@ mod system {
         path.bytes().map(|byte| if keep(&byte) { (byte as char).to_string() } else { format!("%{byte:02X}") }).collect()
     }
 
-    /// The mounts the system has, without waiting for any server: what each
-    /// is of (lowercase), where it is, and its kind.
+    /// The system's mounts without waiting on servers: source (lowercase), mount point and kind.
     fn mounts() -> Vec<(String, PathBuf, String)> {
         let mut mounts: *mut libc::statfs = std::ptr::null_mut();
         let count = unsafe { libc::getmntinfo(&mut mounts, libc::MNT_NOWAIT) };

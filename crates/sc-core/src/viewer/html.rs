@@ -1,7 +1,6 @@
 //! HTML as text, as Lister's "HTML text" shows it.
 
-/// Head, scripts and styles hidden; blocks on lines of their own, list items
-/// as `  * `, links in `{ }`.
+/// Head, scripts and styles hidden; list items as `  * `, links in `{ }`.
 pub fn to_text(html: &str) -> String {
     let mut text = Text::default();
     let mut hidden: Option<String> = None;

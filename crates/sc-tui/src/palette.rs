@@ -1,7 +1,4 @@
-//! Quick Open: one line to find a bookmark, a recent folder, a drive, a
-//! connection, a workspace or a command, and go there or run it; a path or a
-//! server's address typed goes there, as the window's; a command's keys beside it.
-//! Configuration › Shortcuts is one too: every command's keys, to look at.
+//! Quick Open: find a place or command and go or run it; Configuration › Shortcuts uses it too.
 
 use std::path::PathBuf;
 
@@ -86,8 +83,7 @@ impl App {
         keys.map(|key| crate::keys::shown(&sc_core::keymap::normalize(&key, false))).collect::<Vec<_>>().join(", ")
     }
 
-    /// Configuration › Shortcuts: each command scmd runs, as the window's lists them, its
-    /// shortcut and alternate in columns; found by words or keys, changed in the window.
+    /// Configuration › Shortcuts: every command's keys to look at; they are changed in the window.
     pub(crate) fn shortcuts(&mut self) {
         let shown = |key: &String| crate::keys::shown(&sc_core::keymap::normalize(key, false));
         let mut rows = Vec::new();

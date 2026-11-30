@@ -1,5 +1,4 @@
-//! The sidebar: this computer's folders as a tree that follows the active
-//! panel, and the servers by protocol.
+//! The sidebar: the folder tree following the active panel, and the servers by protocol.
 
 use std::path::{Path, PathBuf};
 
@@ -56,8 +55,7 @@ impl Node {
         children.iter_mut().find(|c| path.starts_with(&c.path))?.find(path)
     }
 
-    /// Reads again what is open, so new and removed folders show; closed
-    /// ones are read when opened.
+    /// Rereads what is open, so new and removed folders show; closed ones are read when opened.
     fn refresh(&mut self, hidden: bool) {
         let Some(mut old) = self.children.take() else {
             return;
@@ -116,8 +114,7 @@ impl FolderTree {
         }
     }
 
-    /// Opens the folders down to `path`'s parent under the nearest root;
-    /// false when no root holds it.
+    /// Opens folders down to `path`'s parent under the nearest root; false when none holds it.
     pub fn reveal(&mut self, path: &Path) -> bool {
         let hidden = self.hidden;
         let Some(mut node) = self.root_of(path) else {
@@ -214,8 +211,7 @@ pub enum Group {
     SshConfig,
 }
 
-/// The servers as listed: those in no folder, each folder's (empty ones
-/// too), then `~/.ssh/config`'s hosts.
+/// Ungrouped servers, each folder's (empty ones too), then `~/.ssh/config`'s hosts.
 pub fn servers(connections: &Connections, hosts: &[String]) -> Vec<(Group, Vec<Server>)> {
     let saved = |folder: Option<&str>| -> Vec<Server> {
         let inside = connections.saved.iter().enumerate().filter(|(_, c)| c.folder.as_deref() == folder);

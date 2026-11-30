@@ -1,6 +1,4 @@
-//! A file from a link into this computer's folder: over HTTP(S) with ureq,
-//! over FTP(S) with the remote panels' connection. Written under a part name
-//! and renamed when whole; a broken download goes on from its part.
+//! Download by link (HTTP(S), FTP(S)) into a part file, renamed when whole, so a break resumes.
 
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
@@ -43,9 +41,7 @@ pub fn link_name(link: &str) -> Option<String> {
     safe_name(&unescape(path.rsplit('/').next()?))
 }
 
-/// One file's name from what a server or link says: the last part of a
-/// path in it, without control characters (and Windows' forbidden ones);
-/// none when nothing is left of it.
+/// A file name from a server or link: the last path part, control and Windows-bad chars dropped.
 pub fn safe_name(name: &str) -> Option<String> {
     let last = name.rsplit(['/', '\\']).next().unwrap_or_default();
     let clean: String = last
@@ -101,8 +97,7 @@ fn free_name(target: &Path) -> PathBuf {
     (2..).map(|n| target.with_file_name(format!("{stem} ({n}){extension}"))).find(|path| !path.exists()).expect("some number is free")
 }
 
-/// Where the download of `link` to `target` is written until whole: beside
-/// it, named also by the link, so only this link's goes on from it.
+/// The part file beside `target`, named by the link too, so only this link resumes it.
 fn part_of(link: &str, target: &Path) -> PathBuf {
     // FNV-1a, as copies' parts: the same name in every build.
     let hash = link.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x100_0000_01b3));
@@ -111,10 +106,7 @@ fn part_of(link: &str, target: &Path) -> PathBuf {
     target.with_file_name(name)
 }
 
-/// Downloads `link` into `dir`, as `name` (over a file of that name, which
-/// the user agreed to), else as the server or the link names it (beside a
-/// file of that name), kept to the download limit. `ask` answers a
-/// server's questions (its password).
+/// Downloads `link` into `dir`: `name` may replace a file (agreed), the server's name never.
 pub fn download(link: String, dir: PathBuf, name: Option<String>, ask: Ask) -> Task {
     let shown = shown(&link);
     let title = match name.clone().or_else(|| link_name(&link)) {
@@ -189,8 +181,7 @@ fn open_web(link: &str) -> io::Result<Source> {
     Ok(Source { reader: Box::new(response.into_body().into_reader()), size, from: 0, name, resume: Box::new(resume) })
 }
 
-/// FTP(S), logged in as the link says (its password, else the keyring's,
-/// else asked; anonymous without a user).
+/// FTP(S) login: the link's password, the keyring's, else asked; anonymous without a user.
 fn open_server(link: &str, ask: Ask) -> io::Result<Source> {
     let mut address = Address::parse(link).filter(|address| matches!(address.scheme, Scheme::Ftp | Scheme::Ftps)).ok_or_else(|| io::Error::other(crate::t!("download.not_a_link")))?;
     let path = address.path.take().filter(|path| path.len() > 1).ok_or_else(|| io::Error::other(crate::t!("download.no_file")))?;
@@ -223,9 +214,7 @@ fn open_server(link: &str, ask: Ask) -> io::Result<Source> {
     Ok(Source { reader, size: Some(meta.size), from: 0, name, resume: Box::new(resume) })
 }
 
-/// The body into `target`'s part, gone on from a part a broken download
-/// left; the part renamed to `target` when whole. A cancelled download's
-/// part is removed, a failed one's kept.
+/// The body into `target`'s part, resumed; renamed when whole, kept on failure, gone on cancel.
 fn fetch(link: &str, source: Source, target: &Path, mut pace: Pace, report: &mut Report) -> io::Result<()> {
     let part = part_of(link, target);
     let Source { mut reader, size, mut from, resume, .. } = source;
@@ -278,8 +267,7 @@ fn fetch(link: &str, source: Source, target: &Path, mut pace: Pace, report: &mut
     vfs::replace(&Local, &part, target)
 }
 
-/// Marks the file as from the internet, as browsers do: Windows warns
-/// before running it, macOS asks; Linux keeps where it came from.
+/// Marks the file as downloaded, as browsers do, so Windows and macOS warn before running it.
 fn mark(target: &Path, link: &str) {
     #[cfg(windows)]
     {
@@ -331,8 +319,7 @@ mod tests {
         assert_eq!(unescape("100%"), "100%");
     }
 
-    /// A server that sends a file in two halves, the first one broken off:
-    /// the second download goes on from the part the first left.
+    /// A download broken off halfway resumes from its part.
     #[test]
     fn downloads_and_goes_on_from_a_part() {
         crate::l10n::set_language(Some("en"));

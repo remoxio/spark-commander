@@ -90,8 +90,7 @@ type PictureSize = (PathBuf, Option<(u32, u32)>);
 
 /// Zoom's steps, as browsers have them.
 const ZOOMS: [f32; 20] = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1., 1.1, 1.25, 1.5, 1.75, 2., 2.5, 3., 4., 5., 6., 8., 10.];
-/// Text and PDFs zoom up to 500% (a PDF page is drawn that large); pictures
-/// step through `ZOOMS` as shown against their own pixels, to 1000%.
+/// Text and PDFs zoom up to 500%, a PDF page being drawn that large; pictures to 1000%.
 const OTHER_MOST: f32 = 5.;
 /// A touchpad's scrolling makes a zoom step every this much.
 const WHEEL_STEP: Pixels = px(40.);
@@ -173,8 +172,7 @@ pub fn bind_keys(cx: &mut App) {
     ]);
 }
 
-/// Shows `files[at]`; Next and Previous go through `files`. `bounds` are
-/// the main window's, which the viewer covers.
+/// Shows `files[at]`; Next and Previous go through `files`; `bounds` are the main window's.
 pub fn open(
     files: Vec<PathBuf>,
     at: usize,
@@ -222,8 +220,7 @@ fn title(path: &Path) -> String {
     sc_core::t!("viewer.window.title", path = path.display())
 }
 
-/// Quick View: the viewer in a panel, showing what the other panel's cursor
-/// is on; no menu bar, no status bar, media paused.
+/// Quick View: the viewer in a panel on the other panel's cursor; no bars, media paused.
 pub(crate) struct Quick(Entity<Viewer>);
 
 impl Quick {
@@ -305,8 +302,7 @@ struct Viewer {
     quick: bool,
     /// Why Quick View shows nothing: it says so in place of the file.
     problem: Option<SharedString>,
-    /// Text, pictures, PDF and Markdown show this times as large; pictures
-    /// and PDF pages as they fit.
+    /// The zoom; pictures and PDF pages times their fitted size.
     zoom: f32,
     /// A touchpad's scrolling with Ctrl, toward the next zoom step.
     wheel: Pixels,
@@ -418,8 +414,7 @@ enum PageScroll {
 
 struct ViewerMap(WeakEntity<Viewer>);
 
-/// The minimap's view of a rendered Markdown page or book: its source lines
-/// or the book's text, scrolled as far through as the page.
+/// The minimap of a rendered Markdown page or book: its source, scrolled as far as the page.
 struct MarkdownMap(WeakEntity<Viewer>);
 
 impl Viewer {
@@ -672,8 +667,7 @@ impl Viewer {
         viewer
     }
 
-    /// The file parsed in the background for its colours, where it has a
-    /// language and `sc_core::viewer::source` takes it.
+    /// Parsed in the background for its colours, where `sc_core::viewer::source` has its language.
     fn parse(&mut self, cx: &mut Context<Self>) {
         (self.syntax, self._syntax) = (None, None);
         if !self.colours {
@@ -1088,9 +1082,7 @@ impl Viewer {
         );
     }
 
-    /// An office document's PDF, made in the background for the PDF mode.
-    /// How far the shown mode zooms: pictures to 1000% of their pixels
-    /// (their zoom then depends on how they fit), the others to 500%.
+    /// Pictures zoom to `ZOOMS`' end against their own pixels, the others to 500%.
     fn most_zoom(&self) -> f32 {
         match self.shown.mode {
             Mode::Picture => f32::INFINITY,
@@ -1098,8 +1090,7 @@ impl Viewer {
         }
     }
 
-    /// What the zoom steps go by, and from where it is now: a picture's
-    /// shown size against its own pixels, the others' zoom.
+    /// What the zoom steps go by: a picture's shown size against its own pixels, else the zoom.
     fn zoom_steps(&self, cx: &mut Context<Self>) -> (f32, f32, f32) {
         let picture = (self.shown.mode == Mode::Picture).then(|| self.picture_scale(cx)).flatten();
         match picture {
@@ -1108,9 +1099,7 @@ impl Viewer {
         }
     }
 
-    /// The next step of `ZOOMS` up (`steps` > 0) or down, or back for 0: to
-    /// 100%, a picture to fitting the window. A picture's steps are its shown
-    /// size against its own pixels: 38% fitted goes to 50%, 67%, … 1000%.
+    /// A `ZOOMS` step up (`steps` > 0) or down, or 0 back to 100%, a picture to fit the window.
     fn zoom_by(&mut self, steps: i32, cx: &mut Context<Self>) {
         let (now, most, per) = self.zoom_steps(cx);
         let shown = match steps {
@@ -1126,8 +1115,7 @@ impl Viewer {
         if zoom == self.zoom {
             return;
         }
-        // What is in the middle of the view stays there: the picture's box, its
-        // own size times the scale, is centred while smaller than the view.
+        // Keeps the view's middle in place; the picture's box is centred while smaller than the view.
         let area = self.picture_area.get();
         let (before, offset) = (self.zoom, self.picture_scroll.offset());
         if let (Some((width, height)), Some(scale)) = (self.natural_size(cx), self.picture_scale(cx)) {
@@ -1152,9 +1140,7 @@ impl Viewer {
         }
     }
 
-    /// The picture's own size in pixels: a decoded one's, else its file
-    /// header's, read in the background (a network share can be slow); none
-    /// till then.
+    /// Its own pixel size: decoded, else its header's, read in the background (shares are slow).
     fn natural_size(&self, cx: &mut Context<Self>) -> Option<(f32, f32)> {
         let path = self.shown.path();
         if let Some((_, Ok(image))) = self.still.as_ref().filter(|(still, _)| still == path) {
@@ -1183,8 +1169,7 @@ impl Viewer {
         known.as_ref().and_then(|(_, size)| *size).map(|(width, height)| (width as f32, height as f32))
     }
 
-    /// How large the picture is shown against its own pixels: fitted to the
-    /// window (only if larger, when so chosen), then zoomed.
+    /// Shown size against its own pixels: fitted (only if larger, when so chosen), then zoomed.
     fn picture_scale(&self, cx: &mut Context<Self>) -> Option<f32> {
         let (width, height) = self.natural_size(cx).filter(|(width, height)| *width > 0. && *height > 0.)?;
         let area = self.picture_area.get();
@@ -1197,8 +1182,7 @@ impl Viewer {
         Some(base * self.zoom)
     }
 
-    /// − 100% +: the percentage goes back to 100%; a picture's says how large
-    /// it is shown against its own pixels, and goes back to fitting the window.
+    /// − 100% +: the percentage resets to 100%, a picture's (shown against its pixels) to fit.
     fn render_zoom(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let picture = self.shown.mode == Mode::Picture;
         let (shown, back) = match picture.then(|| self.picture_scale(cx)).flatten() {
@@ -1805,8 +1789,7 @@ impl Viewer {
             None => picture.into_any_element(),
             Some(((width, height), scale)) => {
                 let (width, height) = (px(width * scale), px(height * scale));
-                // Centred while smaller than the view, else from its corner (auto
-                // margins would centre a larger one too, past the scrolling).
+                // Centred while smaller, else from its corner: auto margins would centre past the scrolling.
                 let margin = |side: Pixels, size: Pixels| ((side - size) / 2.).max(px(0.));
                 let boxed = div().flex_none().ml(margin(area.width, width)).mt(margin(area.height, height)).w(width).h(height);
                 div()
@@ -1821,8 +1804,7 @@ impl Viewer {
             }
         };
         let zoomed = zoomed.is_some();
-        // Measured inside the padding: the room the picture has, where the
-        // zoomed one is centred as the fitted one is.
+        // Measured inside the padding: the picture's room, where a zoomed one centres as a fitted one.
         let inner = v_flex()
             .relative()
             .flex_1()

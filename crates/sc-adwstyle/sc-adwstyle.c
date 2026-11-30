@@ -1,8 +1,4 @@
-// sc-adwstyle: libadwaita's colours as GNOME's apps get them (Ubuntu's Yaru,
-// high contrast, the accent, a user's gtk.css), light and dark, on stdout:
-//   sc-adwstyle colors
-// "sc-adwstyle 1", "high-contrast 0|1", "color <light|dark>.<name> <rrggbb>"
-// lines (a colour with alpha over the window's), "end" last.
+// sc-adwstyle colors: libadwaita's light and dark colours as GNOME apps get them, on stdout.
 
 #include <adwaita.h>
 #include <stdio.h>

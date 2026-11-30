@@ -1,5 +1,4 @@
-//! Windows: Explorer's context menu for files, as Total Commander shows it,
-//! with the app's own items: the name (what Enter does), View, Pack files.
+//! Windows: Explorer's context menu as Total Commander shows it, with the app's own items.
 
 use std::cell::RefCell;
 use std::ffi::c_void;
@@ -54,11 +53,7 @@ const OPEN: u32 = 0x7f00;
 const VIEW: u32 = 0x7f01;
 const PACK: u32 = 0x7f02;
 
-/// Shows the menu at the pointer for `paths`, all in one folder; with
-/// `background` for the folder in `paths` itself, with Explorer's New
-/// submenu. `header` is the one entry's name and whether it is a folder.
-/// `owner` is the window's HWND; `dark` draws the menu dark. Blocks until the menu closes and the
-/// command ran: call it off the app's thread.
+/// Menu for `paths` (one folder) at the pointer; blocks till its command ran, so call off-thread.
 pub fn show(owner: isize, paths: &[PathBuf], background: bool, header: Option<(&str, bool)>, dark: bool) -> io::Result<Option<Choice>> {
     let (reply, answer) = mpsc::channel();
     let header = header.map(|(name, is_dir)| (name.to_owned(), is_dir));
@@ -83,8 +78,7 @@ struct Request {
     reply: mpsc::Sender<io::Result<Option<Choice>>>,
 }
 
-/// The thread showing the menus, and its id. It lives on, taking messages,
-/// as what Explorer starts from a menu (Properties, Open with) calls back.
+/// Menu thread and its id; lives on, as what a menu starts (Properties, Open with) calls back.
 static THREAD: Mutex<Option<(mpsc::Sender<Request>, u32)>> = Mutex::new(None);
 
 fn start() -> io::Result<(mpsc::Sender<Request>, u32)> {
@@ -148,7 +142,7 @@ unsafe fn track(owner: HWND, paths: &[PathBuf], background: bool, header: Option
         .collect::<Result<_>>()?;
     let first = pidls.first().ok_or(windows::core::Error::from(E_INVALIDARG))?;
     let parent: IShellFolder = unsafe { SHBindToParent(first.0, None)? };
-    // shortcut: items of other folders (search results) are left out; show them with their own folder's menu when asked.
+    // shortcut: other folders' items (search results) left out; give them their own menu when asked.
     let parent_path = paths[0].parent();
     let children: Vec<*const ITEMIDLIST> = pidls
         .iter()
@@ -233,9 +227,7 @@ unsafe fn track(owner: HWND, paths: &[PathBuf], background: bool, header: Option
     Ok(Some(Choice::Done))
 }
 
-/// Total Commander's: the name on top, bold, for Enter (a file's Open
-/// goes, which does the same); View above the first group's end; Pack
-/// files below Copy.
+/// As Total Commander: bold name on top (Enter), View ends the first group, Pack below Copy.
 fn own_items(menu: &Menu, items: &IContextMenu, header: Option<(&str, bool)>) -> Result<()> {
     let add = |at: u32, id: u32, label: &str| {
         let label: Vec<u16> = label.replace('&', "&&").encode_utf16().chain([0]).collect();
@@ -289,8 +281,7 @@ fn verb(menu: &IContextMenu, offset: u32) -> Option<String> {
     Some(String::from_utf16_lossy(&name[..len]))
 }
 
-/// The handlers of the menu being shown, which draw and fill their
-/// submenus (Send to, New): the items', and New's with its submenu.
+/// The shown menu's handlers, which draw and fill their submenus (Send to, New).
 struct Shown {
     items: IContextMenu,
     new: Option<(IContextMenu, HMENU)>,
@@ -338,8 +329,7 @@ unsafe fn theme(hwnd: HWND, dark: bool) {
     }
 }
 
-/// A hidden window of this thread owning the menu, under the app's window:
-/// a menu's messages go to a window of the thread showing it.
+/// A hidden window owning the menu, as a menu's messages go to a window of its thread.
 struct Helper(HWND);
 
 impl Helper {

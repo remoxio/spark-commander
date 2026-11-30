@@ -1,6 +1,4 @@
-//! Office documents as PDF, by the Craft tools (WordCraft, GridCraft,
-//! DeckCraft): ours (the add-on, vendor/craft), not the system's; converted
-//! once, then cached.
+//! Office documents to PDF by our Craft add-on, not the system's; converted once, then cached.
 
 use std::ffi::OsString;
 use std::hash::{Hash, Hasher};
@@ -41,8 +39,7 @@ fn tool_for(path: &Path) -> Option<(&'static str, &'static str)> {
     Some((name, program))
 }
 
-/// The file as PDF: from the cache when converted before, with the same
-/// size and time; else converted now. Blocks.
+/// From the cache when size and time match, else converted now. Blocks.
 pub fn to_pdf(converter: &Converter, path: &Path) -> io::Result<PathBuf> {
     let cache = dirs::cache_dir().ok_or_else(|| io::Error::other("no cache folder"))?;
     convert_into(&cache.join("sparkcommander/converted"), converter, path)

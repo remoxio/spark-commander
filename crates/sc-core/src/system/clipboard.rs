@@ -1,5 +1,4 @@
-//! Files on the clipboard as text: the paths this program puts there, and
-//! the `file://` addresses or paths other programs do.
+//! Files on the clipboard as text: our paths, and others' `file://` addresses or paths.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -10,9 +9,7 @@ pub fn text_of(paths: &[PathBuf]) -> String {
     lines.join("\n")
 }
 
-/// Windows: the files added to what is on the clipboard as a file list, as
-/// Explorer puts it (CF_HDROP), copied or cut; other programs and remote
-/// desktops paste that.
+/// Windows: the files added as Explorer's CF_HDROP list, copied or cut, which others paste.
 #[cfg(windows)]
 pub fn add_files(paths: &[PathBuf], cut: bool) -> windows::core::Result<()> {
     use std::os::windows::ffi::OsStrExt;
@@ -69,10 +66,7 @@ pub fn add_files(paths: &[PathBuf], cut: bool) -> windows::core::Result<()> {
     }
 }
 
-/// Windows: files another program offers with no path of their own (an
-/// Outlook attachment, a remote desktop's, an archive's), written into `dir`
-/// as Explorer pastes them; the ones at the top. None on the clipboard: empty.
-/// Runs OLE on the calling thread: one of its own, as the source's may take a while.
+/// Windows: pathless files (an Outlook attachment) into `dir`; give its OLE a thread of its own.
 #[cfg(windows)]
 pub fn save_virtual_files(dir: &std::path::Path) -> std::io::Result<Vec<PathBuf>> {
     use std::io::Write;
@@ -165,8 +159,7 @@ pub fn save_virtual_files(dir: &std::path::Path) -> std::io::Result<Vec<PathBuf>
     }
 }
 
-/// The tools a terminal reaches the clipboard through, which has no window to
-/// ask: wl-clipboard's on Wayland, xclip's or xsel's on X11, macOS's own.
+/// The command-line clipboard tools, for the terminal, which has no window to ask.
 #[cfg(unix)]
 fn tools(paste: bool) -> Vec<(&'static str, &'static [&'static str])> {
     if cfg!(target_os = "macos") {
@@ -183,8 +176,7 @@ fn tools(paste: bool) -> Vec<(&'static str, &'static [&'static str])> {
     tools
 }
 
-/// The clipboard's text, for the terminal's programs; none where no tool
-/// answers (a server's terminal).
+/// The clipboard's text for the terminal; none where no tool answers (a server's terminal).
 #[cfg(unix)]
 pub fn text() -> Option<String> {
     use std::process::{Command, Stdio};
@@ -259,8 +251,7 @@ pub fn set_text(text: &str) -> bool {
     }
 }
 
-/// A path as a `file://` address, other bytes than letters, digits and
-/// `-._~/` written `%XX`.
+/// A path as a `file://` address, all but letters, digits and `-._~/` written `%XX`.
 pub fn file_uri(path: &std::path::Path) -> String {
     #[cfg(unix)]
     let bytes = std::os::unix::ffi::OsStrExt::as_bytes(path.as_os_str()).to_vec();
@@ -278,8 +269,7 @@ pub fn file_uri(path: &std::path::Path) -> String {
     uri
 }
 
-/// The files a text names, a line each, as `file://` addresses or
-/// absolute paths, all of them there; none for any other text.
+/// The files a text names, one per line as `file://` or absolute paths, all existing; else none.
 pub fn paths_in(text: &str) -> Option<Vec<PathBuf>> {
     let lines = text.lines().map(str::trim).filter(|line| !line.is_empty());
     let paths = lines.map(|line| {

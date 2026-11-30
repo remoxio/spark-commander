@@ -1,10 +1,4 @@
-// sc-gtkstyle: the desktop's GTK 3 theme (Xfce's, MATE's, Cinnamon's) draws
-// SparkCommander's controls, each in every state, into images on stdout, as
-// sc-qtstyle does with Qt's, and says its colours:
-//   sc-gtkstyle <scale> <button height> | sc-gtkstyle colors
-// Header lines, "color <name> <rrggbb>" and "size <name> <pixels>" lines,
-// then per image "image <name> <width> <height>" and its straight RGBA
-// pixels; images in device pixels, sizes in logical ones, "end" last.
+// sc-gtkstyle: the GTK 3 theme draws the app's controls as images on stdout, as sc-qtstyle.
 
 #include <gtk/gtk.h>
 #include <stdio.h>
@@ -39,8 +33,7 @@ static void put(const char *name, cairo_surface_t *surface, int x, int width) {
     g_free(row);
 }
 
-// A CSS node under `parent`, as GTK builds a widget's: so the theme's rules
-// for it, and for where it is, apply. `classes` space-separated.
+// A CSS node under `parent`, as GTK builds a widget's, so the theme's rules for it apply.
 static GtkStyleContext *node(GtkStyleContext *parent, GType type, const char *name, const char *classes) {
     GtkWidgetPath *path = parent ? gtk_widget_path_copy(gtk_style_context_get_path(parent)) : gtk_widget_path_new();
     gtk_widget_path_append_type(path, type);
@@ -79,9 +72,7 @@ static cairo_surface_t *canvas(int width, int height, cairo_t **cr) {
 // What draws a mark in a box: gtk_render_check, gtk_render_option.
 typedef void (*Mark)(GtkStyleContext *, cairo_t *, gdouble, gdouble, gdouble, gdouble);
 
-// `context`'s box drawn in `width` × `height`; a check box's or radio
-// button's mark too, inside its border and padding, as GTK does. Its margins,
-// the space around it, are the app's to lay out.
+// `context`'s box and mark, as GTK draws them; its margins are the app's to lay out.
 static void draw(GtkStyleContext *context, cairo_t *cr, double width, double height, Mark mark) {
     gtk_render_background(context, cr, 0, 0, width, height);
     gtk_render_frame(context, cr, 0, 0, width, height);
@@ -105,9 +96,7 @@ static void size_of(GtkStyleContext *context, int *width, int *height) {
     *height += padding.top + padding.bottom + border.top + border.bottom;
 }
 
-// `surface`'s span from column `x`, `span` wide (device pixels), as `name`'s
-// left and right ends, `end` wide, and a strip of its middle, which the app
-// stretches to any width.
+// `name`'s two `end`-wide ends and a middle strip the app stretches (device pixels).
 static void cut(const char *name, cairo_surface_t *surface, int x, int span, int end) {
     char part[96];
     snprintf(part, sizeof part, "%s.left", name);
@@ -118,7 +107,7 @@ static void cut(const char *name, cairo_surface_t *surface, int x, int span, int
     put(part, surface, x + span - end, end);
 }
 
-// `context`'s box drawn `width` × `height` and its colour at (x, y): themes paint gradients and images.
+// `context`'s box drawn and its colour at (x, y): themes paint gradients and images.
 static GdkRGBA sample(GtkStyleContext *context, int width, int height, int x, int y) {
     cairo_t *cr;
     cairo_surface_t *surface = canvas(width, height, &cr);
@@ -153,10 +142,7 @@ static void put_color(const char *name, GdkRGBA color, GdkRGBA under) {
     printf("color %s %02x%02x%02x\n", name, r, g, b);
 }
 
-// Notebook tabs as GTK lays them out: the bar (`header`) with a tab on it,
-// normal, hovered and the open one, each cut into the tab's ends and a strip
-// of its middle, its margins with it; a strip of the bar beyond the tab; the
-// bar's height and the label's inset ("size" lines) and colours.
+// Notebook tabs as GTK lays them out: each state cut into ends and a middle strip, plus sizes.
 static void tabs(GtkStyleContext *window, GdkRGBA background) {
     GtkStyleContext *notebook = node(window, GTK_TYPE_NOTEBOOK, "notebook", NULL);
     GtkStyleContext *header = node(notebook, G_TYPE_NONE, "header", "top");
@@ -166,7 +152,7 @@ static void tabs(GtkStyleContext *window, GdkRGBA background) {
     GtkWidget *sample = g_object_ref_sink(gtk_label_new("Tab"));
     int text;
     gtk_widget_get_preferred_height(sample, NULL, &text);
-    // The row may reach past the bar's padding and border (Greybird's -1 px: the open tab covers the line).
+    // The row may reach past the bar's padding and border (Greybird's -1 px covers the line).
     GtkBorder header_border, header_padding, row, margin, border, padding;
     gtk_style_context_get_border(header, GTK_STATE_FLAG_NORMAL, &header_border);
     gtk_style_context_get_padding(header, GTK_STATE_FLAG_NORMAL, &header_padding);
@@ -212,9 +198,7 @@ static void tabs(GtkStyleContext *window, GdkRGBA background) {
     g_object_unref(notebook);
 }
 
-// Menus as GTK draws them: the menu bar's open title and a menu's highlighted
-// row, cut as a tab; the menu's fill, border, padding, and corners under the
-// menu bar and elsewhere; the row's height, inset and text.
+// Menus as GTK draws them: the open title and highlighted row cut as a tab, fill, sizes, text.
 static void menus(GtkStyleContext *window, GdkRGBA background) {
     GtkStyleContext *bar = node(window, GTK_TYPE_MENU_BAR, "menubar", NULL);
     GtkStyleContext *title = node(bar, GTK_TYPE_MENU_ITEM, "menuitem", NULL);
@@ -301,8 +285,7 @@ static int inset_of(GtkStyleContext *context, gboolean top) {
     return top ? edge.top : edge.left;
 }
 
-// Check boxes and radio buttons: the box or circle and its mark, unchecked
-// and checked, in every state.
+// Check boxes and radio buttons: box and mark, unchecked and checked, in every state.
 static void indicator(GtkStyleContext *window, GType type, const char *widget, const char *box, const char *name, Mark mark) {
     GtkStyleContext *button = node(window, type, widget, NULL);
     GtkStyleContext *context = node(button, G_TYPE_NONE, box, NULL);
@@ -326,9 +309,7 @@ static void indicator(GtkStyleContext *window, GType type, const char *widget, c
     g_object_unref(button);
 }
 
-// Text fields: GTK's entry `height` high and four times as wide, normal,
-// focused and disabled, whole (the app keeps its corners and stretches the
-// rest to any size); its text's inset.
+// Text fields `height` high, four times as wide, whole: the app stretches all but the corners.
 static void fields(GtkStyleContext *window, int height) {
     static const char *const NAMES[] = {"normal", "focused", "disabled"};
     static const GtkStateFlags FLAGS[] = {GTK_STATE_FLAG_NORMAL, GTK_STATE_FLAG_FOCUSED, GTK_STATE_FLAG_INSENSITIVE};
@@ -349,9 +330,7 @@ static void fields(GtkStyleContext *window, int height) {
     g_object_unref(entry);
 }
 
-// Combo boxes: GTK's button with its arrow, `height` high and four times as
-// wide, in every state, whole; the label's inset and colours, the room the
-// arrow takes at the right.
+// Combo boxes `height` high, four times as wide, whole; label inset, colours, arrow room.
 static void combos(GtkStyleContext *window, GdkRGBA background, int height) {
     GtkStyleContext *combobox = node(window, GTK_TYPE_COMBO_BOX, "combobox", NULL);
     GtkStyleContext *linked = node(combobox, GTK_TYPE_BOX, "box", "linked horizontal");
@@ -387,10 +366,7 @@ static void combos(GtkStyleContext *window, GdkRGBA background, int height) {
     for (size_t i = 0; i < G_N_ELEMENTS(nodes); i++) g_object_unref(nodes[i]);
 }
 
-// A tab's close button as GTK's apps put one on a notebook tab (Xfce
-// Terminal's, Thunar's): a flat button with the icon theme's close icon, its
-// colour the button's, in every state; MATE's apps' (Caja's, MATE Terminal's)
-// the full-colour one, Yaru-MATE's red circle.
+// A tab's close button as GTK apps draw one: flat with the theme's icon; MATE's full-colour.
 static void tab_close(GtkStyleContext *window) {
     GtkStyleContext *notebook = node(window, GTK_TYPE_NOTEBOOK, "notebook", NULL);
     GtkStyleContext *header = node(notebook, G_TYPE_NONE, "header", "top");
@@ -448,10 +424,7 @@ static GdkRGBA pixel(cairo_surface_t *surface, int x, int y) {
     return (GdkRGBA){(p >> 16 & 255) / 255. / alpha, (p >> 8 & 255) / 255. / alpha, (p & 255) / 255. / alpha, alpha};
 }
 
-// Scrollbars as GTK draws them beside a view (not over it, as the app has
-// them): a vertical one drawn and measured, its width, the slider's breadth,
-// its inset from the outer edge and its corners; the trough's fill and the
-// line on the view's side; the slider's fill normal, hovered and dragged, its outline.
+// Scrollbars as GTK draws them beside a view (the app overlays them): sizes, fills, outline.
 static void scrollbars(GtkStyleContext *window, GdkRGBA background) {
     GtkStyleContext *bar = node(window, GTK_TYPE_SCROLLBAR, "scrollbar", "vertical right");
     GtkStyleContext *contents = node(bar, G_TYPE_NONE, "contents", NULL);
@@ -514,7 +487,7 @@ static void scrollbars(GtkStyleContext *window, GdkRGBA background) {
     for (size_t i = 0; i < G_N_ELEMENTS(nodes); i++) g_object_unref(nodes[i]);
 }
 
-// A toolbar's toggle button checked (GtkToggleToolButton's flat button), drawn whole, and its corners' size; none where the theme draws nothing.
+// A checked toolbar toggle, whole, and its corner size; none where the theme draws nothing.
 static void toggle(GtkStyleContext *window, int height) {
     GtkStyleContext *bar = node(window, GTK_TYPE_TOOLBAR, "toolbar", "horizontal");
     GtkStyleContext *item = node(bar, GTK_TYPE_TOGGLE_TOOL_BUTTON, "toolbutton", NULL);
@@ -540,8 +513,7 @@ static void toggle(GtkStyleContext *window, int height) {
     g_object_unref(bar);
 }
 
-// `watch`: a line "changed" a moment after the desktop's look changes, however
-// many settings one change touches; till stdin closes (the app gone).
+// `watch`: one "changed" line however many settings a change touches; till stdin closes.
 static guint pending;
 
 static gboolean report(gpointer data) {
@@ -579,9 +551,7 @@ static gboolean gone(GIOChannel *input, GIOCondition condition, gpointer data) {
     return G_SOURCE_REMOVE;
 }
 
-// GTK's own settings (theme, icons, font, dark: Xfce's, MATE's and Cinnamon's
-// XSETTINGS, GNOME's on Wayland), GNOME's, MATE's and Cinnamon's interface
-// settings (accent, colour scheme, fixed-width font), Xfce's xsettings channel.
+// Watches GTK's settings, the desktops' interface GSettings and Xfce's xsettings channel.
 static void watch(void) {
     static const char *const PROPERTIES[] = {"gtk-theme-name", "gtk-icon-theme-name", "gtk-font-name",
                                              "gtk-application-prefer-dark-theme"};
@@ -657,7 +627,7 @@ int main(int argc, char **argv) {
     GdkRGBA fill = sample(plain, button_height, button_height, button_height / 2, button_height / 2);
     if (fill.alpha > 0) put_color("button", fill, background);
     g_object_unref(plain);
-    // A file manager's side pane (GTK's places sidebar, Thunar's, Nemo's): the theme's `.sidebar` fill.
+    // A file manager's side pane (GTK's places sidebar): the theme's `.sidebar` fill.
     GtkStyleContext *pane = node(window, GTK_TYPE_SCROLLED_WINDOW, "placessidebar", "sidebar");
     GdkRGBA side = sample(pane, 24, 24, 12, 12);
     if (side.alpha > 0) put_color("sidebar", side, background);
@@ -672,8 +642,7 @@ int main(int argc, char **argv) {
     indicator(window, GTK_TYPE_CHECK_BUTTON, "checkbutton", "check", "checkbox", gtk_render_check);
     indicator(window, GTK_TYPE_RADIO_BUTTON, "radiobutton", "radio", "radio", gtk_render_option);
 
-    // A button four times as wide as high, cut into its ends (half its height
-    // each) and a strip of its middle, which the app stretches to any width.
+    // Four times as wide as high, cut into ends (half its height each) and a stretchable middle.
     for (int is_default = 0; is_default <= 1; is_default++) {
         GtkStyleContext *button = node(window, GTK_TYPE_BUTTON, "button", "text-button");
         if (is_default) gtk_style_context_add_class(button, GTK_STYLE_CLASS_DEFAULT);

@@ -56,8 +56,7 @@ pub struct OpenWorkspace(pub usize);
 #[action(namespace = sc, no_json)]
 pub struct RunTool(pub usize);
 
-/// A command's icon in menus, on the toolbar and in Quick Open. Toggles have
-/// none: a menu shows their check.
+/// A command's icon in menus, the toolbar and Quick Open; none for toggles, which show a check.
 pub fn icon(command: Command) -> Option<Lucide> {
     use Command::*;
     Some(match command {
@@ -278,15 +277,13 @@ actions!(sc, [HideApp, HideOtherApps, ShowAllApps, MinimizeWindow, ZoomWindow]);
 #[cfg(target_os = "macos")]
 const IN_APP_MENU: [Command; 4] = [Command::About, Command::Settings, Command::Shortcuts, Command::Quit];
 
-/// The commands' keys. Keys bound `before` are unbound first: the new
-/// bindings come after that, so they win.
+/// Binds the commands' keys, unbinding `before`'s first so the new bindings win.
 pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
     let binding = |key: &str, action: Box<dyn Action>, context: &str| {
         let context = Some(Rc::new(KeyBindingContextPredicate::parse(context).unwrap()));
         KeyBinding::load(key, action, context, false, None, &DummyKeyboardMapper).ok()
     };
-    // The terminal takes every other key, and keeps its own (Ctrl+Shift+T opens a tab there);
-    // the terminal's keys hide it or open another tab there, the tab keys go round its tabs.
+    // The terminal keeps its own keys and takes all others; its tab keys go round its tabs.
     let targets = |command: Command, key: &str| {
         // Workspace 1 to 9 open it wherever the keys are, their keys shown in View > Workspaces.
         let own: Box<dyn Action> = match command.workspace() {
@@ -320,8 +317,7 @@ pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
         letter.chars().next().filter(|_| letter.chars().count() == 1)
     });
     *ALT_TAKEN.lock().unwrap_or_else(|err| err.into_inner()) = alt.collect();
-    // GPUI Kit shows a command's last key, macOS's menu bar its first: there
-    // the shortcut goes before the alternate.
+    // GPUI Kit shows a command's last key, macOS's menu bar its first: there the shortcut leads.
     if cfg!(target_os = "macos") {
         for keys in bound.chunk_by_mut(|a, b| a.1 == b.1) {
             keys.reverse();
@@ -349,8 +345,7 @@ pub fn alt_letter(bar: &Entity<AppMenuBar>, event: &KeyDownEvent, window: &mut W
     }
 }
 
-/// Where the letters show only while Alt is held (`MnemonicsOnAlt`): the
-/// window drawn again as Alt goes down or up.
+/// Redraws on Alt down or up where mnemonics show only while Alt is held (`MnemonicsOnAlt`).
 pub fn alt_changed(event: &gpui_kit::ModifiersChangedEvent, window: &mut Window, cx: &mut App) {
     thread_local! { static ALT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
     if cx.has_global::<gpui_kit::component::menu::MnemonicsOnAlt>() && ALT.with(|alt| alt.replace(event.modifiers.alt)) != event.modifiers.alt {
@@ -406,9 +401,7 @@ pub fn init(cx: &mut App) {
     .detach();
 }
 
-/// Windows that work for another, as Find Files for the main one: while one
-/// is active, the menu bar shows the other's menus and their commands go to
-/// the other, as a Mac app's panels leave the menus to its main window.
+/// Helper windows (Find Files) leave the menu bar and its commands to the window they work for.
 #[derive(Default)]
 struct Lent(HashMap<WindowId, AnyWindowHandle>);
 
@@ -425,8 +418,7 @@ pub fn owner_of_active(cx: &App) -> Option<AnyWindowHandle> {
     cx.try_global::<Lent>()?.0.get(&active.window_id()).copied()
 }
 
-/// macOS: no window is left to act on; the menu bar stays as it was, greyed
-/// out but for hiding and quitting.
+/// macOS with no window left: the menu bar stays, greyed out but for hiding and quitting.
 #[cfg(target_os = "macos")]
 fn grey_out(cx: &mut App) {
     use gpui_kit::OwnedMenuItem;
@@ -467,8 +459,7 @@ fn on_active_window(cx: &mut App, act: fn(&Window)) {
     }
 }
 
-/// The View menu's last custom filter, the name of the filter item after
-/// Programs, as Total Commander's; "*.*" before one.
+/// The View menu's last custom filter, the item after Programs; "*.*" until one is set.
 static LAST_FILTER: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 
 pub fn set_last_filter(masks: &str) {
@@ -493,8 +484,7 @@ pub fn set_history(history: &sc_core::History) -> bool {
     changed
 }
 
-/// Back's or Forward's places, the nearest first: each one's place in the
-/// history, and its label.
+/// Back's or Forward's places, nearest first: each one's history index and label.
 pub fn history_ways(command: Command) -> Vec<(usize, String)> {
     let history = HISTORY.lock().unwrap_or_else(|err| err.into_inner());
     let ways: Vec<usize> = match command {
@@ -504,8 +494,7 @@ pub fn history_ways(command: Command) -> Vec<(usize, String)> {
     ways.into_iter().map(|ix| (ix, place_label(&history.places[ix]))).collect()
 }
 
-/// A history place as menus list it: its name first, as long paths are cut
-/// off at the end, where they differ; home as ~.
+/// A history place for menus: its name first, since long paths are cut at the end; home as ~.
 pub fn place_label(place: &str) -> String {
     let name = std::path::Path::new(place).file_name().map_or_else(|| place.to_owned(), |name| name.to_string_lossy().into_owned());
     let home = std::env::home_dir().map(|home| home.display().to_string());
@@ -545,8 +534,7 @@ pub fn set_workspaces(workspaces: &sc_core::session::Workspaces) {
     *WORKSPACES.lock().unwrap_or_else(|err| err.into_inner()) = (names, workspaces.current);
 }
 
-/// Call `AppMenuBar::reload` after.
-/// The menu bar; `checked` commands show a check mark.
+/// The menu bar, `checked` commands with a check mark; call `AppMenuBar::reload` after.
 pub fn set(chosen: Appearance, checked: &dyn Fn(Command) -> bool, cx: &mut App) {
     let menus = main_menus(chosen, checked).into_iter().map(Menu::owned).collect();
     // AppMenuBar draws these, except on macOS: there `show` gives them to the system.
@@ -587,8 +575,7 @@ fn items(list: &[Item], chosen: Appearance, checked: &dyn Fn(Command) -> bool) -
             Some(MenuItem::submenu(Menu::new(sc_core::menu::menu_label(label)).items(each)))
         }
         Item::ClosedTabs { .. } => None,
-        // A submenu whose first item is its own name: GPUI Kit runs that when it is
-        // clicked (macOS shows it first in the submenu); the places that way after.
+        // The submenu's first item is its own name, which GPUI Kit runs on click; the places follow.
         Item::History { command, .. } => {
             let label = sc_core::menu::label(command);
             let own = item(label.clone().into(), checked(command), Box::new(Run(command)), false);
@@ -645,8 +632,7 @@ fn item(label: SharedString, checked: bool, action: Box<dyn Action>, disabled: b
     }
 }
 
-/// What a window's menus are built into: GPUI Kit's popups, as the menu
-/// bar in the window shows them, or the items of macOS's menu bar.
+/// What a window's menus are built into: GPUI Kit's popups or macOS's menu bar items.
 pub trait Entries: Sized {
     fn entry(self, label: impl Into<SharedString>, checked: bool, action: Box<dyn Action>, disabled: bool) -> Self;
     fn separator(self) -> Self;
@@ -674,16 +660,14 @@ impl Entries for Vec<MenuItem> {
     }
 }
 
-/// What macOS's menu bar shows, so windows that render again with the same
-/// menus leave it alone; `None` puts it up again.
+/// What macOS's menu bar shows, so re-renders with the same menus leave it; `None` resets it.
 #[cfg(target_os = "macos")]
 struct Installed(Option<u64>);
 
 #[cfg(target_os = "macos")]
 impl Global for Installed {}
 
-/// macOS: the active window's menus on the system's menu bar, between the
-/// application menu and Window, Help last. Each window calls this as it renders.
+/// macOS: the active window's menus between the app menu and Window; called as each renders.
 #[cfg(target_os = "macos")]
 pub fn show(window: &Window, mut menus: Vec<Menu>, cx: &mut App) {
     use std::hash::{DefaultHasher, Hash, Hasher};

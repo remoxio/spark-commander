@@ -1,5 +1,4 @@
-//! Copy, move and other long work (packing, checksums), one at a time, from
-//! a queue that can be reordered and cancelled.
+//! Copy, move and other long work, run one at a time from a reorderable, cancellable queue.
 
 pub mod attributes;
 pub mod checksum;
@@ -21,8 +20,7 @@ use crate::command;
 use crate::ops::undo::Place;
 use crate::vfs::{self, Fs, Meta};
 
-/// Bytes a second what is read from servers may take (Download from Link,
-/// copies from FTP and SFTP); 0: no limit.
+/// Bytes a second for reads from servers (Download from Link, FTP and SFTP copies); 0: no limit.
 static DOWNLOAD_LIMIT: AtomicU64 = AtomicU64::new(0);
 
 /// The download limit, in bytes a second (0: none); running transfers follow it at once.
@@ -49,8 +47,7 @@ impl Pace {
         Pace::new(|| DOWNLOAD_LIMIT.load(Ordering::Relaxed))
     }
 
-    /// After `bytes` more: waits while ahead of the limit, a little at a time;
-    /// `stop` (a cancel) ends the wait with its error.
+    /// After `bytes` more: waits in small steps while ahead of the limit; `stop` ends the wait.
     pub(crate) fn after(&mut self, bytes: u64, stop: &mut dyn FnMut() -> io::Result<()>) -> io::Result<()> {
         let limit = (self.limit)();
         // A limit set or changed counts from now.
@@ -98,9 +95,7 @@ pub enum Target {
 }
 
 impl Target {
-    /// The copy dialog's text, relative to `base`: a folder for several
-    /// sources, for one that exists, or for text ending in a slash; else
-    /// the one source's new path.
+    /// From `base`: a folder if several sources, it exists or ends in a slash; else the new path.
     pub fn parse(text: &str, base: &Path, sources: usize, to: &dyn Fs) -> Self {
         let text = text.trim();
         let path = command::resolve(text, base);
@@ -219,8 +214,7 @@ pub struct JobView {
     pub finished: Option<std::time::Instant>,
 }
 
-/// Work other than copying: it fills in its progress, stops once cancelled,
-/// and says what it found.
+/// Work other than copying: fills in its progress, stops once cancelled, says what it found.
 pub struct Task {
     pub title: String,
     pub run: TaskFn,
@@ -235,8 +229,7 @@ enum Work {
     Task(Task),
 }
 
-/// The jobs one copy was split into, item by item: an "all" answer in one holds
-/// for those after it, and Cancel in a question stops them all (one job runs at a time).
+/// One copy's per-item jobs, sharing "all" answers, and a question's Cancel that stops them all.
 #[derive(Clone, Default)]
 struct Batch(Arc<Mutex<Choices>>);
 
@@ -304,8 +297,7 @@ impl Queue {
         self.add(operation.title(), Work::Copy(operation, true, Batch::default()))
     }
 
-    /// Each item a job of its own, to cancel or reorder apart; they share the
-    /// "all" answers and a question's Cancel, as one job would.
+    /// Each item its own job to cancel or reorder, sharing "all" answers and Cancel as one job would.
     pub fn push_each(&self, operation: Operation) -> Vec<u64> {
         let Target::Into(_) = &operation.target else {
             return vec![self.push(operation)];
@@ -329,8 +321,7 @@ impl Queue {
         self.add(task.title.clone(), Work::Task(task))
     }
 
-    /// Starts the task now, on a thread of its own beside the queue's one
-    /// at a time; listed, shown and cancelled as the others.
+    /// Starts the task now on its own thread, beside the queue; listed, shown and cancelled as others.
     pub fn run_now(&self, task: Task) -> u64 {
         let (id, cancel) = {
             let mut state = self.lock();
@@ -402,8 +393,7 @@ impl Queue {
             .collect()
     }
 
-    /// A waiting job is dropped; a running one stops at its next buffer,
-    /// leaving no half-written file.
+    /// A waiting job is dropped; a running one stops at its next buffer, leaving no half-written file.
     pub fn cancel(&self, id: u64) {
         self.update(id, |job| match job.view.status {
             Status::Waiting => {
@@ -440,8 +430,7 @@ impl Queue {
         });
     }
 
-    /// At quit: cancels every job, and waits a little for the running ones,
-    /// the queue's and those started at once, to remove their part files.
+    /// At quit: cancels every job and waits a little for running ones to remove their part files.
     pub fn stop_all(&self) {
         for job in self.jobs().iter().filter(|job| !job.status.finished()) {
             self.cancel(job.id);
@@ -453,8 +442,7 @@ impl Queue {
         }
     }
 
-    /// Done jobs finished over `after` ago are forgotten; failed and
-    /// cancelled ones stay until cleared, as they tell what did not happen.
+    /// Forgets jobs done over `after` ago; failed and cancelled ones stay to tell what did not happen.
     pub fn forget_done(&self, after: std::time::Duration) {
         let mut state = self.lock();
         let before = state.jobs.len();
@@ -626,8 +614,7 @@ struct Run<'a> {
     overwrite: Overwrite,
     skip_errors: bool,
     progress: Progress,
-    /// The items done, and where each went: where nothing was, or over a
-    /// file now in the trash. In a folder that was there, each of its own.
+    /// Items done and their targets, onto nothing or a trashed file; each item inside kept folders.
     done: Vec<(PathBuf, PathBuf)>,
     /// The files gone over, now in the trash.
     replaced: Vec<PathBuf>,
@@ -787,8 +774,7 @@ impl Run<'_> {
         Ok(())
     }
 
-    /// Notes `source` done for Undo, where Undo can take it back: `fresh`,
-    /// nothing was there or what was is in the trash; moved, gone from there.
+    /// Notes `source` for Undo when undoable: `fresh` (nothing was there or it is trashed), or moved.
     fn note(&mut self, source: &Path, target: &Path, fresh: bool) {
         let went = self.op.kind == Kind::Copy || self.op.from.metadata(source).is_err();
         if fresh && went && !self.inside_new && self.op.to.metadata(target).is_ok() {
@@ -796,8 +782,7 @@ impl Run<'_> {
         }
     }
 
-    /// Takes away what is at `target`: on this computer to the trash, where
-    /// it can (else for good), noted for Undo.
+    /// Clears `target`: locally to the trash where it can (else for good), noted for Undo.
     fn clear(&mut self, target: &Path) -> io::Result<()> {
         let to = self.op.to.clone();
         if to.metadata(target).is_err() {
@@ -901,8 +886,7 @@ impl Run<'_> {
             .expect("some number is free")
     }
 
-    /// Written under a part name and renamed when whole, so a failed or
-    /// cancelled copy leaves the target as it was; a broken one goes on from its part.
+    /// Written to a part file, renamed when whole, so failures keep the target; a broken one resumes.
     fn copy_file(&mut self, source: &Path, target: &Path, meta: &Meta) -> io::Result<()> {
         let (from, to) = (self.op.from.clone(), self.op.to.clone());
         let before = (self.progress.bytes, self.progress.resumed);
@@ -997,8 +981,7 @@ fn name(path: &Path) -> String {
         .into_owned()
 }
 
-/// Whether a rename can take `source` to `target` on this computer: one
-/// disk, as far as the system tells; else true, the rename trying.
+/// Whether a local rename can do it: one disk as the system tells; else true, to try.
 fn one_disk(source: &Path, target: &Path) -> bool {
     let dir = target.parent().unwrap_or(target);
     #[cfg(unix)]
@@ -1014,8 +997,7 @@ fn one_disk(source: &Path, target: &Path) -> bool {
     true
 }
 
-/// `path` on this computer with the links above it resolved, as far as they
-/// exist; its own name as it is, a link not followed.
+/// `path` with its parent links resolved, as far as they exist; its own name not followed.
 fn resolved(path: &Path) -> PathBuf {
     let (Some(parent), Some(name)) = (path.parent(), path.file_name()) else {
         return path.to_owned();
@@ -1028,9 +1010,7 @@ fn resolved(path: &Path) -> PathBuf {
     parent.join(name)
 }
 
-/// Puts `from` in `target`'s place on `fs` by a rename. What is there goes:
-/// on this computer to the trash, where it can (true), and back from there
-/// if `from` cannot take its place; else as `vfs::replace` has it.
+/// Renames `from` over `target`; locally the old one goes to trash (true), back if that fails.
 fn place(fs: &dyn Fs, from: &Path, target: &Path) -> io::Result<bool> {
     if fs.id() == "local" && fs.metadata(target).is_ok_and(|meta| !meta.is_dir || meta.is_link) {
         let at = std::time::SystemTime::now();
@@ -1132,8 +1112,7 @@ mod tests {
         fs::read_to_string(path).unwrap()
     }
 
-    /// Each item its own job: an "all" answer holds for the next ones, a
-    /// question's Cancel stops the rest.
+    /// Each item its own job: "all" answers hold for the next, a question's Cancel stops the rest.
     #[test]
     fn splits_a_copy_into_jobs() {
         let dir = temp("each");

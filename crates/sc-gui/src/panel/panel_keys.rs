@@ -1,6 +1,4 @@
-//! Total Commander's keys for the panels: swapping them, one's folder in
-//! the other (Ctrl+Left and Right), the root, a folder in a new tab, names
-//! onto the command line, a new text file in the editor.
+//! Total Commander's panel keys: swap, folder to the other side, tabs, command line, new file.
 
 use std::ffi::OsString;
 use std::path::Path;
@@ -63,9 +61,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Ctrl+Left and Ctrl+Right, as Total Commander's: panel `target` shows
-    /// the folder or archive at the other panel's cursor, else that panel's own
-    /// folder. The active panel stays so.
+    /// Ctrl+Left/Right: `target` shows the other panel's cursor folder, else its own; focus stays.
     pub(crate) fn show_in(&mut self, target: usize, window: &mut Window, cx: &mut Context<Self>) {
         let source = self.panels[1 - target].tabs.current();
         let (folder, archive) = (at_folder(source), at_archive(source));
@@ -90,8 +86,7 @@ impl Commander {
         self.navigate_on(self.active, remote, Panel::go_to_root, window, cx);
     }
 
-    /// Ctrl+Up: the folder or archive at the cursor in a new tab; Ctrl+Shift+Up,
-    /// in one of the other panel. On a file, this folder.
+    /// Ctrl+Up: the cursor's folder in a new tab (Ctrl+Shift+Up: other panel); a file: this folder.
     pub(crate) fn open_in_new_tab(&mut self, other: bool, window: &mut Window, cx: &mut Context<Self>) {
         let source = self.panels[self.active].tabs.current();
         let (folder, archive) = (at_folder(source), at_archive(source));
@@ -109,8 +104,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Ctrl+P, Ctrl+Enter and Ctrl+Shift+Enter: the folder, the name at the
-    /// cursor or both onto the command line, quoted with a space in them.
+    /// Ctrl+P, Ctrl+Enter, Ctrl+Shift+Enter: folder, name or both to the command line, quoted.
     pub(crate) fn to_command_line(&mut self, folder: bool, name: bool, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         let entry = panel.current_entry().filter(|entry| !entry.is_parent()).map(|entry| entry.display_name());
@@ -153,8 +147,7 @@ impl Commander {
         }
     }
 
-    /// Shift+F6: the name at the cursor edited in its row, the file's name
-    /// without its extension chosen; the Brief and Thumbnails views ask in a dialog.
+    /// Shift+F6: rename in the row, the stem selected; Brief and Thumbnails views ask in a dialog.
     pub(crate) fn rename_in_place(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let side = self.active;
         let panel = self.panels[side].tabs.current();
@@ -219,8 +212,7 @@ impl Commander {
         self.refresh_folder(&folder, cx);
     }
 
-    /// The row's name and extension cells while it is renamed: the name in a
-    /// field `width` wide; Enter renames, Escape does not.
+    /// A renamed row's name cell: a field `width` wide; Enter renames, Escape cancels.
     pub(crate) fn rename_cell(&self, ix: usize, row: usize, width: Pixels, icon: AnyElement, cx: &mut Context<Self>) -> Result<AnyElement, AnyElement> {
         let renaming = self.renaming.as_ref().filter(|renaming| {
             let entry = self.panels[ix].tabs.current().entries().get(row);

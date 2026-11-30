@@ -1,7 +1,4 @@
-//! The window's own title bar, GNOME's header bar: where the window draws its
-//! frame (GNOME on Wayland always draws none for it; the ☰ button asks for
-//! it), the title, the ☰ button holding the menus, and the window's buttons;
-//! on macOS the toolbar's place in a taller title bar.
+//! The window's own title bar where it draws its frame: GNOME's header bar, macOS's toolbar.
 
 use gpui_kit::assets::IconName as Lucide;
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -28,8 +25,7 @@ impl Commander {
         menus_behind_button(window)
     }
 
-    /// The title bar, where the window draws its own frame; the toolbar taken
-    /// into it, on its left, as GNOME's apps have their buttons.
+    /// The title bar where the window draws its frame; the toolbar on its left, as GNOME's apps.
     pub(crate) fn render_header(&self, toolbar: &mut Option<AnyElement>, window: &Window, cx: &mut App) -> Option<AnyElement> {
         if cfg!(target_os = "macos") {
             return Some(self.render_mac_header(toolbar, window, cx));
@@ -42,7 +38,7 @@ impl Commander {
             let caption = crate::dialogs::dialog_window::caption("Spark Commander".into(), true, lead, window, cx).flex_1().bg(self.colors.bar);
             return Some(h_flex().bg(self.colors.bar).children(toggle).child(caption).into_any_element());
         }
-        // No title beside the toolbar, as GNOME's Files has none beside its buttons; without one, the title.
+        // No title beside the toolbar, as GNOME's Files; without a toolbar, the title.
         let bar = title_bar(if toolbar.is_some() { "" } else { "Spark Commander" }, window, cx)?;
         // Beside the sidebar, which has the window's corner and the app's name.
         let beside = self.sidebar.drawn();
@@ -76,8 +72,7 @@ impl Commander {
         Some(bar.into_any_element())
     }
 
-    /// macOS: the toolbar in the title bar, as Finder's: beside the sidebar,
-    /// which holds the window's buttons and the sidebar's; hidden, the bar has them.
+    /// macOS: the toolbar in the title bar beside the sidebar, which holds the window's buttons.
     fn render_mac_header(&self, toolbar: &mut Option<AnyElement>, window: &Window, cx: &mut App) -> AnyElement {
         let title = toolbar.is_none().then(|| {
             let title = div().font_weight(FontWeight::BOLD).text_color(cx.theme().muted_foreground).child("Spark Commander");
@@ -151,17 +146,14 @@ impl Commander {
     }
 }
 
-/// macOS: the title bar's height with the toolbar in it, and where the window's
-/// buttons sit (AppKit's are 14 px high), as in Finder, Notes and Xcode: inside
-/// the sidebar, which is inset 8 px from the window's edges; then where they end.
+/// macOS, as Finder's: the bar's height, then the window buttons' place in the inset sidebar.
 pub(crate) const MAC_BAR: Pixels = px(46.);
 pub(crate) const MAC_LIGHTS: Point<Pixels> = Point { x: px(19.), y: px(18.) };
 pub(crate) const MAC_LIGHTS_END: f32 = 96.5;
 /// macOS: the toolbar's buttons, their icons 18 px, as large as Notes' and Finder's.
 pub(crate) const MAC_BUTTON: gpui_kit::component::Size = gpui_kit::component::Size::Size(px(24.));
 
-/// macOS: a toolbar group's capsule, as AppKit's: fully round, a shade
-/// lighter than the bar, a fine rim.
+/// macOS: a toolbar group's capsule, as AppKit's.
 pub(crate) fn mac_capsule(buttons: Vec<AnyElement>, cx: &App) -> Div {
     let (fill, rim) = match cx.theme().mode.is_dark() {
         true => (hsla(0., 0., 1., 0.06), hsla(0., 0., 1., 0.14)),
@@ -178,8 +170,7 @@ pub(crate) fn window_bar(title: impl Into<SharedString>, window: &Window, cx: &m
     title_bar(title, window, cx).map(IntoElement::into_any_element)
 }
 
-/// The title bar of a window that draws its own frame: any on GNOME on
-/// Wayland, which draws none, and the main one for its ☰ button.
+/// For windows drawing their own frame: any on GNOME's Wayland, the main one for its ☰ button.
 pub(crate) fn title_bar(title: impl Into<SharedString>, window: &Window, cx: &mut App) -> Option<TitleBar> {
     if !own_frame(window) {
         return None;
@@ -190,7 +181,7 @@ pub(crate) fn title_bar(title: impl Into<SharedString>, window: &Window, cx: &mu
     {
         let pictures = pictures.clone().map(|path| path.to_string_lossy().into_owned().into());
         cx.set_global(WindowButtonPictures(pictures));
-        // Their fill as GNOME's apps draw it: the installed libadwaita's stylesheet, else none; COSMIC's none.
+        // Their fill from the installed libadwaita's stylesheet, as GNOME's apps; none on COSMIC.
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         if let Some(look) = sc_core::system::adwaita::window_buttons().filter(|_| !sc_core::system::theme::on_cosmic()) {
             cx.set_global(gpui_kit::component::WindowButtonLook { fill: look.fill, radius: look.radius.map(px), padding: px(look.padding) });
@@ -219,7 +210,7 @@ pub(crate) fn round_corners(cx: &mut App) {
     }
 }
 
-/// Whether a window's menus are behind the ☰ button, not in a bar: GNOME's, where it draws its own frame.
+/// Menus behind the ☰ button, not in a bar: on GNOME, where the window draws its own frame.
 pub(crate) fn menus_behind_button(window: &Window) -> bool {
     sc_core::settings::menu_button() && own_frame(window)
 }

@@ -1,7 +1,4 @@
-//! Find Files (Alt+F7), as the window's first page: the names, where, the
-//! text inside; searched in the background, the command line's row saying
-//! where, Esc stopping it; what it found then listed in the active panel, as
-//! the window's Feed to Listbox.
+//! Find Files (Alt+F7): searched in the background, Esc stops; found files fill the panel.
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};

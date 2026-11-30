@@ -1,5 +1,4 @@
-//! Go > Manage Bookmarks: Places' bookmarks added, removed, renamed, put in
-//! order (by the buttons or by dragging) or reset; this computer's folders only.
+//! Go > Manage Bookmarks: add, remove, rename, reorder or reset Places' local bookmarks.
 
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;

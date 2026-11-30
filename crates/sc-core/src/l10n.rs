@@ -1,8 +1,4 @@
-//! The app's words in the user's language. `l10n/<tag>.json` hold them as
-//! remoxio's do: each key's ICU message (`{name}`, `{count, plural, one {…}
-//! other {…}}`, `{kind, select, …}`); English, `en.json` with notes for the
-//! translators, is the source and every language's fallback. The language is
-//! the one chosen in Settings, else the system's.
+//! The app's words in the user's language: ICU messages in `l10n/<tag>.json`, English fallback.
 
 use std::collections::HashMap;
 use std::fmt::Display;
@@ -13,8 +9,7 @@ use serde::Deserialize;
 
 include!(concat!(env!("OUT_DIR"), "/l10n.rs"));
 
-/// `t!("key")`, or `t!("key", name = value, …)`: the key's message in the
-/// app's language, its `{name}`s filled in.
+/// `t!("key", name = value, …)`: the key's message in the app's language, `{name}`s filled in.
 #[macro_export]
 macro_rules! t {
     ($key:literal) => {
@@ -135,8 +130,7 @@ pub fn languages() -> Vec<Language> {
     locales.locales.into_iter().filter(|locale| filed(&locale.tag)).map(|locale| Language { tag: locale.tag, name: locale.name, native: locale.native }).collect()
 }
 
-/// The key's message in the app's language (English where it has none); a
-/// key English lacks shows itself, which the tests catch.
+/// The key's message in the app's language, else English; a key English lacks shows as itself.
 pub fn tr(key: &str) -> String {
     tr_args(key, &[])
 }
@@ -151,9 +145,7 @@ pub fn tr_args(key: &str, args: &[(&str, &dyn Display)]) -> String {
     }
 }
 
-/// An ICU message with `args`: `{name}`, plurals (`#` the number; `=2`
-/// before the category) and selects; `''` is an apostrophe, and one before
-/// `{`, `}` or `#` quotes up to the next.
+/// An ICU message with `args` (names, plurals, selects) and ICU's apostrophe quoting.
 fn format(message: &str, args: &[(&str, &dyn Display)], plurals: Option<&PluralRules>) -> String {
     let chars: Vec<char> = message.chars().collect();
     let mut at = 0;

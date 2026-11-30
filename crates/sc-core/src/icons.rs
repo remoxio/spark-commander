@@ -53,8 +53,7 @@ impl IconTheme {
         }
     }
 
-    /// The SVG file name of an entry's icon, as VS Code picks it: file
-    /// name, then extensions longest first (`tar.gz` before `gz`).
+    /// An entry's SVG icon as VS Code picks it: by name, then extensions longest first.
     pub fn icon(&self, name: &str, is_dir: bool, light: bool) -> &str {
         let name = name.to_lowercase();
         let find = |pick: &dyn Fn(&Names) -> Option<&String>| {

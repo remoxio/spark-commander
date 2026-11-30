@@ -1,7 +1,4 @@
-//! Compare By Content: two files side by side, text line by line with the
-//! changed lines paired, other files byte by byte; N and P go from one
-//! difference to the next, Esc closes. The files a server or an archive
-//! has are copied out first, as for the viewer.
+//! Compare By Content side by side, N/P between differences; non-local files copied out first.
 
 use std::ops::Range;
 

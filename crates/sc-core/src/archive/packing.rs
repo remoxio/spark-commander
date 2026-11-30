@@ -1,6 +1,4 @@
-//! Pack (Alt+F5), Unpack Specific Files (Alt+F9) and Test Archives
-//! (Alt+Shift+F9) through the bundled 7-Zip, in the queue with its
-//! progress. Passwords go to 7-Zip's prompt, never on its command line.
+//! Pack, Unpack and Test by the bundled 7-Zip, queued; passwords go to its prompt, not its args.
 
 use std::ffi::OsString;
 use std::io::{self, Read, Write};
@@ -489,8 +487,7 @@ fn run(
     watch(&mut child, progress, Some(errors), report, base, size)
 }
 
-/// Shows the percentages 7-Zip writes to `progress` as bytes of `size`
-/// after `base`; cancelling kills it. Its error is its last stderr line.
+/// Shows 7-Zip's percentages as bytes past `base`; cancel kills it; error: its last stderr line.
 fn watch(
     child: &mut Child,
     progress: impl Read + Send + 'static,
@@ -549,8 +546,7 @@ fn watch(
     }
 }
 
-/// Waits for the second 7-Zip of a pipe.
-/// `child`'s stderr read as it comes, so that it never blocks on it.
+/// `child`'s stderr read as it comes, so it never blocks on a full pipe.
 fn drain(child: &mut Child) -> std::thread::JoinHandle<Vec<u8>> {
     let errors = child.stderr.take();
     std::thread::spawn(move || {

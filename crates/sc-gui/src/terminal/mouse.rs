@@ -1,6 +1,4 @@
-//! The mouse reported to a program that asks for it (mc, htop, vim), as
-//! xterm's control sequences specify: clicks, drags or every move, and the
-//! wheel; in the SGR form, or the old one (UTF-8 coordinates if asked).
+//! The mouse reported to programs that ask (mc, htop, vim), per xterm's control sequences.
 
 use alacritty_terminal::term::TermMode;
 use gpui_kit::{Modifiers, MouseButton};
@@ -14,8 +12,7 @@ pub enum Event {
     Wheel(bool),
 }
 
-/// The bytes for `event` at the screen's `column` and `line` (from 0);
-/// none when the program did not ask for it.
+/// The bytes for `event` at the 0-based `column` and `line`; none unless the program asked.
 pub fn report(event: Event, column: usize, line: usize, modifiers: Modifiers, mode: TermMode) -> Option<Vec<u8>> {
     let asked = mode.intersects(TermMode::MOUSE_MODE);
     let (button, pressed) = match event {
@@ -52,8 +49,7 @@ fn number(button: MouseButton) -> Option<u8> {
     }
 }
 
-/// A coordinate from 1, plus 32: one byte, which ends at 223; in UTF-8 mode
-/// a character, which goes to 2047.
+/// 1-based coordinate plus 32: one byte up to 223, or a UTF-8 character up to 2047.
 fn coordinate(at: usize, utf8: bool) -> Option<Vec<u8>> {
     let value = u32::try_from(at + 32).ok()?;
     match utf8 {

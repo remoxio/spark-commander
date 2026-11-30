@@ -1,5 +1,4 @@
-//! Associate With and Internal Associations: by file mask, the programs
-//! Enter, F3 and F4 run. Kept in the settings.
+//! Associate With and Internal Associations: the programs Enter, F3 and F4 run, by file mask.
 
 use crate::dialogs::Role;
 use std::rc::Rc;

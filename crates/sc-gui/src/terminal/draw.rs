@@ -1,5 +1,4 @@
-//! The screen drawn: each row of the grid one shaped line, its looks as
-//! runs, a cell wide each; backgrounds as rectangles under it; the caret.
+//! Each row one shaped line with cell-wide style runs; backgrounds as rectangles; the caret.
 
 use alacritty_terminal::grid::Dimensions;
 use alacritty_terminal::term::cell::{Cell, Flags};
@@ -169,8 +168,7 @@ pub(super) fn layout(view: &Entity<TerminalView>, bounds: Bounds<Pixels>, window
                 _ => backgrounds.push((line, column, column + span, fill)),
             }
         }
-        // A blank keeps each column a glyph: a wide character's glyph reaches
-        // into its second cell; combining marks stay on their character.
+        // Blanks keep columns aligned: a wide glyph reaches into its next cell; marks stay on theirs.
         let blank = Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER | Flags::HIDDEN;
         let text: String = match cell.flags.intersects(blank) {
             true => " ".into(),

@@ -39,8 +39,7 @@ fn main() {
     .unwrap();
 }
 
-/// Linux: sc-qtstyle, sc-gtkstyle and sc-adwstyle beside the app, where it looks for them,
-/// when their toolkit's development files are here; not when cross-building.
+/// Linux, native builds: the style helpers beside the app, if their toolkit's dev files exist.
 fn style_helpers(manifest: &str) {
     let os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
     if !["linux", "freebsd"].contains(&os.as_str()) || env::var("TARGET").ok() != env::var("HOST").ok() {

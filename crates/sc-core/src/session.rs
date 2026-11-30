@@ -12,7 +12,7 @@ pub struct Session {
     /// The tabs; the open workspace's.
     #[serde(flatten)]
     pub open: OpenTabs,
-    /// Full view's column widths in `Column::ALL`'s order (Name, Ext, Size, Date, Attr first, as before); Name 0 fills the rest.
+    /// Full view's column widths in `Column::ALL`'s order; Name 0 fills the rest.
     pub columns: Vec<f32>,
     /// Full view's columns, Name first; none: Name, Ext, Size, Date, Attr.
     pub shown_columns: Vec<crate::details::Column>,
@@ -42,8 +42,7 @@ pub struct WindowPlace {
     pub width: f32,
     pub height: f32,
     pub maximized: bool,
-    /// The display it was on, by its UUID: x and y are its on macOS, the
-    /// desktop's elsewhere.
+    /// The display it was on, by UUID: x and y are relative to it on macOS, the desktop elsewhere.
     pub display: Option<String>,
 }
 
@@ -119,8 +118,7 @@ impl Session {
     }
 }
 
-/// View > Workspaces: named sets of open tabs; changes go to the open one.
-/// There is always one.
+/// View > Workspaces: named sets of open tabs, always at least one; changes go to the open one.
 #[derive(Serialize, Deserialize)]
 #[serde(default)]
 pub struct Workspaces {

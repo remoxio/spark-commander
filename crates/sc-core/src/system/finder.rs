@@ -1,12 +1,10 @@
-//! macOS: what Finder's context menu does beyond Spark Commander's own
-//! commands, by the system's tools.
+//! macOS: Finder's context-menu actions beyond Spark Commander's own, by the system's tools.
 
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-/// Copies each beside itself, named as Finder's Duplicate names them:
-/// `Name copy.ext`, then `Name copy 2.ext`; the copies.
+/// Copies each beside itself as Finder's Duplicate names them (`Name copy 2.ext`); the copies.
 pub fn duplicate(paths: &[PathBuf]) -> io::Result<Vec<PathBuf>> {
     paths
         .iter()

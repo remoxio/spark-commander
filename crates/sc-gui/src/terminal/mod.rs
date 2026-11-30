@@ -1,7 +1,4 @@
-//! The terminal under the panels: a shell on a pseudo-terminal, its screen
-//! kept by alacritty_terminal (Apache 2.0); drawn by `draw`, its keys and
-//! mouse put into the bytes xterm's control sequences specify by `keys` and
-//! `mouse`.
+//! The terminal under the panels: a pty shell, its screen by alacritty_terminal (Apache 2.0).
 
 mod draw;
 mod keys;
@@ -37,8 +34,7 @@ pub struct Exited;
 
 actions!(terminal, [SendTab, SendBackTab, Interrupt, CopySelection, Paste, NewTerminalTab, CloseTerminalTab, NextTerminalTab, PreviousTerminalTab]);
 
-/// New tab, close tab, next and previous: Konsole's and GNOME Terminal's
-/// keys, Terminal.app's on macOS.
+/// Tab keys as Konsole's and GNOME Terminal's; Terminal.app's on macOS.
 #[cfg(not(target_os = "macos"))]
 const TAB_KEYS: [&str; 4] = ["ctrl-shift-t", "ctrl-shift-w", "ctrl-pagedown", "ctrl-pageup"];
 #[cfg(target_os = "macos")]
@@ -51,8 +47,7 @@ pub fn own_key(key: &str) -> bool {
     TAB_KEYS.contains(&key.as_str()) || KEPT.contains(&key.as_str())
 }
 
-/// The terminal's keys; Tab and Ctrl+C, which the app's root would take
-/// (focus, copy), go to the shell.
+/// The terminal's keys; Tab and Ctrl+C go to the shell, not the app root's focus and copy.
 pub fn bind_keys(cx: &mut App) {
     let here = Some("Terminal");
     let [new, close, next, previous] = TAB_KEYS;
@@ -133,21 +128,18 @@ pub struct TerminalView {
     cell: Size<Pixels>,
     origin: Point<Pixels>,
     history: History,
-    /// The theme's foreground, background and darkness, told to programs
-    /// that ask for their colours.
+    /// The theme's foreground, background and darkness, for programs that ask for the colours.
     theme: (Hsla, Hsla, bool),
     /// The wheel's movement short of a line, kept for the next.
     wheel_rest: f32,
     /// The cell a move was reported at last: each is reported once.
     last_report: Option<(usize, usize)>,
-    /// The pty's descriptor and the shell's process, to tell whether it
-    /// waits at its prompt.
+    /// The pty's descriptor and the shell's process, to tell whether it waits at its prompt.
     #[cfg(unix)]
     pty_fd: i32,
     #[cfg(unix)]
     shell_pid: i32,
-    /// The shell's process group as it first stood in front: under macOS's
-    /// login it is not the started process's.
+    /// The shell's first foreground group: under macOS's login it is not the started process's.
     #[cfg(unix)]
     shell_group: Option<i32>,
     _events: Task<()>,
@@ -229,8 +221,7 @@ impl TerminalView {
         self.term.lock().grid().cursor.point != GridPoint::default()
     }
 
-    /// Whether the shell waits at its prompt, nothing running in front of it;
-    /// none where that cannot be told (Windows).
+    /// Whether the shell waits at its prompt with nothing in front; none where unknown (Windows).
     pub fn idle(&self) -> Option<bool> {
         #[cfg(unix)]
         // SAFETY: asks the pty, which the event loop keeps open, who is in front.
@@ -347,8 +338,7 @@ impl TerminalView {
         self.type_bytes(vec![0x03]);
     }
 
-    /// `text` pasted: marked as pasted where the program asked (DECSET 2004),
-    /// with no ESC that could end the mark early; else line ends as Enter.
+    /// Bracketed if asked (DECSET 2004), with no ESC to end it early; else line ends as Enter.
     fn paste(&mut self, text: &str) {
         let bytes = match self.mode().contains(TermMode::BRACKETED_PASTE) {
             true => format!("\x1b[200~{}\x1b[201~", text.replace('\x1b', "")),
@@ -398,8 +388,7 @@ impl TerminalView {
         GridPoint::new(Line(line as i32 - back), Column(column))
     }
 
-    /// `event` reported to the program, if it asked for the mouse; Shift
-    /// keeps the mouse ours (to select).
+    /// Reports `event` if the program asked for the mouse; Shift keeps it ours, to select.
     fn report(&mut self, event: mouse::Event, position: Point<Pixels>, held: Modifiers) -> bool {
         if held.shift {
             return false;
@@ -561,8 +550,7 @@ impl ScrollbarHandle for History {
     }
 }
 
-/// The 256 colours: the first 16 as VS Code's terminal has them, then
-/// xterm's 6×6×6 cube and its 24 greys.
+/// The 256 colours: VS Code's terminal's first 16, then xterm's 6×6×6 cube and 24 greys.
 fn ansi(index: u8, dark: bool) -> u32 {
     const DARK: [u32; 16] = [
         0x000000, 0xcd3131, 0x0dbc79, 0xe5e510, 0x2472c8, 0xbc3fbc, 0x11a8cd, 0xe5e5e5, 0x666666, 0xf14c4c, 0x23d18b, 0xf5f543, 0x3b8eea,

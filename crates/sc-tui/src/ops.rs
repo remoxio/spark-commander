@@ -1,7 +1,4 @@
-//! File operations, as the window's: F5 Copy and F6 Move by the core's queue
-//! (its questions as dialogs, its progress on the command line's row), F7 New
-//! Folder, F8 Delete, F2 Rename, Shift+F4 New Text File, Undo and Redo, files
-//! on the clipboard, and the operations' list.
+//! File operations as the window's: the core's queue, its questions as dialogs, the jobs list.
 
 use std::collections::HashSet;
 use std::ffi::OsString;
@@ -247,7 +244,7 @@ impl App {
         self.form = Some((form, Purpose::Ops(Asked::Transfer { kind, batch, to, server, folder })));
     }
 
-    /// Into an archive: asked, then 7-Zip packs them into its folder `dir`; another archive's are taken out first.
+    /// Into an archive: asked, then 7-Zip packs them into `dir`; another archive's unpacked first.
     fn ask_pack_into(&mut self, kind: Kind, batch: Batch, archive: PathBuf, dir: PathBuf) {
         if batch.from.id() != "local" {
             return self.say(t!("transfer.archive.local_only"), true);
@@ -387,8 +384,7 @@ impl App {
         }
     }
 
-    /// The queue's news: finished jobs' notes, the panels read again, a job's
-    /// question asked. True when anything changed, for the screen.
+    /// Handles the queue's news (notes, rereads, questions); true when the screen needs drawing.
     pub(crate) fn watch_queue(&mut self) -> bool {
         let version = self.transfers.queue.version();
         if version == self.transfers.version {
@@ -444,7 +440,7 @@ impl App {
                 format!("{}\n\n{}", crate::ui::tilde(&target.display().to_string()), t!("transfer.exists.text", existing = describe(existing), new = describe(source))),
                 vec![Answer::Overwrite, Answer::OverwriteAll, Answer::Skip, Answer::SkipAll, Answer::Rename, Answer::Cancel],
             ),
-            // shortcut: no "As administrator" here: its password prompt would come over scmd's screen; the window offers it.
+            // shortcut: no "As administrator", its prompt would cover scmd's screen; the window offers it.
             Question::Failed { path, error, .. } => (
                 t!("transfer.error.title"),
                 format!("{}\n\n{error}", crate::ui::tilde(&path.display().to_string())),
@@ -466,7 +462,7 @@ impl App {
         Some(format!("{}{more} · {}", state(job), job.title))
     }
 
-    /// F10 and Quit: with operations under way, asked first; else as the window, unless Settings says not to.
+    /// F10 and Quit: asked while operations run, else as the window, unless Settings turns it off.
     pub(crate) fn want_quit(&mut self) {
         let quit = t!("scmd.key_bar.quit");
         let buttons = vec![quit.clone(), t!("alert.cancel")];
@@ -680,8 +676,7 @@ impl App {
         });
     }
 
-    /// Ctrl+C or Ctrl+X: this computer's chosen files, for Ctrl+V; their paths
-    /// on the system's clipboard too, for other programs.
+    /// Ctrl+C/X: the chosen local files for Ctrl+V, their paths on the system clipboard for others.
     pub(crate) fn clip(&mut self, cut: bool) {
         let panel = self.panel();
         if panel.remote().is_some() || panel.in_archive() {
@@ -696,8 +691,7 @@ impl App {
         self.transfers.clipboard = Some((paths, cut));
     }
 
-    /// Ctrl+V: what Ctrl+C or Ctrl+X took, or the files another program put on
-    /// the clipboard, into the active panel's folder; cut ones are moved.
+    /// Ctrl+V: ours or another program's clipboard files into the active folder; cut ones moved.
     pub(crate) fn paste(&mut self) {
         let system = clipboard::text().and_then(|text| clipboard::paths_in(&text));
         let (paths, cut) = match (&self.transfers.clipboard, system) {
@@ -731,7 +725,7 @@ impl App {
         self.transfers.listed = Some(0);
     }
 
-    /// The list's keys: Del cancels, Ctrl+Up and Ctrl+Down move a waiting one, C clears the finished, Esc closes.
+    /// The list's keys: Del cancels, Ctrl+Up/Down reorder waiting, C clears finished, Esc closes.
     pub(crate) fn jobs_key(&mut self, key: &KeyEvent) {
         let jobs = self.transfers.queue.jobs();
         let Some(at) = self.transfers.listed else {

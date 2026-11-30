@@ -1,5 +1,4 @@
-//! The editor's Find and Replace, as VS Code's find does: plain, whole words
-//! or a regular expression, with or without case, and what replaces a match.
+//! The editor's Find and Replace as VS Code's: plain, whole word or regex, case or not.
 
 use std::ops::Range;
 
@@ -84,8 +83,7 @@ impl Finder {
         found.filter(|m| !m.is_empty()).last().map(|m| m.range())
     }
 
-    /// What replaces the match at `found`: `$1` and `${name}` are its groups
-    /// in a regular expression.
+    /// What replaces the match at `found`: `$1` and `${name}` are its regex groups.
     pub fn replacement(
         &self,
         text: &str,

@@ -1,6 +1,4 @@
-//! Internal associations: by file mask, the programs Enter, F3 and F4 run
-//! instead of the system's and the built-in ones. Without one, Enter runs
-//! programs and opens other files as the system does.
+//! Internal associations: by file mask, the programs Enter, F3 and F4 run before the system's.
 
 use std::io;
 use std::path::Path;
@@ -81,8 +79,7 @@ pub fn mask_for(name: &str) -> String {
     }
 }
 
-/// Enter on a file: its association's program, else the file itself if it
-/// is a program, else the system's choice.
+/// Enter on a file: its association, else the file if a program, else the system's choice.
 pub fn open(list: &[Association], file: &Path, executable: bool) -> io::Result<()> {
     let name = file.file_name().unwrap_or_default().to_string_lossy();
     if let Some(found) = find(list, &name).filter(|a| !a.open.trim().is_empty()) {

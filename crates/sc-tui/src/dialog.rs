@@ -142,8 +142,7 @@ impl Form {
         matches!(self.fields[ix], Field::Check { on: true, .. })
     }
 
-    /// Tab and Shift+Tab go round the fields; Up and Down too, but in a
-    /// line with history, which they bring back.
+    /// Tab and Shift+Tab cycle fields, as do Up and Down except in a line with history.
     pub fn key(&mut self, key: &KeyEvent) -> Answer {
         // Only a question: Enter or Esc.
         if self.fields.iter().all(|field| matches!(field, Field::Note(_))) {

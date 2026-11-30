@@ -1,5 +1,4 @@
-//! The file panels: their views and keys, entries' icons, dragging, folder
-//! sizes and archives opening.
+//! The file panels: views, keys, icons, dragging, folder sizes and archives.
 
 pub mod app_icons;
 pub mod details;

@@ -1,6 +1,4 @@
-//! Linux and the BSDs: the files' right-click menu as the desktop's file
-//! manager has it, its Open With and actions read from the system
-//! (sc-core's desktop), with Total Commander's own items.
+//! Linux and BSDs: the desktop file manager's right-click menu, plus Total Commander's items.
 
 use std::io;
 use std::path::PathBuf;
@@ -102,8 +100,7 @@ impl Commander {
         }
     }
 
-    /// What the menu's commands work on: the chosen files, or the folder
-    /// when the menu is the folder's; and the folder.
+    /// What the commands work on: the chosen files or the folder (its own menu), and the folder.
     fn menu_paths(&self) -> Option<(Vec<PathBuf>, PathBuf)> {
         let panel = self.panels[self.active].tabs.current();
         if panel.remote().is_some() || panel.in_archive() {
@@ -209,8 +206,7 @@ impl Commander {
     }
 }
 
-/// Dolphin's order: open, the desktop's actions, clipboard, archive,
-/// rename and trash, properties.
+/// Dolphin's order: open, actions, clipboard, archive, rename and trash, properties.
 fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<PopupMenu>) -> PopupMenu {
     let Target { folder, local, in_archive, single, archives, apps, actions, templates } = target;
     if folder {
@@ -282,8 +278,7 @@ fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<
     menu.command(sc_core::t!("context_menu.properties"), Command::Properties)
 }
 
-/// The desktop's actions: the top-level ones here, the rest in Actions;
-/// those of a submenu under its name.
+/// Desktop actions: top-level ones here, the rest under Actions, a submenu's under its name.
 fn with_actions(menu: PopupMenu, actions: Vec<DesktopAction>, window: &mut Window, cx: &mut Context<PopupMenu>) -> PopupMenu {
     let (top, nested): (Vec<_>, Vec<_>) = actions.into_iter().partition(|action| action.top_level);
     let menu = group(menu, top, false, window, cx);

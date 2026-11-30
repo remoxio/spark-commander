@@ -1,5 +1,4 @@
-//! Colours and lines from a Midnight Commander skin (.ini): our two, built in,
-//! Pastel Night the default, or any of mc's by name ("default", mc's own look).
+//! Colours and lines from a Midnight Commander skin (.ini): our two built in, or mc's by name.
 
 use std::collections::HashMap;
 use std::io;
@@ -32,7 +31,7 @@ pub struct Skin {
     pub title: Style,
     pub error: Style,
     pub menu: Style,
-    /// The open menu's name and the item under the cursor; the letters to press; what scmd cannot do yet.
+    /// The open menu's name and cursor item; the letters to press; what scmd cannot do yet.
     pub menu_selected: Style,
     pub menu_hot: Style,
     pub menu_hot_selected: Style,
@@ -49,8 +48,7 @@ pub struct Skin {
     pub editor_whitespace: Style,
     pub editor_nonprintable: Style,
     pub editor_line_numbers: Style,
-    /// Colours over the text by `syntax::Kind`: keywords, strings, comments, numbers,
-    /// markup, a diff's added and removed lines; only what each gives.
+    /// Colours by `syntax::Kind` over the text; only what each skin gives.
     pub syntax: [Style; 7],
     /// Files' colours over the panel's.
     pub directory: Style,
@@ -69,8 +67,7 @@ pub struct Skin {
 impl Default for Skin {
     /// mc's own look, in the terminal's palette.
     fn default() -> Self {
-        // Fixed 256-colour shades: themes repaint only the first 16, and Breeze's
-        // magenta and yellow are unreadable on its blue.
+        // Fixed 256-colour shades: themes repaint only the first 16, Breeze's unreadable on its blue.
         let (yellow, pink, green) = (Color::Indexed(228), Color::Indexed(219), Color::Indexed(120));
         let panel = Style::new().fg(Color::Gray).bg(Color::Blue);
         let bar = Style::new().fg(Color::Black).bg(Color::Cyan);
@@ -116,7 +113,7 @@ impl Default for Skin {
     }
 }
 
-/// Where a skin gives the syntax colours: ours in `[editor]`, which mc passes over; a diff's as mc's diff viewer.
+/// Where skins give syntax colours: ours in `[editor]`, which mc skips; a diff's as mc's viewer.
 const SYNTAX_KEYS: [(&str, &str); 7] = [
     ("editor", "syntaxkeyword"),
     ("editor", "syntaxstring"),
@@ -158,8 +155,7 @@ pub fn names() -> Vec<String> {
     BUILT_IN.iter().map(|(name, _)| (*name).to_owned()).collect()
 }
 
-/// Ours by name ("Pastel Night" too), else mc's `<name>.ini` in its skins
-/// folders, or a file's path; "default", mc's look.
+/// Ours by name, else mc's `<name>.ini` in its skins folders, or a path; "default": mc's look.
 pub fn load(name: &str) -> io::Result<Skin> {
     let name = name.trim();
     let name = name.strip_suffix(".ini").unwrap_or(name);
@@ -276,8 +272,7 @@ impl Ini {
         self.values.get(&(section.to_owned(), key.to_owned())).map(String::as_str)
     }
 
-    /// `fg;bg;attributes`, as mc takes it: a colour not given is the
-    /// section's `_default_` one, then `[core]`'s.
+    /// `fg;bg;attributes` as mc reads; a colour not given falls back to `_default_`, then `[core]`.
     fn style(&self, section: &str, key: &str) -> Style {
         let mut style = self.own(section, key);
         for (section, key) in [(section, "_default_"), ("core", "_default_")] {

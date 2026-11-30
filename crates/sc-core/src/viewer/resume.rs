@@ -1,7 +1,4 @@
-//! Where a long video, a sound mix or a book was left, to go on from there
-//! next time, as Plex does. Files are known by a fingerprint of their
-//! contents, not by their path: renamed, moved or copied to another disk,
-//! they keep their place.
+//! Where a long video, mix or book was left, by contents so moved or renamed files keep it.
 
 use std::collections::HashMap;
 use std::fs::File;
@@ -25,9 +22,7 @@ const FILE: &str = "positions.json";
 /// Each end's bytes the fingerprint reads; a smaller file it reads whole.
 const CHUNK: usize = 64 * 1024;
 
-/// A file by its contents: its size and a hash of its first and last 64 KiB
-/// (all of it when smaller), as OpenSubtitles' and Kodi's hash, so a 10 GB
-/// movie takes no longer than a book.
+/// Size plus a hash of the first and last 64 KiB (as Kodi's), so a 10 GB movie hashes fast.
 pub fn fingerprint(path: &Path) -> io::Result<String> {
     let mut file = File::open(path)?;
     let size = file.metadata()?.len();

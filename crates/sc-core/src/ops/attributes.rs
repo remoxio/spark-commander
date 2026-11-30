@@ -1,5 +1,4 @@
-//! Change Attributes: permission bits set or cleared, and the modification
-//! time, optionally on everything inside the chosen folders.
+//! Change Attributes: permission bits and modification time, optionally recursive.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -43,8 +42,7 @@ impl Change {
     }
 }
 
-/// Each bit of `BITS` as the chosen entries have it: all on, all off, or
-/// mixed (none).
+/// Each bit of `BITS` as the entries have it: all on, all off, or mixed (none).
 pub fn common_bits(modes: &[u32]) -> [Option<bool>; 9] {
     BITS.map(|(bit, _)| {
         let on = modes.iter().filter(|mode| *mode & bit != 0).count();

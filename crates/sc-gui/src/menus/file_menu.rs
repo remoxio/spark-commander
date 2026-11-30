@@ -1,5 +1,4 @@
-//! macOS: the files' right-click menu, as Finder's: what is right-clicked,
-//! or what is marked if that is, opened, shown, renamed, copied.
+//! macOS: the files' right-click menu, as Finder's, on the clicked or the marked entries.
 
 use std::path::{Path, PathBuf};
 

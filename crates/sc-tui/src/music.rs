@@ -1,6 +1,4 @@
-//! Sound in the viewer: mpv plays it, its cover above the spectrum's bars,
-//! the place and the volume under them. Space pauses, Left and Right seek,
-//! + and - change the volume, M mutes.
+//! Sound in the viewer, played by mpv: Space pauses, Left/Right seek, +/- volume, M mutes.
 
 use std::path::Path;
 use std::time::{Duration, Instant};
@@ -183,7 +181,7 @@ fn led(share: f32) -> Color {
     }
 }
 
-/// ▶ 1:05 / 3:20 ━━━━━━─────── 100%, and the keys where there is room; the volume struck through when muted.
+/// ▶ 1:05 / 3:20 ━━━─── 100%, keys where there is room; volume struck through when muted.
 fn place(buf: &mut Buffer, area: Rect, state: &sc_core::viewer::media::State, style: Style) {
     let mark = if state.paused { "❚❚" } else { "▶" };
     let left = format!("{mark} {} / {} ", clock(state.position), clock(state.duration));

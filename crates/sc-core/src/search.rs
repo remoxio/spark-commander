@@ -1,6 +1,4 @@
-//! Find Files, as Total Commander's: by name, text, date, size and
-//! attributes, inside archives too, from the disk or the locate index; and
-//! duplicate files.
+//! Find Files, as Total Commander's: name, text, date, size, attributes, archives; and duplicates.
 
 use std::collections::HashMap;
 use std::fs::{self, File};
@@ -22,8 +20,7 @@ use crate::{archive, associations, viewer::codepage, settings};
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Query {
-    /// `*.txt *.md | backup* old/`: masks, a name without `*` or `?` being
-    /// part of the name; after `|` those left out, folders by their `/`.
+    /// `*.txt | backup* old/`: plain words match within names; after `|` excluded, folders end in `/`.
     pub names: String,
     /// `names` is a regular expression.
     pub regex: bool,
@@ -234,9 +231,7 @@ impl Found {
     }
 }
 
-/// Searches `places`: folders, or files to check (what a search found
-/// before); `places(&query.places)` unless so. Blocks, so run it off the
-/// UI thread. `stop` ends it early.
+/// `places` are folders or files from an earlier search; blocks, so run it off the UI thread.
 pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn FnMut(Event)) -> Result<(), String> {
     let search = Search::new(query, stop)?;
     if places.is_empty() {
@@ -372,7 +367,7 @@ const CHUNK: u64 = 1 << 20;
 // shortcut: a match across more lines than fit in this is missed; join chunks if one ever is.
 const OVERLAP: usize = 64 << 10;
 /// A line longer than a chunk is read on to its end, up to this.
-// shortcut: a longer line is searched in pieces, its anchors at their edges; raise it if one matters.
+// shortcut: longer lines searched in pieces, anchored at their edges; raise it if one matters.
 const LONGEST: usize = 16 << 20;
 
 impl<'a> Search<'a> {
@@ -728,9 +723,7 @@ impl TextSearch {
         has.is_ok_and(|has| has != self.not_containing)
     }
 
-    /// A chunk at a time, each searched up to its last line's end, so that
-    /// ^, $ and \b see the file's lines, not the chunk's edges; the rest goes
-    /// on with the next, after lines kept for a match across them.
+    /// Chunk by chunk, cut at the last line's end so ^, $ and \b see lines, not chunk edges.
     fn in_data(&self, path: &Path, stop: &AtomicBool) -> io::Result<bool> {
         let mut file = File::open(path)?;
         let mut buffer = Vec::with_capacity(2 * CHUNK as usize + OVERLAP);
@@ -1027,7 +1020,7 @@ mod tests {
         assert_eq!(not, ["other/a.txt", "sub/c.txt", "wide.txt"]);
         assert_eq!(names(&query(text("Grüße"))), Vec::<String>::new());
         assert_eq!(names(&query(Text { utf16: true, utf8: false, ..text("grüße") })), ["wide.txt"]);
-        // Lines, not chunks: "end$" is a line's end, also where a chunk ends mid-line; big-endian text past the first chunk.
+        // Lines, not chunks: "end$" across a chunk's edge; and big-endian text past the first chunk.
         let mut long = "x".repeat(CHUNK as usize - 3) + "end and on\n";
         fs::write(root.join("long.txt"), &long).unwrap();
         assert_eq!(names(&query(Text { regex: true, ..text("end$") })), Vec::<String>::new());

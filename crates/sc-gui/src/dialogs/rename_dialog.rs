@@ -1,6 +1,4 @@
-//! The Multi-Rename Tool (Ctrl+M): masks, search and replace, case and
-//! counter, with the new names previewed as they are typed. Start renames,
-//! Undo takes it back.
+//! The Multi-Rename Tool (Ctrl+M): masks, replace, case, counter, previewed as typed.
 use gpui_kit::component::scroll::ScrollableElement as _;
 
 use std::collections::HashSet;
@@ -256,8 +254,7 @@ impl RenameDialog {
 }
 
 impl Commander {
-    /// The side's panel reads its folder again.
-    /// The folders on this computer shown, read again; marks and cursor stay.
+    /// The local folders shown read again; marks and cursor stay.
     pub(crate) fn reread_local(&mut self, cx: &mut Context<Self>) {
         for ix in 0..self.panels.len() {
             let panel = self.panels[ix].tabs.current();
@@ -274,8 +271,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Panel `ix` reads its folder again off the UI thread, shown at once when quick, else when
-    /// read (a network mount that hangs keeps the old list meanwhile); one such read per side at a time.
+    /// Panel `ix` rereads off the UI thread (a hung mount keeps the old list); one read per side.
     fn read_again(&mut self, ix: usize, cx: &mut Context<Self>) {
         let Some((folder, read)) = self.panels[ix].tabs.current().reading() else {
             // Search results, an archive: as before, here.

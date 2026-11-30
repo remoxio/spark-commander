@@ -1,8 +1,4 @@
-//! A dialog as a window of its own, as Total Commander's: the system draws its
-//! frame (KWin's decoration on KDE; on Windows the app, as Windows 11's caption), it is
-//! centred over the window it was opened from, which takes no input while it
-//! is open, and minimized with it; on macOS a sheet of that window. As tall as
-//! its content; Enter is its OK, Escape closes it.
+//! Dialogs as modal windows of their own, as Total Commander's; on macOS a sheet.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -107,8 +103,7 @@ impl Main {
     }
 }
 
-/// What Enter does, on the dialog window, true to close it; with a label, an OK
-/// button under the content too (Cancel beside it).
+/// What Enter does, true to close; with a label, an OK and Cancel button under the content too.
 pub(crate) struct Ok {
     pub label: Option<String>,
     pub cancel: bool,
@@ -123,9 +118,7 @@ impl Ok {
     }
 }
 
-/// `build`'s view as a dialog: in a window of its own here (`size` about its
-/// size), else in `window`, `size`'s width; Enter runs `ok` (true: it closes).
-/// The view has its own buttons; it answers with `answer`, closes with `close`.
+/// `build`'s view as a dialog, separate or in `window`; Enter runs `ok`, true closing it.
 pub(crate) fn show<V: Render>(
     title: String,
     size: Size<Pixels>,
@@ -154,8 +147,7 @@ pub(crate) fn show<V: Render>(
     });
 }
 
-/// `f` on the window the dialog was opened from: `main`'s, once its turn is
-/// over; else at once on `window`, which it is in.
+/// `f` on the opener: `main`'s once its turn ends, else at once on `window`, which holds it.
 pub(crate) fn answer(main: Option<Main>, window: &mut Window, cx: &mut App, f: impl FnOnce(&mut Window, &mut App) + 'static) {
     match main {
         Some(main) => main.run(cx, f),
@@ -178,8 +170,7 @@ struct DialogWindow {
     focus: FocusHandle,
     /// A question: on GNOME as libadwaita's alert.
     alert: bool,
-    /// The window it asks over, and whether it dims it (an alert, a page with
-    /// `responses`, on GNOME); its own window.
+    /// The window it asks over, whether it veils it (a GNOME alert), and its own window.
     asked: AnyWindowHandle,
     veiled: Rc<Cell<bool>>,
     own: AnyWindowHandle,
@@ -208,8 +199,7 @@ fn adwaita() -> bool {
     sc_core::system::theme::control_style() == Some(sc_core::system::theme::ControlStyle::Adwaita)
 }
 
-/// GNOME: libadwaita's alert buttons, a row as wide as the dialog under a line,
-/// flat and bold, divided by lines, in the order given.
+/// GNOME: libadwaita's alert buttons, a full-width row of flat bold ones divided by lines.
 fn alert_row(buttons: Vec<Stateful<Div>>, cx: &App) -> Div {
     let line = cx.theme().border;
     let buttons = buttons.into_iter().enumerate().map(move |(ix, button)| button.when(ix > 0, |button| button.border_l_1().border_color(line)));
@@ -232,8 +222,7 @@ fn alert_button(id: impl Into<ElementId>, label: SharedString, color: Hsla, cx: 
         .child(label)
 }
 
-/// `build`'s view in a dialog window over `parent`, `size` as it is about: the
-/// desktop centres it at that size, and it grows or shrinks to its content.
+/// `build`'s view in a dialog over `parent`, centred at about `size`, then fit to its content.
 pub(crate) fn open<V: Render>(
     title: String,
     size: Size<Pixels>,
@@ -292,13 +281,13 @@ fn open_now<V: Render>(
     let bounds = parent.bounds();
     // Its height up to the screen's, not its owner's: Settings is taller than a small main window.
     let screen = parent.display(cx).map_or(bounds.size.height, |display| display.bounds().size.height);
-    // GNOME: its own frame's shadow around the page, 20 px a side (GPUI Kit's), so the page keeps its size.
+    // GNOME: its frame's 20 px shadow (GPUI Kit's) around the page, which keeps its size.
     let page = size.width;
     let size = match sc_core::settings::menu_button() {
         true => size + gpui_kit::size(px(40.), px(40.)),
         false => size,
     };
-    // shortcut: the window opens at the guessed height and is centred at that; GPUI cannot open one hidden till it is laid out.
+    // shortcut: centred at a guessed height, re-centre once GPUI can lay a hidden window out.
     let origin = bounds.center() - point(size.width / 2., size.height / 2.);
     let over = crate::Over::at(WindowBounds::Windowed(Bounds { origin, size }), parent, cx);
     let options = WindowOptions {
@@ -306,8 +295,7 @@ fn open_now<V: Render>(
         is_resizable: false,
         // Windows: it minimizes the app (`native_dialog`).
         is_minimizable: cfg!(windows),
-        // GNOME: its own frame, without a title bar, as libadwaita's dialogs; COSMIC: its own title bar,
-        // close alone, as COSMIC's puts minimize and maximize on every one it draws; elsewhere the desktop's.
+        // GNOME and COSMIC: our own frame (COSMIC's adds minimize, maximize); elsewhere the desktop's.
         window_decorations: (sc_core::settings::menu_button() || sc_core::system::theme::on_cosmic()).then_some(WindowDecorations::Client),
         // Linux: the desktop's own title bar untitled, the title a heading in the window.
         ..crate::over_main_window(if cfg!(target_os = "linux") { String::new() } else { title.clone() }, over, cx)
@@ -374,8 +362,7 @@ fn open_now<V: Render>(
     }
 }
 
-/// A question with an OK and a Cancel button, in a window of its own here, else
-/// in `window`; `ok` on `window` once it closed.
+/// An OK/Cancel question, its own window or in `window`; `ok` runs on `window` once it closed.
 pub(crate) fn question(
     title: String,
     text: String,
@@ -488,7 +475,7 @@ impl Render for DialogWindow {
         let (frame_w, frame_h) = (pad.left + pad.right, pad.top + pad.bottom);
         let own = frame_w > px(0.);
         if wanted > px(0.) && (off(wanted + frame_h, viewport.height) || (cfg!(windows) || own) && off(self.width + frame_w, viewport.width)) {
-            // Windows: centred over its owner again, after this frame (its messages come at once); elsewhere the system places it.
+            // Windows: re-centred on its owner after this frame, as its messages come at once.
             #[cfg(windows)]
             if let Some(hwnd) = hwnd(window) {
                 let device = |side: Pixels| (f32::from(side) * window.scale_factor()).round() as i32;
@@ -509,7 +496,7 @@ impl Render for DialogWindow {
                 let _ = asked.update(cx, |_, window, _| window.refresh());
             });
         }
-        // GNOME: no title bar, as libadwaita's dialogs; another desktop drawing none on Wayland: an untitled one.
+        // GNOME: no title bar, as libadwaita's; a Wayland desktop drawing none: an untitled one.
         #[cfg(not(windows))]
         let header = match sc_core::settings::menu_button() {
             true => None,
@@ -590,10 +577,7 @@ impl Render for DialogWindow {
     }
 }
 
-/// Windows: the caption as Windows 11 draws it, a dialog's without maximize (as
-/// KWin's): the app's icon, the title, minimize (maximize) and close in 46 px cells;
-/// Windows moves the window by it and takes the buttons' clicks.
-/// `lead`: the room before the icon, 8 px at the window's edge.
+/// Windows: a Windows 11 caption, `lead` before its icon; Windows drags by it, takes its clicks.
 pub(crate) fn caption(title: SharedString, maximize: bool, lead: Pixels, window: &Window, cx: &App) -> Div {
     use gpui_kit::component::{AlertIcon, NativeControls};
     let theme = cx.theme();
@@ -637,8 +621,7 @@ pub(crate) fn caption(title: SharedString, maximize: bool, lead: Pixels, window:
         .child(close.child(glyph("\u{E8BB}")))
 }
 
-/// Windows: the window's menu, at the pointer or under the caption's left end (as
-/// Alt+Space), once this event is over: its own loop would run inside GPUI's.
+/// Windows: the system menu, after this event, as its own loop would run inside GPUI's.
 #[cfg(windows)]
 fn system_menu(window: &Window, below_caption: bool, cx: &mut App) {
     if let Some(hwnd) = hwnd(window) {
@@ -663,10 +646,7 @@ pub(crate) enum Style {
     Discard,
 }
 
-/// `text` (under a small `note`) and a button for each choice, in a dialog
-/// window over `parent`; a button closes it, then runs on `parent`. The
-/// choices as Windows orders them, the last one leaving things as they were
-/// (Cancel).
+/// A button per choice under `text` in a dialog over `parent`, in Windows' order, Cancel last.
 pub(crate) fn choose(title: String, note: Option<String>, text: String, choices: Vec<Choice>, width: Pixels, parent: &mut Window, cx: &mut App) {
     open_alert(title, size(width, px(200.)), parent, cx, move |main, _, cx| (cx.new(|_| Choose { note, text, choices: choices.into(), main }), None));
 }

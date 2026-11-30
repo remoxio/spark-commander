@@ -1,5 +1,4 @@
-//! Compare By Content: two text files line by line, side by side, changed
-//! lines paired; other files byte by byte, 16 to a row.
+//! Compare By Content: text line by line, changes paired side by side; others 16 bytes a row.
 
 use std::fs::File;
 use std::io::{self, Read};
@@ -90,8 +89,7 @@ impl Bytes {
         self.sizes.0.max(self.sizes.1).div_ceil(BYTES_PER_ROW as u64) as usize
     }
 
-    /// The row as offset, hex and characters on each side, with the
-    /// byte ranges of the text that differ from the other side.
+    /// Offset, hex and characters per side, with the ranges that differ from the other side.
     pub fn row(&self, ix: usize) -> [(String, Vec<Range<usize>>); 2] {
         let at = (ix * BYTES_PER_ROW) as u64;
         let [a, b] = self.files.each_ref().map(|file| {
@@ -140,8 +138,7 @@ fn read_at(file: &File, at: u64, buf: &mut [u8]) -> io::Result<usize> {
     std::os::windows::fs::FileExt::seek_read(file, buf, at)
 }
 
-/// The files to compare, as Total Commander: two marked here; else this
-/// panel's marked file or cursor's against the other's, or its namesake there.
+/// As Total Commander: two marked here, else this one's against the other's choice or namesake.
 pub fn pair(this: &Panel, other: &Panel) -> Option<[Origin; 2]> {
     let files = |panel: &Panel| -> Vec<Origin> {
         let marked = panel.entries().iter().filter(|e| panel.is_marked(e));
@@ -317,8 +314,7 @@ fn read_full(file: &mut File, buf: &mut [u8]) -> io::Result<usize> {
     Ok(filled)
 }
 
-/// The rows shown: all, or only those of the differences with `context`
-/// rows around them, a gap between each part.
+/// The rows shown: all, or the differences with `context` rows around, gaps between parts.
 #[derive(Debug, Default)]
 pub struct Visible {
     parts: Vec<Range<usize>>,

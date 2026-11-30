@@ -1,6 +1,4 @@
-//! Compare By Content in a window of its own, as Total Commander's: the
-//! two files' paths, text side by side scrolling together or bytes in hex,
-//! next and previous difference, and the current row's two lines below.
+//! Compare By Content in a window of its own, as Total Commander's: text side by side or hex.
 
 use std::ops::Range;
 use std::path::{Path, PathBuf};

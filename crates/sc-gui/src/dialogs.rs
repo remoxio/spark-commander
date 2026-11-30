@@ -36,9 +36,7 @@ pub(crate) enum Role {
     Apply,
 }
 
-/// A dialog's buttons, written as Windows orders them, in this desktop's
-/// order: KDE's Apply before Cancel; macOS's and GTK's Apply first, the others
-/// the other way round, Cancel, the main one last.
+/// Buttons written in Windows' order, put in this desktop's (KDE's, macOS's or GTK's).
 pub(crate) fn ordered<T>(buttons: impl IntoIterator<Item = (Role, T)>) -> Vec<T> {
     arrange(button_order(), buttons.into_iter().collect())
 }
@@ -73,11 +71,7 @@ pub(crate) fn ok_cancel<T>(ok: T, cancel: T) -> Vec<T> {
     ordered([(Role::Main, ok), (Role::Dismiss, cancel)])
 }
 
-/// A dialog's answers: Cancel, the main action (OK, Copy, Save), or Close alone.
-/// On GNOME as libadwaita's alert: a row out to the dialog's edges under a line,
-/// equal parts, flat and bold, Cancel first and the main one last, its label in the
-/// accent, a dangerous one's red; the dialog then dims the window it was opened
-/// over, as an alert (`Responding`). Elsewhere the footer, in this desktop's order.
+/// A dialog's answers; on GNOME as libadwaita's alert, dimming its window; elsewhere the footer.
 pub(crate) fn responses(cx: &App, buttons: impl IntoIterator<Item = (Role, Button)>) -> AnyElement {
     let mut buttons: Vec<(Role, Button)> = buttons.into_iter().collect();
     if sc_core::system::theme::control_style() != Some(sc_core::system::theme::ControlStyle::Adwaita) {
@@ -143,19 +137,17 @@ pub(crate) fn footer(cx: &App) -> Div {
     })
 }
 
-/// Linux's dialog windows (not macOS's, nor Windows' in-window ones): Settings' page between lines, under its
-/// title and over the buttons, as KDE's System Settings; Settings' and Shortcuts' buttons under a line across the window.
+/// Linux's dialog windows: pages and buttons set off by lines, as KDE's System Settings.
 pub(crate) fn lined(cx: &App) -> bool {
     dialog_window::separate() && !cx.has_global::<gpui_kit::component::MacControls>()
 }
 
-/// A dialog's buttons under a line across its window, 16 px under what is over them, where `lined`; `gap` the
-/// space its column already puts between them.
+/// Buttons under a line across the window, 16 px below what is over them; `gap` the column's.
 pub(crate) fn line_over(buttons: Div, gap: Pixels, cx: &App) -> Div {
     buttons.when(lined(cx), |row| row.mt(px(16.) - gap).mx(px(-16.)).px_4().pt_4().border_t_1().border_color(cx.theme().border))
 }
 
-/// A dialog's scrolling page or list, its scrollbar at the window's right edge (over the 16 px padding), not afloat in the padding.
+/// A scrolling page or list, its scrollbar at the window's edge over the padding, not in it.
 pub(crate) fn edge_scrolled(area: Stateful<Div>) -> Div {
     let width = gpui_kit::component::scroll::Scrollbar::width();
     let edge = dialog_window::separate();
@@ -169,7 +161,7 @@ pub(crate) fn edge_scrolled(area: Stateful<Div>) -> Div {
         .child(area.pr(if edge { width + px(16.) } else { width }).overflow_y_scrollbar())
 }
 
-/// A list in its frame, the scrollbar inside it beside the rows, as GTK's and Qt's lists; filling its column.
+/// A framed list, the scrollbar inside beside the rows as GTK's and Qt's, filling its column.
 pub(crate) fn framed_list(list: Stateful<Div>, cx: &App) -> Div {
     let theme = cx.theme();
     let width = gpui_kit::component::scroll::Scrollbar::width();

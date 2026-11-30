@@ -1,9 +1,4 @@
-//! Add-ons: what the app works without, downloaded and updated apart from
-//! it: the Craft tools (office documents), libmpv (video and sound) and
-//! rclone (online storage). Our builds, a zip per platform on the project's
-//! GitHub release `addons`, listed with their versions and SHA-256 in its
-//! `addons.json`; installed in the user's data folder, where `bundled::path`
-//! finds them.
+//! Add-ons the app runs without (Craft, libmpv, rclone): our GitHub builds, SHA-256 checked.
 
 pub(crate) mod bundled;
 
@@ -94,8 +89,7 @@ impl Addon {
     }
 }
 
-/// The missing add-on that would show this file: libmpv a video, sound, or
-/// HEIC or AVIF picture; the Craft tools an office document.
+/// The missing add-on that would show this file: libmpv media, HEIC, AVIF; Craft office files.
 pub fn wanted_for(path: &Path) -> Option<Addon> {
     if crate::viewer::media::is_media(path) || crate::viewer::media::is_still(path) {
         return (!crate::viewer::media::available()).then_some(Addon::Media);
@@ -267,8 +261,7 @@ fn open(source: &str) -> io::Result<(Box<dyn Read + Send>, Option<u64>)> {
     Ok((Box::new(response.into_body().into_reader()), size))
 }
 
-/// Downloads, checks and installs `release`, over what is there; `progress`
-/// gets the bytes so far. Blocks.
+/// Downloads, checks and installs `release` over what is there; `progress` gets bytes. Blocks.
 pub fn install(addon: Addon, release: &Release, download: &Download, progress: &dyn Fn(u64)) -> io::Result<()> {
     let root = folder().ok_or_else(|| io::Error::other(crate::t!("addons.error.no_folder")))?;
     install_in(&root, addon, release, download, progress)
@@ -415,7 +408,7 @@ mod tests {
         assert_eq!(std::fs::metadata(installed.join("rclone")).unwrap().permissions().mode() & 0o111, 0o111);
         let left: Vec<_> = std::fs::read_dir(&root).unwrap().map(|entry| entry.unwrap().file_name()).collect();
         assert_eq!(left, ["rclone"], "no download or old copy left");
-        // An update cut off between its renames: the old one comes back, and the next update keeps it till it is done.
+        // An update cut off between renames: the old one returns, kept till the next update is done.
         std::fs::rename(&installed, root.join(".rclone.old")).unwrap();
         recover(&root, "rclone");
         assert_eq!(std::fs::read_to_string(installed.join("version.txt")).unwrap(), "1.1");

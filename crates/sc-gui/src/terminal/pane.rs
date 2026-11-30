@@ -1,5 +1,4 @@
-//! The terminal under the panels: its tabs, each a shell; shown or hidden;
-//! the command line's commands run there, in the active panel's folder.
+//! The terminal under the panels: tabs of shells, where the command line's commands run.
 
 use std::path::{Path, PathBuf};
 
@@ -199,8 +198,7 @@ impl Commander {
         }
     }
 
-    /// `cd` to the active panel's folder, unless the shell is there, on a
-    /// server or busy. Linux and macOS: Windows' PowerShell cannot be told idle.
+    /// `cd` to the panel's folder unless already, remote or busy; PowerShell cannot be told idle.
     fn send_panel_folder(&mut self, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         let folder = panel.folder().to_owned();
@@ -217,8 +215,7 @@ impl Commander {
         tab.dir = Some(folder);
     }
 
-    /// The command line's `line`, run by the shown terminal in the panel's
-    /// `folder`: none without one, false while a program runs there.
+    /// Runs `line` in the shown terminal in `folder`: none without one, false while a program runs.
     pub(crate) fn run_in_terminal(&mut self, line: &str, folder: &Path, window: &mut Window, cx: &mut Context<Self>) -> Option<bool> {
         let tab = self.terminals.get(self.terminal_tab).filter(|tab| self.terminal_shown && tab.dir.is_some())?;
         if tab.view.read(cx).idle() == Some(false) {
@@ -307,8 +304,7 @@ impl Commander {
         crate::appearance::tab_bar_with_new(bar, new, cx)
     }
 
-    /// The terminal under the panels, its top edge dragged for its height;
-    /// its height kept for when the window grows again.
+    /// Its top edge dragged for height, kept for when the window grows again.
     pub(crate) fn render_terminal(&self, window: &Window, cx: &mut Context<Self>) -> Option<impl IntoElement + use<>> {
         let viewport = viewport_height(window);
         let most = (viewport - PANELS_LEFT).max(80.);
@@ -345,8 +341,7 @@ impl Commander {
                     Command::NewTerminal => return this.new_terminal_tab(window, cx),
                     _ => {}
                 }
-                // A panels' command from the menus: the panels take the keys again.
-                // Outside this update: the panels' listeners update the commander too.
+                // Panels take the keys again; outside this update: their listeners update the commander too.
                 let (command, focus) = (*command, this.focus.clone());
                 window.defer(cx, move |window, cx| {
                     window.focus(&focus, cx);
@@ -356,8 +351,7 @@ impl Commander {
             .child(self.render_terminal_tabs(cx))
             .child(div().flex_1().min_h_0().child(tab.view.clone()))
             .child(edge);
-        // Its own background: the desktop may show through it, tinted as the
-        // sidebar is, so that the same opacity looks the same; solid, the lists'.
+        // Tinted as the sidebar is, so the same opacity looks the same; solid, the lists' colour.
         let background = match self.terminal_look.0 {
             Some(tint) => self.colors.window.opacity(tint),
             None => cx.theme().background,

@@ -1,6 +1,4 @@
-//! Multi-Rename Tool (Ctrl+M): the window's rules in a dialog, then the new
-//! names beside the old with their problems; Enter renames them all (by way
-//! of temporary names when one takes another's), F2 goes back to the rules.
+//! Multi-Rename Tool (Ctrl+M); renames go through temporary names when one takes another's.
 
 use std::collections::HashSet;
 use std::path::PathBuf;

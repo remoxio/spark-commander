@@ -1,14 +1,10 @@
-//! libadwaita's own look, as GNOME's apps draw it, read from the installed
-//! library's stylesheet: it is compiled into the library (a GLib resource),
-//! not in GNOME's settings, which only name the themes and the buttons' order.
+//! libadwaita's look from the library's built-in stylesheet; GNOME's settings do not hold it.
 
 use std::io::Read;
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-/// The window buttons' round fill behind their picture: a share of the text's
-/// colour normal, hovered and pressed, its corners' radius (none: round), and
-/// the padding round the 16 px picture.
+/// Window buttons' fill as text-colour shares per state, radius (none: round) and icon padding.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WindowButtons {
     pub fill: [f32; 3],
@@ -57,8 +53,7 @@ fn library() -> Option<PathBuf> {
     dirs.into_iter().map(|dir| dir.join(NAME)).find(|path| path.exists())
 }
 
-/// A file of the GLib resource bundles in `binary` (GVDB tables, each starting
-/// "GVariant"), by its path; unpacked if stored compressed.
+/// A file by path from `binary`'s GLib resource bundles (GVDB), unpacked if compressed.
 fn resource(binary: &[u8], path: &str) -> Option<Vec<u8>> {
     const MAGIC: &[u8] = b"GVariant";
     let mut from = 0;
@@ -118,7 +113,7 @@ fn gvdb_lookup(table: &[u8], path: &str) -> Option<Vec<u8>> {
     }
 }
 
-/// From a stylesheet: `windowcontrols > button > image`'s fill and padding, and the hovered and pressed fill.
+/// A stylesheet's `windowcontrols > button > image` fill and padding, hovered and pressed too.
 fn buttons_of(css: &str) -> Option<WindowButtons> {
     let image = declarations(css, "windowcontrols > button > image");
     let fill = |selector: &str| declarations(css, selector).iter().find(|(name, _)| name == "background-color").and_then(|(_, value)| share(value));
@@ -174,8 +169,7 @@ fn declarations(css: &str, selector: &str) -> Vec<(String, String)> {
     found
 }
 
-/// The text colour's share in a fill: `alpha(currentColor,0.1)`, or
-/// `color-mix(in srgb, currentColor 10%, transparent)`.
+/// The text colour's share in a fill, from `alpha(currentColor, …)` or `color-mix(…)`.
 fn share(value: &str) -> Option<f32> {
     let compact: String = value.chars().filter(|c| !c.is_whitespace()).collect();
     if let Some(inner) = compact.strip_prefix("alpha(currentColor,").and_then(|rest| rest.strip_suffix(')')) {
@@ -191,8 +185,7 @@ mod tests {
 
     #[test]
     fn window_buttons_from_both_stylesheets() {
-        // libadwaita 1.5's (Ubuntu 24.04) and a later one's (Fedora), with a
-        // header bar's own padding and a high-contrast rim that do not count.
+        // libadwaita 1.5's and later; their header bar padding and high-contrast rim do not count.
         let old = "headerbar.default-decoration windowcontrols > button { min-height: 22px; }\n\
             windowcontrols > button > image { background-color: alpha(currentColor,0.1); border-radius: 100%; padding: 2px; }\n\
             windowcontrols > button:hover > image { background-color: alpha(currentColor,0.15); }\n\

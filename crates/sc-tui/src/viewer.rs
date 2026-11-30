@@ -1,7 +1,4 @@
-//! F3: Lister in the terminal, over the core's viewer. Keys as Lister's:
-//! 1 to 7 and 9 the modes (4 a picture, 9 PDF pages, which PgUp and PgDn
-//! turn), A and S the code pages, W wraps, N and P the next and previous
-//! file, F7 finds, F3 and F5 find again. Sound plays (crate::music).
+//! F3: Lister in the terminal over the core's viewer, with Lister's keys; sound by crate::music.
 
 use std::io;
 use std::ops::Range;
@@ -175,8 +172,7 @@ impl Viewer {
         matches!(self.shown.mode, Mode::Picture | Mode::Pdf)
     }
 
-    /// The picture on the screen: when it changes, the terminal is cleared
-    /// of the old one's pixels. A PDF's page as big as the last covers it, so is not.
+    /// The picture shown, so a change clears its pixels (not for a PDF page as big as the last).
     pub fn picture_in_sight(&self) -> Option<(Key, (u32, u32))> {
         let picture = self.picture.as_ref().filter(|_| self.picture_mode())?;
         let page = picture.key.page.map(|_| 0);

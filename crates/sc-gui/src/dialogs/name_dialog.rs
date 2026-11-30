@@ -8,8 +8,7 @@ use gpui_kit::*;
 
 type Done = Rc<dyn Fn(String, &mut Window, &mut App)>;
 
-/// Asks for a name; `done` gets it on `ok`, the button named for what it
-/// does (Create, Rename), or Enter.
+/// Asks for a name; `done` gets it on Enter or the `ok` button, named for the action.
 pub fn open(
     title: impl Into<SharedString>,
     label: impl Into<SharedString>,

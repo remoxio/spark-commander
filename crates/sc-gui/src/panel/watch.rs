@@ -1,5 +1,4 @@
-//! The panels' folders on this computer, watched: what another program or the
-//! terminal changes there shows at once, the window in front or not.
+//! The panels' local folders, watched, so outside changes show at once, in front or not.
 
 use std::path::PathBuf;
 use std::sync::mpsc;
@@ -95,8 +94,7 @@ impl FolderWatch {
         Self { shown: [None, None], notes }
     }
 
-    /// Watches the panels' folders on this computer now; the sides that came to another tab,
-    /// which may have changed unwatched, to read again.
+    /// Watches the panels' local folders; sides that changed tab may have changed unwatched: reread.
     pub(crate) fn follow(&mut self, panels: &[Side; 2]) -> [bool; 2] {
         let shown = panels.each_ref().map(|side| {
             let panel = side.tabs.current();

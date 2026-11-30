@@ -1,5 +1,4 @@
-//! A song's words: an .lrc file beside it (`Song.lrc` for `Song.flac`), else
-//! its tags'; synced where they carry LRC's times (`[01:23.45]`), else plain.
+//! A song's words from a .lrc beside it, else its tags; synced where they carry LRC times.
 
 use std::path::Path;
 
@@ -16,8 +15,7 @@ pub struct Lyrics {
 }
 
 impl Lyrics {
-    /// LRC's lines in time order (a line with several times once for each), else
-    /// the text's lines; none without a word.
+    /// LRC lines in time order (once per time), else the plain lines; none without a word.
     pub fn parse(text: &str) -> Option<Lyrics> {
         let mut offset = 0.;
         let mut timed = Vec::new();
@@ -71,8 +69,7 @@ impl Lyrics {
     }
 }
 
-/// A line's leading `[…]` tags: its times in seconds (an `[offset:…]` kept in
-/// `offset`), and what follows them; none for `[ar:…]` and the like.
+/// A line's leading `[…]` times in seconds and its text; `[offset:…]` goes to `offset`.
 fn stamps<'a>(mut line: &'a str, offset: &mut f64) -> (Vec<f64>, &'a str) {
     let mut times = Vec::new();
     while let Some(rest) = line.strip_prefix('[') {

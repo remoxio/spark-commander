@@ -238,8 +238,7 @@ const SEP: Item = Item::Separator;
 
 use Command::*;
 
-/// Total Commander's menus in its order, Go added; long lists in
-/// submenus, every command that works on one.
+/// Total Commander's menus in its order, Go added; long lists in submenus.
 pub const MENUS: &[Menu] = &[
     Menu {
         label: "Files",
@@ -505,15 +504,13 @@ pub const BUTTON_BAR: &[Item] = &[
     cmd("Exit", Quit),
 ];
 
-/// The toolbar's buttons until the user changes them: what the function
-/// keys' bar leaves out and is used often.
+/// The default buttons: what the function keys' bar leaves out and is used often.
 pub const TOOLBAR: &[ToolbarItem] = {
     use ToolbarItem::{Button as B, Separator as S};
     &[B(GoBack), B(GoForward), S, B(RereadSource), B(Search), S, B(SynchronizeDirs), B(MultiRenameTool), B(Pack), S, B(TerminalPanel), ToolbarItem::Spacer, ToolbarItem::Menu("Workspaces")]
 };
 
-/// A toolbar's button, or a separator between its groups: a line, on macOS
-/// the end of a group drawn as one capsule.
+/// A toolbar's button, or a separator between groups (on macOS a group's capsule end).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ToolbarItem {
     Button(Command),
@@ -658,8 +655,7 @@ fn key_words(text: &str) -> String {
     out.trim_end_matches('_').to_owned()
 }
 
-/// The list a command's label is in, by its translation key's area: the
-/// menus' (and the other commands'), the tab menu's, the button bar's.
+/// The lists a command's label may be in, by its translation key's area.
 const LISTS: [(&str, &[Item]); 3] = [("tab_menu", TAB_MENU), ("button_bar", BUTTON_BAR), ("command", OTHER)];
 
 fn command_key(area: &str, command: Command) -> String {
@@ -686,8 +682,7 @@ pub fn menu_label(english: &str) -> String {
     crate::l10n::tr(&format!("menu.{}", key_words(english)))
 }
 
-/// A command's name where no menu tells what it is part of: Shortcuts,
-/// Quick Open, the toolbar's tooltips.
+/// A command's name where no menu tells its context: Shortcuts, Quick Open, toolbar tooltips.
 pub fn name(command: Command) -> String {
     if FULL_NAMES.iter().any(|(named, _)| *named == command) {
         return crate::l10n::tr(&command_key("command_name", command));
@@ -709,8 +704,7 @@ fn contains(items: &[Item], wanted: Command) -> bool {
     })
 }
 
-/// Every command once, under its menu's name, for the Shortcuts dialog; in
-/// the app's language.
+/// Every command once, under its menu's name in the app's language, for the Shortcuts dialog.
 pub fn groups() -> Vec<(String, Vec<(String, Command)>)> {
     fn walk(items: &[Item], seen: &mut Vec<Command>, out: &mut Vec<(String, Command)>) {
         for item in items {
@@ -738,9 +732,7 @@ pub fn groups() -> Vec<(String, Vec<(String, Command)>)> {
     groups
 }
 
-/// What a toolbar button can be, by menu as the menu bar has them: each menu's
-/// commands and submenus (a button with their items), `None` a separator; then
-/// the commands on no menu, as `groups`. A submenu's items are its button's.
+/// Toolbar choices by menu, then the rest; a submenu a button of its items, `None` a separator.
 pub fn toolbar_choices() -> Vec<(String, Vec<Option<ToolbarItem>>)> {
     let mut choices = Vec::new();
     for menu in MENUS {
@@ -768,8 +760,7 @@ pub fn toolbar_choices() -> Vec<(String, Vec<Option<ToolbarItem>>)> {
     choices
 }
 
-/// The menus' words as `l10n/en.json` holds them: each key, its English and
-/// a note for the translators.
+/// The menus' words as `l10n/en.json` holds them: key, English, and a note for translators.
 pub fn english_entries() -> Vec<(String, String, String)> {
     let mut entries: Vec<(String, String, String)> = Vec::new();
     let mut add = |key: String, message: &str, note: String| {
@@ -814,11 +805,7 @@ pub fn english_entries() -> Vec<(String, String, String)> {
     entries
 }
 
-/// Each label's letter to press, none twice nor one of `taken`: a word's first
-/// letter first, else another of its letters; the fewest taken earlier move to
-/// others of their own when that leaves a label none. A label in a script
-/// without letters to type (Chinese, Japanese, Korean) gets one added, as
-/// Windows does: `ファイル(A)`. Gives the label as shown and its letter's char index.
+/// Each label's unique access key, none in `taken`; letterless scripts get one added: `ファイル(A)`.
 pub fn mnemonics(labels: &[&str], taken: &[char]) -> Vec<(String, Option<usize>)> {
     let lower = |c: char| c.to_lowercase().next().unwrap_or(c);
     let ideographic = |c: char| matches!(c as u32, 0x1100..=0x11FF | 0x2E80..=0x9FFF | 0xA960..=0xA97F | 0xAC00..=0xD7FF | 0xF900..=0xFAFF | 0xFF00..=0xFFEF);
@@ -839,8 +826,7 @@ pub fn mnemonics(labels: &[&str], taken: &[char]) -> Vec<(String, Option<usize>)
             wishes
         })
         .collect();
-    // First come, first served; then a label left without one takes a letter whose
-    // holder moves to another, by the fewest moves (a shortest augmenting path).
+    // First come, first served; a label left without then takes one by a shortest augmenting path.
     let mut has: Vec<Option<char>> = vec![None; labels.len()];
     for ix in 0..labels.len() {
         has[ix] = wishes[ix].iter().map(|(c, _)| *c).find(|c| !has.contains(&Some(*c)));

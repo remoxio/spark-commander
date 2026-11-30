@@ -1,5 +1,4 @@
-//! The cursor's file for viewers and editors: a server's or an archive's
-//! as a temporary local copy, and how an editor's saves go back.
+//! The cursor's file for viewers and editors: a server's or archive's as a local copy.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -78,8 +77,7 @@ impl Origin {
     }
 }
 
-/// Fetches a server's file into a temporary folder as a queue task, its
-/// progress shown and cancellable; `done` gets the copy, or why not.
+/// Fetches into a temporary folder as a queue task; `done` gets the copy, or why not.
 pub fn fetch_task(
     fs: Arc<dyn Fs>,
     path: PathBuf,
@@ -136,8 +134,7 @@ pub fn modified(file: &Path) -> io::Result<Option<SystemTime>> {
     Ok(Local.metadata(file)?.modified)
 }
 
-/// Once an editor on `file` has ended: the copy goes back if it changed;
-/// none when it did not.
+/// Once the editor ends: the copy goes back if it changed; none when it did not.
 pub fn send_back(
     file: &Path,
     before: Option<SystemTime>,

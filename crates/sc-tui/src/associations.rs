@@ -1,8 +1,4 @@
-//! Enter on a file, and the window's Internal Associations: the user's own
-//! program for a type first (F3 and F4 too), else a program runs, else the
-//! desktop's app opens it, or the viewer without a desktop. Internal
-//! Associations lists them (F7 adds, Enter or F2 edits, F8 removes); Associate
-//! With makes or edits the one for the file at the cursor.
+//! The user's program for a type first, else run it, else the desktop's app, or the viewer.
 
 use std::path::Path;
 
@@ -189,7 +185,7 @@ mod tests {
             app.key(key(KeyCode::Char(c)));
         }
         app.key(key(KeyCode::Enter));
-        // Saved where the settings are: this test's run may have none to write, so the list is looked at only when it took.
+        // This test's run may have no settings to write; the list is checked only when it took.
         if app.message.is_none() {
             assert_eq!(app.settings.associations.last().map(|found| found.view.as_str()), Some("cat"));
         }

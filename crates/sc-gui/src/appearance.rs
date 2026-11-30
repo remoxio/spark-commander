@@ -16,14 +16,12 @@ use gpui_kit::{App, Hsla, hsla, px, rgb};
 use sc_core::settings::FontChoice;
 use sc_core::system::theme::{ControlColors, ControlStyle, Palette};
 
-/// The fixed-width font chosen in Settings > Font, for `apply`: the
-/// viewer's, the editor's and comparison's. The desktop's when none.
+/// Settings > Font's fixed-width font (viewer, editor, compare); the desktop's when none.
 pub struct FixedFont(pub Option<FontChoice>);
 
 impl gpui_kit::Global for FixedFont {}
 
-/// GPUI panics laying out text in a family the system lacks: one chosen on
-/// another machine, or since uninstalled, is not used.
+/// GPUI panics on a family the system lacks (chosen elsewhere or since uninstalled).
 pub fn installed(family: &str, cx: &App) -> bool {
     cx.text_system().all_font_names().iter().any(|name| name == family)
 }
@@ -95,7 +93,7 @@ pub fn apply(palette: &Palette, cx: &mut App) -> PanelColors {
     let fixed = fixed.filter(|(family, _)| installed(family, cx));
     let scripts = sc_core::system::theme::script_fonts(sc_core::l10n::language());
     KitTheme::update(cx, |kit| {
-        // Fonts for the scripts the UI font lacks: else GPUI may take one that only half has them (Hangul as loose letters).
+        // Fonts for scripts the UI font lacks, else GPUI may pick one half having them (loose Hangul).
         kit.font_fallbacks = (!scripts.is_empty()).then(|| gpui_kit::FontFallbacks::from_fonts(scripts));
         if let Some(font) = font {
             kit.font_family = font.into();
@@ -119,8 +117,7 @@ pub fn apply(palette: &Palette, cx: &mut App) -> PanelColors {
         {
             kit.scrollbar_size = mac_scrollbar();
         }
-        // A focused field's border takes the accent, as Breeze's; the ring
-        // around it was cut off by the dialogs.
+        // A focused field's border takes the accent, as Breeze's; dialogs cut the ring off.
         kit.focus_ring = false;
         let kit = &mut kit.colors;
         kit.background = color(palette.view);
@@ -151,8 +148,7 @@ pub fn apply(palette: &Palette, cx: &mut App) -> PanelColors {
     // The desktop style's controls (KDE's Breeze, Windows 11's), in its colours.
     if let Some(style) = sc_core::system::theme::control_style() {
         cx.set_global(native_controls(style, &palette.controls(style), dialog_frame(style, palette), palette.dark));
-        // Windows' and GNOME's corners, and their fields' frame, a button's
-        // (GNOME's unframed: its fill).
+        // Windows' and GNOME's corner radius; fields framed as buttons (GNOME's unframed: their fill).
         let radius = match style {
             ControlStyle::Breeze => None,
             ControlStyle::Fluent => Some(px(4.)),
@@ -209,8 +205,7 @@ pub fn apply(palette: &Palette, cx: &mut App) -> PanelColors {
     }
 }
 
-/// macOS: the controls as AppKit draws them, measured on macOS 26: fills of
-/// the text's colour, white in dark mode, black in light.
+/// macOS: controls as AppKit draws them (measured on 26), fills in the text's colour.
 #[cfg(target_os = "macos")]
 fn mac_controls(palette: &Palette) -> MacControls {
     let dark = palette.dark;
@@ -244,9 +239,7 @@ fn mac_controls(palette: &Palette) -> MacControls {
     }
 }
 
-/// A dialog's title bar as the desktop's windows': KWin's decoration (Breeze,
-/// Klassy, another) in the scheme's header colours with the app's icon, GNOME's
-/// header bar, Windows 11's caption.
+/// A dialog's title bar as the desktop's windows have it (KWin, GNOME, Windows 11).
 fn dialog_frame(style: ControlStyle, palette: &Palette) -> DialogFrame {
     use sc_core::system::theme::{Decoration, Outline};
     let color = |value: u32| Hsla::from(rgb(value));
@@ -283,8 +276,7 @@ fn dialog_frame(style: ControlStyle, palette: &Palette) -> DialogFrame {
 fn native_controls(style: ControlStyle, colors: &ControlColors, dialog_frame: DialogFrame, dark: bool) -> NativeControls {
     let color = |value: u32| Hsla::from(rgb(value));
     let pair = |[fill, frame]: [u32; 2]| (color(fill), color(frame));
-    // The sizes: a check box, its corners and frame, a radio's dot; a slider's
-    // groove, a progress bar's groove and fill; the rim of the handle's middle.
+    // Check box, its corners and frame, radio dot, slider and progress grooves, the handle's rim.
     let (check, radius, frame, dot, groove, progress, rim) = match style {
         ControlStyle::Breeze => (16., 4., 1., 6., 6., [6., 6.], 1.),
         // WinUI's.
@@ -339,8 +331,7 @@ pub fn mac_selection(dark: bool) -> Option<u32> {
     mac_color(dark, objc2_app_kit::NSColor::selectedContentBackgroundColor)
 }
 
-/// macOS: AppKit's own parts (menus, pop-ups, the window's buttons) in the
-/// app's light or dark when Settings fixes one, else the system's.
+/// macOS: AppKit's own menus and buttons in the app's light or dark if Settings fixes one.
 #[cfg(target_os = "macos")]
 pub fn mac_force(choice: sc_core::system::theme::Appearance) {
     use objc2_app_kit::{NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication};
@@ -385,9 +376,7 @@ struct ToolkitDrawn {
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 impl Global for ToolkitDrawn {}
 
-/// The controls as the desktop's toolkit draws them (KDE's Qt style, the
-/// GTK 3 theme of Xfce, MATE and Cinnamon; `sc_core::system::toolkit_style`),
-/// once drawn; until then, and without it, the app's own.
+/// Controls as the desktop's Qt or GTK 3 theme draws them, once drawn; the app's own until then.
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub fn draw_toolkit_controls(window: &Window, cx: &mut App) {
     if sc_core::system::toolkit_style::helper().is_none() {
@@ -409,8 +398,7 @@ pub fn draw_toolkit_controls(window: &Window, cx: &mut App) {
             return;
         };
         cx.update(|cx| {
-            // The look now, not at the start: a window starts light until the
-            // desktop says it is dark, which may come while this draws.
+            // The look now: a window starts light until the desktop says dark, maybe while this draws.
             if drawn_dark == cx.theme().mode.is_dark() {
                 cx.set_global(controls.clone());
                 cx.refresh_windows();
@@ -463,7 +451,7 @@ fn toolkit_controls(drawn: &mut sc_core::system::toolkit_style::Drawn, scale: f3
     Some(ToolkitControls { scale, checkbox, button, tab_close, tabs, menus, radio, field, combo, toggle })
 }
 
-/// The GTK theme's side pane fill (`.sidebar`, Thunar's and Nemo's), in its colours (`dark` as they are).
+/// The GTK theme's `.sidebar` fill (Thunar's, Nemo's), in its colours (`dark` as they are).
 fn gtk_sidebar(dark: bool) -> Option<u32> {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     return sc_core::system::toolkit_style::gtk_colors().filter(|drawn| drawn.dark == dark)?.colors.get("sidebar").copied();
@@ -473,9 +461,7 @@ fn gtk_sidebar(dark: bool) -> Option<u32> {
     None
 }
 
-/// GTK's scrollbars as the theme draws them beside a view, where sc-gtkstyle
-/// measured them, in its colours (`dark` as they are): their width, the
-/// thumb's breadth and inset, the track's fill and line, the thumb's fills and outline.
+/// The GTK theme's scrollbar as sc-gtkstyle measured it, in its colours (`dark` as they are).
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 fn gtk_scrollbar(dark: bool) -> Option<(gpui_kit::component::ScrollbarSize, gpui_kit::component::ScrollbarLook)> {
     let drawn = sc_core::system::toolkit_style::gtk_colors().filter(|drawn| drawn.dark == dark)?;
@@ -568,8 +554,7 @@ pub fn tab_bar_with_new(bar: gpui_kit::component::tab::TabBar, new: gpui_kit::co
     h_flex().gap(px(4.)).child(bar.flex_1().min_w_0()).child(circle).into_any_element()
 }
 
-/// macOS: a tool window's title bar buttons, as AppKit's panels have them:
-/// close only (Find Files).
+/// macOS: a tool window's title bar, close only, as AppKit's panels (Find Files).
 #[cfg(target_os = "macos")]
 pub fn close_button_only(window: &gpui_kit::Window) {
     use objc2_app_kit::{NSView, NSWindowButton};
@@ -589,8 +574,7 @@ pub fn close_button_only(window: &gpui_kit::Window) {
     }
 }
 
-/// macOS: AppKit's always-shown (legacy) scroller, as the app's scrollbars
-/// are: its width and its knob's, read from AppKit (17, 11 and 3 on macOS 26).
+/// macOS: the legacy scroller's widths, read from AppKit (17, 11 and 3 on macOS 26).
 #[cfg(target_os = "macos")]
 fn mac_scrollbar() -> Option<gpui_kit::component::ScrollbarSize> {
     use objc2::MainThreadMarker;

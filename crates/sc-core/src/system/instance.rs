@@ -1,6 +1,4 @@
-//! One app per user: a second start hands what it was asked to show to the
-//! first, whose window shows it, and ends. Another build (another executable)
-//! runs beside it, so a build being tried does not go to the installed one.
+//! One app per user: a second start hands over what to show and ends; other builds run beside.
 
 use std::ffi::OsStr;
 use std::io::{Read, Write};
@@ -45,8 +43,7 @@ pub fn from_uri(uri: &str) -> Option<PathBuf> {
     url::Url::parse(uri).ok()?.to_file_path().ok()
 }
 
-/// `shown` handed to this user's app if one runs (false: this one ends); else
-/// what later starts hand over goes to `take`, called on a thread of its own.
+/// Hands `shown` to this user's running app (false: end); else later handovers go to `take`.
 pub fn single(shown: &[Show], take: impl Fn(Vec<Show>) + Send + 'static) -> bool {
     let exe = std::env::current_exe().map(|exe| to_bytes(&exe)).unwrap_or_default();
     match hand_over(&message(&exe, shown)) {
@@ -58,7 +55,7 @@ pub fn single(shown: &[Show], take: impl Fn(Vec<Show>) + Send + 'static) -> bool
     }
 }
 
-/// The executable, then each item, its kind's letter before its path; NULs between, two at the end.
+/// Executable, then each item's kind letter and path; NUL between, two at the end.
 fn message(exe: &[u8], shown: &[Show]) -> Vec<u8> {
     let mut out = exe.to_vec();
     out.push(0);

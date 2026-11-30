@@ -101,8 +101,7 @@ pub fn open(
     crate::dialogs::dialog_window::show(sc_core::t!("keys.title"), super::settings_dialog::opened(), window, cx, build, |_, _, _| false);
 }
 
-/// The dropdown's items (the presets, the user's sets, Custom while the
-/// keys are neither) and the one the keys are.
+/// The dropdown's items (presets, the user's sets, Custom when neither) and the keys' own.
 fn choices(keys: &KeySettings) -> (Vec<SharedString>, SharedString) {
     let choice = keys.choice();
     let mut items: Vec<SharedString> = Preset::ALL.iter().map(|preset| preset.name().into()).collect();

@@ -1,7 +1,4 @@
-//! The sidebar's devices: disks, cards, sticks and network shares as the
-//! system mounts them, the cloud apps' folders, and phones paired through KDE Connect. A phone's
-//! files, once mounted, are ordinary folders: KDE Connect mounts them with
-//! sshfs under the runtime folder, as its own `kdeconnect:/` does.
+//! The sidebar's devices: mounted disks and shares, cloud folders, KDE Connect's phones (sshfs).
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -30,7 +27,7 @@ pub struct Volume {
     pub path: Option<PathBuf>,
     /// udisks2's object, which mounts and unmounts it.
     pub udisks: Option<String>,
-    /// Encrypted (LUKS): udisks2's object of the container, unlocked by a passphrase, locked once unmounted.
+    /// LUKS: udisks2's object of the container, unlocked by passphrase, locked once unmounted.
     pub encrypted: Option<String>,
 }
 
@@ -43,8 +40,7 @@ pub fn volumes() -> Vec<Volume> {
     volumes
 }
 
-/// Mounts a volume udisks2 knows, an encrypted one unlocked first with the
-/// passphrase `ask` gets; where it went. Blocks on the user: a thread of its own.
+/// Mounts via udisks2, unlocking by `ask`'s passphrase; blocks on the user: give it a thread.
 pub fn mount_volume(volume: &Volume, ask: &Ask) -> io::Result<PathBuf> {
     match (&volume.path, &volume.udisks, &volume.encrypted) {
         (Some(path), ..) => Ok(path.clone()),
@@ -65,8 +61,7 @@ pub fn unmount_volume(volume: &Volume) -> io::Result<()> {
     }
 }
 
-/// A mounted volume's size and the space its user may still fill, in bytes.
-/// Whether a folder is watched for changes: not on Windows's removable drives, whose open watch would keep them from being ejected.
+/// Whether a folder may be watched: not Windows's removable drives, as a watch blocks ejecting.
 #[cfg(windows)]
 pub fn watchable(path: &Path) -> bool {
     use windows::Win32::Storage::FileSystem::GetDriveTypeW;
@@ -81,6 +76,7 @@ pub fn watchable(_: &Path) -> bool {
     true
 }
 
+/// A mounted volume's size and the space its user may still fill, in bytes.
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub fn disk_space(path: &Path) -> io::Result<(u64, u64)> {
     use std::os::unix::ffi::OsStrExt;
@@ -155,7 +151,7 @@ fn platform_volumes() -> Vec<Volume> {
         unsafe { GetVolumeInformationW(&HSTRING::from(root), Some(&mut name), None, None, None, None) }.ok()?;
         Some(text(&name)).filter(|name| !name.is_empty())
     };
-    // The share it stands for, as Explorer shows it: "vmshare (\\nas)"; asked of Windows, not of the server.
+    // The share it stands for, as Explorer shows it; asked of Windows, not of the server.
     let share = |drive: &str| {
         let (mut unc, mut length) = ([0u16; 1024], 1024u32);
         let found = unsafe { WNetGetConnectionW(&HSTRING::from(drive), Some(PWSTR(unc.as_mut_ptr())), &mut length) };
@@ -190,8 +186,7 @@ fn platform_volumes() -> Vec<Volume> {
     Vec::new()
 }
 
-/// The cloud apps' folders in the home folder (OneDrive, Dropbox, Box, iCloud
-/// for Windows), and macOS's: iCloud Drive and File Provider's `CloudStorage`.
+/// The cloud apps' folders in home, and macOS's iCloud Drive and File Provider's `CloudStorage`.
 fn cloud_folders(home: &Path) -> Vec<Volume> {
     let cloud = |name: String, path: PathBuf| Volume { name, kind: VolumeKind::Cloud, path: Some(path), udisks: None, encrypted: None };
     let in_home = std::fs::read_dir(home).into_iter().flatten().flatten().filter_map(|entry| {
@@ -226,8 +221,7 @@ fn provider_name(folder: &str) -> String {
     }
 }
 
-/// Network file systems of `/proc/self/mounts`, but KDE Connect's phones,
-/// which it mounts right in the runtime folder.
+/// Network file systems of `/proc/self/mounts`, but KDE Connect's phones in the runtime folder.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn network_mounts(mounts: &str, runtime: Option<&Path>) -> Vec<Volume> {
     const NETWORK: [&str; 9] =
@@ -267,8 +261,7 @@ fn unescape(field: &str) -> PathBuf {
     PathBuf::from(String::from_utf8_lossy(&bytes).into_owned())
 }
 
-/// GNOME mounts shares and phones as folders of `gvfs`, named after their
-/// address: `smb-share:server=nas,share=media`, `mtp:host=SAMSUNG_Android`.
+/// GNOME mounts shares and phones as `gvfs` folders named after their address.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn gvfs_mounts(dir: &Path) -> Vec<Volume> {
     let entries = std::fs::read_dir(dir).into_iter().flatten().flatten();
@@ -366,7 +359,7 @@ mod udisks {
             // An unlocked one's disk is its container's.
             let drive = get::<OwnedObjectPath>(outer.or(block), "Drive").and_then(set);
             let drive = drive.and_then(|drive| objects.get(&drive)?.get("org.freedesktop.UDisks2.Drive"));
-            // A loop device's image is the system's (snaps), unless the user set it up (an ISO) or it is in the media folders.
+            // A loop device is the system's (snaps), unless user-made (an ISO) or in the media folders.
             let in_media = points.iter().any(|point| point.starts_with("/media") || point.starts_with("/run/media"));
             let image = objects.get(container.as_ref().unwrap_or(object)).and_then(|interfaces| interfaces.get(LOOP));
             // SAFETY: getuid cannot fail.
@@ -406,8 +399,7 @@ mod udisks {
         Ok(volumes.collect())
     }
 
-    /// Of a file system's mounts (btrfs subvolumes): the system's root, else
-    /// the one named as the volume, else the first, as Dolphin opens.
+    /// Of btrfs subvolumes' mounts: /, else the one named as the volume, else the first.
     pub(super) fn main_point(points: &[PathBuf], label: Option<&str>) -> Option<PathBuf> {
         let named = |point: &&PathBuf| label.is_some_and(|label| point.file_name().is_some_and(|name| name.eq_ignore_ascii_case(label)));
         let root = points.iter().find(|point| *point == Path::new("/"));
@@ -445,8 +437,7 @@ mod udisks {
         (!uuid.is_empty()).then(|| format!("luks://{uuid}"))
     }
 
-    /// The keyring's passphrase, else asked for (and offered to be kept), again
-    /// while it is wrong; then the file system in it mounted.
+    /// Unlocks by the keyring's passphrase or asks, again while wrong; then mounts what is inside.
     pub fn unlock(container: &str, name: &str, ask: &Ask) -> io::Result<PathBuf> {
         let key = keyring_key(container);
         let mut kept = key.as_deref().and_then(crate::remote::secrets::password);
@@ -514,8 +505,7 @@ pub struct Device {
     pub browsable: bool,
 }
 
-/// The paired devices; none where KDE Connect is not running. It is not
-/// started for this: D-Bus would start it on the first call.
+/// The paired devices, none unless KDE Connect already runs: a D-Bus call would start it.
 pub fn paired() -> Vec<Device> {
     // shortcut: a failing bus reads as no devices; the tab hides, as without KDE Connect.
     kde_connect::paired().unwrap_or_default()
@@ -545,8 +535,7 @@ pub fn unmount(id: &str) -> io::Result<()> {
     kde_connect::unmount(id)
 }
 
-/// Waits up to 5 s for a fresh mount to serve: KDE Connect answers before
-/// sshfs does. False at once where reads fail as a stale mount's do.
+/// Waits up to 5 s for a fresh mount (KDE Connect answers before sshfs); false at once if stale.
 fn serves(folder: &Path) -> bool {
     for _ in 0..25 {
         match std::fs::read_dir(folder) {
@@ -559,9 +548,7 @@ fn serves(folder: &Path) -> bool {
     false
 }
 
-/// The internal storage holds the camera's folder: the folder holding most
-/// others first, then by depth. A card's `/storage/1234-5678` is shallower
-/// than Android's `/storage/emulated/0`.
+/// Internal storage first: the folder holding most others, then the deepest (cards are shallow).
 fn main_first(mut folders: Vec<(PathBuf, String)>) -> Vec<(PathBuf, String)> {
     let paths: Vec<PathBuf> = folders.iter().map(|(path, _)| path.clone()).collect();
     let holds = |path: &PathBuf| paths.iter().filter(|other| *other != path && other.starts_with(path)).count();
@@ -725,8 +712,7 @@ mod tests {
             println!("{volume:?}");
         }
     }
-    /// Unlocks the encrypted volume named SC_LUKS_TEST with SC_LUKS_SECRET, after a wrong
-    /// passphrase, writes in it, then unmounts and locks it; run by hand with `--ignored`.
+    /// Unlocks SC_LUKS_TEST by SC_LUKS_SECRET after a wrong try, writes, locks; by hand only.
     #[cfg(target_os = "linux")]
     #[test]
     #[ignore]

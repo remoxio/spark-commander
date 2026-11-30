@@ -11,7 +11,7 @@ pub struct Shell {
     pub args: Vec<String>,
 }
 
-/// The shell the terminal starts when none is chosen: the user's own (`$SHELL`), Windows PowerShell on Windows.
+/// The terminal's default shell: the user's `$SHELL`, Windows PowerShell on Windows.
 pub fn default_name() -> String {
     match cfg!(windows) {
         true => "Windows PowerShell".into(),

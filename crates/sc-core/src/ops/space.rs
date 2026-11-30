@@ -1,5 +1,4 @@
-//! Calculate Occupied Space (Ctrl+L): files, folders and bytes under the
-//! chosen entries, links not followed.
+//! Calculate Occupied Space (Ctrl+L): counts and bytes under the chosen, links not followed.
 
 use std::io;
 use std::path::Path;
@@ -16,8 +15,7 @@ pub struct Space {
     pub unreadable: u64,
 }
 
-/// Adds what is at `path` to `space`; `seen` gets the totals after each
-/// folder. Setting `stop` gives up.
+/// Adds `path` to `space`, `seen` getting totals after each folder; `stop` gives up.
 pub fn measure(
     fs: &dyn Fs,
     path: &Path,

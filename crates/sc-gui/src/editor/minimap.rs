@@ -1,5 +1,4 @@
-//! VS Code's minimap: the text in miniature, two
-//! pixels a row, the part in view marked. A click or a drag scrolls.
+//! VS Code's minimap: two pixels a row, the view marked; a click or drag scrolls.
 
 use std::cell::Cell;
 use std::ops::Range;
@@ -114,8 +113,7 @@ fn geometry(first: f32, visible: f32, max_first: f32, height: f32) -> Geometry {
     let slider_height = visible * ROW;
     // All the view scrolls through fits.
     let fits = (max_first + visible) * ROW <= height;
-    // Else the marked part moves as far through the minimap as the view
-    // through the text, and the minimap scrolls under it.
+    // Else the slider moves proportionally and the minimap scrolls under it.
     let slider_top = match fits {
         true => first * ROW,
         false => (first / max_first.max(1.)).clamp(0., 1.) * (height - slider_height),

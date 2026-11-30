@@ -1,6 +1,4 @@
-//! A debug build's preview of the controls, laid out as KDE's Application
-//! Style page previews a style (`SC_STYLE_PREVIEW=1`): for matching the look
-//! of a desktop's style.
+//! Debug builds' control preview (`SC_STYLE_PREVIEW=1`), as KDE's Application Style page.
 
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;

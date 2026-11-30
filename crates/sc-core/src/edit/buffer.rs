@@ -1,12 +1,10 @@
-//! scedit's text: its lines, the caret and the selection's other end, and
-//! undo and redo, a run of typing one step.
+//! scedit's text, caret and selection, with undo where a run of typing is one step.
 
 use std::ops::Range;
 
 use super::text_edit::TextEdit;
 
-/// `removed` at `at` became `inserted`; the caret and the selection's other
-/// end before and after.
+/// `removed` at `at` became `inserted`; caret and selection anchor before and after.
 struct Change {
     at: usize,
     removed: String,
@@ -95,8 +93,7 @@ impl Buffer {
         (self.saved, self.typing) = (Some(self.undo.len()), false);
     }
 
-    /// `range` becomes `text`, the caret after it; `typing` (a character,
-    /// Backspace, Delete) joins the typing just before it, the caret not moved since.
+    /// `range` becomes `text`, caret after; `typing` joins the previous typing if the caret stayed.
     pub fn replace(&mut self, range: Range<usize>, text: &str, typing: bool) {
         let before = (self.cursor, self.anchor);
         let removed = self.text[range.clone()].to_owned();

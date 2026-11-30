@@ -1,7 +1,4 @@
-//! Video and sound in the viewer, played by libmpv (sc_core::viewer::media): the
-//! frames mpv draws at this view's size, and the controls below them. A song:
-//! its cover, its title, artist, album and format beside it over its words
-//! (the line sung lit), its spectrum's bars under them.
+//! Video and sound in the viewer by libmpv: the frames, the controls, a song's cover and words.
 
 use std::cell::Cell;
 use std::path::{Path, PathBuf};
@@ -65,8 +62,7 @@ pub struct MediaView {
     /// Where the seek bar is, for the mouse.
     bar: Rc<Cell<Bounds<Pixels>>>,
     seeking: bool,
-    /// The file's fingerprint once made, to go on where it was left
-    /// (sc_core::viewer::resume); none in Quick View, which only shows it.
+    /// The file's fingerprint for resuming (sc_core::viewer::resume); none in Quick View.
     fingerprint: Option<String>,
     /// Gone to where it was left, or found there was nowhere to go.
     resumed: bool,

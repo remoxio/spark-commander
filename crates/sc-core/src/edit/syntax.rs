@@ -1,7 +1,4 @@
-//! Colours by rules, as mcedit's: a language's keywords, strings, comments
-//! and numbers, a line at a time, what a line leaves open (a block comment,
-//! a long string, a tag, a code block) carried into the next. Our own rules,
-//! small beside tree-sitter's grammars, for the terminal's editor and viewer.
+//! Colours by our own small rules, as mcedit's, a line at a time, what's left open carried on.
 
 use std::ops::Range;
 
@@ -411,8 +408,7 @@ impl Syntax {
     }
 }
 
-/// A whole text in its colours, as the viewer shows a file: where each line
-/// starts, and what it starts with open.
+/// A whole text coloured for the viewer: each line's start and what it starts with open.
 pub struct Coloured {
     syntax: Syntax,
     text: String,

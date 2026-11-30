@@ -1,6 +1,4 @@
-//! Split File and Combine Files: parts `name.001`, `name.002`… and a
-//! `name.crc` with the whole file's name, size and CRC32, as Total
-//! Commander writes them, so either program combines the other's.
+//! Parts `name.001`… and `name.crc` as Total Commander's, so each combines the other's.
 
 use std::fs::File;
 use std::io::{self, BufRead, Read, Write};
@@ -159,8 +157,7 @@ fn read_crc(path: &Path) -> io::Result<(String, Option<u64>, Option<u32>)> {
     Ok((name, size, crc))
 }
 
-/// The parts, `.001` on while they follow, into `target`; checked against
-/// the CRC file where there is one.
+/// The parts while numbered on, into `target`; checked against the CRC file if there is one.
 pub fn combine(parts: Parts, target: PathBuf) -> Task {
     Task {
         title: crate::t!("split.combine.title", name = parts.name),

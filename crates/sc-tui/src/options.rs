@@ -1,6 +1,4 @@
-//! Settings: the window's settings scmd uses, a page at a time, in the window's
-//! words; its colours and F4's editor are its own. Fonts, the toolbar and the
-//! sidebar's look stay in the window's.
+//! Settings: the window's ones scmd uses, page by page; its colours and F4's editor its own.
 
 use sc_core::dates::{self, Clock};
 use sc_core::menu::{self, Command};

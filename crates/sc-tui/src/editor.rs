@@ -1,7 +1,4 @@
-//! scedit, and scmd's F4: an editor as Midnight Commander's mcedit, over the
-//! core's text (`edit::buffer`). mcedit's keys, the common ones beside them:
-//! F2 or Ctrl+S saves, F3 marks a block (F5 copies it to the caret, F6 moves
-//! it there, F8 deletes it), F7 finds, F4 replaces, F9 its menus, F10 quits.
+//! scedit and scmd's F4: mcedit over `edit::buffer`, its keys and the common ones.
 
 use std::io;
 use std::ops::Range;
@@ -89,15 +86,13 @@ pub enum Asked {
     Reload,
 }
 
-/// Letters Alt has a command on: Alt+R redo, Alt+L go to line, Alt+N line numbers, Alt+Z word wrap.
+/// Letters Alt has a command on: redo, go to line, line numbers, word wrap.
 const ALT_TAKEN: [char; 4] = ['r', 'l', 'n', 'z'];
 
 pub struct Editor {
     /// None: a new file, named when first saved.
     path: Option<PathBuf>,
-    /// A server's or an archive's file goes by its own name, and back there
-    /// after each save, one save at a time; how many are on their way, and
-    /// whether the last one failed.
+    /// A server's or archive's file: its own name, sent back after each save, one at a time.
     title: Option<String>,
     upload: Option<Upload>,
     sending: usize,
@@ -113,8 +108,7 @@ pub struct Editor {
     unfit: Option<(&'static str, String)>,
     forced: bool,
     options: EditorSettings,
-    /// F3: moves take the selection along; F3 again leaves it a block, which
-    /// stays while the caret moves, as mcedit's.
+    /// F3: moves take the selection along; F3 again leaves a block that stays, as mcedit's.
     marking: bool,
     block: Option<Range<usize>>,
     /// The column Up and Down keep.
@@ -657,7 +651,7 @@ fn columns(text: &str, tab: usize) -> usize {
     text.chars().fold(0, |column, c| column + width(c, column, tab))
 }
 
-/// Where `column` columns on from `from` falls in `line`: the character over it, else the line's end.
+/// Where `column` columns past `from` fall in `line`: the character there, else the line's end.
 fn offset_at(line: &str, from: usize, column: usize, tab: usize) -> usize {
     let mut at = columns(&line[..from], tab);
     let target = at + column;
@@ -671,8 +665,7 @@ fn offset_at(line: &str, from: usize, column: usize, tab: usize) -> usize {
     line.len()
 }
 
-/// Where a line's rows start when it wraps at `room` columns: after a space where
-/// there is one in the row, else where the row is full.
+/// Where a wrapped line's rows start: after a space in the row, else where the row is full.
 fn breaks(line: &str, room: usize, tab: usize) -> Vec<usize> {
     let mut starts = vec![0];
     // The row's first column, and the place and column after the row's last space.
@@ -858,8 +851,7 @@ impl App {
         }
     }
 
-    /// Copy and Cut: to scedit's own clipboard, the terminal's (OSC 52) where it
-    /// takes it, and the desktop's where the terminal reaches it.
+    /// Copy and Cut: to scedit's clipboard, the terminal's (OSC 52) and the desktop's if reached.
     fn copy_out(&mut self, cut: bool) {
         let Some(editor) = self.editor.as_mut() else { return };
         let range = editor.selected();
@@ -926,8 +918,7 @@ impl App {
         }
     }
 
-    /// The copy to its server or archive in the background, saves one after another;
-    /// each sends the file as it is by then, so the last one sent is the last saved.
+    /// Uploads in the background, one at a time, each the file as it is then: the last sent wins.
     fn send_editor(&mut self) {
         let Some(editor) = self.editor.as_mut() else { return };
         let (Some(upload), Some(path)) = (editor.upload.clone(), editor.path.clone()) else { return };
@@ -950,8 +941,7 @@ impl App {
         });
     }
 
-    /// Out of the full screen, where pkexec may ask for the password itself
-    /// (no desktop's prompt); gives the folder to read again.
+    /// Out of the full screen so pkexec may ask for the password; gives the folder to reread.
     pub fn save_as_admin(&mut self, staged: PathBuf, path: PathBuf, then_close: bool) -> PathBuf {
         let ran = elevate::run(&elevate::Action::Write { from: staged.clone(), to: path.clone() });
         let _ = std::fs::remove_file(&staged);

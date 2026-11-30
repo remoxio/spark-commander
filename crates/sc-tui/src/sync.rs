@@ -1,8 +1,4 @@
-//! Synchronize Dirs: the two panels' folders compared (which files, in
-//! subfolders, by content, the dates ignored, the right made the left's
-//! copy), then what differs listed over the panels with what to do about each;
-//! Space and the arrows change it, = shows the equal too, Enter synchronizes
-//! in the queue after asking, Esc closes.
+//! Synchronize Dirs: the panels compared, differences listed with what to do, done in the queue.
 
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};

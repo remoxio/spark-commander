@@ -1,8 +1,4 @@
-//! A book's CSS, as far as the viewer's renderer can show it: what bolds,
-//! slants, underlines or strikes text, what hides it and what puts it on a
-//! line of its own (a poem's), for the selectors books mostly use, an element,
-//! classes, an id (`p`, `.verse`, `p.verse`, `#title`), and `style`
-//! attributes; other selectors are passed over.
+//! A book's CSS, as far as the viewer shows it: simple selectors and `style` attributes only.
 
 use std::cell::RefCell;
 

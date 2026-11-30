@@ -1,5 +1,4 @@
-//! Create Checksum Files and Verify Checksums: SFV (CRC32), MD5, SHA1,
-//! SHA256 and SHA512 files, as `md5sum` and Total Commander write them.
+//! Create Checksum Files and Verify Checksums, in `md5sum`'s and Total Commander's formats.
 
 use std::ffi::OsString;
 use std::fs::File;
@@ -222,8 +221,7 @@ fn parse(text: &str, method: Option<Method>) -> Vec<(String, String)> {
         .collect()
 }
 
-/// Checks the files each checksum file lists, beside it; a wrong or
-/// missing one fails the task, naming it.
+/// Checks the files each checksum file lists beside it; a wrong or missing one fails, named.
 pub fn verify(files: Vec<PathBuf>) -> Task {
     let title = match files.as_slice() {
         [one] => crate::t!("checksum.verify.title_one", name = one.file_name().unwrap_or_default().display()),

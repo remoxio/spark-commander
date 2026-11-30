@@ -1,6 +1,4 @@
-//! F4's editor: GPUI Kit's code editor in the file's language colours, its
-//! View options kept in the settings, VS Code's line and case commands, and
-//! VS Code's Find and Replace (`find_bar`).
+//! F4's editor: GPUI Kit's code editor with VS Code's line, case, Find and Replace commands.
 
 pub mod find_bar;
 pub mod minimap;
@@ -98,8 +96,7 @@ pub fn bind_keys(cx: &mut App) {
     crate::editor::find_bar::bind_keys(cx);
 }
 
-/// Refuses files over the settings' limit; ones editing could change by
-/// accident open to a warning, as VS Code's, and as text only on request.
+/// Refuses files over the limit; ones editing could change open to a warning, as VS Code's.
 pub fn open(
     path: PathBuf,
     options: EditorSettings,
@@ -442,8 +439,7 @@ impl TextEditor {
         }
     }
 
-    /// The file holds the text: a server's copy goes back up, and counts
-    /// as saved once it is there.
+    /// A server's copy goes back up, and counts as saved once there.
     fn saved(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.edited = false;
         if self.upload.is_some() {
@@ -454,9 +450,8 @@ impl TextEditor {
         cx.notify();
     }
 
-    /// The saved copy to the server, one sending at a time: saved again
-    /// meanwhile, it goes again after.
-    // shortcut: the server's file changed by someone else since it was opened goes unnoticed; compare its time first to catch that.
+    /// To the server one at a time; saved again meanwhile, it goes again after.
+    // shortcut: others' edits to the server file go unnoticed, compare its time when that matters
     fn send(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(again) = &mut self.sending {
             *again = true;

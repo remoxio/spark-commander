@@ -1,4 +1,4 @@
-//! Files of any size as Lister shows them: rows indexed in the background, only the shown ones read.
+//! Files of any size, as Lister: rows indexed in the background, only the shown ones read.
 
 pub mod codepage;
 pub mod compare;
@@ -35,13 +35,10 @@ pub const HEX_ROW: usize = 16;
 pub const COPY_LIMIT: u64 = 64 << 20;
 /// Find reads this much past each chunk, for matches across its end.
 const OVERLAP: usize = 4 << 10;
-/// Larger files show without their language's colours: the highlighter
-/// parses all of a file, the viewer reads only what it shows.
+/// No colours beyond it: the highlighter parses the whole file, the viewer only what shows.
 pub const SYNTAX_LIMIT: u64 = 4 << 20;
 
-/// A file to show in its language's colours: in the Text or UTF-8 mode,
-/// UTF-8 (so its bytes are the highlighter's), up to `SYNTAX_LIMIT`, in a
-/// language the editor knows; its language and text.
+/// Its language and text if colourable: UTF-8, under `SYNTAX_LIMIT`, in a known language.
 pub fn source(path: &Path, mode: Mode) -> Option<(&'static str, String)> {
     let language = crate::edit::text_edit::language_of(path);
     let fits = std::fs::metadata(path).ok()?.len() <= SYNTAX_LIMIT;
@@ -68,8 +65,7 @@ pub struct Query {
 /// Searches the Find dialog's list keeps.
 const HISTORY: usize = 20;
 
-/// The last Find and the texts searched before, kept between runs: F3
-/// and F5 go on with it in any viewer.
+/// The last Find and earlier searches, kept between runs: F3 and F5 go on in any viewer.
 #[derive(Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Searches {
@@ -249,8 +245,7 @@ impl Row {
         Some(self.cells[first].start..self.cells[last].end)
     }
 
-    /// The row's text in runs, each character styled by `style_of` its
-    /// bytes in the file; equal styles run on, characters without one are left out.
+    /// The row's text in runs of `style_of` its bytes; equal ones merge, unstyled ones dropped.
     pub fn runs<S: PartialEq>(&self, mut style_of: impl FnMut(&Range<u64>) -> Option<S>) -> Vec<(Range<usize>, S)> {
         let mut runs: Vec<(Range<usize>, S)> = Vec::new();
         for ((at, c), cell) in self.text.char_indices().zip(&self.cells) {
@@ -410,8 +405,7 @@ impl TextFile {
         }
     }
 
-    /// The rows' first `columns` characters, as a minimap draws them: far
-    /// cheaper than `rows` for long ones.
+    /// The rows' first `columns` characters, for a minimap: far cheaper than `rows` for long ones.
     pub fn sketch(&self, range: Range<usize>, columns: usize) -> Vec<String> {
         let Layout::Lines { width } = self.layout else {
             let rows = self.rows(range).into_iter();
@@ -436,8 +430,7 @@ impl TextFile {
         Ok(buf)
     }
 
-    /// `range` as Lister's Copy as text gives it: line ends kept, other
-    /// control characters as `.`.
+    /// `range` as Lister's Copy as text gives it: line ends kept, other control characters as `.`.
     pub fn text_of(&self, range: Range<u64>) -> io::Result<String> {
         let decoding = self.text_decoding();
         let bytes = self.bytes(range.clone())?;
@@ -462,8 +455,7 @@ impl TextFile {
         }
     }
 
-    /// The first match starting at or after `from`, or `backwards` the last
-    /// one ending at or before it. Setting `stop` gives up.
+    /// The first match at or after `from`, or `backwards` the last ending by it; `stop` gives up.
     pub fn find(
         &self,
         pattern: &Pattern,
@@ -640,8 +632,7 @@ impl Index {
     }
 }
 
-/// The row at the start of `bytes`: through its line end, or `width`
-/// characters. None while more of it may follow.
+/// The first row's length: to its line end or `width` characters; none while more may follow.
 fn row_len(bytes: &[u8], eof: bool, width: usize, decoding: Decoding) -> Option<usize> {
     if let Decoding::Utf16 { big_endian } = decoding {
         let unit = |i: usize| match big_endian {

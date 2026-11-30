@@ -9,8 +9,7 @@ use std::time::SystemTime;
 
 use crate::Entry;
 
-/// A file being written is named so until it is whole; a broken copy's
-/// stays, to go on from.
+/// Suffix of a file until written whole; a broken copy's stays, to go on from.
 pub const PART: &str = ".sc-part";
 const BUFFER: usize = 1 << 20;
 /// How much of a part's end must match the source's there to go on from it.
@@ -64,10 +63,7 @@ pub trait Remote: Fs {
     fn entries(&self, dir: &Path) -> io::Result<Vec<Entry>>;
 }
 
-/// Streams `source` to `target` under a part name, renamed when whole, so
-/// a failed copy leaves the target as it was. A broken copy's part stays and
-/// the next copy goes on from it; a cancelled one's goes. `copied` hears of
-/// each buffer, and of a part gone on from (true); its error stops the copy.
+/// Copies via a part renamed when whole, so `target` survives failure; a broken part is resumed.
 pub fn copy_file(
     from: &dyn Fs,
     source: &Path,
@@ -122,9 +118,7 @@ pub fn copy_file_with(
     written
 }
 
-/// Where a copy of `source` to `target` is written until whole: beside the
-/// target, named also by the source as `meta` has it, so that only a broken
-/// copy of this same file goes on from it.
+/// The part file beside `target`, named by the source's `meta` so only that file resumes it.
 pub fn part_of(from: &dyn Fs, source: &Path, meta: &Meta, target: &Path) -> PathBuf {
     let seconds = meta.modified.and_then(|time| time.duration_since(SystemTime::UNIX_EPOCH).ok()).map_or(0, |since| since.as_secs());
     let id = from.id();
@@ -136,8 +130,7 @@ pub fn part_of(from: &dyn Fs, source: &Path, meta: &Meta, target: &Path) -> Path
     target.with_file_name(name)
 }
 
-/// Puts `part` in `target`'s place. What is there is moved aside meanwhile
-/// and comes back if `part` cannot take its place, so it is never lost.
+/// Puts `part` in `target`'s place; the old file waits aside and comes back on failure.
 pub fn replace(fs: &dyn Fs, part: &Path, target: &Path) -> io::Result<()> {
     match fs.metadata(target) {
         Err(_) => return fs.rename(part, target),
@@ -161,9 +154,7 @@ pub fn replace(fs: &dyn Fs, part: &Path, target: &Path) -> io::Result<()> {
     Ok(())
 }
 
-/// A broken copy's part to go on from: shorter than the source, written
-/// since the source last changed, its last bytes the same as the source's
-/// there. The source reader is where the part ends.
+/// A part to resume (shorter, newer, same tail) and the source reader at its end.
 type Resumed = (Box<dyn Read + Send>, Box<dyn Write + Send>, u64);
 
 fn resumable(from: &dyn Fs, source: &Path, to: &dyn Fs, part: &Path, meta: &Meta) -> Option<Resumed> {
@@ -172,8 +163,7 @@ fn resumable(from: &dyn Fs, source: &Path, to: &dyn Fs, part: &Path, meta: &Meta
     if done == 0 || done >= meta.size {
         return None;
     }
-    // Changed since, maybe before where the part ends: from the beginning. In
-    // whole seconds, as servers keep them.
+    // Source changed since: start over. Whole seconds, as servers keep them.
     let seconds = |time: SystemTime| time.duration_since(SystemTime::UNIX_EPOCH).map_or(0, |since| since.as_secs());
     if let (Some(changed), Some(written)) = (meta.modified, written.modified)
         && seconds(changed) > seconds(written)
@@ -326,8 +316,7 @@ impl Fs for Local {
     }
 }
 
-/// A broken upload to `server` and a broken download from it each go on
-/// from their part; for the servers' tests.
+/// For the servers' tests: a broken upload and download each resume from their part.
 #[cfg(test)]
 pub(crate) fn resumes_both_ways(server: &dyn Fs, dir: &Path) {
     let local = std::env::temp_dir().join(format!("sc-resume-server-{}", std::process::id()));

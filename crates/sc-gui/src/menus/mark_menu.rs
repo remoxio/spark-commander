@@ -1,5 +1,4 @@
-//! The Mark menu: groups by mask, the same extension, selections saved
-//! and restored, names to the clipboard, and folders compared.
+//! The Mark menu: masks, same extension, saved selections, names to clipboard, folder compare.
 
 use gpui_kit::component::WindowExt;
 use gpui_kit::component::notification::Notification;

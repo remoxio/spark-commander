@@ -1,7 +1,4 @@
-//! The add-ons' downloads and updates (sc_core::addons) for Settings >
-//! Add-ons: the list looked up at start and daily, updates offered in a
-//! notification, installs run in the background with their progress; a
-//! missing one offered when a file needs it.
+//! Settings > Add-ons: the list looked up daily, updates offered, installs in the background.
 
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -73,8 +70,7 @@ pub fn init(cx: &mut App) {
     .detach();
 }
 
-/// Settings > Add-ons is shown: each add-on looked at again, the list looked up
-/// when not yet.
+/// Settings > Add-ons shown: each add-on checked again, the list fetched if not yet.
 pub fn shown(cx: &mut App) {
     let addons = entity(cx);
     let unknown = addons.update(cx, |this, cx| {
@@ -143,8 +139,7 @@ fn offer_updates(updates: Vec<(Addon, String)>, cx: &mut App) {
     );
 }
 
-/// The missing `addon` would show `name` better: Yes shows Settings > Add-ons; No, and
-/// Never show again (which the settings keep), `go_on` without it.
+/// Offers the missing `addon` for `name`: Yes opens Settings > Add-ons, No `go_on` without it.
 pub fn offer(
     addon: Addon,
     name: &str,

@@ -1,7 +1,4 @@
-//! The sidebar: its sections as a row of icons or as an accordion, one open
-//! and filling it;
-//! this computer's folders as a tree that follows the active panel, the
-//! servers by protocol, and Places: bookmarks, drives and devices.
+//! The sidebar: its sections as icons or an accordion; the folder tree, servers and Places.
 
 use std::cell::Cell;
 use std::collections::HashMap;
@@ -73,8 +70,7 @@ pub(crate) struct Sidebar {
     reconnected: HashMap<String, std::time::Instant>,
 }
 
-/// Where a mounted device's files are: KDE Connect mounts it at
-/// `$XDG_RUNTIME_DIR/<id>`, its folders below; none while not mounted.
+/// Where a mounted device's files are: KDE Connect mounts it at `$XDG_RUNTIME_DIR/<id>`.
 fn device_roots(sidebar: &Sidebar, id: &str) -> Vec<PathBuf> {
     let Some(folders) = sidebar.device_folders.get(id) else {
         return Vec::new();
@@ -101,8 +97,7 @@ fn section_at(which: SidebarTab) -> f32 {
     sections().iter().position(|section| section.0 == which).unwrap_or(0) as f32
 }
 
-/// The sections' row of icons: its track, the open one's pill and icon, the
-/// others' icons, their height and corners.
+/// The look of the sections' row of icons.
 #[derive(Clone, Copy)]
 struct TabsLook {
     track: Hsla,
@@ -159,9 +154,7 @@ impl Sidebar {
         }
     }
 
-    /// View > Sidebar's check marks.
-    /// macOS: the title bar's and the bottom bars' colour: the sidebar's, as
-    /// see-through as it.
+    /// macOS: the title and bottom bars' colour, as see-through as the sidebar.
     pub(crate) fn chrome(&self, window: Hsla) -> Hsla {
         window.opacity(self.tint.unwrap_or(1.))
     }
@@ -253,8 +246,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// The sidebar's and the terminal's opacity over the desktop, blurred or
-    /// not: in the settings, or tried in their dialog.
+    /// The sidebar's and terminal's opacity and blur: from the settings, or tried in their dialog.
     pub(crate) fn show_backdrop(&mut self, look: &sc_core::settings::Settings, window: &mut Window, cx: &mut Context<Self>) {
         self.sidebar.tint = theme::backdrop_tint(look.sidebar_opacity.0);
         self.sidebar.blur = look.sidebar_blur.0;
@@ -263,8 +255,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// The desktop shows through, blurred if wished, only while the sidebar
-    /// or the terminal is there: a see-through window loses subpixel text.
+    /// Only while the sidebar or terminal shows: a see-through window loses subpixel text.
     pub(crate) fn set_backdrop(&self, window: &mut Window, cx: &mut App) {
         // Sliding out too.
         let sidebar = self.sidebar.tab.or(self.sidebar.closing).is_some() && self.sidebar.tint.is_some();
@@ -494,8 +485,7 @@ impl Commander {
             }
             false => self.render_accordion(tab, false, cx),
         };
-        // GNOME: as high as the window, the title bar beside it, as Files' and Builder's.
-        // Its tabs icons alone, the open one's name; as names one under another, the app's.
+        // GNOME: a title as tall as the title bar beside it: the open tab's name, or the app's.
         let name = self::sections().into_iter().find(|section| horizontal && section.0 == tab).map_or_else(|| "Spark Commander".to_owned(), |section| section.2);
         let title = self.menus_behind_button(window).then(|| sidebar_title(name, window, cx));
         let (top_left, _) = gpui_kit::component::top_corners(window, cx);
@@ -588,7 +578,7 @@ impl Commander {
             let leaving = self.sidebar.leaving == Some(which) && self.sidebar.tab.is_some();
             if open || leaving {
                 let content = self.section_content(which, cx);
-                // The padding inside: on the shutting one it would stay 4 px to the animation's end, then the rows below jump.
+                // Padding inside: on the shutting one it would stay to the end, then the rows below jump.
                 let content = v_flex().flex_1().min_h_0().overflow_hidden().child(v_flex().size_full().pb_1().when(mac, |el| el.px_1()).child(content));
                 accordion = match self.sidebar.leaving.is_some() {
                     true => {
@@ -689,10 +679,7 @@ impl Commander {
         sliding.into_any_element()
     }
 
-    /// macOS: a panel inset from the window's edges, the window's height, as
-    /// Finder's, Notes' and Xcode's: the window's buttons and the sidebar's at its
-    /// top, then the sections: a row of icons (Xcode's navigators), the open one's
-    /// content under it; or their names one under another.
+    /// macOS: an inset panel, as Finder's: the window's buttons on top, then the sections.
     fn render_mac_sidebar(&mut self, tab: SidebarTab, background: Hsla, horizontal: bool, mac: MacControls, cx: &mut Context<Self>) -> Div {
         let rim = match cx.theme().mode.is_dark() {
             true => hsla(0., 0., 1., 0.12),
@@ -837,8 +824,7 @@ impl Commander {
             }))
     }
 
-    /// Asks KDE Connect for its devices now and every few seconds after, for
-    /// as long as the window is there.
+    /// Asks KDE Connect for its devices now and every few seconds while the window lives.
     pub(crate) fn watch_devices(cx: &mut Context<Self>) {
         cx.spawn(async move |this, cx| {
             loop {
@@ -998,8 +984,7 @@ impl Commander {
             })
     }
 
-    /// Mounts the device in the background, afresh where its mount went stale,
-    /// then shows `folder`, else its widest one.
+    /// Mounts in the background, again if stale, then shows `folder`, else its widest one.
     fn open_device(&mut self, device: &Device, folder: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
         let (id, name) = (device.id.clone(), device.name.clone());
         // Mounted, it is quick.
@@ -1031,10 +1016,7 @@ impl Commander {
         .detach();
     }
 
-    /// Mounted phones whose files stopped answering, connected again (KDE
-    /// Connect's app stops serving them when the phone sleeps, the mount here
-    /// staying): what showed them reads them again. Once in 30 s each; a
-    /// phone that still does not answer is said to.
+    /// Reconnects stale phone mounts (KDE Connect stops serving a sleeping phone), 30 s apart each.
     pub(crate) fn reconnect_devices(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mounted: Vec<(Device, Vec<PathBuf>)> =
             self.sidebar.devices.iter().map(|device| (device.clone(), device_roots(&self.sidebar, &device.id))).filter(|(_, roots)| !roots.is_empty()).collect();
@@ -1100,8 +1082,7 @@ impl Commander {
         self.sidebar.devices.iter().find(holds).cloned()
     }
 
-    /// The path bar's ×, or Disconnect, on a device: panels in its files go
-    /// home first, so nothing holds them; it stays paired.
+    /// Panels in its files go home first so nothing holds the mount; it stays paired.
     pub(crate) fn unmount_device(&mut self, device: &Device, window: &mut Window, cx: &mut Context<Self>) {
         let roots = device_roots(&self.sidebar, &device.id);
         if roots.is_empty() {
@@ -1410,7 +1391,7 @@ impl Commander {
         entries.iter().filter(|e| e.is_dir && !e.is_parent()).map(|e| panel.folder().join(&e.name)).collect()
     }
 
-    /// This computer's folders among `paths` bookmarked, once each; files and servers' folders are not.
+    /// This computer's folders among `paths` bookmarked once each; files and server folders not.
     pub(crate) fn add_bookmarks(&mut self, paths: Vec<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
         let count = paths.len();
         let folders: Vec<PathBuf> = paths.into_iter().filter(|path| sc_core::settings::bookmarkable(path)).collect();
@@ -1430,8 +1411,7 @@ impl Commander {
         cx.notify();
     }
 
-    /// Go > Bookmarks: Total Commander's Directory Hotlist over the active
-    /// panel, the sidebar's bookmarks listed; the folder shown is checked.
+    /// Go > Bookmarks: Total Commander's Directory Hotlist over the active panel.
     pub(crate) fn show_bookmarks(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         let here = panel.remote().is_none().then(|| panel.folder().to_owned());
@@ -1458,9 +1438,7 @@ impl Commander {
         self.show_panel_list(list, window, cx);
     }
 
-    /// Total Commander's Alt+F1 and Alt+F2: `side`'s drives in a list over it,
-    /// the one it is on checked; that panel takes the keys. This computer's
-    /// disks and mounted shares: no cloud folder or phone.
+    /// Alt+F1/Alt+F2 as Total Commander's: `side`'s local disks and shares listed over it.
     pub(crate) fn show_drives(&mut self, side: usize, window: &mut Window, cx: &mut Context<Self>) {
         self.active = side;
         let panel = self.panels[side].tabs.current();
@@ -1504,8 +1482,7 @@ impl Commander {
         self.panel_letters = letters;
     }
 
-    /// Over the Connections list: new folder and connection; the chosen one
-    /// edited, deleted, moved up or down, or into another folder.
+    /// Over the Connections list: new, edit, delete, move up/down or into a folder.
     fn render_connections_toolbar(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let all = &self.sidebar.connections;
         let picked = self.sidebar.selected.clone();
@@ -1599,8 +1576,7 @@ impl Commander {
         v_flex().size_full().child(self.render_connections_toolbar(cx)).child(list)
     }
 
-    /// A folder's heading: a click chooses it, its arrow or a double click
-    /// opens or shuts it; connections dropped on it go last in it, a folder before it.
+    /// A click chooses it, arrow or double click toggles; drops go last in it, a folder before it.
     fn render_server_folder(&self, name: String, count: usize, open: bool, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let theme = cx.theme();
         let selected = self.sidebar.selected.as_ref() == Some(&Picked::Folder(name.clone()));
@@ -1698,8 +1674,7 @@ impl Commander {
             }))
     }
 
-    /// A server's row, `at` in its group; a saved one is dragged, and takes
-    /// a connection dropped on it before it.
+    /// A server's row, `at` in its group; a saved one drags and takes drops before it.
     fn render_server(&self, at: usize, server: sidebar::Server, folder: Option<String>, indent: Pixels, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let theme = cx.theme();
         let picked = match server.saved {
@@ -1750,8 +1725,7 @@ impl Commander {
     }
 }
 
-/// GNOME: the sidebar's top, as tall as the title bar beside it, with the app's
-/// name; it moves the window, maximizes it and gives its menu as the title bar does.
+/// GNOME: the sidebar's top, as tall as the title bar beside it; it acts as the title bar.
 fn sidebar_title(name: String, window: &mut Window, cx: &mut App) -> AnyElement {
     let height = sc_core::system::theme::header_bar().map_or(gpui_kit::component::TITLE_BAR_HEIGHT, |header| px(header.height));
     let pressed = window.use_keyed_state("sidebar-title-pressed", cx, |_, _| Rc::new(Cell::new(false))).read(cx).clone();
@@ -1785,10 +1759,7 @@ pub(crate) fn tilde(path: &Path, home: Option<&Path>) -> String {
     }
 }
 
-/// A tab's title line; buttons go after it.
-/// A group's name in a tab: Drives, Phones, Network.
-/// A row's secondary text and icons: on macOS's accent selection white, a
-/// little dimmed, as AppKit's; elsewhere the theme's muted colour.
+/// Secondary text and icons: white on macOS's accent selection, as AppKit's; else muted.
 fn secondary(selected: bool, cx: &App) -> Hsla {
     match crate::appearance::mac_tabs(cx).filter(|_| selected) {
         Some(mac) => mac.on_accent.opacity(0.75),
@@ -1809,8 +1780,7 @@ fn section(title: String, cx: &App) -> Div {
     label.px_1().pt_2().pb_0p5().child(title)
 }
 
-/// A server's right-click menu; the saved ones can be changed; Disconnect
-/// while a tab is on it.
+/// A server's right-click menu; saved ones can be changed; Disconnect while a tab is on it.
 fn server_menu(
     menu: gpui_kit::component::menu::PopupMenu,
     commander: WeakEntity<Commander>,

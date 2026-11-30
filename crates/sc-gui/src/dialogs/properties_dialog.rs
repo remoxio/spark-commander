@@ -1,5 +1,4 @@
-//! Properties (Alt+Enter): the cursor's entry, or on `..` the folder; a
-//! folder's contents are counted while the dialog is open.
+//! Properties (Alt+Enter): the cursor's entry, or the folder on `..`; contents counted live.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -17,8 +16,7 @@ use sc_core::{grouped, human_size};
 use crate::Commander;
 
 impl Commander {
-    /// This computer's files in the system's own dialog, as other file
-    /// managers show them; ours for a server's, or when that fails.
+    /// This computer's files in the system's own dialog; ours for a server's, or when that fails.
     pub(crate) fn show_properties(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         if panel.remote().is_none() && !panel.in_archive() {

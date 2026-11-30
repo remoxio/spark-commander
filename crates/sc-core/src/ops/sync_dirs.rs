@@ -1,6 +1,4 @@
-//! Commands > Synchronize Dirs, as Total Commander's: two folder trees compared
-//! by name, size and time, or content; what is copied which way, or deleted,
-//! to make them alike, run as one job of the queue.
+//! Synchronize Dirs as Total Commander's: two trees compared, made alike in one queued job.
 
 use std::collections::BTreeSet;
 use std::ffi::OsString;
@@ -105,8 +103,7 @@ impl Root {
 /// Times this close are the same: FAT keeps two seconds, servers whole ones.
 const SLACK: Duration = Duration::from_secs(2);
 
-/// Every file and folder that is on either side, with what to do about it;
-/// files by `mask` (empty: all). `at` hears of each folder looked into.
+/// Each entry on either side with its action; files by `mask` (empty: all); `at` hears folders.
 pub fn compare(left: &Root, right: &Root, options: Options, mask: &str, stop: &AtomicBool, at: &mut dyn FnMut(&Path)) -> io::Result<Vec<Item>> {
     let walk = Walk { left, right, options, mask: mask.trim(), stop };
     let mut items = Vec::new();
@@ -251,8 +248,7 @@ fn fill(file: &mut dyn Read, buffer: &mut [u8]) -> io::Result<usize> {
     Ok(read)
 }
 
-/// The queue's job doing `items`' actions: copies replace what is there,
-/// deletions here go to the trash. One that fails is left, the rest done.
+/// The job doing `items`: copies overwrite, local deletes trash; a failure skips only that one.
 pub fn synchronize(left: Root, right: Root, items: Vec<Item>) -> Task {
     let items: Vec<Item> = items.into_iter().filter(|item| item.action != Action::Nothing).collect();
     let title = crate::t!("sync.task.title", left = place(&left), right = place(&right));
@@ -303,10 +299,8 @@ pub fn synchronize(left: Root, right: Root, items: Vec<Item>) -> Task {
     }
 }
 
-/// Whether `item` on `root` is still as compared (`side`): nothing there, or
-/// a folder or file of that time, and a file of that size; in whole seconds,
-/// as servers keep times. A link only still there.
-// shortcut: a folder's time tells only of changes right in it, not deeper; compare its tree if deletes must know.
+/// Whether `item` on `root` is still as compared, times in whole seconds as servers keep them.
+// shortcut: a folder's time shows only direct changes, compare its tree if deletes must know.
 fn unchanged(root: &Root, item: &Item, side: &Option<Side>) -> bool {
     let now = root.fs.metadata(&root.dir.join(&item.path)).ok();
     let seconds = |time: Option<SystemTime>| time.and_then(|time| time.duration_since(SystemTime::UNIX_EPOCH).ok()).map(|since| since.as_secs());

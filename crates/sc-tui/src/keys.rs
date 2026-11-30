@@ -1,5 +1,4 @@
-//! Terminal keys in the core's key syntax (`ctrl-shift-f4`), so the
-//! terminal takes the same bindings as the window.
+//! Terminal keys in the core's key syntax, so the terminal takes the window's bindings.
 
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyEventState, KeyModifiers};
 

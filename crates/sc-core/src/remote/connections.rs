@@ -74,8 +74,7 @@ impl Connections {
         settings::write_json("connections.json", self)
     }
 
-    /// Saved connection `from` into `folder`, before `before` (one there), else
-    /// last in it; its place after.
+    /// Moves saved connection `from` into `folder` before `before`, else last; its new place.
     pub fn move_connection(&mut self, from: usize, folder: Option<String>, before: Option<usize>) -> Option<usize> {
         if self.saved.get(from)?.folder == folder && before == Some(from) {
             return Some(from);
@@ -126,8 +125,7 @@ impl Connections {
         other.inspect(|&other| self.folders.swap(ix, other)).is_some()
     }
 
-    /// A folder named `new`, or `old` renamed to it; false when the name is
-    /// empty or another folder's.
+    /// Names a folder `new`, or renames `old`; false when empty or another folder's.
     pub fn name_folder(&mut self, old: Option<&str>, new: &str) -> bool {
         let new = new.trim();
         if new.is_empty() || old != Some(new) && self.folders.iter().any(|folder| folder == new) {
@@ -187,8 +185,7 @@ fn hosts_in(text: &str) -> Vec<String> {
     hosts
 }
 
-/// The server as typed, an endpoint's URL pasted whole too (`https://s3.example.com:9000/`):
-/// its scheme and path dropped, its port apart.
+/// The server as typed, a pasted endpoint URL too: scheme and path dropped, port apart.
 fn bare_host(typed: &str) -> (String, Option<u16>) {
     let typed = typed.trim();
     let host = typed.split_once("://").map_or(typed, |(_, rest)| rest);

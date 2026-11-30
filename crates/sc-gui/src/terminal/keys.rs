@@ -1,7 +1,4 @@
-//! The bytes a key sends to the program in the terminal, as xterm's control
-//! sequences specify them (invisible-island.net/xterm/ctlseqs): PC-style
-//! function keys, the cursor keys' normal and application modes, control
-//! characters, and Alt as a leading ESC.
+//! Keys as bytes for the terminal's program, from invisible-island.net/xterm/ctlseqs.
 
 use alacritty_terminal::term::TermMode;
 use gpui_kit::Keystroke;
@@ -42,8 +39,7 @@ fn sequence(name: &str) -> Option<Sequence> {
     })
 }
 
-/// What `key` sends in `mode`; none for a key that types text (that comes
-/// through the input method) or that sends nothing.
+/// What `key` sends in `mode`; none for text keys, which come through the input method.
 pub fn bytes(key: &Keystroke, mode: TermMode) -> Option<Vec<u8>> {
     let held = key.modifiers;
     // The system's own shortcuts (⌘, the Windows key) are no terminal input.
@@ -105,8 +101,7 @@ pub fn bytes(key: &Keystroke, mode: TermMode) -> Option<Vec<u8>> {
     None
 }
 
-/// The control character Ctrl makes of `c`: Ctrl+A is 1, Ctrl+[ is ESC,
-/// Ctrl+? is DEL; none for others.
+/// The control character Ctrl makes of `c` (Ctrl+[ is ESC, Ctrl+? DEL); none for others.
 fn control(c: char) -> Option<u8> {
     match c.to_ascii_uppercase() {
         '?' => Some(0x7f),

@@ -1,6 +1,4 @@
-//! PDF pages and text, by the bundled PDFium (vendor/pdfium). PDFium is not
-//! thread-safe: a thread of its own does all of it, keeping the last
-//! document open while its pages are asked for.
+//! PDF by the bundled PDFium, not thread-safe: one thread does all, the last document kept open.
 
 use std::io;
 use std::path::{Path, PathBuf};

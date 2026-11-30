@@ -1,5 +1,4 @@
-//! What the system and the desktop give: their look, disks, menus, clipboard,
-//! shells and administrator rights.
+//! What the system and the desktop give: look, disks, menus, clipboard, shells, admin rights.
 
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub mod adwaita;

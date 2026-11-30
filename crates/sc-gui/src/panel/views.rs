@@ -1,5 +1,4 @@
-//! Brief and Thumbnails, Total Commander's other panel views; Full is the
-//! panel's rows. Pictures' thumbnails are made in the background.
+//! Brief and Thumbnails, Total Commander's other panel views; thumbnails made in the background.
 
 use std::cell::Cell;
 use std::collections::HashMap;
@@ -21,8 +20,7 @@ const THUMB_PIXELS: u32 = 192;
 /// Thumbnails kept; then they are made again as they show.
 const THUMBS_KEPT: usize = 3000;
 
-/// Pictures' thumbnails by path: none while being made, or where it failed;
-/// and how many libmpv is drawing (HEIC, AVIF, a video's frame).
+/// Thumbnails by path (none while made or failed), and how many libmpv is drawing.
 #[derive(Default)]
 pub(crate) struct Thumbnails(HashMap<PathBuf, Option<Arc<RenderImage>>>, usize);
 
@@ -112,14 +110,12 @@ pub(crate) fn measure(area: Rc<Cell<Size<Pixels>>>, view: EntityId) -> impl Into
     canvas(seen, |_, _, _, _| {}).absolute().top_0().left_0().size_full()
 }
 
-/// How far it is scrolled sideways, within its ends: the wheel takes it past
-/// them (a mouse's side wheel), and it comes back only as it is laid out.
+/// Sideways scroll clamped to its ends: a side wheel takes it past them till the next layout.
 pub(crate) fn scrolled_x(scroll: &ScrollHandle) -> Pixels {
     scroll.offset().x.clamp(-scroll.max_offset().x, px(0.))
 }
 
-/// After the scrolled box: renders `view` again where it was laid out
-/// scrolled elsewhere than `drawn`, as its new width takes it back.
+/// After the scrolled box: re-renders `view` when its layout scrolled away from `drawn`.
 pub(crate) fn follow_scroll(scroll: ScrollHandle, drawn: Pixels, view: EntityId) -> impl IntoElement {
     let seen = move |_: Bounds<Pixels>, window: &mut Window, _: &mut App| {
         if scroll.offset().x != drawn {
@@ -130,8 +126,7 @@ pub(crate) fn follow_scroll(scroll: ScrollHandle, drawn: Pixels, view: EntityId)
 }
 
 impl Commander {
-    /// Brief: names in columns of the panel's height, side by side; only the
-    /// columns in sight are drawn.
+    /// Brief: names in columns of the panel's height; only the columns in sight are drawn.
     pub(crate) fn render_brief(&self, ix: usize, cx: &mut Context<Self>) -> AnyElement {
         let side = &self.panels[ix];
         let count = side.tabs.current().entries().len();

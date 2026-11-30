@@ -1,5 +1,4 @@
-//! Files > Create Link: symbolic and hard links; on Windows junctions and
-//! shortcuts (.lnk) too.
+//! Files > Create Link: symbolic and hard links; on Windows junctions and .lnk shortcuts too.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -59,8 +58,7 @@ pub fn named(kind: Kind, link: &Path) -> PathBuf {
     }
 }
 
-/// Each `(target, link)` in turn, stopping at the first that fails: the
-/// links made, and how it ended.
+/// Each pair in turn, stopping at the first failure: the links made, and how it ended.
 pub fn make_all(kind: Kind, items: &[(PathBuf, PathBuf)]) -> (Vec<PathBuf>, io::Result<()>) {
     let mut made = Vec::new();
     for (target, link) in items {
@@ -73,8 +71,7 @@ pub fn make_all(kind: Kind, items: &[(PathBuf, PathBuf)]) -> (Vec<PathBuf>, io::
     (made, Ok(()))
 }
 
-/// Makes them, noted for Undo and in the activity log; failed, why and
-/// those not made.
+/// Makes them, noted for Undo and the activity log; on failure, why and those not made.
 pub fn create(kind: Kind, items: &[(PathBuf, PathBuf)]) -> Result<(), (io::Error, Vec<(PathBuf, PathBuf)>)> {
     let title = match items {
         [(target, link)] => crate::t!(

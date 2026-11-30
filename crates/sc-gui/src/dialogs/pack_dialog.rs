@@ -1,5 +1,4 @@
-//! Pack (Alt+F5), Unpack Specific Files (Alt+F9) and Test Archives
-//! (Alt+Shift+F9): their dialogs; the work runs in the queue.
+//! Pack, Unpack Specific Files and Test Archives: their dialogs; the work runs in the queue.
 
 use crate::dialogs::Role;
 use std::ffi::OsString;
@@ -32,8 +31,7 @@ fn level_label(level: u8) -> String {
 }
 
 impl Commander {
-    /// The other panel's folder, where packing and unpacking go; this one's
-    /// if that one is on a server or in an archive.
+    /// The other panel's folder, or this one's when that is on a server or in an archive.
     pub(crate) fn local_target(&self) -> PathBuf {
         let other = self.panels[1 - self.active].tabs.current();
         let this = self.panels[self.active].tabs.current();
@@ -43,8 +41,7 @@ impl Commander {
         }
     }
 
-    /// The chosen entries on this computer, outside archives; else why not,
-    /// `what` naming the work in its message (packing, splitting, …).
+    /// The chosen entries on this computer outside archives, else why not, `what` naming the work.
     pub(crate) fn local_chosen(&self, what: &str) -> Result<(&Panel, Vec<OsString>), String> {
         let panel = self.panels[self.active].tabs.current();
         if panel.remote().is_some() || panel.in_archive() {
@@ -160,7 +157,7 @@ impl Commander {
     }
 }
 
-/// A dialog of `build`'s view, about `height` tall; OK runs `finish`, which keeps it open by returning false.
+/// A dialog of `build`'s view, about `height` tall; OK runs `finish`, false keeping it open.
 pub(crate) fn open<V: Render>(
     title: String,
     height: f32,

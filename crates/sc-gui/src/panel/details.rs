@@ -1,6 +1,4 @@
-//! Full view's further columns (Created, Owner, Type, Dimensions, Length):
-//! read for the rows shown, one file after another on a thread of their own
-//! (a mount that hangs keeps only it waiting), kept by path, time and size.
+//! Full view's extra columns, read on their own thread so a hung mount stalls only them.
 
 use std::collections::HashMap;
 use std::path::PathBuf;

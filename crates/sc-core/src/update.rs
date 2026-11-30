@@ -1,5 +1,4 @@
-//! A newer Spark Commander: the highest version tag (`v1.2.3`) among the
-//! repository's releases on GitHub; the add-ons' release has none.
+//! A newer release: the highest `vX.Y.Z` tag on GitHub; the add-ons' release has none.
 
 use std::io::{self, Read};
 

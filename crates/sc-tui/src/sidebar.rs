@@ -1,7 +1,4 @@
-//! The window's sidebar sections, in the active panel's place: Places
-//! (bookmarks, drives, cloud folders, phones, network shares), Folders (the
-//! tree), Connections (saved servers, ~/.ssh/config's hosts) and Operations.
-//! Enter goes there in that panel, a server's connected; Esc goes back to the files.
+//! Sidebar sections in the active panel's place; Enter goes there, Esc back to the files.
 
 use std::path::PathBuf;
 
