@@ -141,7 +141,7 @@ enum Foreground {
 }
 
 /// The window's own: scmd has one shell, Ctrl+O's; its sidebar's sections open in the active panel.
-const NOT_HERE: [Command; 3] = [Command::NewTerminal, Command::ToggleSidebar, Command::ThumbnailView];
+const NOT_HERE: [Command; 4] = [Command::NewTerminal, Command::OpenTerminal, Command::ToggleSidebar, Command::ThumbnailView];
 
 /// What scmd cannot do yet: its message's `what` (see `not_yet`); F9's menus dim these.
 fn lacks(command: Command) -> Option<&'static str> {
@@ -153,7 +153,7 @@ fn lacks(command: Command) -> Option<&'static str> {
         | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
-        | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | OpenTerminal | ConnectToServer | About | Website
+        | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | ConnectToServer | About | Website
         | CheckForUpdates | Search | SearchInSeparateProcess | QuickViewPanel | QuickOpen | ManageTools | QuickSearch | CompareByContent | MultiRenameTool | SynchronizeDirs | InternalAssociations | AssociateWith | SidebarPlaces | SidebarTree | SidebarOperations | CustomFilter | QuickFilter | HiddenFiles | FunctionKeys | Brief | Full | VerticalArrangement | MenuBar | Quit | ToggleMark | MarkInPlace | SelectAll | UnselectAll | InvertSelection | SortByName | SortByExtension | SortByTime
         | SortBySize | Unsorted | ReversedOrder | RereadSource | SyncBrowsing | SelectGroup | UnselectGroup | SelectAllWithSameExtension
         | SaveSelection | RestoreSelection | CompareDirectories | MarkNewerHideSame | GoBack | GoForward | BranchView | BranchViewSelected
@@ -1378,7 +1378,6 @@ impl App {
             Command::SaveSelectionToFile => self.selection_file(true),
             Command::LoadSelectionFromFile => self.selection_file(false),
             Command::ActivityLog => self.activity_log(),
-            Command::OpenTerminal => self.open_terminal(),
             Command::ConnectToServer => self.ask_server(),
             Command::About => self.about(),
             Command::QuickViewPanel => self.quick_view = !self.quick_view,

@@ -396,21 +396,6 @@ impl App {
         self.chooser = Some(Chooser { title: t!("activity.title"), items, at: 0, checked: None, keys: t!("scmd.close_key"), list: List::Activity });
     }
 
-    /// The desktop's terminal in the panel's folder.
-    pub(crate) fn open_terminal(&mut self) {
-        let folder = self.panel().folder().to_owned();
-        if self.panel().remote().is_some() {
-            return self.say(t!("scmd.command_line.not_on_server"), true);
-        }
-        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        let opened = sc_core::system::desktop::open_terminal(&folder);
-        #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
-        let opened = sc_core::edit::edit_externally(if cfg!(windows) { "wt.exe -d" } else { "open -a Terminal" }, &folder);
-        if let Err(err) = opened {
-            self.say(t!("context_menu.terminal_failed", err = err), true);
-        }
-    }
-
     /// Commands › Connect to Server: an address, as the panel's path bar takes it.
     pub(crate) fn ask_server(&mut self) {
         let form = Form::new(sc_core::menu::name(sc_core::menu::Command::ConnectToServer)).text(&t!("scmd.server.address"), "sftp://", Vec::new()).note(&t!("scmd.server.hint"));
