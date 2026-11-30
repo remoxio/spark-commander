@@ -420,7 +420,7 @@ pub fn draw(frame: &mut Frame, viewer: &mut Viewer) {
             frame.buffer_mut().set_style(body, skin().viewer);
             match viewer.music.is_some() {
                 true => music::draw(frame, body, viewer),
-                false => picture::draw(frame, body, viewer),
+                false => picture::draw(frame.buffer_mut(), body, viewer.picture.as_mut()),
             }
             let about = match &viewer.picture {
                 _ if viewer.shown.mode == Mode::Pdf && viewer.pages > 0 => {

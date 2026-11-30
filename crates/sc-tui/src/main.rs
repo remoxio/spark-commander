@@ -383,6 +383,16 @@ fn mount(address: &Address, ask: &Ask) -> io::Result<PathBuf> {
 // pick tabs); turn it on once it is tried in kitty, foot or WezTerm.
 fn start() -> DefaultTerminal {
     let terminal = ratatui::init();
+    static HOOK: std::sync::Once = std::sync::Once::new();
+    // A panic's message goes to the terminal again.
+    HOOK.call_once(|| {
+        let hook = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            quiet_stderr(false);
+            hook(info);
+        }));
+    });
+    quiet_stderr(true);
     let _ = execute!(
         io::stdout(),
         EnableMouseCapture,
@@ -397,7 +407,43 @@ fn stop() {
     let _ = execute!(io::stdout(), DisableMouseCapture);
     let _ = execute!(io::stdout(), DisableBracketedPaste);
     ratatui::restore();
+    quiet_stderr(false);
 }
+
+/// The terminal's stderr, kept while scmd's screen is up.
+#[cfg(unix)]
+static STDERR: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(-1);
+
+/// stderr to /dev/null while scmd has the screen, and back: libraries write
+/// there (libmpv's ffmpeg when pictures load at once), into its picture.
+#[cfg(unix)]
+fn quiet_stderr(quiet: bool) {
+    use std::sync::atomic::Ordering::SeqCst;
+    // SAFETY: only file descriptors, the kept one closed on exec.
+    unsafe {
+        if !quiet {
+            let kept = STDERR.swap(-1, SeqCst);
+            if kept >= 0 {
+                libc::dup2(kept, 2);
+                libc::close(kept);
+            }
+        } else if STDERR.load(SeqCst) < 0 {
+            let null = libc::open(c"/dev/null".as_ptr(), libc::O_WRONLY | libc::O_CLOEXEC);
+            let kept = libc::fcntl(2, libc::F_DUPFD_CLOEXEC, 3);
+            if null >= 0 && kept >= 0 && libc::dup2(null, 2) >= 0 {
+                STDERR.store(kept, SeqCst);
+            } else if kept >= 0 {
+                libc::close(kept);
+            }
+            if null >= 0 {
+                libc::close(null);
+            }
+        }
+    }
+}
+
+#[cfg(not(unix))]
+fn quiet_stderr(_: bool) {}
 
 impl App {
     /// The saved tabs; folders given on the command line open on the left
@@ -517,7 +563,10 @@ impl App {
             self.want_music();
             self.want_picture();
             // Pixels of a picture stay until the screen is cleared.
-            let in_sight = self.viewer.as_ref().and_then(Viewer::picture_in_sight);
+            let in_sight = match &self.viewer {
+                Some(viewer) => viewer.picture_in_sight(),
+                None => self.quick_picture(),
+            };
             let turned = in_sight != picture;
             if turned {
                 // Not terminal.clear() (it asks where the cursor is, and waits); queued to go out with the new frame, not before its encoding.

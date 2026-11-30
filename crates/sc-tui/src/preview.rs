@@ -1,6 +1,6 @@
 //! Quick View (Ctrl+Q, or Alt+Shift+Q as the keys have it): the other
 //! panel shows the file at the cursor, its details and, for text, its first
-//! lines; a folder its contents' count. Read once for each file and time.
+//! lines, a picture under them; a folder its contents' count. Read once for each file and time.
 
 use std::io::Read;
 use std::path::PathBuf;
@@ -8,10 +8,12 @@ use std::time::SystemTime;
 
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
+use ratatui_image::picker::Picker;
 use sc_core::details::{self, Column};
 use sc_core::t;
 
 use crate::App;
+use crate::picture::{self, Key, Picture};
 use crate::skin::skin;
 use crate::ui::fit;
 
@@ -22,6 +24,8 @@ const HEAD: u64 = 64 * 1024;
 pub struct Preview {
     key: (PathBuf, Option<SystemTime>, u64),
     lines: Vec<String>,
+    picture: Option<Picture>,
+    loading: Option<Key>,
 }
 
 /// What it shows of `path`: its details, then its text's first lines.
@@ -78,11 +82,82 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) {
     let key = (path.clone(), entry.modified, entry.size);
     if app.preview.as_ref().is_none_or(|preview| preview.key != key) {
         let lines = read(&path, entry.is_dir, entry.size, entry.modified);
-        app.preview = Some(Preview { key, lines });
+        app.preview = Some(Preview { key, lines, picture: None, loading: None });
     }
     let Some(preview) = &app.preview else { return };
     for (row, line) in preview.lines.iter().take(area.height as usize).enumerate() {
         let style = if row == 0 { skin().header } else { skin().panel };
         buf.set_string(area.x, area.y + row as u16, crate::ui::clip(line, room), style);
+    }
+    let top = preview.lines.len() as u16 + 1;
+    if !picture::is_picture(&path) || area.height < top + 2 {
+        return;
+    }
+    // A column short of the frame: Konsole blanks the column right of a picture.
+    let under = Rect::new(area.x, area.y + top, area.width.saturating_sub(1), area.height - top);
+    app.want_quick_picture(path, under);
+    picture::draw(buf, under, app.preview.as_mut().and_then(|preview| preview.picture.as_mut()));
+}
+
+impl App {
+    /// Quick View's picture, which the screen is cleared for when it changes.
+    pub fn quick_picture(&self) -> Option<(Key, (u32, u32))> {
+        let picture = self.preview.as_ref().filter(|_| self.quick_view)?.picture.as_ref()?;
+        Some((picture.key.clone(), picture.size))
+    }
+
+    /// Starts loading the picture at `path` to fit `room`, unless Quick View has it or loads it.
+    fn want_quick_picture(&mut self, path: PathBuf, room: Rect) {
+        // Half blocks when the terminal was not asked, as in tests.
+        let font = self.picker.get_or_insert_with(Picker::halfblocks).font_size();
+        let pixels = (u32::from(room.width) * u32::from(font.width), u32::from(room.height) * u32::from(font.height));
+        let key = Key { path, page: None, room: pixels, office: None };
+        let Some(preview) = self.preview.as_mut() else { return };
+        if preview.picture.as_ref().is_some_and(|picture| picture.key == key) || preview.loading.as_ref() == Some(&key) {
+            return;
+        }
+        preview.loading = Some(key.clone());
+        self.load_picture(key, |app, picture, _| {
+            // Another file or size is wanted by now.
+            if let Some(preview) = app.preview.as_mut().filter(|preview| preview.loading.as_ref() == Some(&picture.key)) {
+                (preview.loading, preview.picture) = (None, Some(picture));
+            }
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ratatui::Terminal;
+    use ratatui::backend::TestBackend;
+    use sc_core::menu::Command;
+    use sc_core::session::Session;
+    use sc_core::settings::Settings;
+
+    fn screen(app: &mut App) -> Buffer {
+        let mut terminal = Terminal::new(TestBackend::new(80, 24)).unwrap();
+        terminal.draw(|frame| crate::ui::draw(frame, app)).unwrap();
+        terminal.backend().buffer().clone()
+    }
+
+    fn text(buf: &Buffer) -> String {
+        buf.content().iter().map(|cell| cell.symbol()).collect()
+    }
+
+    #[test]
+    fn shows_a_picture_under_its_details() {
+        let root = std::env::temp_dir().join(format!("sc-tui-quick-view-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        image::RgbaImage::from_pixel(64, 32, image::Rgba([200, 0, 0, 255])).save(root.join("a.png")).unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
+        app.panel_mut().set_cursor(1);
+        app.command(Command::QuickViewPanel);
+        assert!(text(&screen(&mut app)).contains("64 × 32"), "its details first");
+        app.done.1.recv_timeout(std::time::Duration::from_secs(5)).unwrap()(&mut app);
+        assert!(app.preview.as_ref().and_then(|preview| preview.picture.as_ref()).is_some_and(|picture| picture.shown.is_ok()));
+        let red = ratatui::style::Color::Rgb(200, 0, 0);
+        assert!(screen(&mut app).content().iter().any(|cell| cell.fg == red || cell.bg == red), "drawn in half blocks");
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }

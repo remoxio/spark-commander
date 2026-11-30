@@ -141,7 +141,7 @@ pub fn draw(frame: &mut Frame, body: Rect, viewer: &mut Viewer) {
     place(frame.buffer_mut(), line, &state, style);
     match (&state.error, state.video) {
         (Some(err), _) => middle(frame, cover, t!("media.cannot_play", err = err), style),
-        (None, true) if viewer.picture.is_some() => picture::draw(frame, cover, viewer),
+        (None, true) if viewer.picture.is_some() => picture::draw(frame.buffer_mut(), cover, viewer.picture.as_mut()),
         _ => middle(frame, cover, name, style),
     }
 }

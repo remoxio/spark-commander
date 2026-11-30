@@ -1,7 +1,7 @@
 //! Pictures and PDF pages in the viewer: Sixel, kitty or iTerm2 images
 //! where the terminal draws them, else half blocks, which any terminal can.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use image::imageops::FilterType;
@@ -10,15 +10,14 @@ use sc_core::viewer::convert::{self, Converter};
 use sc_core::viewer::pdf;
 use sc_core::t;
 use sc_core::viewer::Mode;
-use ratatui::Frame;
+use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
-use ratatui::widgets::{Paragraph, Wrap};
+use ratatui::widgets::{Paragraph, StatefulWidget, Widget, Wrap};
 use ratatui_image::picker::{Picker, ProtocolType};
 use ratatui_image::protocol::StatefulProtocol;
-use ratatui_image::{Resize, StatefulImage};
+use ratatui_image::{FontSize, Resize, StatefulImage};
 
 use crate::skin::skin;
-use crate::viewer::Viewer;
 use crate::{App, Done};
 
 /// Extensions of the pictures the terminal viewer decodes.
@@ -206,37 +205,59 @@ impl App {
             return;
         }
         viewer.loading = Some(key.clone());
+        self.load_picture(key, |app, picture, pages| {
+            let Some(viewer) = app.viewer.as_mut() else {
+                return;
+            };
+            // Another file, page or size is wanted by now.
+            if viewer.loading.as_ref() != Some(&picture.key) {
+                return;
+            }
+            if picture.shown.is_ok() {
+                viewer.pages = pages;
+            }
+            (viewer.loading, viewer.picture) = (None, Some(picture));
+        });
+    }
+
+    /// Loads `key`'s picture off the UI thread, then gives it to `done` with the document's page count.
+    pub fn load_picture(&self, key: Key, done: impl FnOnce(&mut App, Picture, usize) + Send + 'static) {
+        let font = self.picker.as_ref().expect("asked before loading").font_size();
         self.background(move || {
-            let loaded = load(&key);
+            let loaded = load(&key).map(|loaded| Loaded { image: whole_cells(loaded.image, font), ..loaded });
             Box::new(move |app: &mut App| {
+                let picker = app.picker.as_ref().expect("asked before loading");
+                let (mut size, mut pages) = ((0, 0), 0);
                 let shown = loaded.map(|loaded| {
-                    let picker = app.picker.as_ref().expect("asked before loading");
-                    let size = (loaded.image.width(), loaded.image.height());
-                    let protocol = picker.new_resize_protocol(loaded.image);
-                    (protocol, loaded.about, loaded.pages, size)
+                    (size, pages) = ((loaded.image.width(), loaded.image.height()), loaded.pages);
+                    (picker.new_resize_protocol(loaded.image), loaded.about)
                 });
-                let Some(viewer) = app.viewer.as_mut() else {
-                    return;
-                };
-                // Another file, page or size is wanted by now.
-                if viewer.loading.as_ref() != Some(&key) {
-                    return;
-                }
-                viewer.loading = None;
-                let mut size = (0, 0);
-                let shown = shown.map(|(protocol, about, pages, fitted)| {
-                    (viewer.pages, size) = (pages, fitted);
-                    (protocol, about)
-                });
-                viewer.picture = Some(Picture { key, shown, size });
+                done(app, Picture { key, shown, size }, pages);
             }) as Done
         });
     }
 }
 
+/// Shrunk by less than a cell to whole cells: Konsole draws a part cell's rest
+/// with a stray colour, which stays behind when the picture goes.
+fn whole_cells(image: DynamicImage, font: FontSize) -> DynamicImage {
+    let (width, height) = (u32::from(font.width.max(1)), u32::from(font.height.max(1)));
+    let (width, height) = (image.width() / width * width, image.height() / height * height);
+    match width == 0 || height == 0 || (width, height) == (image.width(), image.height()) {
+        true => image,
+        false => image.resize_exact(width, height, FilterType::Triangle),
+    }
+}
+
+/// A picture `load` decodes: the image crate's, or HEIC and AVIF by libmpv.
+pub fn is_picture(path: &Path) -> bool {
+    let extension = path.extension().map(|e| e.to_string_lossy().to_lowercase());
+    extension.is_some_and(|extension| PICTURES.contains(&extension.as_str())) || sc_core::viewer::media::is_still(path)
+}
+
 /// The picture in the middle of `area`, or why there is none.
-pub fn draw(frame: &mut Frame, area: Rect, viewer: &mut Viewer) {
-    let shown = viewer.picture.as_mut().map(|picture| &mut picture.shown);
+pub fn draw(buf: &mut Buffer, area: Rect, picture: Option<&mut Picture>) {
+    let shown = picture.map(|picture| &mut picture.shown);
     let note = match shown {
         Some(Ok((protocol, _))) => {
             let resize = Resize::Fit(None);
@@ -247,7 +268,7 @@ pub fn draw(frame: &mut Frame, area: Rect, viewer: &mut Viewer) {
                 size.width.min(area.width),
                 size.height.min(area.height),
             );
-            frame.render_stateful_widget(StatefulImage::default().resize(resize), at, protocol);
+            StatefulImage::default().resize(resize).render(at, buf, protocol);
             return;
         }
         Some(Err(err)) => err.clone(),
@@ -263,7 +284,7 @@ pub fn draw(frame: &mut Frame, area: Rect, viewer: &mut Viewer) {
         area.width,
         2.min(area.height),
     );
-    frame.render_widget(text, middle);
+    text.render(middle, buf);
 }
 
 #[cfg(test)]
