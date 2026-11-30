@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Modifier"
   },
+  "button_bar.help": {
+    "message": "Aide"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Dossier racine"
+  },
+  "command.help": {
+    "message": "Raccourcis clavier"
   },
   "command.hidden_files": {
     "message": "Fichiers cachés"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Mots entiers seulement"
+  },
+  "help.panels": {
+    "message": "Dans les panneaux"
+  },
+  "help.parent_folder": {
+    "message": "Sur \"..\" : le dossier dans le gestionnaire de fichiers du système"
+  },
+  "help.quick_search": {
+    "message": "Tapez les premières lettres d’un nom : le curseur s’y place"
+  },
+  "help.stop_reading": {
+    "message": "Tant qu’un dossier est encore en lecture : vous restez où vous êtes"
   },
   "keys.apply": {
     "message": "Appliquer"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Désélectionner un groupe"
   },
+  "scmd.help.keys": {
+    "message": "Tapez pour chercher  Entrée Lancer  Échap Fermer"
+  },
   "scmd.jobs.keys": {
     "message": "Suppr Annuler  Ctrl+↑↓ Déplacer  C Effacer les terminées  Échap Fermer"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Modif"
+  },
+  "scmd.key_bar.help": {
+    "message": "Aide"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

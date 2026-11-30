@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Редакция"
   },
+  "button_bar.help": {
+    "message": "Помощ"
+  },
   "button_bar.menu_bar": {
     "message": "Меню"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Коренова папка"
+  },
+  "command.help": {
+    "message": "Клавишни комбинации"
   },
   "command.hidden_files": {
     "message": "Скрити файлове"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Само цели думи"
+  },
+  "help.panels": {
+    "message": "В панелите"
+  },
+  "help.parent_folder": {
+    "message": "Върху \"..\": папката във файловия мениджър на системата"
+  },
+  "help.quick_search": {
+    "message": "Въведете първите букви на име: курсорът отива на него"
+  },
+  "help.stop_reading": {
+    "message": "Докато папка още се чете: оставате където сте"
   },
   "keys.apply": {
     "message": "Прилагане"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Премахване на избора на група"
   },
+  "scmd.help.keys": {
+    "message": "Пишете за търсене  Enter Изпълни  Esc Затвори"
+  },
   "scmd.jobs.keys": {
     "message": "Del Отказ  Ctrl+↑↓ Премести  C Изчисти завършените  Esc Затвори"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Редак."
+  },
+  "scmd.key_bar.help": {
+    "message": "Помощ"
   },
   "scmd.key_bar.menu": {
     "message": "Меню"

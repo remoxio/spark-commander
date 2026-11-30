@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "編輯"
   },
+  "button_bar.help": {
+    "message": "說明"
+  },
   "button_bar.menu_bar": {
     "message": "選單"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "根資料夾"
+  },
+  "command.help": {
+    "message": "鍵盤快速鍵"
   },
   "command.hidden_files": {
     "message": "隱藏檔案"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "僅限完整單字"
+  },
+  "help.panels": {
+    "message": "在面板中"
+  },
+  "help.parent_folder": {
+    "message": "在「..」上：在系統檔案管理員中開啟該資料夾"
+  },
+  "help.quick_search": {
+    "message": "輸入名稱的開頭字母：游標移到該名稱"
+  },
+  "help.stop_reading": {
+    "message": "資料夾仍在讀取時：留在原處"
   },
   "keys.apply": {
     "message": "套用"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "取消選取群組"
   },
+  "scmd.help.keys": {
+    "message": "輸入以尋找  Enter 執行  Esc 關閉"
+  },
   "scmd.jobs.keys": {
     "message": "Del 取消  Ctrl+↑↓ 移動  C 清除已完成  Esc 關閉"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "編輯"
+  },
+  "scmd.key_bar.help": {
+    "message": "說明"
   },
   "scmd.key_bar.menu": {
     "message": "選單"

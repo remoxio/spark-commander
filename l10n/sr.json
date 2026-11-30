@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Уреди"
   },
+  "button_bar.help": {
+    "message": "Помоћ"
+  },
   "button_bar.menu_bar": {
     "message": "Мени"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Коренска фасцикла"
+  },
+  "command.help": {
+    "message": "Пречице на тастатури"
   },
   "command.hidden_files": {
     "message": "Скривене датотеке"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Само целе речи"
+  },
+  "help.panels": {
+    "message": "У панелима"
+  },
+  "help.parent_folder": {
+    "message": "На \"..\": фасцикла у менаџеру датотека система"
+  },
+  "help.quick_search": {
+    "message": "Откуцајте прва слова имена: курсор прелази на њега"
+  },
+  "help.stop_reading": {
+    "message": "Док се фасцикла још чита: остајете где јесте"
   },
   "keys.apply": {
     "message": "Примени"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Поништавање избора групе"
   },
+  "scmd.help.keys": {
+    "message": "Куцајте за претрагу  Enter Покрени  Esc Затвори"
+  },
   "scmd.jobs.keys": {
     "message": "Del Откажи  Ctrl+↑↓ Помери  C Уклони завршене  Esc Затвори"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Уреди"
+  },
+  "scmd.key_bar.help": {
+    "message": "Помоћ"
   },
   "scmd.key_bar.menu": {
     "message": "Мени"

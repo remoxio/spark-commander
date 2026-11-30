@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Edit"
   },
+  "button_bar.help": {
+    "message": "Bantuan"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Folder akar"
+  },
+  "command.help": {
+    "message": "Pintasan Papan Ketik"
   },
   "command.hidden_files": {
     "message": "Berkas tersembunyi"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Hanya seluruh kata"
+  },
+  "help.panels": {
+    "message": "Di panel"
+  },
+  "help.parent_folder": {
+    "message": "Pada \"..\": folder di pengelola berkas sistem"
+  },
+  "help.quick_search": {
+    "message": "Ketik huruf awal sebuah nama: kursor pindah ke sana"
+  },
+  "help.stop_reading": {
+    "message": "Selama folder masih dibaca: Anda tetap di tempat"
   },
   "keys.apply": {
     "message": "Terapkan"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Batalkan pilihan grup"
   },
+  "scmd.help.keys": {
+    "message": "Ketik untuk mencari  Enter Jalankan  Esc Tutup"
+  },
   "scmd.jobs.keys": {
     "message": "Del Batal  Ctrl+↑↓ Pindah  C Hapus yang selesai  Esc Tutup"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Edit"
+  },
+  "scmd.key_bar.help": {
+    "message": "Bantu"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "编辑"
   },
+  "button_bar.help": {
+    "message": "帮助"
+  },
   "button_bar.menu_bar": {
     "message": "菜单"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "根文件夹"
+  },
+  "command.help": {
+    "message": "键盘快捷键"
   },
   "command.hidden_files": {
     "message": "隐藏文件"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "全字匹配"
+  },
+  "help.panels": {
+    "message": "在面板中"
+  },
+  "help.parent_folder": {
+    "message": "在“..”上：在系统文件管理器中打开该文件夹"
+  },
+  "help.quick_search": {
+    "message": "输入名称的开头字母：光标移到该名称"
+  },
+  "help.stop_reading": {
+    "message": "文件夹仍在读取时：停留在原处"
   },
   "keys.apply": {
     "message": "应用"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "取消选择文件组"
   },
+  "scmd.help.keys": {
+    "message": "输入以查找  Enter 运行  Esc 关闭"
+  },
   "scmd.jobs.keys": {
     "message": "Del 取消  Ctrl+↑↓ 移动  C 清除已完成  Esc 关闭"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "编辑"
+  },
+  "scmd.key_bar.help": {
+    "message": "帮助"
   },
   "scmd.key_bar.menu": {
     "message": "菜单"

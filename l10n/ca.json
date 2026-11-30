@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Edita"
   },
+  "button_bar.help": {
+    "message": "Ajuda"
+  },
   "button_bar.menu_bar": {
     "message": "Menú"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Carpeta arrel"
+  },
+  "command.help": {
+    "message": "Dreceres de teclat"
   },
   "command.hidden_files": {
     "message": "Fitxers ocults"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Només paraules senceres"
+  },
+  "help.panels": {
+    "message": "Als plafons"
+  },
+  "help.parent_folder": {
+    "message": "Sobre \"..\": la carpeta al gestor de fitxers del sistema"
+  },
+  "help.quick_search": {
+    "message": "Escriviu les primeres lletres d’un nom: el cursor hi va"
+  },
+  "help.stop_reading": {
+    "message": "Mentre una carpeta encara s’està llegint: us quedeu on sou"
   },
   "keys.apply": {
     "message": "Aplica"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Desselecciona un grup"
   },
+  "scmd.help.keys": {
+    "message": "Escriviu per cercar  Enter Executa  Esc Tanca"
+  },
   "scmd.jobs.keys": {
     "message": "Del Cancel·la  Ctrl+↑↓ Mou  C Neteja les acabades  Esc Tanca"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Edita"
+  },
+  "scmd.key_bar.help": {
+    "message": "Ajuda"
   },
   "scmd.key_bar.menu": {
     "message": "Menú"

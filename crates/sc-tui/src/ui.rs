@@ -13,10 +13,10 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use crate::App;
 use crate::skin::skin;
 
-/// The panels' function keys; F1 has none yet.
+/// The panels' function keys.
 fn keys() -> [String; 10] {
     [
-        String::new(),
+        t!("scmd.key_bar.help"),
         sc_core::menu::button_label(sc_core::menu::Command::RenameInPlace),
         t!("scmd.key_bar.view"),
         t!("scmd.key_bar.edit"),
@@ -450,7 +450,7 @@ pub fn tail(text: &str, width: usize) -> String {
     format!("…{end}")
 }
 
-fn take_width(chars: impl Iterator<Item = char>, width: usize) -> String {
+pub(crate) fn take_width(chars: impl Iterator<Item = char>, width: usize) -> String {
     let mut used = 0;
     chars
         .take_while(|c| {

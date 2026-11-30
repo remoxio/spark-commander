@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "編集"
   },
+  "button_bar.help": {
+    "message": "ヘルプ"
+  },
   "button_bar.menu_bar": {
     "message": "メニュー"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "ルートフォルダー"
+  },
+  "command.help": {
+    "message": "キーボードショートカット"
   },
   "command.hidden_files": {
     "message": "隠しファイル"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "単語単位で検索"
+  },
+  "help.panels": {
+    "message": "パネルで"
+  },
+  "help.parent_folder": {
+    "message": "「..」の上で：システムのファイルマネージャーでフォルダーを開く"
+  },
+  "help.quick_search": {
+    "message": "名前の先頭の文字を入力：カーソルがその名前へ移動"
+  },
+  "help.stop_reading": {
+    "message": "フォルダーの読み込み中：その場にとどまる"
   },
   "keys.apply": {
     "message": "適用"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "グループの選択解除"
   },
+  "scmd.help.keys": {
+    "message": "入力で検索  Enter 実行  Esc 閉じる"
+  },
   "scmd.jobs.keys": {
     "message": "Del 中止  Ctrl+↑↓ 移動  C 完了分を消去  Esc 閉じる"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "編集"
+  },
+  "scmd.key_bar.help": {
+    "message": "ヘルプ"
   },
   "scmd.key_bar.menu": {
     "message": "ﾒﾆｭｰ"

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Bewerken"
   },
+  "button_bar.help": {
+    "message": "Help"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Hoofdmap"
+  },
+  "command.help": {
+    "message": "Sneltoetsen"
   },
   "command.hidden_files": {
     "message": "Verborgen bestanden"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Alleen hele woorden"
+  },
+  "help.panels": {
+    "message": "In de panelen"
+  },
+  "help.parent_folder": {
+    "message": "Op \"..\": de map in het bestandsbeheer van het systeem"
+  },
+  "help.quick_search": {
+    "message": "Typ de eerste letters van een naam: de cursor gaat erheen"
+  },
+  "help.stop_reading": {
+    "message": "Zolang een map nog wordt gelezen: u blijft waar u bent"
   },
   "keys.apply": {
     "message": "Toepassen"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Groep deselecteren"
   },
+  "scmd.help.keys": {
+    "message": "Typ om te zoeken  Enter Uitvoeren  Esc Sluiten"
+  },
   "scmd.jobs.keys": {
     "message": "Del Annuleren  Ctrl+↑↓ Verplaatsen  C Voltooide wissen  Esc Sluiten"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Bewerk"
+  },
+  "scmd.key_bar.help": {
+    "message": "Help"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

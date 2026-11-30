@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Düzenle"
   },
+  "button_bar.help": {
+    "message": "Yardım"
+  },
   "button_bar.menu_bar": {
     "message": "Menü"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Kök klasör"
+  },
+  "command.help": {
+    "message": "Klavye kısayolları"
   },
   "command.hidden_files": {
     "message": "Gizli dosyalar"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Yalnızca tam sözcükler"
+  },
+  "help.panels": {
+    "message": "Panellerde"
+  },
+  "help.parent_folder": {
+    "message": "\"..\" üzerinde: klasör, sistemin dosya yöneticisinde"
+  },
+  "help.quick_search": {
+    "message": "Bir adın ilk harflerini yazın: imleç oraya gider"
+  },
+  "help.stop_reading": {
+    "message": "Bir klasör hâlâ okunurken: olduğunuz yerde kalırsınız"
   },
   "keys.apply": {
     "message": "Uygula"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Grup seçimini kaldır"
   },
+  "scmd.help.keys": {
+    "message": "Aramak için yazın  Enter Çalıştır  Esc Kapat"
+  },
   "scmd.jobs.keys": {
     "message": "Del İptal  Ctrl+↑↓ Taşı  C Bitenleri temizle  Esc Kapat"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Düzen"
+  },
+  "scmd.key_bar.help": {
+    "message": "Yardım"
   },
   "scmd.key_bar.menu": {
     "message": "Menü"

@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Redaguoti"
   },
+  "button_bar.help": {
+    "message": "Žinynas"
+  },
   "button_bar.menu_bar": {
     "message": "Meniu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Šakninis aplankas"
+  },
+  "command.help": {
+    "message": "Spartieji klavišai"
   },
   "command.hidden_files": {
     "message": "Paslėpti failai"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Tik ištisi žodžiai"
+  },
+  "help.panels": {
+    "message": "Skydeliuose"
+  },
+  "help.parent_folder": {
+    "message": "Ant \"..\": aplankas sistemos failų tvarkytuvėje"
+  },
+  "help.quick_search": {
+    "message": "Įveskite pirmąsias pavadinimo raides: žymeklis pereina prie jo"
+  },
+  "help.stop_reading": {
+    "message": "Kol aplankas dar skaitomas: liekate ten, kur esate"
   },
   "keys.apply": {
     "message": "Taikyti"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Atžymėti grupę"
   },
+  "scmd.help.keys": {
+    "message": "Rašykite paieškai  Enter Vykdyti  Esc Uždaryti"
+  },
   "scmd.jobs.keys": {
     "message": "Del Atšaukti  Ctrl+↑↓ Perkelti  C Išvalyti baigtas  Esc Uždaryti"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Redag."
+  },
+  "scmd.key_bar.help": {
+    "message": "Žinyn."
   },
   "scmd.key_bar.menu": {
     "message": "Meniu"

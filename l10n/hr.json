@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Uredi"
   },
+  "button_bar.help": {
+    "message": "Pomoć"
+  },
   "button_bar.menu_bar": {
     "message": "Izbornik"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Korijenska mapa"
+  },
+  "command.help": {
+    "message": "Tipkovnički prečaci"
   },
   "command.hidden_files": {
     "message": "Skrivene datoteke"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Samo cijele riječi"
+  },
+  "help.panels": {
+    "message": "U pločama"
+  },
+  "help.parent_folder": {
+    "message": "Na \"..\": mapa u upravitelju datoteka sustava"
+  },
+  "help.quick_search": {
+    "message": "Upišite prva slova imena: pokazivač ide na njega"
+  },
+  "help.stop_reading": {
+    "message": "Dok se mapa još čita: ostajete gdje jeste"
   },
   "keys.apply": {
     "message": "Primijeni"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Poništi odabir grupe"
   },
+  "scmd.help.keys": {
+    "message": "Tipkajte za traženje  Enter Pokreni  Esc Zatvori"
+  },
   "scmd.jobs.keys": {
     "message": "Del Odustani  Ctrl+↑↓ Pomakni  C Ukloni završene  Esc Zatvori"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Uredi"
+  },
+  "scmd.key_bar.help": {
+    "message": "Pomoć"
   },
   "scmd.key_bar.menu": {
     "message": "Meni"

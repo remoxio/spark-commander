@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Edytuj"
   },
+  "button_bar.help": {
+    "message": "Pomoc"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Folder główny"
+  },
+  "command.help": {
+    "message": "Skróty klawiszowe"
   },
   "command.hidden_files": {
     "message": "Ukryte pliki"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Tylko całe wyrazy"
+  },
+  "help.panels": {
+    "message": "W panelach"
+  },
+  "help.parent_folder": {
+    "message": "Na \"..\": folder w systemowym menedżerze plików"
+  },
+  "help.quick_search": {
+    "message": "Wpisz pierwsze litery nazwy: kursor przechodzi do niej"
+  },
+  "help.stop_reading": {
+    "message": "Dopóki folder jest jeszcze odczytywany: zostajesz tam, gdzie jesteś"
   },
   "keys.apply": {
     "message": "Zastosuj"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Odznacz grupę"
   },
+  "scmd.help.keys": {
+    "message": "Pisz, aby szukać  Enter Uruchom  Esc Zamknij"
+  },
   "scmd.jobs.keys": {
     "message": "Del Anuluj  Ctrl+↑↓ Przesuń  C Wyczyść zakończone  Esc Zamknij"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Edytuj"
+  },
+  "scmd.key_bar.help": {
+    "message": "Pomoc"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

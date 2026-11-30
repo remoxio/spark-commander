@@ -146,9 +146,10 @@ const DEFAULT: Table = &[
     (Quit, "f10", mac("cmd-q")),
 ];
 
-/// The button bar's function keys, shortcuts no preset or user changes (Explorer's F2, Midnight
-/// Commander's F9 and F10); their alternates are the user's.
+/// The button bar's function keys, shortcuts no preset or user changes (everyone's F1, Explorer's
+/// F2, Midnight Commander's F9 and F10); their alternates are the user's.
 const FIXED: &[(Command, &str)] = &[
+    (Help, "f1"),
     (RenameInPlace, "f2"),
     (View, "f3"),
     (Edit, "f4"),

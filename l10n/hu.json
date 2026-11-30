@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Szerkesztés"
   },
+  "button_bar.help": {
+    "message": "Súgó"
+  },
   "button_bar.menu_bar": {
     "message": "Menü"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Gyökérmappa"
+  },
+  "command.help": {
+    "message": "Billentyűparancsok"
   },
   "command.hidden_files": {
     "message": "Rejtett fájlok"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Csak teljes szavak"
+  },
+  "help.panels": {
+    "message": "A paneleken"
+  },
+  "help.parent_folder": {
+    "message": "A \"..\" soron: a mappa a rendszer fájlkezelőjében"
+  },
+  "help.quick_search": {
+    "message": "Írja be egy név első betűit: a kurzor odaugrik"
+  },
+  "help.stop_reading": {
+    "message": "Amíg egy mappa még töltődik: ott marad, ahol van"
   },
   "keys.apply": {
     "message": "Alkalmaz"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Csoport kijelölésének megszüntetése"
   },
+  "scmd.help.keys": {
+    "message": "Gépeljen a kereséshez  Enter Futtatás  Esc Bezárás"
+  },
   "scmd.jobs.keys": {
     "message": "Del Megszakítás  Ctrl+↑↓ Mozgatás  C Befejezettek törlése  Esc Bezárás"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Szerk"
+  },
+  "scmd.key_bar.help": {
+    "message": "Súgó"
   },
   "scmd.key_bar.menu": {
     "message": "Menü"

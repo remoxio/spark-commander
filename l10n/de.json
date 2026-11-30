@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Bearbeiten"
   },
+  "button_bar.help": {
+    "message": "Hilfe"
+  },
   "button_bar.menu_bar": {
     "message": "Menü"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Stammordner"
+  },
+  "command.help": {
+    "message": "Tastenkürzel"
   },
   "command.hidden_files": {
     "message": "Versteckte Dateien"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Nur ganze Wörter"
+  },
+  "help.panels": {
+    "message": "In den Panels"
+  },
+  "help.parent_folder": {
+    "message": "Auf \"..\": der Ordner im Dateimanager des Systems"
+  },
+  "help.quick_search": {
+    "message": "Anfangsbuchstaben eines Namens tippen: der Cursor springt dorthin"
+  },
+  "help.stop_reading": {
+    "message": "Solange ein Ordner noch gelesen wird: Sie bleiben, wo Sie sind"
   },
   "keys.apply": {
     "message": "Übernehmen"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Gruppe abwählen"
   },
+  "scmd.help.keys": {
+    "message": "Tippen zum Suchen  Enter Ausführen  Esc Schließen"
+  },
   "scmd.jobs.keys": {
     "message": "Entf Abbrechen  Strg+↑↓ Verschieben  C Erledigte entfernen  Esc Schließen"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Bearb"
+  },
+  "scmd.key_bar.help": {
+    "message": "Hilfe"
   },
   "scmd.key_bar.menu": {
     "message": "Menü"

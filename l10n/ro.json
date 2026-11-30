@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Editare"
   },
+  "button_bar.help": {
+    "message": "Ajutor"
+  },
   "button_bar.menu_bar": {
     "message": "Meniu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Folderul rădăcină"
+  },
+  "command.help": {
+    "message": "Comenzi rapide de la tastatură"
   },
   "command.hidden_files": {
     "message": "Fișiere ascunse"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Doar cuvinte întregi"
+  },
+  "help.panels": {
+    "message": "În panouri"
+  },
+  "help.parent_folder": {
+    "message": "Pe \"..\": dosarul în managerul de fișiere al sistemului"
+  },
+  "help.quick_search": {
+    "message": "Tastați primele litere ale unui nume: cursorul merge la el"
+  },
+  "help.stop_reading": {
+    "message": "Cât timp un dosar încă se citește: rămâneți unde sunteți"
   },
   "keys.apply": {
     "message": "Aplicați"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Deselectați un grup"
   },
+  "scmd.help.keys": {
+    "message": "Tastați pentru căutare  Enter Rulează  Esc Închide"
+  },
   "scmd.jobs.keys": {
     "message": "Del Anulează  Ctrl+↑↓ Mută  C Șterge cele terminate  Esc Închide"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Edit"
+  },
+  "scmd.key_bar.help": {
+    "message": "Ajutor"
   },
   "scmd.key_bar.menu": {
     "message": "Meniu"

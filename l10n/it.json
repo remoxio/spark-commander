@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Modifica"
   },
+  "button_bar.help": {
+    "message": "Aiuto"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Cartella radice"
+  },
+  "command.help": {
+    "message": "Scorciatoie da tastiera"
   },
   "command.hidden_files": {
     "message": "File nascosti"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Solo parole intere"
+  },
+  "help.panels": {
+    "message": "Nei pannelli"
+  },
+  "help.parent_folder": {
+    "message": "Su \"..\": la cartella nel gestore file del sistema"
+  },
+  "help.quick_search": {
+    "message": "Digita le prime lettere di un nome: il cursore ci va"
+  },
+  "help.stop_reading": {
+    "message": "Mentre una cartella è ancora in lettura: resti dove sei"
   },
   "keys.apply": {
     "message": "Applica"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Deseleziona gruppo"
   },
+  "scmd.help.keys": {
+    "message": "Digita per cercare  Invio Esegui  Esc Chiudi"
+  },
   "scmd.jobs.keys": {
     "message": "Canc Annulla  Ctrl+↑↓ Sposta  C Togli le finite  Esc Chiudi"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Modif"
+  },
+  "scmd.key_bar.help": {
+    "message": "Aiuto"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

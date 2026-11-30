@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Editar"
   },
+  "button_bar.help": {
+    "message": "Ajuda"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Pasta raiz"
+  },
+  "command.help": {
+    "message": "Atalhos de teclado"
   },
   "command.hidden_files": {
     "message": "Ficheiros ocultos"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Apenas palavras inteiras"
+  },
+  "help.panels": {
+    "message": "Nos painéis"
+  },
+  "help.parent_folder": {
+    "message": "Em \"..\": a pasta no gestor de ficheiros do sistema"
+  },
+  "help.quick_search": {
+    "message": "Escreva as primeiras letras de um nome: o cursor vai até ele"
+  },
+  "help.stop_reading": {
+    "message": "Enquanto uma pasta ainda está a ser lida: fica onde está"
   },
   "keys.apply": {
     "message": "Aplicar"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Desmarcar grupo"
   },
+  "scmd.help.keys": {
+    "message": "Escreva para procurar  Enter Executar  Esc Fechar"
+  },
   "scmd.jobs.keys": {
     "message": "Del Cancelar  Ctrl+↑↓ Mover  C Limpar concluídas  Esc Fechar"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Editar"
+  },
+  "scmd.key_bar.help": {
+    "message": "Ajuda"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

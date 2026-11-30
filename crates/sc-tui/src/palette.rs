@@ -1,6 +1,7 @@
 //! Quick Open: one line to find a bookmark, a recent folder, a drive, a
 //! connection, a workspace or a command, and go there or run it; a path or a
-//! server's address typed goes there, as the window's.
+//! server's address typed goes there, as the window's. F1's list of every
+//! command and its keys is one too.
 
 use std::path::PathBuf;
 
@@ -29,12 +30,17 @@ enum Pick {
     Command(Command),
     /// Typed: a path or an address.
     Location(String),
+    /// A key that runs no command.
+    Nothing,
 }
 
 pub struct Palette {
+    title: String,
+    /// In the empty line.
+    placeholder: String,
     input: Input,
-    /// Each row's group, label and pick.
-    rows: Vec<(String, String, Pick)>,
+    /// Each row's group, label, keys and pick.
+    rows: Vec<(String, String, String, Pick)>,
     /// The rows the query keeps, by index; the typed location's first.
     shown: Vec<usize>,
     typed: Option<(String, Pick)>,
@@ -53,8 +59,9 @@ impl Palette {
         let query = self.input.text().to_lowercase();
         let words: Vec<&str> = query.split_whitespace().collect();
         self.shown = (0..self.rows.len()).filter(|&ix| {
-            let label = self.rows[ix].1.to_lowercase();
-            words.iter().all(|word| label.contains(word))
+            let (_, label, keys, _) = &self.rows[ix];
+            let text = format!("{label} {keys}").to_lowercase();
+            words.iter().all(|word| text.contains(word))
         }).collect();
         self.typed = location(self.input.text()).map(|text| (t!("quick_open.go_to", path = text.clone()), Pick::Location(text)));
         self.at = 0;
@@ -67,16 +74,43 @@ impl Palette {
     fn pick(&self, at: usize) -> Option<Pick> {
         match &self.typed {
             Some((_, pick)) if at == 0 => Some(pick.clone()),
-            typed => self.shown.get(at - usize::from(typed.is_some())).map(|&ix| self.rows[ix].2.clone()),
+            typed => self.shown.get(at - usize::from(typed.is_some())).map(|&ix| self.rows[ix].3.clone()),
         }
     }
 }
 
 impl App {
+    /// A command's keys as shown, the shortcut first.
+    fn keys_text(&self, command: Command) -> String {
+        let keys = self.settings.keys.keys_of(command).into_iter().filter(|key| !key.is_empty());
+        keys.map(|key| crate::keys::shown(&sc_core::keymap::normalize(&key, false))).collect::<Vec<_>>().join(", ")
+    }
+
+    /// Each command scmd runs in the menus' groups, its keys beside it.
+    fn command_rows(&self, but: Command) -> Vec<(String, String, String, Pick)> {
+        let mut rows = Vec::new();
+        for (group, commands) in sc_core::menu::groups() {
+            let works = commands.into_iter().filter(|(_, command)| *command != but && crate::works_here(*command));
+            rows.extend(works.map(|(name, command)| (group.clone(), name, self.keys_text(command), Pick::Command(command))));
+        }
+        rows
+    }
+
+    /// F1: every command and its keys, then the panels' keys that run none.
+    pub(crate) fn help(&mut self) {
+        let mut rows = self.command_rows(Command::Help);
+        let group = t!("help.panels");
+        let panels = [("ctrl-enter", t!("help.parent_folder")), ("escape", t!("help.stop_reading"))];
+        rows.extend(panels.into_iter().map(|(key, what)| (group.clone(), what, crate::keys::shown(key), Pick::Nothing)));
+        let mut palette = Palette { title: sc_core::menu::label(Command::Help), placeholder: t!("scmd.help.keys"), input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
+        palette.filter();
+        self.palette = Some(palette);
+    }
+
     pub(crate) fn quick_open(&mut self) {
-        let mut rows: Vec<(String, String, Pick)> = Vec::new();
+        let mut rows: Vec<(String, String, String, Pick)> = Vec::new();
         let group = t!("quick_open.group.bookmarks");
-        rows.extend(self.settings.bookmarks.iter().map(|path| (group.clone(), format!("{}   {}", self.settings.bookmark_name(path), tilde(&path.to_string_lossy())), Pick::Folder(path.clone()))));
+        rows.extend(self.settings.bookmarks.iter().map(|path| (group.clone(), format!("{}   {}", self.settings.bookmark_name(path), tilde(&path.to_string_lossy())), String::new(), Pick::Folder(path.clone()))));
         // Every tab's places, the newest first.
         let group = t!("quick_open.group.recent_folders");
         let mut recent: Vec<String> = Vec::new();
@@ -89,7 +123,7 @@ impl App {
                 }
             }
         }
-        rows.extend(recent.into_iter().map(|place| (group.clone(), tilde(&place), Pick::Folder(place.into()))));
+        rows.extend(recent.into_iter().map(|place| (group.clone(), tilde(&place), String::new(), Pick::Folder(place.into()))));
         let group = t!("quick_open.group.drives");
         let drives = devices::volumes().into_iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable));
         rows.extend(drives.map(|volume| {
@@ -97,20 +131,17 @@ impl App {
                 Some(path) => format!("{}   {}", volume.name, tilde(&path.to_string_lossy())),
                 None => volume.name.clone(),
             };
-            (group.clone(), label, Pick::Volume(volume))
+            (group.clone(), label, String::new(), Pick::Volume(volume))
         }));
         let group = t!("quick_open.group.connections");
         let all = Connections::load().unwrap_or_default();
         for (_, servers) in sc_core::sidebar::servers(&all, &connections::ssh_hosts()) {
-            rows.extend(servers.into_iter().map(|server| (group.clone(), format!("{}   {}", server.name, server.detail), Pick::Server(server.address))));
+            rows.extend(servers.into_iter().map(|server| (group.clone(), format!("{}   {}", server.name, server.detail), String::new(), Pick::Server(server.address))));
         }
         let group = t!("quick_open.group.workspaces");
-        rows.extend(self.workspaces.list.iter().enumerate().map(|(ix, workspace)| (group.clone(), workspace.name.clone(), Pick::Workspace(ix))));
-        for (group, commands) in sc_core::menu::groups() {
-            let works = commands.into_iter().filter(|(_, command)| *command != Command::QuickOpen && crate::works_here(*command));
-            rows.extend(works.map(|(name, command)| (group.clone(), name, Pick::Command(command))));
-        }
-        let mut palette = Palette { input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
+        rows.extend(self.workspaces.list.iter().enumerate().map(|(ix, workspace)| (group.clone(), workspace.name.clone(), String::new(), Pick::Workspace(ix))));
+        rows.extend(self.command_rows(Command::QuickOpen));
+        let mut palette = Palette { title: t!("quick_open.title"), placeholder: t!("quick_open.placeholder"), input: Input::default(), rows, shown: Vec::new(), typed: None, at: 0 };
         palette.filter();
         self.palette = Some(palette);
     }
@@ -163,6 +194,7 @@ impl App {
                 let path = command::resolve(&text, self.panel().folder());
                 go_local(self, path);
             }
+            Pick::Nothing => {}
         }
     }
 }
@@ -176,7 +208,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(Clear, place);
     let block = Block::bordered()
         .border_set(skin().frame)
-        .title(format!(" {} ", t!("quick_open.title")))
+        .title(format!(" {} ", palette.title))
         .title_style(skin().title)
         .style(skin().dialog)
         .padding(Padding::horizontal(1));
@@ -184,37 +216,43 @@ pub fn draw(frame: &mut Frame, app: &App) {
     frame.render_widget(block, place);
     let room = inner.width as usize;
     let text = palette.input.text();
-    let line = if text.is_empty() { t!("quick_open.placeholder") } else { text.to_owned() };
+    let line = if text.is_empty() { palette.placeholder.clone() } else { text.to_owned() };
     frame.buffer_mut().set_string(inner.x, inner.y, fit(&line, room), skin().input);
     let before: String = text.chars().take(palette.input.cursor()).collect();
     frame.set_cursor_position(Position::new(inner.x + (before.width() as u16).min(inner.width.saturating_sub(1)), inner.y));
     // The rows with their group's name at its first: the group a row of its own.
-    let mut lines: Vec<(String, Option<usize>)> = Vec::new();
+    let mut lines: Vec<(String, &str, Option<usize>)> = Vec::new();
     if let Some((label, _)) = &palette.typed {
-        lines.push((t!("quick_open.group.path"), None));
-        lines.push((label.clone(), Some(0)));
+        lines.push((t!("quick_open.group.path"), "", None));
+        lines.push((label.clone(), "", Some(0)));
     }
     let offset = usize::from(palette.typed.is_some());
     let mut group = None;
     for (n, &ix) in palette.shown.iter().enumerate() {
-        let (name, label, _) = &palette.rows[ix];
+        let (name, label, keys, _) = &palette.rows[ix];
         if group != Some(name) {
-            lines.push((name.clone(), None));
+            lines.push((name.clone(), "", None));
             group = Some(name);
         }
-        lines.push((format!("  {label}"), Some(n + offset)));
+        lines.push((format!("  {label}"), keys, Some(n + offset)));
     }
     let visible = inner.height.saturating_sub(1) as usize;
-    let cursor_line = lines.iter().position(|(_, at)| *at == Some(palette.at)).unwrap_or(0);
+    let cursor_line = lines.iter().position(|(_, _, at)| *at == Some(palette.at)).unwrap_or(0);
     let first = (cursor_line + 1).saturating_sub(visible);
     let buf = frame.buffer_mut();
-    for (row, (text, at)) in lines.iter().skip(first).take(visible).enumerate() {
+    for (row, (text, keys, at)) in lines.iter().skip(first).take(visible).enumerate() {
         let style = match at {
             Some(at) if *at == palette.at => skin().focus,
             Some(_) => skin().dialog,
             None => skin().title,
         };
-        buf.set_string(inner.x, inner.y + 1 + row as u16, fit(text, room), style);
+        let y = inner.y + 1 + row as u16;
+        // The keys at the right, the label cut before them.
+        let keys = crate::ui::take_width(keys.chars(), room / 2);
+        let label_room = room.saturating_sub(keys.width() + usize::from(!keys.is_empty()));
+        buf.set_style(Rect::new(inner.x, y, inner.width, 1), style);
+        buf.set_string(inner.x, y, fit(text, label_room), style);
+        buf.set_string(inner.x + (room - keys.width()) as u16, y, &keys, style);
     }
 }
 
@@ -223,6 +261,26 @@ mod tests {
     use super::*;
     use sc_core::session::Session;
     use sc_core::settings::Settings;
+
+    #[test]
+    fn f1_lists_every_command_with_its_keys() {
+        let root = std::env::temp_dir().join(format!("sc-tui-help-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("a")).unwrap();
+        std::fs::create_dir_all(root.join("b")).unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), [root.join("a"), root.join("b")].into_iter());
+        app.key(KeyEvent::new(KeyCode::F(1), KeyModifiers::NONE));
+        let help = app.palette.as_ref().expect("F1's list");
+        let reread = sc_core::menu::name(Command::RereadSource);
+        assert!(help.rows.iter().any(|(_, label, keys, _)| *label == reread && keys == "Ctrl+R"), "its key beside it");
+        assert!(matches!(help.rows.last(), Some((_, _, keys, Pick::Nothing)) if keys == "Esc"), "the panels' keys last");
+        for c in sc_core::menu::name(Command::SwapPanels).to_lowercase().chars() {
+            app.key(KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE));
+        }
+        app.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(app.palette.is_none());
+        assert_eq!(app.sides[0].tabs.current().folder(), root.join("b"), "Enter runs it");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 
     #[test]
     fn finds_a_command_by_words_and_runs_it() {

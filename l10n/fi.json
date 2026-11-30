@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Muokkaa"
   },
+  "button_bar.help": {
+    "message": "Ohje"
+  },
   "button_bar.menu_bar": {
     "message": "Valikko"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Juurikansio"
+  },
+  "command.help": {
+    "message": "Pikanäppäimet"
   },
   "command.hidden_files": {
     "message": "Piilotetut tiedostot"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Vain kokonaiset sanat"
+  },
+  "help.panels": {
+    "message": "Paneeleissa"
+  },
+  "help.parent_folder": {
+    "message": "\"..\"-rivillä: kansio järjestelmän tiedostonhallinnassa"
+  },
+  "help.quick_search": {
+    "message": "Kirjoita nimen alkukirjaimet: kohdistin siirtyy siihen"
+  },
+  "help.stop_reading": {
+    "message": "Kun kansiota vielä luetaan: pysyt paikallasi"
   },
   "keys.apply": {
     "message": "Käytä"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Poista ryhmän valinta"
   },
+  "scmd.help.keys": {
+    "message": "Kirjoita etsiäksesi  Enter Suorita  Esc Sulje"
+  },
   "scmd.jobs.keys": {
     "message": "Del Peruuta  Ctrl+↑↓ Siirrä  C Poista valmiit  Esc Sulje"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Muokk."
+  },
+  "scmd.key_bar.help": {
+    "message": "Ohje"
   },
   "scmd.key_bar.menu": {
     "message": "Valik."

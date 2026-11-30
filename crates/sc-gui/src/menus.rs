@@ -111,6 +111,7 @@ pub fn icon(command: Command) -> Option<Lucide> {
         ManageTools => Lucide::Wrench,
         Settings => Lucide::Settings,
         Shortcuts => Lucide::Keyboard,
+        Help => Lucide::CircleQuestionMark,
         Website => Lucide::Globe,
         CheckForUpdates => Lucide::CircleFadingArrowUp,
         Disconnect => Lucide::Unplug,

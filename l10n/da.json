@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Rediger"
   },
+  "button_bar.help": {
+    "message": "Hjælp"
+  },
   "button_bar.menu_bar": {
     "message": "Menu"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Rodmappe"
+  },
+  "command.help": {
+    "message": "Tastaturgenveje"
   },
   "command.hidden_files": {
     "message": "Skjulte filer"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Kun hele ord"
+  },
+  "help.panels": {
+    "message": "I panelerne"
+  },
+  "help.parent_folder": {
+    "message": "På \"..\": mappen i systemets filhåndtering"
+  },
+  "help.quick_search": {
+    "message": "Skriv et navns første bogstaver: markøren går til det"
+  },
+  "help.stop_reading": {
+    "message": "Mens en mappe stadig læses: du bliver, hvor du er"
   },
   "keys.apply": {
     "message": "Anvend"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Fjern markering af gruppe"
   },
+  "scmd.help.keys": {
+    "message": "Skriv for at søge  Enter Kør  Esc Luk"
+  },
   "scmd.jobs.keys": {
     "message": "Del Annullér  Ctrl+↑↓ Flyt  C Ryd færdige  Esc Luk"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Ret"
+  },
+  "scmd.key_bar.help": {
+    "message": "Hjælp"
   },
   "scmd.key_bar.menu": {
     "message": "Menu"

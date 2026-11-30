@@ -455,6 +455,9 @@
   "button_bar.edit": {
     "message": "Επεξεργασία"
   },
+  "button_bar.help": {
+    "message": "Βοήθεια"
+  },
   "button_bar.menu_bar": {
     "message": "Μενού"
   },
@@ -643,6 +646,9 @@
   },
   "command.go_to_root": {
     "message": "Ριζικός φάκελος"
+  },
+  "command.help": {
+    "message": "Συντομεύσεις πληκτρολογίου"
   },
   "command.hidden_files": {
     "message": "Κρυφά αρχεία"
@@ -1852,6 +1858,18 @@
   },
   "find.whole_words": {
     "message": "Μόνο ολόκληρες λέξεις"
+  },
+  "help.panels": {
+    "message": "Στα πάνελ"
+  },
+  "help.parent_folder": {
+    "message": "Στο \"..\": ο φάκελος στη διαχείριση αρχείων του συστήματος"
+  },
+  "help.quick_search": {
+    "message": "Πληκτρολογήστε τα πρώτα γράμματα ενός ονόματος: ο δρομέας πηγαίνει εκεί"
+  },
+  "help.stop_reading": {
+    "message": "Όσο ένας φάκελος διαβάζεται ακόμη: μένετε εκεί που είστε"
   },
   "keys.apply": {
     "message": "Εφαρμογή"
@@ -3401,6 +3419,9 @@
   "scmd.group.unselect_title": {
     "message": "Αποεπιλογή ομάδας"
   },
+  "scmd.help.keys": {
+    "message": "Πληκτρολογήστε για αναζήτηση  Enter Εκτέλεση  Esc Κλείσιμο"
+  },
   "scmd.jobs.keys": {
     "message": "Del Ακύρωση  Ctrl+↑↓ Μετακίνηση  C Εκκαθάριση ολοκληρωμένων  Esc Κλείσιμο"
   },
@@ -3412,6 +3433,9 @@
   },
   "scmd.key_bar.edit": {
     "message": "Επεξ"
+  },
+  "scmd.key_bar.help": {
+    "message": "Βοήθ."
   },
   "scmd.key_bar.menu": {
     "message": "Μενού"
