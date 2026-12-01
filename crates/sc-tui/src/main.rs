@@ -997,11 +997,20 @@ impl App {
                 }));
             }
         });
-        self.sides[ix].pending = None;
+        self.drop_move(ix);
         match now.recv_timeout(QUICK) {
             Ok(went) => self.land(ix, mark, before, went),
             Err(_) => self.sides[ix].pending = Some(mark),
         }
+    }
+
+    /// Esc or a newer move: the one reading on is dropped, and the server stops listing for it.
+    fn drop_move(&mut self, ix: usize) -> bool {
+        let dropped = self.sides[ix].pending.take().is_some();
+        if dropped && let Some(remote) = self.sides[ix].tabs.current().remote() {
+            remote.stop_listing();
+        }
+        dropped
     }
 
     /// A move made on a copy of a tab takes its place, unless the tab closed or moved again since.
@@ -1164,7 +1173,7 @@ impl App {
                 return self.navigate(Panel::up);
             }
             KeyCode::Esc if self.stop_search() => return,
-            KeyCode::Esc if self.sides[self.active].pending.take().is_some() => return,
+            KeyCode::Esc if self.drop_move(self.active) => return,
             KeyCode::Esc => return self.command.clear(),
             KeyCode::F(10) if plain => return self.want_quit(),
             KeyCode::F(9) if plain => {

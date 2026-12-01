@@ -44,6 +44,8 @@ pub struct Sftp {
     again: Option<(Address, Ask)>,
     /// Taken in `drop`, where the runtime must be at hand.
     inner: Mutex<Option<Connection>>,
+    /// Bumped by `stop_listing`: listings under way give up.
+    stop: tokio::sync::watch::Sender<u64>,
 }
 
 impl Sftp {
@@ -89,7 +91,7 @@ impl Sftp {
                 Ok::<_, io::Error>((session, home))
             };
             match started.await {
-                Ok((session, home)) => Ok(Sftp { url, home: home.into(), again: None, inner: Mutex::new(Some((Arc::new(session), Box::new(child)))) }),
+                Ok((session, home)) => Ok(Sftp { url, home: home.into(), again: None, inner: Mutex::new(Some((Arc::new(session), Box::new(child)))), stop: tokio::sync::watch::Sender::new(0) }),
                 Err(err) => {
                     let _ = tokio::time::timeout(Duration::from_secs(5), child.wait()).await;
                     let _ = child.start_kill();
@@ -188,6 +190,7 @@ async fn connect(address: &Address, ask: Ask) -> io::Result<Sftp> {
         home,
         again: None,
         inner: Mutex::new(Some((Arc::new(session), Box::new(ssh)))),
+        stop: tokio::sync::watch::Sender::new(0),
     })
 }
 
@@ -575,41 +578,55 @@ impl Remote for Sftp {
     /// Links to folders show as folders, as local ones do.
     fn entries(&self, dir: &Path) -> io::Result<Vec<Entry>> {
         let session = self.session();
+        let mut stopped = self.stop.subscribe();
+        let listed = async {
+            let mut entries = Vec::new();
+            for item in session.read_dir(text(dir)).await? {
+                let name = item.file_name();
+                if name == "." || name == ".." {
+                    continue;
+                }
+                let mut attrs = item.metadata();
+                if attrs.is_symlink()
+                    && let Ok(target) = session.metadata(text(&dir.join(&name))).await
+                {
+                    attrs = target;
+                }
+                entries.push(Entry {
+                    hidden: name.starts_with('.'),
+                    system: false,
+                    attributes: mode_text(attrs.permissions),
+                    tags: Vec::new(),
+                    online: false,
+                    is_dir: attrs.is_dir(),
+                    size: attrs.size.unwrap_or(0),
+                    modified: time(attrs.mtime),
+                    name: name.into(),
+                });
+            }
+            Ok(entries)
+        };
+        // shortcut: a stopped listing's folder stays open on the server until the connection closes, fine for a few.
         RUNTIME
             .block_on(async {
-                let mut entries = Vec::new();
-                for item in session.read_dir(text(dir)).await? {
-                    let name = item.file_name();
-                    if name == "." || name == ".." {
-                        continue;
-                    }
-                    let mut attrs = item.metadata();
-                    if attrs.is_symlink()
-                        && let Ok(target) = session.metadata(text(&dir.join(&name))).await
-                    {
-                        attrs = target;
-                    }
-                    entries.push(Entry {
-                        hidden: name.starts_with('.'),
-                        system: false,
-                        attributes: mode_text(attrs.permissions),
-                        tags: Vec::new(),
-                        online: false,
-                        is_dir: attrs.is_dir(),
-                        size: attrs.size.unwrap_or(0),
-                        modified: time(attrs.mtime),
-                        name: name.into(),
-                    });
-                }
-                Ok(entries)
+                let (mut listed, mut stopped) = (std::pin::pin!(listed), std::pin::pin!(stopped.changed()));
+                std::future::poll_fn(|cx| match listed.as_mut().poll(cx) {
+                    std::task::Poll::Ready(listed) => std::task::Poll::Ready(listed.map_err(sftp_error)),
+                    std::task::Poll::Pending if stopped.as_mut().poll(cx).is_ready() => std::task::Poll::Ready(Err(io::Error::new(io::ErrorKind::Interrupted, crate::t!("remote.cancelled")))),
+                    std::task::Poll::Pending => std::task::Poll::Pending,
+                })
+                .await
             })
-            .map_err(sftp_error)
             .map(|mut entries| {
                 if dir.parent().is_some() {
                     entries.insert(0, crate::parent_entry(None));
                 }
                 entries
             })
+    }
+
+    fn stop_listing(&self) {
+        self.stop.send_modify(|stops| *stops += 1);
     }
 }
 

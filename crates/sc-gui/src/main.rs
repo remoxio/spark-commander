@@ -2256,7 +2256,12 @@ impl Commander {
         let before = side.tabs.current().spot();
         let (switches, mut moved) = (self.switches, side.tabs.start_move());
         let mark = moved.mark();
-        side.pending = None;
+        // A newer move: the one reading on stops, the server too.
+        if side.pending.take().is_some()
+            && let Some(remote) = side.tabs.current().remote()
+        {
+            remote.stop_listing();
+        }
         let went = move || go(&mut moved).map(|()| moved);
         let later = match background {
             true => cx.background_executor().spawn(async move { Ok::<_, futures::channel::oneshot::Canceled>(went()) }),
@@ -2287,6 +2292,10 @@ impl Commander {
     /// Esc or Cancel while a move reads: the panel stays where it is.
     fn drop_move(&mut self, ix: usize, cx: &mut Context<Self>) -> bool {
         let dropped = self.panels[ix].pending.take().is_some();
+        // The server stops listing too, so the next folder does not wait behind it.
+        if dropped && let Some(remote) = self.panels[ix].tabs.current().remote() {
+            remote.stop_listing();
+        }
         cx.notify();
         dropped
     }

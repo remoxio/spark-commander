@@ -61,6 +61,8 @@ pub trait Remote: Fs {
     fn home(&self) -> PathBuf;
     /// `..` first, except at the root.
     fn entries(&self, dir: &Path) -> io::Result<Vec<Entry>>;
+    /// Listings under way ask the server for no more: Esc on a slow folder.
+    fn stop_listing(&self) {}
 }
 
 /// Copies via a part renamed when whole, so `target` survives failure; a broken part is resumed.
