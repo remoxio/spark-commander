@@ -359,11 +359,11 @@ pub(crate) fn resumes_both_ways(server: &dyn Fs, dir: &Path) {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
-    /// This computer's files where links cannot be made, as a server's.
-    struct NoLinks;
+    /// This computer's files as a server's: another id, no links made, nothing to the trash.
+    pub(crate) struct NoLinks;
 
     impl Fs for NoLinks {
         fn id(&self) -> String {

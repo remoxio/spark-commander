@@ -66,6 +66,8 @@ pub struct Item {
     pub right: Option<Side>,
     pub state: State,
     pub action: Action,
+    /// When it was compared: a server's folder to delete goes only if nothing in it changed since.
+    pub compared: SystemTime,
 }
 
 impl Item {
@@ -105,7 +107,7 @@ const SLACK: Duration = Duration::from_secs(2);
 
 /// Each entry on either side with its action; files by `mask` (empty: all); `at` hears folders.
 pub fn compare(left: &Root, right: &Root, options: Options, mask: &str, stop: &AtomicBool, at: &mut dyn FnMut(&Path)) -> io::Result<Vec<Item>> {
-    let walk = Walk { left, right, options, mask: mask.trim(), stop };
+    let walk = Walk { left, right, options, mask: mask.trim(), stop, started: SystemTime::now() };
     let mut items = Vec::new();
     walk.folder(Path::new(""), (true, true), at, &mut items)?;
     Ok(items)
@@ -117,6 +119,7 @@ struct Walk<'a> {
     options: Options,
     mask: &'a str,
     stop: &'a AtomicBool,
+    started: SystemTime,
 }
 
 impl Walk<'_> {
@@ -225,7 +228,7 @@ impl Walk<'_> {
             State::RightOnly => Action::ToLeft,
         };
         let side = |entry: &Entry| Side { is_dir: entry.is_dir, size: entry.size, modified: entry.modified };
-        Item { path, left: l.map(side), right: r.map(side), state, action }
+        Item { path, left: l.map(side), right: r.map(side), state, action, compared: self.started }
     }
 }
 
@@ -275,8 +278,8 @@ pub fn synchronize(left: Root, right: Root, items: Vec<Item>) -> Task {
                     _ if !fresh => Err(io::Error::other(crate::t!("sync.error.changed"))),
                     Action::ToRight => copy(&left, &right, &item.path, report),
                     Action::ToLeft => copy(&right, &left, &item.path, report),
-                    Action::DeleteLeft => delete(&left, &item.path),
-                    Action::DeleteRight => delete(&right, &item.path),
+                    Action::DeleteLeft => delete(&left, item),
+                    Action::DeleteRight => delete(&right, item),
                     Action::Nothing => Ok(()),
                 };
                 match done {
@@ -360,12 +363,32 @@ fn copy_tree(root: &Root, source: &Path, to: &dyn Fs, target: &Path, report: &mu
     Ok(())
 }
 
-fn delete(root: &Root, rel: &Path) -> io::Result<()> {
-    let path = root.dir.join(rel);
+fn delete(root: &Root, item: &Item) -> io::Result<()> {
+    let path = root.dir.join(&item.path);
     match root.fs.id() == "local" {
         true => crate::ops::undo::to_trash(&path),
+        // For good there: a folder whose own time was the same may have had files added deeper.
+        false if changed_since(&*root.fs, &path, item.compared)? => Err(io::Error::other(crate::t!("sync.error.changed"))),
         false => vfs::remove_all(&*root.fs, &path),
     }
+}
+
+/// Whether `path`, or anything in it, has a time from `at`'s second on: a folder gets one when what is in it changes.
+fn changed_since(fs: &dyn Fs, path: &Path, at: SystemTime) -> io::Result<bool> {
+    let seconds = |time: SystemTime| time.duration_since(SystemTime::UNIX_EPOCH).map_or(0, |since| since.as_secs());
+    let meta = fs.metadata(path)?;
+    if meta.modified.is_some_and(|modified| seconds(modified) >= seconds(at)) {
+        return Ok(true);
+    }
+    if !meta.is_dir || meta.is_link {
+        return Ok(false);
+    }
+    for name in fs.list(path)? {
+        if changed_since(fs, &path.join(name), at)? {
+            return Ok(true);
+        }
+    }
+    Ok(false)
 }
 
 #[cfg(test)]
@@ -435,6 +458,37 @@ mod tests {
         touch(&b.join("newer.txt"), "new", 10);
         let again = compare(&left, &right, Options::default(), "", &stop, &mut |_| {}).unwrap();
         assert!(again.iter().all(|item| item.action == Action::Nothing), "{again:?}");
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn a_servers_folder_changed_deeper_since_compared_is_not_deleted() {
+        let base = std::env::temp_dir().join(format!("sc-sync-deeper-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let (a, b) = (base.join("a"), base.join("b"));
+        fs::create_dir_all(&a).unwrap();
+        touch(&b.join("only/sub/existing"), "e", 100);
+        let old = SystemTime::now() - Duration::from_secs(100);
+        for dir in [b.join("only/sub"), b.join("only")] {
+            fs::File::open(dir).unwrap().set_modified(old).unwrap();
+        }
+        let (left, right) = (Root::new(Arc::new(Local), None, a.clone()), Root::new(Arc::new(crate::vfs::tests::NoLinks), None, b.clone()));
+        let mirror = Options { asymmetric: true, ..Options::default() };
+        let run = |items: Vec<Item>| {
+            let queue = crate::ops::Queue::default();
+            queue.push_task(synchronize(left.clone(), right.clone(), items));
+            while !queue.jobs().iter().all(|job| job.status.finished()) {
+                std::thread::sleep(Duration::from_millis(5));
+            }
+        };
+        let planned = compare(&left, &right, mirror, "", &AtomicBool::new(false), &mut |_| {}).unwrap();
+        touch(&b.join("only/sub/new-after-comparison"), "n", 0);
+        run(planned);
+        assert!(b.join("only/sub/new-after-comparison").exists(), "kept, the folder too");
+        fs::remove_file(b.join("only/sub/new-after-comparison")).unwrap();
+        fs::File::open(b.join("only/sub")).unwrap().set_modified(old).unwrap();
+        run(compare(&left, &right, mirror, "", &AtomicBool::new(false), &mut |_| {}).unwrap());
+        assert!(!b.join("only").exists(), "as compared: deleted");
         fs::remove_dir_all(&base).unwrap();
     }
 }
