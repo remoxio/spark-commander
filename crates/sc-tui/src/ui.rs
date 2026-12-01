@@ -202,7 +202,7 @@ fn draw_status(buf: &mut Buffer, line: Rect, side: &crate::Side, quick: Option<&
     let (reading, cancel) = (t!("panel.opening.reading"), format!("Esc {}", t!("panel.opening.cancel")));
     if side.pending.is_some() && reading.width() + 2 + cancel.width() <= line.width as usize {
         buf.set_string(line.x, line.y, &reading, skin().panel);
-        return crate::sidebar::keys_line(buf, line.x + reading.width() as u16 + 2, line.y, &cancel);
+        return crate::sidebar::keys_line(buf, line.right() - cancel.width() as u16, line.y, &cancel);
     }
     buf.set_string(line.x, line.y, take_width(status(side, quick).chars(), line.width as usize), skin().panel);
 }

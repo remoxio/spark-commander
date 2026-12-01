@@ -1903,7 +1903,8 @@ mod tests {
         };
         app.navigate(slow(root.join("a")));
         assert_eq!(app.panel().folder(), root, "the panel goes on meanwhile");
-        assert!(screen(&mut app).contains("Reading…  Esc Cancel"));
+        let shown = screen(&mut app);
+        assert!(shown.contains("Reading…") && shown.contains("Esc Cancel"));
         app.done.1.recv_timeout(Duration::from_secs(5)).unwrap()(&mut app);
         assert_eq!(app.panel().folder(), root.join("a"));
         app.navigate(slow(root.join("b")));
