@@ -3,7 +3,7 @@
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use crate::ops::{Pace, Report, Task};
 use crate::remote::{self, Address, Ask, Prompt, Reply, Scheme};
@@ -143,8 +143,8 @@ struct Source {
     from: u64,
     /// What the server names the file.
     name: Option<String>,
-    /// Asks for the body from `offset` on, if the server can; else none.
-    resume: Box<dyn FnOnce(u64) -> io::Result<Option<Body>> + Send>,
+    /// Asks for the body from `offset` on, if the server can and the file is not newer than the part written then; else none.
+    resume: Box<dyn FnOnce(u64, Option<SystemTime>) -> io::Result<Option<Body>> + Send>,
 }
 
 fn open(link: &str, ask: Ask) -> io::Result<Source> {
@@ -170,13 +170,20 @@ fn open_web(link: &str) -> io::Result<Source> {
     let ranges = header("accept-ranges").is_some_and(|value| value.eq_ignore_ascii_case("bytes"));
     let size = response.body().content_length();
     let link = link.to_owned();
-    let resume = move |offset: u64| -> io::Result<Option<Body>> {
-        if !ranges {
+    // What the part must still be of: the strong ETag, else the time.
+    let last_modified = header("last-modified");
+    let changed = last_modified.as_deref().and_then(|text| chrono::DateTime::parse_from_rfc2822(text).ok()).map(SystemTime::from);
+    let version = header("etag").filter(|tag| !tag.starts_with("W/")).or(last_modified);
+    let resume = move |offset: u64, written: Option<SystemTime>| -> io::Result<Option<Body>> {
+        // No time told, or a newer file than the part: no telling the part is of it.
+        let (Some(version), true) = (version, ranges && changed.zip(written).is_some_and(|(changed, written)| changed <= written)) else {
             return Ok(None);
-        }
-        let response = agent().get(&link).header("Range", format!("bytes={offset}-")).call().map_err(failed)?;
-        // A server that sends it all again is not taken for a part.
-        Ok((response.status().as_u16() == 206).then(|| (Box::new(response.into_body().into_reader()) as Box<dyn Read + Send>, offset)))
+        };
+        let response = agent().get(&link).header("Range", format!("bytes={offset}-")).header("If-Range", version).call().map_err(failed)?;
+        let range = response.headers().get("content-range").and_then(|value| value.to_str().ok()).map(str::to_owned);
+        // All again, or another stretch, or of another size, is not taken for the rest of the part.
+        let rest = response.status().as_u16() == 206 && range.is_some_and(|range| goes_on(&range, offset, size));
+        Ok(rest.then(|| (Box::new(response.into_body().into_reader()) as Box<dyn Read + Send>, offset)))
     };
     Ok(Source { reader: Box::new(response.into_body().into_reader()), size, from: 0, name, resume: Box::new(resume) })
 }
@@ -204,7 +211,11 @@ fn open_server(link: &str, ask: Ask) -> io::Result<Source> {
     }
     let reader = server.open(&path)?;
     let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).and_then(|name| safe_name(&name));
-    let resume = move |offset: u64| -> io::Result<Option<Body>> {
+    let changed = meta.modified;
+    let resume = move |offset: u64, written: Option<SystemTime>| -> io::Result<Option<Body>> {
+        if changed.zip(written).is_none_or(|(changed, written)| changed > written) {
+            return Ok(None);
+        }
         match server.open_at(&path, offset) {
             Ok(reader) => Ok(Some((reader, offset))),
             Err(err) if err.kind() == io::ErrorKind::Unsupported => Ok(None),
@@ -214,14 +225,23 @@ fn open_server(link: &str, ask: Ask) -> io::Result<Source> {
     Ok(Source { reader, size: Some(meta.size), from: 0, name, resume: Box::new(resume) })
 }
 
+/// Whether a Content-Range ("bytes 100-199/200") starts at `offset` and has the whole `size`.
+fn goes_on(range: &str, offset: u64, size: Option<u64>) -> bool {
+    let Some((span, total)) = range.trim().strip_prefix("bytes ").and_then(|rest| rest.split_once('/')) else {
+        return false;
+    };
+    let start = span.split_once('-').and_then(|(start, _)| start.trim().parse::<u64>().ok());
+    start == Some(offset) && size.is_none_or(|size| total.trim().parse::<u64>().ok() == Some(size))
+}
+
 /// The body into `target`'s part, resumed; renamed when whole, kept on failure, gone on cancel.
 fn fetch(link: &str, source: Source, target: &Path, mut pace: Pace, report: &mut Report) -> io::Result<()> {
     let part = part_of(link, target);
     let Source { mut reader, size, mut from, resume, .. } = source;
-    let had = std::fs::metadata(&part).map_or(0, |meta| meta.len());
+    let (had, written) = std::fs::metadata(&part).map_or((0, None), |meta| (meta.len(), meta.modified().ok()));
     if had > 0
         && size.is_none_or(|size| had < size)
-        && let Some((rest, offset)) = resume(had)?
+        && let Some((rest, offset)) = resume(had, written)?
     {
         (reader, from) = (rest, offset);
     }
@@ -302,6 +322,55 @@ fn mark(target: &Path, link: &str) {
 mod tests {
     use super::*;
 
+    /// The file changed on the server since its part was written: downloaded again, not glued on.
+    #[test]
+    fn a_newer_file_starts_over() {
+        crate::l10n::set_language(Some("en"));
+        use std::net::TcpListener;
+        let (old, new): (Vec<u8>, Vec<u8>) = ((0..200_000u32).map(|n| n as u8).collect(), (0..200_000u32).map(|n| (n / 3) as u8).collect());
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let served = (old.clone(), new.clone());
+        std::thread::spawn(move || {
+            for (turn, stream) in listener.incoming().enumerate() {
+                let mut stream = stream.unwrap();
+                let mut request = [0; 2048];
+                let read = stream.read(&mut request).unwrap();
+                let ranged = String::from_utf8_lossy(&request[..read]).to_ascii_lowercase().contains("range: bytes=100000-");
+                let (body, time) = if turn == 0 { (&served.0, "Wed, 01 Jan 2025 10:00:00 GMT") } else { (&served.1, "Fri, 01 Jan 2100 10:00:00 GMT") };
+                // Asked for the rest, it gives the new file's: a valid part of another file.
+                let (status, from) = if ranged { ("206 Partial Content", 100_000) } else { ("200 OK", 0) };
+                let head = format!("HTTP/1.1 {status}\r\nContent-Length: {}\r\nAccept-Ranges: bytes\r\nLast-Modified: {time}\r\nContent-Range: bytes {from}-199999/200000\r\nContent-Disposition: attachment; filename=\"v.bin\"\r\nConnection: close\r\n\r\n", body.len() - from);
+                let _ = stream.write_all(head.as_bytes());
+                let _ = stream.write_all(if turn == 0 { &body[..100_000] } else { &body[from..] });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("sc-download-newer-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let (queue, ask): (_, Ask) = (crate::ops::Queue::default(), std::sync::Arc::new(|_| Reply::Cancel));
+        let run = || {
+            let id = queue.run_now(download(format!("http://127.0.0.1:{port}/v"), dir.clone(), None, ask.clone()));
+            while !queue.jobs().iter().any(|job| job.id == id && job.status.finished()) {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            queue.jobs().into_iter().find(|job| job.id == id).unwrap()
+        };
+        assert_eq!(run().status, crate::ops::Status::Failed);
+        let again = run();
+        assert_eq!((again.status, again.progress.resumed), (crate::ops::Status::Done, 0), "{:?}", again.note);
+        assert!(std::fs::read(dir.join("v.bin")).unwrap() == new, "the new file whole");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn goes_on_only_with_the_rest_asked_for() {
+        assert!(goes_on("bytes 100-199/200", 100, Some(200)) && goes_on("bytes 100-199/*", 100, None));
+        assert!(!goes_on("bytes 0-199/200", 100, Some(200)), "from the start");
+        assert!(!goes_on("bytes 100-299/300", 100, Some(200)), "another size");
+        assert!(!goes_on("items 100-199/200", 100, Some(200)) && !goes_on("", 100, None));
+    }
+
     #[test]
     fn links_and_names() {
         assert!(is_link(" https://example.org/a.iso ") && is_link("FTP://host/a"));
@@ -335,7 +404,7 @@ mod tests {
                 let read = stream.read(&mut request).unwrap();
                 let request = String::from_utf8_lossy(&request[..read]).to_string();
                 let from = request.to_ascii_lowercase().lines().find_map(|line| line.strip_prefix("range: bytes=").map(str::to_owned)).and_then(|range| range.trim_end_matches('-').parse::<usize>().ok());
-                let head = |status: &str, length: usize| format!("HTTP/1.1 {status}\r\nContent-Length: {length}\r\nAccept-Ranges: bytes\r\nContent-Disposition: attachment; filename=\"data.bin\"\r\nConnection: close\r\n\r\n");
+                let head = |status: &str, length: usize| format!("HTTP/1.1 {status}\r\nContent-Length: {length}\r\nAccept-Ranges: bytes\r\nLast-Modified: Wed, 01 Jan 2025 10:00:00 GMT\r\nContent-Range: bytes {}-{}/{}\r\nContent-Disposition: attachment; filename=\"data.bin\"\r\nConnection: close\r\n\r\n", served.len() - length, served.len() - 1, served.len());
                 match (turn, from) {
                     // The first download: half the body, then the line drops.
                     (0, _) => {
