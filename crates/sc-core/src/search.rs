@@ -6,6 +6,7 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Condvar, Mutex, mpsc};
 use std::time::SystemTime;
 
 use chrono::{Local, NaiveDate, TimeZone};
@@ -427,65 +428,83 @@ impl<'a> Search<'a> {
 
     /// The folders' trees, a thread a core; what fits comes to `out` on this one, as it is found.
     fn walk(&self, dirs: &[PathBuf], out: &mut dyn FnMut(Event)) {
-        let Some((first, rest)) = dirs.split_first() else {
-            return;
-        };
-        let mut walk = ignore::WalkBuilder::new(first);
-        for dir in rest {
-            walk.add(dir);
-        }
-        // All, as the panels list them: no hidden or .gitignore rules; links to folders not followed, they may loop.
-        walk.standard_filters(false).follow_links(false).max_depth(self.depth.map(|depth| depth as usize + 1));
-        let left_out = self.folders_left_out.clone();
-        walk.filter_entry(move |entry| {
-            let folder = entry.depth() > 0 && entry.file_type().is_some_and(|kind| kind.is_dir());
-            !(folder && left_out.as_ref().is_some_and(|out| out.is_match(&entry.file_name().to_string_lossy())))
-        });
-        let (sent, heard) = std::sync::mpsc::channel();
+        // Folders still to look in, with their depth, and how many are being looked in.
+        let queue = Mutex::new((dirs.iter().map(|dir| (dir.clone(), 0)).collect::<Vec<_>>(), 0));
+        let ready = Condvar::new();
+        let (sent, heard) = mpsc::channel();
+        let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
         std::thread::scope(|scope| {
-            scope.spawn(move || {
-                walk.build_parallel().run(|| {
-                    let sent = sent.clone();
-                    Box::new(move |entry| self.visit(entry, &mut |event| drop(sent.send(event))))
-                })
-            });
+            for _ in 0..threads {
+                let sent = sent.clone();
+                let (queue, ready) = (&queue, &ready);
+                scope.spawn(move || loop {
+                    let mut state = queue.lock().expect("queue");
+                    let (dir, depth) = loop {
+                        if let Some(next) = state.0.pop() {
+                            state.1 += 1;
+                            break next;
+                        }
+                        if state.1 == 0 {
+                            return;
+                        }
+                        state = ready.wait(state).expect("queue");
+                    };
+                    drop(state);
+                    // A panic here would leave the others waiting for this one for ever.
+                    let look = || self.look_in(&dir, depth, &mut |event| drop(sent.send(event)));
+                    let deeper = std::panic::catch_unwind(std::panic::AssertUnwindSafe(look)).unwrap_or_default();
+                    let mut state = queue.lock().expect("queue");
+                    let pushed = deeper.len();
+                    state.0.extend(deeper.into_iter().map(|dir| (dir, depth + 1)));
+                    state.1 -= 1;
+                    match state.0.is_empty() && state.1 == 0 {
+                        true => ready.notify_all(),
+                        false => (0..pushed.min(threads)).for_each(|_| ready.notify_one()),
+                    }
+                });
+            }
+            drop(sent);
             for event in heard {
                 out(event);
             }
         });
     }
 
-    /// One entry of the walk: the listing tells a folder from a file, the rest is read only for a name that fits, a link or an archive.
-    fn visit(&self, entry: Result<ignore::DirEntry, ignore::Error>, out: &mut dyn FnMut(Event)) -> ignore::WalkState {
+    /// A folder's entries that fit go to `out`; the folders in it to look in come back.
+    /// The listing tells a folder from a file; the rest is read only for a name that fits, a link or an archive.
+    fn look_in(&self, dir: &Path, depth: u32, out: &mut dyn FnMut(Event)) -> Vec<PathBuf> {
         if self.stop.load(Ordering::Relaxed) {
-            return ignore::WalkState::Quit;
+            return Vec::new();
         }
-        let Some((kind, entry)) = entry.ok().and_then(|entry| Some((entry.file_type()?, entry))) else {
-            return ignore::WalkState::Continue;
+        out(Event::Folder(dir.to_owned()));
+        let Ok(listed) = list(dir) else {
+            return Vec::new();
         };
-        if kind.is_dir() {
-            out(Event::Folder(entry.path().to_owned()));
+        let deeper = self.depth.is_none_or(|max| depth < max);
+        let mut dirs = Vec::new();
+        for entry in listed {
+            let name = entry.path.file_name().unwrap_or_default();
+            let text = name.to_string_lossy();
+            if entry.is_dir && self.folders_left_out.as_ref().is_some_and(|out| out.is_match(&text)) {
+                continue;
+            }
+            let named = entry.is_link || self.named(&text, entry.is_dir);
+            let archived = self.archives && !entry.is_dir && archive::is_archive(name);
+            if (named || archived)
+                && let Some(stat) = entry.stat.or_else(|| Self::stat_path(&entry.path))
+            {
+                if named && let Some(found) = self.check(&entry.path, &stat) {
+                    out(Event::Found(found));
+                }
+                if archived && !stat.is_dir && !stat.online {
+                    self.in_archive(&entry.path, out);
+                }
+            }
+            if entry.is_dir && deeper {
+                dirs.push(entry.path);
+            }
         }
-        if entry.depth() == 0 {
-            return ignore::WalkState::Continue;
-        }
-        let text = entry.file_name().to_string_lossy();
-        let named = kind.is_symlink() || self.named(&text, kind.is_dir());
-        let archived = self.archives && !kind.is_dir() && archive::is_archive(entry.file_name());
-        let hit = match named || archived {
-            true => entry.metadata().ok().and_then(|meta| Self::stat_of(entry.path(), meta)),
-            false => None,
-        };
-        let Some(hit) = hit else {
-            return ignore::WalkState::Continue;
-        };
-        if named && let Some(found) = self.check(entry.path(), &hit) {
-            out(Event::Found(found));
-        }
-        if archived && !hit.is_dir && !hit.online {
-            self.in_archive(entry.path(), out);
-        }
-        ignore::WalkState::Continue
+        dirs
     }
 
     fn stat_path(path: &Path) -> Option<Stat> {
@@ -676,6 +695,135 @@ struct Stat {
     mode: Option<u32>,
     /// A cloud file only online: its text is not read, which would download it.
     online: bool,
+}
+
+/// A folder's entry, and its details when the listing has them (Windows', macOS').
+struct Listed {
+    path: PathBuf,
+    is_dir: bool,
+    is_link: bool,
+    stat: Option<Stat>,
+}
+
+#[cfg(not(target_os = "macos"))]
+use list_plain as list;
+
+/// Names and details in bulk by getattrlistbulk, not a stat a file.
+#[cfg(target_os = "macos")]
+fn list(dir: &Path) -> io::Result<Vec<Listed>> {
+    thread_local! {
+        static BUF: std::cell::RefCell<Vec<u8>> = std::cell::RefCell::new(vec![0; 64 << 10]);
+    }
+    BUF.with_borrow_mut(|buf| list_bulk(dir, buf))
+}
+
+#[cfg(target_os = "macos")]
+fn list_bulk(dir: &Path, buf: &mut [u8]) -> io::Result<Vec<Listed>> {
+    use std::os::fd::AsRawFd;
+    use std::os::unix::ffi::OsStrExt;
+    // Not in libc: <sys/attr.h> and <sys/vnode.h>.
+    const ATTR_CMN_ERROR: u32 = 0x2000_0000;
+    const SF_DATALESS: u32 = 0x4000_0000;
+    const VDIR: u32 = 2;
+    const VLNK: u32 = 5;
+    let folder = File::open(dir)?;
+    let mut wanted = libc::attrlist {
+        bitmapcount: libc::ATTR_BIT_MAP_COUNT,
+        reserved: 0,
+        commonattr: libc::ATTR_CMN_RETURNED_ATTRS
+            | ATTR_CMN_ERROR
+            | libc::ATTR_CMN_NAME
+            | libc::ATTR_CMN_OBJTYPE
+            | libc::ATTR_CMN_MODTIME
+            | libc::ATTR_CMN_ACCESSMASK
+            | libc::ATTR_CMN_FLAGS,
+        volattr: 0,
+        dirattr: 0,
+        fileattr: libc::ATTR_FILE_DATALENGTH,
+        forkattr: 0,
+    };
+    let mut listed = Vec::new();
+    loop {
+        let wanted = (&raw mut wanted).cast();
+        // SAFETY: the folder is open, the list and buffer live through the call, the size is the buffer's.
+        let count = unsafe { libc::getattrlistbulk(folder.as_raw_fd(), wanted, buf.as_mut_ptr().cast(), buf.len(), 0) };
+        if count < 0 {
+            // A file system without it: as everywhere else.
+            return match listed.is_empty() {
+                true => list_plain(dir),
+                false => Err(io::Error::last_os_error()),
+            };
+        }
+        if count == 0 {
+            return Ok(listed);
+        }
+        let mut entry = 0;
+        for _ in 0..count {
+            // Each: its length, which attributes came, then those in their bits' order; unaligned.
+            let read = |at: usize, len: usize| buf.get(entry + at..entry + at + len).ok_or(io::ErrorKind::InvalidData);
+            let u32_at = |at: usize| read(at, 4).map(|b| u32::from_ne_bytes(b.try_into().expect("4")));
+            let u64_at = |at: usize| read(at, 8).map(|b| u64::from_ne_bytes(b.try_into().expect("8")));
+            let length = u32_at(0)? as usize;
+            let (common, file) = (u32_at(4)?, u32_at(16)?);
+            let mut at = 24;
+            let mut next = |len: usize| {
+                at += len;
+                at - len
+            };
+            let error = match common & ATTR_CMN_ERROR {
+                0 => 0,
+                _ => u32_at(next(4))?,
+            };
+            let name = match common & libc::ATTR_CMN_NAME {
+                0 => None,
+                _ => {
+                    let field = next(8);
+                    let (offset, len) = (u32_at(field)? as i32 as isize, u32_at(field + 4)? as usize);
+                    let start = (field as isize + offset) as usize;
+                    // The length counts its closing NUL.
+                    Some(std::ffi::OsStr::from_bytes(read(start, len.saturating_sub(1))?).to_owned())
+                }
+            };
+            let kind = if common & libc::ATTR_CMN_OBJTYPE != 0 { u32_at(next(4))? } else { 0 };
+            let modified = match common & libc::ATTR_CMN_MODTIME {
+                0 => None,
+                _ => {
+                    let field = next(16);
+                    let (seconds, nanos) = (u64_at(field)? as i64, u64_at(field + 8)? as u32);
+                    let since = std::time::Duration::new(seconds.unsigned_abs(), nanos);
+                    match seconds < 0 {
+                        true => SystemTime::UNIX_EPOCH.checked_sub(since),
+                        false => SystemTime::UNIX_EPOCH.checked_add(since),
+                    }
+                }
+            };
+            let mode = if common & libc::ATTR_CMN_ACCESSMASK != 0 { Some(u32_at(next(4))? & 0o7777) } else { None };
+            let flags = if common & libc::ATTR_CMN_FLAGS != 0 { u32_at(next(4))? } else { 0 };
+            let size = if file & libc::ATTR_FILE_DATALENGTH != 0 { u64_at(next(8))? } else { 0 };
+            entry += length;
+            let Some(name) = name.filter(|_| error == 0 && length > 0) else {
+                continue;
+            };
+            let (is_dir, is_link) = (kind == VDIR, kind == VLNK);
+            let stat = Stat { is_dir, is_link, size, modified, mode, online: !is_dir && flags & SF_DATALESS != 0 };
+            // A link's details are its target's, read as elsewhere.
+            listed.push(Listed { path: dir.join(name), is_dir, is_link, stat: (!is_link).then_some(stat) });
+        }
+    }
+}
+
+/// As read_dir lists them: Windows' with their details, Linux's read for the names that need them.
+fn list_plain(dir: &Path) -> io::Result<Vec<Listed>> {
+    let entries = fs::read_dir(dir)?.flatten().filter_map(|entry| {
+        let kind = entry.file_type().ok()?;
+        let path = entry.path();
+        let stat = match cfg!(windows) && !kind.is_symlink() {
+            true => entry.metadata().ok().and_then(|meta| Search::stat_of(&path, meta)),
+            false => None,
+        };
+        Some(Listed { path, is_dir: kind.is_dir(), is_link: kind.is_symlink(), stat })
+    });
+    Ok(entries.collect())
 }
 
 /// Masks (`*` any run, `?` one character) as one regular expression, case aside; no masks, none.
