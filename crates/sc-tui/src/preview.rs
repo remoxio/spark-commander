@@ -2,13 +2,17 @@
 
 use std::io::Read;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::SystemTime;
 
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui_image::picker::Picker;
 use sc_core::details::{self, Column};
+use sc_core::ops::space::{self, Space};
 use sc_core::t;
+use sc_core::vfs::Local;
 
 use crate::App;
 use crate::picture::{self, Key, Picture};
@@ -24,10 +28,38 @@ pub struct Preview {
     lines: Vec<String>,
     picture: Option<Picture>,
     loading: Option<Key>,
+    /// A folder's contents, once counted; the count stops when the preview goes.
+    space: Option<Space>,
+    stop: Arc<AtomicBool>,
 }
 
-/// What it shows of `path`: its details, then its text's first lines.
+impl Drop for Preview {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Relaxed);
+    }
+}
+
+/// Under a folder's path, as the window's Quick View: what is in it, once counted.
+fn folder_lines(space: Option<&Space>) -> Vec<String> {
+    let Some(space) = space else {
+        return vec![String::new(), t!("quick_view.counting")];
+    };
+    // The folder itself counts as one.
+    let folders = space.dirs.saturating_sub(1);
+    let (bytes, files) = (space.bytes, space.files);
+    let totals = t!("quick_view.space.totals", bytes = bytes, bytes_grouped = sc_core::grouped(bytes), files = files, files_grouped = sc_core::grouped(files), folders = folders, folders_grouped = sc_core::grouped(folders));
+    let mut lines = vec![String::new(), t!("quick_view.space.title"), totals, format!("(= {})", sc_core::human_size(bytes))];
+    if space.unreadable > 0 {
+        lines.extend([String::new(), t!("quick_view.space.unreadable", count = sc_core::grouped(space.unreadable))]);
+    }
+    lines
+}
+
+/// What it shows of `path`: its details, then its text's first lines; a folder its path.
 fn read(path: &PathBuf, is_dir: bool, size: u64, modified: Option<SystemTime>) -> Vec<String> {
+    if is_dir {
+        return vec![path.display().to_string()];
+    }
     let found = details::read(path, is_dir);
     let mut lines = vec![path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default()];
     let mut add = |label: String, value: String| {
@@ -36,18 +68,10 @@ fn read(path: &PathBuf, is_dir: bool, size: u64, modified: Option<SystemTime>) -
         }
     };
     add(t!("properties.type"), found.text(Column::Type));
-    if is_dir {
-        let count = std::fs::read_dir(path).map(|dir| dir.count()).unwrap_or(0);
-        add(t!("properties.contents_label"), count.to_string());
-    } else {
-        add(t!("properties.size_label"), format!("{} ({})", sc_core::grouped(size), sc_core::human_size(size)));
-    }
+    add(t!("properties.size_label"), format!("{} ({})", sc_core::grouped(size), sc_core::human_size(size)));
     add(t!("properties.modified"), modified.map(sc_core::dates::date_time).unwrap_or_default());
     add(format!("{}:", t!("panel.column.dimensions")), found.text(Column::Dimensions));
     add(format!("{}:", t!("panel.column.length")), found.text(Column::Length));
-    if is_dir {
-        return lines;
-    }
     let mut head = Vec::new();
     if std::fs::File::open(path).and_then(|file| file.take(HEAD).read_to_end(&mut head)).is_err() {
         return lines;
@@ -78,14 +102,22 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) {
     };
     let path = panel.folder().join(&entry.name);
     let key = (path.clone(), entry.modified, entry.size);
+    let is_dir = entry.is_dir;
     if app.preview.as_ref().is_none_or(|preview| preview.key != key) {
-        let lines = read(&path, entry.is_dir, entry.size, entry.modified);
-        app.preview = Some(Preview { key, lines, picture: None, loading: None });
+        let lines = read(&path, is_dir, entry.size, entry.modified);
+        let stop = Arc::new(AtomicBool::new(false));
+        if is_dir {
+            app.count_folder(path.clone(), key.clone(), stop.clone());
+        }
+        app.preview = Some(Preview { key, lines, picture: None, loading: None, space: None, stop });
     }
     let Some(preview) = &app.preview else { return };
-    for (row, line) in preview.lines.iter().take(area.height as usize).enumerate() {
+    let folder = if is_dir { folder_lines(preview.space.as_ref()) } else { Vec::new() };
+    for (row, line) in preview.lines.iter().chain(&folder).take(area.height as usize).enumerate() {
         let style = if row == 0 { skin().header } else { skin().panel };
-        buf.set_string(area.x, area.y + row as u16, crate::ui::clip(line, room), style);
+        // A folder's long path keeps its end, its name.
+        let line = if row == 0 && is_dir { crate::ui::tail(line, room) } else { line.clone() };
+        buf.set_string(area.x, area.y + row as u16, crate::ui::clip(&line, room), style);
     }
     let top = preview.lines.len() as u16 + 1;
     if !picture::is_picture(&path) || area.height < top + 2 {
@@ -98,6 +130,19 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) {
 }
 
 impl App {
+    /// Counts a folder for Quick View off the UI thread, as long as it is still shown.
+    fn count_folder(&self, path: PathBuf, key: (PathBuf, Option<SystemTime>, u64), stop: Arc<AtomicBool>) {
+        self.background(move || {
+            let mut space = Space::default();
+            let counted = space::measure(&Local, &path, &mut space, &stop, &mut |_| {}).map(|()| space);
+            Box::new(move |app: &mut App| {
+                if let (Ok(space), Some(preview)) = (counted, app.preview.as_mut().filter(|preview| preview.key == key)) {
+                    preview.space = Some(space);
+                }
+            })
+        });
+    }
+
     /// Quick View's picture, which the screen is cleared for when it changes.
     pub fn quick_picture(&self) -> Option<(Key, (u32, u32))> {
         let picture = self.preview.as_ref().filter(|_| self.quick_view)?.picture.as_ref()?;
@@ -141,6 +186,23 @@ mod tests {
 
     fn text(buf: &Buffer) -> String {
         buf.content().iter().map(|cell| cell.symbol()).collect()
+    }
+
+    #[test]
+    fn counts_a_folder_as_the_window_does() {
+        let root = std::env::temp_dir().join(format!("sc-tui-quick-folder-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("box/inner")).unwrap();
+        std::fs::write(root.join("box/a"), "abc").unwrap();
+        std::fs::write(root.join("box/inner/b"), "12345").unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
+        app.panel_mut().set_cursor(1);
+        app.command(Command::QuickViewPanel);
+        let shown = text(&screen(&mut app));
+        assert!(shown.contains(&root.join("box").display().to_string()) && shown.contains("Counting…"), "{shown}");
+        app.done.1.recv_timeout(std::time::Duration::from_secs(5)).unwrap()(&mut app);
+        let shown = text(&screen(&mut app));
+        assert!(shown.contains("Total space occupied:") && shown.contains("8 bytes in 2 files, 1 folder"), "{shown}");
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
