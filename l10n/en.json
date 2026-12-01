@@ -1105,7 +1105,7 @@
   },
   "command.sort_by_time": {
     "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
-    "message": "Date"
+    "message": "Modified"
   },
   "command.split_file": {
     "description": "Menu item: Files › Split and Combine. \"...\" means a dialog opens.",

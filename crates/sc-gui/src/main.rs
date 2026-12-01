@@ -2452,9 +2452,13 @@ impl Commander {
         let accent = theme.primary;
         let title = |id: &'static str, label: String, key: Option<SortKey>, right: bool| {
             let sorted = key == Some(sort.key);
-            let arrow = match sort.descending {
-                true => IconName::ArrowDown,
-                false => IconName::ArrowUp,
+            // Beside the title, not at the column's end: a column past the panel's edge keeps it in sight.
+            let arrow = || {
+                let arrow = match sort.descending {
+                    true => IconName::ArrowDown,
+                    false => IconName::ArrowUp,
+                };
+                Icon::new(arrow).small().flex_none().text_color(accent)
             };
             h_flex()
                 .id((id, ix))
@@ -2464,15 +2468,10 @@ impl Commander {
                 .border_r_1()
                 .border_color(colors.header_border)
                 .when_some(key, |el, key| el.cursor_pointer().on_click(cx.listener(move |this, _, _, cx| this.sort_by_column(ix, key, cx))))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .truncate()
-                        .when(right, |el| el.text_right())
-                        .child(label),
-                )
-                .when(sorted, |el| el.child(Icon::new(arrow).small().text_color(accent)))
+                .when(right, |el| el.justify_end())
+                .when(sorted && right, |el| el.child(arrow()))
+                .child(div().min_w_0().truncate().child(label))
+                .when(sorted && !right, |el| el.child(arrow()))
         };
         let widths: Vec<(Column, Pixels)> = self.shown_columns.iter().map(|&column| (column, self.column_width(column, cx))).collect();
         let (scrolled, wide) = {

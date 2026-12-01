@@ -828,7 +828,7 @@
     "message": "Taille"
   },
   "command.sort_by_time": {
-    "message": "Date"
+    "message": "Modifié"
   },
   "command.split_file": {
     "message": "Découper un fichier..."

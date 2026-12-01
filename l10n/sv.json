@@ -828,7 +828,7 @@
     "message": "Storlek"
   },
   "command.sort_by_time": {
-    "message": "Datum"
+    "message": "Ändrad"
   },
   "command.split_file": {
     "message": "Dela upp fil..."

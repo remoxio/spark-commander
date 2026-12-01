@@ -828,7 +828,7 @@
     "message": "ขนาด"
   },
   "command.sort_by_time": {
-    "message": "วันที่"
+    "message": "แก้ไขเมื่อ"
   },
   "command.split_file": {
     "message": "แยกไฟล์..."

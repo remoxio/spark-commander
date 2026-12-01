@@ -828,7 +828,7 @@
     "message": "크기"
   },
   "command.sort_by_time": {
-    "message": "날짜"
+    "message": "수정한 날짜"
   },
   "command.split_file": {
     "message": "파일 분할..."

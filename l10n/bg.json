@@ -828,7 +828,7 @@
     "message": "Размер"
   },
   "command.sort_by_time": {
-    "message": "Дата"
+    "message": "Променен"
   },
   "command.split_file": {
     "message": "Разделяне на файл..."

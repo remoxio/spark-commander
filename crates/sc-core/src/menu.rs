@@ -380,7 +380,7 @@ pub const MENUS: &[Menu] = &[
                 items: &[
                     cmd("Name", SortByName),
                     cmd("Extension", SortByExtension),
-                    cmd("Date", SortByTime),
+                    cmd("Modified", SortByTime),
                     cmd("Size", SortBySize),
                     cmd("Unsorted", Unsorted),
                     SEP,

@@ -828,7 +828,7 @@
     "message": "大小"
   },
   "command.sort_by_time": {
-    "message": "日期"
+    "message": "修改时间"
   },
   "command.split_file": {
     "message": "分割文件..."

@@ -828,7 +828,7 @@
     "message": "Grootte"
   },
   "command.sort_by_time": {
-    "message": "Datum"
+    "message": "Gewijzigd"
   },
   "command.split_file": {
     "message": "Bestand splitsen..."

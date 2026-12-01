@@ -828,7 +828,7 @@
     "message": "Tamaño"
   },
   "command.sort_by_time": {
-    "message": "Fecha"
+    "message": "Modificado"
   },
   "command.split_file": {
     "message": "Dividir archivo..."
