@@ -37,6 +37,8 @@ pub enum Asked {
     Selection(bool, PathBuf),
     Server,
     FindFiles,
+    /// The search the first page asked for, its dates, size and duplicates still to come.
+    FindFilesAdvanced(Box<sc_core::search::Query>),
     RenameRules,
     Sync,
     Synchronize,
@@ -443,6 +445,7 @@ impl App {
         match asked {
             Asked::Info => {}
             Asked::FindFiles => self.find_files(form),
+            Asked::FindFilesAdvanced(query) => self.find_files_advanced(*query, form),
             Asked::RenameRules => self.rename_rules_given(form),
             Asked::Sync => self.sync_compare(form),
             Asked::Synchronize => self.synchronize(),

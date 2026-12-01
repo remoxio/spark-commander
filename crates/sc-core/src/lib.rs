@@ -1263,6 +1263,23 @@ impl Panel {
         self.show_listed(root, paths, "Search results:");
     }
 
+    /// A search's list while it goes on: by their path from `root`, the folder searched.
+    pub fn show_found_in(&mut self, root: PathBuf, paths: Vec<PathBuf>) {
+        self.show_listed(root, paths, "Search results:");
+    }
+
+    /// More found meanwhile, with those listed; the cursor stays on its entry.
+    pub fn add_found(&mut self, paths: Vec<PathBuf>) {
+        if self.found.is_none() {
+            return;
+        }
+        let at = self.entries.get(self.cursor).map(|entry| entry.name.clone());
+        let mut entries = std::mem::take(&mut self.entries);
+        entries.extend(self.entries_of(&paths));
+        self.found.get_or_insert_default().extend(paths);
+        self.show(entries, at);
+    }
+
     /// Branch View (Ctrl+B): all files under here or the marked folders; `..` or again leaves.
     pub fn toggle_branch(&mut self, marked_only: bool) -> io::Result<()> {
         if self.found.is_some() {
@@ -1308,7 +1325,13 @@ impl Panel {
     /// The found that are still there.
     fn found_entries(&self) -> Vec<Entry> {
         let mut entries = vec![parent_entry(None)];
-        for path in self.found.iter().flatten() {
+        entries.extend(self.entries_of(self.found.as_deref().unwrap_or_default()));
+        entries
+    }
+
+    fn entries_of(&self, paths: &[PathBuf]) -> Vec<Entry> {
+        let mut entries = Vec::new();
+        for path in paths {
             let Ok(meta) = fs::metadata(path).or_else(|_| fs::symlink_metadata(path)) else {
                 continue;
             };
@@ -1613,6 +1636,11 @@ impl Tabs {
     /// Where a copy marked `mark` goes back: its tab, if still here and not moved since.
     pub fn place_of(&self, mark: TabMark) -> Option<usize> {
         self.panels.iter().position(|panel| panel.mark() == mark)
+    }
+
+    /// The tab marked `mark`, to change in place, if not moved since.
+    pub fn marked_mut(&mut self, mark: TabMark) -> Option<&mut Panel> {
+        self.panels.iter_mut().find(|panel| panel.mark() == mark)
     }
 
     /// A move made on a copy of tab `ix` elsewhere; a locked tab gets a new tab beside it.
