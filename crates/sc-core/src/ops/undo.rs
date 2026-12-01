@@ -243,7 +243,7 @@ pub fn to_trash(path: &Path) -> io::Result<()> {
 
 /// Where this app put things in the trash: `(was, there, when)`.
 #[cfg(any(test, target_os = "macos"))]
-static TRASHED: Mutex<Vec<(PathBuf, PathBuf, SystemTime)>> = Mutex::new(Vec::new());
+pub(crate) static TRASHED: Mutex<Vec<(PathBuf, PathBuf, SystemTime)>> = Mutex::new(Vec::new());
 
 /// Tests' trash: a folder of their own, the user's left alone.
 #[cfg(test)]

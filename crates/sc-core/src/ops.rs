@@ -736,10 +736,11 @@ impl Run<'_> {
         };
         let replaced = self.replaced.len();
         let new = to.metadata(&target).is_err();
-        // Only its case differs, on macOS and Windows itself: not gone over.
+        // Only its case differs, on macOS and Windows itself: not gone over. A case-sensitive folder lists both, another file.
         let itself = self.op.same_fs()
             && source.parent() == target.parent()
-            && source.file_name().zip(target.file_name()).is_some_and(|(a, b)| a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy()));
+            && source.file_name().zip(target.file_name()).is_some_and(|(a, b)| a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy()))
+            && target.parent().zip(target.file_name()).is_some_and(|(dir, name)| to.list(dir).is_ok_and(|names| !names.iter().any(|n| n == name)));
         // Across this computer's disks a rename cannot go: copied then, nothing put in the trash for it.
         let renamed = self.op.kind == Kind::Move
             && self.op.same_fs()
@@ -1264,6 +1265,14 @@ mod tests {
         assert_eq!(read(&dst.join("tree/sub/c.txt")), "c");
         assert!(dst.join("tree/kept.txt").exists());
         assert!(!src.join("tree").exists());
+
+        // Another file, only its case differing, is replaced as any: to the trash, not gone over.
+        fs::write(dir.join("case.txt"), "lower").unwrap();
+        fs::write(dir.join("CASE.txt"), "upper").unwrap();
+        run(operation(Kind::Move, &[dir.join("case.txt")], Target::As(dir.join("CASE.txt")), Overwrite::All), |_| unreachable!());
+        assert_eq!(read(&dir.join("CASE.txt")), "lower");
+        let trashed = crate::ops::undo::TRASHED.lock().unwrap().iter().any(|(from, ..)| *from == dir.join("CASE.txt"));
+        assert!(!dir.join("case.txt").exists() && trashed, "the other file in the trash");
         fs::remove_dir_all(&dir).unwrap();
     }
 
