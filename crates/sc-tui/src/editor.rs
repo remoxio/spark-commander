@@ -97,7 +97,10 @@ pub struct Editor {
     upload: Option<Upload>,
     sending: usize,
     unsent: bool,
+    /// Its own: a send's end finds this editor by it, not by a path another may have open again.
     sends: Arc<Mutex<()>>,
+    /// Closed while sending: closes once the server has it, stays open if it failed.
+    close_after: bool,
     pub buffer: Buffer,
     /// The file's language's colours, and what each line starts with open, as far as read.
     syntax: Option<Syntax>,
@@ -162,6 +165,7 @@ impl Editor {
             sending: 0,
             unsent: false,
             sends: Arc::default(),
+            close_after: false,
             buffer: Buffer::default(),
             syntax: None,
             opens: Vec::new(),
@@ -914,8 +918,18 @@ impl App {
         editor.buffer.saved();
         self.send_editor();
         if then_close {
-            self.editor_closed();
+            self.close_when_sent();
         }
+    }
+
+    /// Closes now, or once what is being sent is on the server.
+    fn close_when_sent(&mut self) {
+        let Some(editor) = self.editor.as_mut() else { return };
+        if editor.sending == 0 {
+            return self.editor_closed();
+        }
+        editor.close_after = true;
+        self.say(t!("editor.close.after_send"), false);
     }
 
     /// Uploads in the background, one at a time, each the file as it is then: the last sent wins.
@@ -930,12 +944,17 @@ impl App {
                 upload(&path)
             };
             Box::new(move |app: &mut App| {
-                if let Some(editor) = app.editor.as_mut().filter(|editor| editor.path.as_ref() == Some(&path)) {
+                let mut close = false;
+                if let Some(editor) = app.editor.as_mut().filter(|editor| Arc::ptr_eq(&editor.sends, &turns)) {
                     editor.sending -= 1;
                     editor.unsent = sent.is_err();
+                    editor.close_after &= sent.is_ok();
+                    close = editor.close_after && editor.sending == 0 && !editor.buffer.modified();
                 }
-                if let Err(err) = sent {
-                    app.say(t!("editor.send.failed", err = err), true);
+                match sent {
+                    Err(err) => app.say(t!("editor.send.failed", err = err), true),
+                    Ok(_) if close => app.editor_closed(),
+                    Ok(_) => {}
                 }
             })
         });
@@ -967,7 +986,7 @@ impl App {
         let text = match (editor.buffer.modified(), editor.unsent) {
             (true, _) => t!("editor.close.unsaved", name = editor.name()),
             (false, true) => t!("editor.close.unsent", name = editor.name()),
-            (false, false) => return self.editor_closed(),
+            (false, false) => return self.close_when_sent(),
         };
         let form = Form::new(t!("editor.close.title"))
             .note(&text)
@@ -1406,6 +1425,35 @@ mod tests {
         }
         assert_eq!(app.editor.as_ref().unwrap().buffer.text(), "dog a cat b dog c dog d");
         assert!(app.message.as_ref().is_some_and(|message| message.text.contains('3')), "Replace, Skip, All: 3 replaced");
+    }
+
+    /// Save and Close of a server's file: closed once it is there, left open if sending failed.
+    #[test]
+    fn closes_once_the_server_has_it() {
+        let dir = std::env::temp_dir().join(format!("sc-tui-send-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("remote.txt");
+        std::fs::write(&file, "x").unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), std::iter::empty());
+        let (go, wait) = std::sync::mpsc::channel::<io::Result<String>>();
+        let wait = Mutex::new(wait);
+        let upload: Upload = Arc::new(move |_| wait.lock().unwrap().recv().unwrap());
+        let finish = |app: &mut App, sent: io::Result<String>| {
+            go.send(sent).unwrap();
+            app.done.1.recv_timeout(std::time::Duration::from_secs(5)).unwrap()(app);
+        };
+        app.open_editor(Some(file.clone()), Some("server".into()), Some(upload));
+        app.editor.as_mut().unwrap().type_text("y", false);
+        app.save_editor(true);
+        assert!(app.editor.is_some(), "open while it is sent");
+        finish(&mut app, Err(io::Error::other("down")));
+        assert!(app.editor.as_ref().is_some_and(|editor| editor.unsent), "failed: still open, unsent");
+        app.close_editor();
+        assert!(app.form.take().is_some(), "asks, as not sent");
+        app.save_editor(true);
+        finish(&mut app, Ok(String::new()));
+        assert!(app.editor.is_none(), "there now: closed");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
