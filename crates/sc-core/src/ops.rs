@@ -769,10 +769,7 @@ impl Run<'_> {
             return Ok(());
         }
         let copied = match meta.is_link && self.op.same_fs() {
-            true => self.attempt(source, |run| {
-                run.clear(&target)?;
-                from.copy_link(source, &target)
-            })?,
+            true => self.attempt(source, |run| vfs::link_over(&*from, source, &target, |target| run.clear(target)))?,
             false => self.attempt(source, |run| run.copy_file(source, &target, &meta))?,
         };
         self.progress.files += 1;

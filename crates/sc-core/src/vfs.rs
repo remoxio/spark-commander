@@ -221,6 +221,18 @@ pub fn remove_all(fs: &dyn Fs, path: &Path) -> io::Result<()> {
 }
 
 /// Creates `path` and the folders above it that are missing.
+/// `from`'s link made at `to`, beside it first: `clear` takes what is there only once one can be made.
+pub fn link_over(fs: &dyn Fs, from: &Path, to: &Path, clear: impl FnOnce(&Path) -> io::Result<()>) -> io::Result<()> {
+    let name = to.file_name().unwrap_or_default().to_string_lossy();
+    let beside = to.with_file_name(format!(".{name}.sc-link-{}", std::process::id()));
+    fs.copy_link(from, &beside)?;
+    let placed = clear(to).and_then(|()| fs.rename(&beside, to));
+    if placed.is_err() {
+        let _ = fs.remove(&beside, false);
+    }
+    placed
+}
+
 pub fn create_all(fs: &dyn Fs, path: &Path) -> io::Result<()> {
     if fs.metadata(path).is_ok_and(|meta| meta.is_dir) {
         return Ok(());
@@ -349,6 +361,55 @@ pub(crate) fn resumes_both_ways(server: &dyn Fs, dir: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// This computer's files where links cannot be made, as a server's.
+    struct NoLinks;
+
+    impl Fs for NoLinks {
+        fn id(&self) -> String {
+            "sftp://me@nolinks.invalid".into()
+        }
+        fn metadata(&self, path: &Path) -> io::Result<Meta> {
+            Local.metadata(path)
+        }
+        fn list(&self, dir: &Path) -> io::Result<Vec<std::ffi::OsString>> {
+            Local.list(dir)
+        }
+        fn open(&self, path: &Path) -> io::Result<Box<dyn Read + Send>> {
+            Local.open(path)
+        }
+        fn create(&self, path: &Path) -> io::Result<Box<dyn Write + Send>> {
+            Local.create(path)
+        }
+        fn set_meta(&self, path: &Path, meta: &Meta) -> io::Result<()> {
+            Local.set_meta(path, meta)
+        }
+        fn mkdir(&self, path: &Path) -> io::Result<()> {
+            Local.mkdir(path)
+        }
+        fn remove(&self, path: &Path, is_dir: bool) -> io::Result<()> {
+            Local.remove(path, is_dir)
+        }
+        fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+            Local.rename(from, to)
+        }
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn a_link_goes_over_only_once_it_can_be_made() {
+        let dir = std::env::temp_dir().join(format!("sc-link-over-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        std::os::unix::fs::symlink("elsewhere", dir.join("link")).unwrap();
+        fs::write(dir.join("there"), "kept").unwrap();
+        let clear = |path: &Path| fs::remove_file(path);
+        assert!(link_over(&NoLinks, &dir.join("link"), &dir.join("there"), clear).is_err());
+        assert_eq!(fs::read_to_string(dir.join("there")).unwrap(), "kept", "left as it was");
+        link_over(&Local, &dir.join("link"), &dir.join("there"), clear).unwrap();
+        assert_eq!(fs::read_link(dir.join("there")).unwrap(), Path::new("elsewhere"));
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 2, "nothing left beside");
+        fs::remove_dir_all(&dir).unwrap();
+    }
 
     #[test]
     fn a_broken_copy_goes_on_and_a_cancelled_one_leaves_nothing() {

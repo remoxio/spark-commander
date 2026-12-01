@@ -334,10 +334,11 @@ fn copy_tree(root: &Root, source: &Path, to: &dyn Fs, target: &Path, report: &mu
     let meta = from.metadata(source)?;
     // A link as a link on its own file system; to another, what it leads to.
     if meta.is_link && from.id() == to.id() {
-        if to.metadata(target).is_ok() {
-            vfs::remove_all(to, target)?;
-        }
-        return from.copy_link(source, target);
+        let clear = |target: &Path| match to.metadata(target) {
+            Ok(_) => vfs::remove_all(to, target),
+            Err(_) => Ok(()),
+        };
+        return vfs::link_over(from, source, target, clear);
     }
     if !meta.is_dir {
         return vfs::copy_file(from, source, to, target, &meta, &mut |read, _| {
