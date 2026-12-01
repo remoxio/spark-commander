@@ -14,7 +14,7 @@ use regex::Regex;
 use regex::bytes::Regex as BytesRegex;
 use serde::{Deserialize, Serialize};
 
-use crate::{archive, associations, viewer::codepage, settings};
+use crate::{archive, viewer::codepage, settings};
 
 /// What to look for; Load/Save keeps it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -255,9 +255,10 @@ pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn
             }
         }
         false => {
+            let mut dirs = Vec::new();
             for place in places {
                 match fs::metadata(place) {
-                    Ok(meta) if meta.is_dir() => search.walk(place, 0, &mut out),
+                    Ok(meta) if meta.is_dir() => dirs.push(place.clone()),
                     // A file chosen to check.
                     Ok(_) => {
                         if let Some(hit) = search.check_path(place) {
@@ -267,6 +268,7 @@ pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn
                     Err(err) => return Err(format!("{}: {err}", place.display())),
                 }
             }
+            search.walk(&dirs, &mut out);
         }
     }
     if let Some(how) = query.duplicates {
@@ -317,17 +319,13 @@ pub fn places(text: &str) -> Vec<PathBuf> {
     places.map(|place| crate::command::resolve(place, &home)).collect()
 }
 
-enum Names {
-    Masks(String),
-    Regex(Regex),
-}
-
 struct Search<'a> {
     stop: &'a AtomicBool,
-    names: Names,
+    /// The names searched for; none: all.
+    names: Option<Regex>,
     /// Files and folders left out, and folders not looked into.
-    left_out: String,
-    folders_left_out: String,
+    left_out: Option<Regex>,
+    folders_left_out: Option<Regex>,
     depth: Option<u32>,
     archives: bool,
     text: Option<TextSearch>,
@@ -382,19 +380,17 @@ impl<'a> Search<'a> {
                 None => files_out.push(contains(mask)),
             }
         }
+        let masks: Vec<String> = wanted.split([' ', ';']).filter(|m| !m.is_empty()).map(contains).collect();
         let names = match query.regex {
-            true => Names::Regex(
-                Regex::new(&format!("(?i){}", wanted.trim())).map_err(|err| crate::t!("search.error.names_regex", err = err))?,
-            ),
-            false => {
-                let masks: Vec<String> = wanted.split([' ', ';']).filter(|m| !m.is_empty()).map(contains).collect();
-                Names::Masks(if masks.is_empty() { "*".into() } else { masks.join(" ") })
-            }
+            true => Some(Regex::new(&format!("(?i){}", wanted.trim())).map_err(|err| crate::t!("search.error.names_regex", err = err))?),
+            false if masks.iter().any(|mask| mask == "*") => None,
+            false => masks_regex(&masks),
         };
         // Globs on the name let plocate use its index; a regular expression reads it all.
-        let locate_args = match &names {
-            Names::Regex(_) => vec!["--regex".into(), wanted.trim().to_owned()],
-            Names::Masks(masks) => ["-b"].into_iter().chain(masks.split(' ')).map(str::to_owned).collect(),
+        let locate_args = match query.regex {
+            true => vec!["--regex".into(), wanted.trim().to_owned()],
+            false if masks.is_empty() => vec!["-b".into(), "*".into()],
+            false => ["-b".to_owned()].into_iter().chain(masks).collect(),
         };
         let day = |text: &str, end: bool| -> Result<SystemTime, String> {
             let date = NaiveDate::parse_from_str(text.trim(), "%Y-%m-%d")
@@ -416,8 +412,8 @@ impl<'a> Search<'a> {
         Ok(Search {
             stop,
             names,
-            left_out: files_out.join(" "),
-            folders_left_out: folders_out.join(" "),
+            left_out: masks_regex(&files_out),
+            folders_left_out: masks_regex(&folders_out),
             depth: query.depth,
             archives: query.archives,
             text,
@@ -429,43 +425,74 @@ impl<'a> Search<'a> {
         })
     }
 
-    fn walk(&self, dir: &Path, level: u32, out: &mut dyn FnMut(Event)) {
-        if self.stop.load(Ordering::Relaxed) {
-            return;
-        }
-        out(Event::Folder(dir.to_owned()));
-        let Ok(entries) = fs::read_dir(dir) else {
+    /// The folders' trees, a thread a core; what fits comes to `out` on this one, as it is found.
+    fn walk(&self, dirs: &[PathBuf], out: &mut dyn FnMut(Event)) {
+        let Some((first, rest)) = dirs.split_first() else {
             return;
         };
-        let mut folders = Vec::new();
-        for entry in entries.flatten() {
-            if self.stop.load(Ordering::Relaxed) {
-                return;
-            }
-            let path = entry.path();
-            let Some(hit) = self.stat(&path) else {
-                continue;
-            };
-            if let Some(found) = self.check(&path, &hit) {
-                out(Event::Found(found));
-            }
-            let name = entry.file_name();
-            // Links to folders are not followed: they may loop.
-            if hit.is_dir && !hit.is_link && !associations::matches(&self.folders_left_out, &name.to_string_lossy()) {
-                folders.push(path);
-            } else if self.archives && !hit.is_dir && !hit.online && archive::is_archive(&name) {
-                self.in_archive(&path, out);
-            }
+        let mut walk = ignore::WalkBuilder::new(first);
+        for dir in rest {
+            walk.add(dir);
         }
-        if self.depth.is_none_or(|depth| level < depth) {
-            for folder in folders {
-                self.walk(&folder, level + 1, out);
+        // All, as the panels list them: no hidden or .gitignore rules; links to folders not followed, they may loop.
+        walk.standard_filters(false).follow_links(false).max_depth(self.depth.map(|depth| depth as usize + 1));
+        let left_out = self.folders_left_out.clone();
+        walk.filter_entry(move |entry| {
+            let folder = entry.depth() > 0 && entry.file_type().is_some_and(|kind| kind.is_dir());
+            !(folder && left_out.as_ref().is_some_and(|out| out.is_match(&entry.file_name().to_string_lossy())))
+        });
+        let (sent, heard) = std::sync::mpsc::channel();
+        std::thread::scope(|scope| {
+            scope.spawn(move || {
+                walk.build_parallel().run(|| {
+                    let sent = sent.clone();
+                    Box::new(move |entry| self.visit(entry, &mut |event| drop(sent.send(event))))
+                })
+            });
+            for event in heard {
+                out(event);
             }
-        }
+        });
     }
 
-    fn stat(&self, path: &Path) -> Option<Stat> {
-        let meta = fs::symlink_metadata(path).ok()?;
+    /// One entry of the walk: the listing tells a folder from a file, the rest is read only for a name that fits, a link or an archive.
+    fn visit(&self, entry: Result<ignore::DirEntry, ignore::Error>, out: &mut dyn FnMut(Event)) -> ignore::WalkState {
+        if self.stop.load(Ordering::Relaxed) {
+            return ignore::WalkState::Quit;
+        }
+        let Some((kind, entry)) = entry.ok().and_then(|entry| Some((entry.file_type()?, entry))) else {
+            return ignore::WalkState::Continue;
+        };
+        if kind.is_dir() {
+            out(Event::Folder(entry.path().to_owned()));
+        }
+        if entry.depth() == 0 {
+            return ignore::WalkState::Continue;
+        }
+        let text = entry.file_name().to_string_lossy();
+        let named = kind.is_symlink() || self.named(&text, kind.is_dir());
+        let archived = self.archives && !kind.is_dir() && archive::is_archive(entry.file_name());
+        let hit = match named || archived {
+            true => entry.metadata().ok().and_then(|meta| Self::stat_of(entry.path(), meta)),
+            false => None,
+        };
+        let Some(hit) = hit else {
+            return ignore::WalkState::Continue;
+        };
+        if named && let Some(found) = self.check(entry.path(), &hit) {
+            out(Event::Found(found));
+        }
+        if archived && !hit.is_dir && !hit.online {
+            self.in_archive(entry.path(), out);
+        }
+        ignore::WalkState::Continue
+    }
+
+    fn stat_path(path: &Path) -> Option<Stat> {
+        Self::stat_of(path, fs::symlink_metadata(path).ok()?)
+    }
+
+    fn stat_of(path: &Path, meta: fs::Metadata) -> Option<Stat> {
         let is_link = meta.file_type().is_symlink();
         let meta = if is_link { fs::metadata(path).unwrap_or(meta) } else { meta };
         #[cfg(unix)]
@@ -484,7 +511,7 @@ impl<'a> Search<'a> {
 
     /// A path named, not walked to: the locate index's, or one chosen.
     fn check_path(&self, path: &Path) -> Option<Found> {
-        let stat = self.stat(path)?;
+        let stat = Self::stat_path(path)?;
         self.check(path, &stat)
     }
 
@@ -516,17 +543,15 @@ impl<'a> Search<'a> {
         })
     }
 
+    /// The name is one searched for, not one left out.
+    fn named(&self, name: &str, is_dir: bool) -> bool {
+        let left_out = if is_dir { &self.folders_left_out } else { &self.left_out };
+        self.names.as_ref().is_none_or(|names| names.is_match(name)) && !left_out.as_ref().is_some_and(|out| out.is_match(name))
+    }
+
     /// All but the text.
     fn fits(&self, candidate: &Candidate) -> bool {
-        let named = match &self.names {
-            Names::Masks(masks) => associations::matches(masks, candidate.name),
-            Names::Regex(regex) => regex.is_match(candidate.name),
-        };
-        let left_out = match candidate.is_dir {
-            true => associations::matches(&self.folders_left_out, candidate.name),
-            false => associations::matches(&self.left_out, candidate.name),
-        };
-        if !named || left_out {
+        if !self.named(candidate.name, candidate.is_dir) {
             return false;
         }
         // Folders have no text, nor a size to compare.
@@ -651,6 +676,21 @@ struct Stat {
     mode: Option<u32>,
     /// A cloud file only online: its text is not read, which would download it.
     online: bool,
+}
+
+/// Masks (`*` any run, `?` one character) as one regular expression, case aside; no masks, none.
+fn masks_regex(masks: &[String]) -> Option<Regex> {
+    let glob = |mask: &String| -> String {
+        mask.chars()
+            .map(|c| match c {
+                '*' => ".*".to_owned(),
+                '?' => ".".to_owned(),
+                c => regex::escape(c.encode_utf8(&mut [0; 4])),
+            })
+            .collect()
+    };
+    let each: Vec<String> = masks.iter().map(glob).collect();
+    (!each.is_empty()).then(|| Regex::new(&format!("(?is)^(?:{})$", each.join("|"))).expect("escaped"))
 }
 
 /// A name without wildcards is any name with it in.
@@ -1143,6 +1183,15 @@ mod tests {
         found.sort();
         // One level down: crates/sc-core/Cargo.toml is two.
         assert_eq!(found, ["Cargo.toml"]);
+    }
+
+    #[test]
+    fn masks_are_globs_case_aside() {
+        let masks = |list: &[&str]| masks_regex(&list.iter().map(|mask| mask.to_string()).collect::<Vec<_>>()).unwrap();
+        let (globs, literal) = (masks(&["*.TXT", "a?c"]), masks(&["file[1].(x)+"]));
+        assert!(globs.is_match("Notes.txt") && globs.is_match("abc") && !globs.is_match("abbc") && !globs.is_match("a.txt.bak"));
+        assert!(literal.is_match("FILE[1].(x)+") && !literal.is_match("file1.x"), "brackets and dots as typed");
+        assert!(masks(&["*"]).is_match("line\nbreak") && masks_regex(&[]).is_none());
     }
 
     #[test]

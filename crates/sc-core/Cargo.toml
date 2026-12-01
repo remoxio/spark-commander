@@ -27,6 +27,8 @@ pdfium-render = { version = "0.9", default-features = false, features = ["pdfium
 libloading = "0.8"
 # The viewer's Find; GPUI builds it already.
 regex = "1"
+# Find Files' parallel walk, ripgrep's; rust-i18n builds it already.
+ignore = "0.4"
 # SFTP in pure Rust: ring, as GPUI has it, rather than a C crypto build.
 russh = { version = "0.65", default-features = false, features = ["ring", "flate2", "rsa"] }
 russh-config = "0.58"

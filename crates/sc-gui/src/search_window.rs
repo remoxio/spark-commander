@@ -392,6 +392,12 @@ impl FindFiles {
             return false;
         };
         let stopped = self.stop.take().is_some_and(|stop| stop.load(Ordering::Relaxed));
+        // Found on many threads at once: in path order once all are in; a cursor moved stays on its file. Duplicates stay in their sets.
+        if self.results.iter().all(|hit| hit.group.is_none()) {
+            let on = self.current().filter(|_| self.cursor != Some(0)).map(Found::shown);
+            self.results.sort_by_cached_key(|hit| hit.shown().to_lowercase());
+            self.cursor = on.and_then(|on| self.results.iter().position(|hit| hit.shown() == on)).or(self.cursor);
+        }
         self.status = match done {
             Err(err) => err,
             Ok(()) if stopped => t!("search.status.stopped", counts = self.counts()),
