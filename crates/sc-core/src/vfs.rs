@@ -122,9 +122,10 @@ pub fn copy_file_with(
 
 /// The part file beside `target`, named by the source's `meta` so only that file resumes it.
 pub fn part_of(from: &dyn Fs, source: &Path, meta: &Meta, target: &Path) -> PathBuf {
-    let seconds = meta.modified.and_then(|time| time.duration_since(SystemTime::UNIX_EPOCH).ok()).map_or(0, |since| since.as_secs());
+    // Nanoseconds where the file system keeps them: an edit in the same second is another file.
+    let time = meta.modified.and_then(|time| time.duration_since(SystemTime::UNIX_EPOCH).ok()).map_or(0, |since| since.as_nanos());
     let id = from.id();
-    let identity = [id.as_bytes(), source.as_os_str().as_encoded_bytes(), &meta.size.to_le_bytes(), &seconds.to_le_bytes()];
+    let identity = [id.as_bytes(), source.as_os_str().as_encoded_bytes(), &meta.size.to_le_bytes(), &time.to_le_bytes()];
     // FNV-1a: the same name in every build, as a part must be found again.
     let hash = identity.iter().flat_map(|bytes| bytes.iter()).fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(*byte)).wrapping_mul(0x100_0000_01b3));
     let mut name = target.file_name().unwrap_or_default().to_os_string();
@@ -420,6 +421,8 @@ pub(crate) mod tests {
         fs::write(&source, &data).unwrap();
         let meta = Local.metadata(&source).unwrap();
         let part = part_of(&Local, &source, &meta, &target);
+        let edited = Meta { modified: meta.modified.map(|time| time + std::time::Duration::from_millis(1)), ..meta.clone() };
+        assert_ne!(part_of(&Local, &source, &edited, &target), part, "changed within the second: not resumed");
         let fail = |kind: io::ErrorKind| move |_: u64, _: bool| -> io::Result<()> { Err(kind.into()) };
 
         // Broken after the first buffer: the part stays, and the next copy goes on from it.
