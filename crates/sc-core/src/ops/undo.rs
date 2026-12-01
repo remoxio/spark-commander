@@ -177,14 +177,16 @@ pub fn run(undo: Undo, queue: &Queue, redo: bool, ask: Ask) -> io::Result<bool> 
             crate::activity::note(title, &undone);
             undone
         }
-        Step::Moved { from, to, moves, restore, at, .. } => {
+        // A failure before anything is queued keeps it to try again, as the others.
+        Step::Moved { from, to, moves, restore, at, .. } => (|| {
             let (from, to) = (from.open(&ask)?, to.open(&ask)?);
             // One no longer where it went (its move back skipped or cancelled) stays where it is.
-            for (was, now) in moves.into_iter().filter(|(_, now)| to.metadata(now).is_ok()) {
-                // A merged folder's, moved one by one, went with its last: made again.
-                if let Some(parent) = was.parent() {
-                    make_dirs(&*from, parent)?;
-                }
+            let moves: Vec<(PathBuf, PathBuf)> = moves.into_iter().filter(|(_, now)| to.metadata(now).is_ok()).collect();
+            // A merged folder's, moved one by one, went with its last: made again.
+            for parent in moves.iter().filter_map(|(was, _)| was.parent()) {
+                make_dirs(&*from, parent)?;
+            }
+            for (was, now) in moves {
                 // The same name goes into its folder; a renamed one gets its name back.
                 let target = match (was.file_name() == now.file_name(), was.parent()) {
                     (true, Some(parent)) => Target::Into(parent.to_owned()),
@@ -199,7 +201,7 @@ pub fn run(undo: Undo, queue: &Queue, redo: bool, ask: Ask) -> io::Result<bool> 
                 queue.push_task(Task { title: crate::t!("ops.undo.restore_title", title = title), run: Box::new(run) });
             }
             Ok(())
-        }
+        })(),
         // The queue notes its moves back.
         Step::Trashed { paths, at, displaced } => {
             let undone = in_trash(&paths, at).and_then(|back| {
@@ -463,6 +465,21 @@ mod tests {
         finish(&queue);
         assert!(dir.join("c.txt").exists() && !dir.join("b.txt").exists(), "renamed again");
         assert!(taken(&renamed_title).is_some(), "to undo again");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_move_back_that_cannot_start_stays_to_undo() {
+        let dir = std::env::temp_dir().join(format!("sc-undo-blocked-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("now.txt"), "n").unwrap();
+        // Its folder was in one where a file is now.
+        std::fs::write(dir.join("gone"), "").unwrap();
+        let title = format!("Move {}", dir.display());
+        let moves = vec![(dir.join("gone/sub/x.txt"), dir.join("now.txt"))];
+        let step = Step::Moved { from: Place::Here, to: Place::Here, moves, restore: Vec::new(), replaces: Vec::new(), at: SystemTime::now() };
+        assert!(run(Undo { title: title.clone(), step, batch: None }, &Queue::default(), false, no_ask()).is_err());
+        assert!(taken(&title).is_some(), "kept to try again");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
