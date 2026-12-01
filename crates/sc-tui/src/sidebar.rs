@@ -166,16 +166,17 @@ impl App {
             KeyCode::Enter if plain => self.sidebar_open(),
             KeyCode::Right | KeyCode::Char('+') if plain => self.sidebar_fold(Some(true)),
             KeyCode::Left | KeyCode::Char('-') if plain => self.sidebar_fold(Some(false)),
-            KeyCode::Delete | KeyCode::F(8) if sidebar.tab == SidebarTab::Operations => {
+            // Plain keys only: Ctrl+Shift+F5…F8 open the sections.
+            KeyCode::Delete | KeyCode::F(8) if plain && sidebar.tab == SidebarTab::Operations => {
                 if let Some(Row::Job(id)) = sidebar.rows.get(sidebar.at) {
                     self.transfers.queue.cancel(*id);
                 }
             }
-            KeyCode::F(7) | KeyCode::Insert if sidebar.tab == SidebarTab::Connections => self.new_connection(),
-            KeyCode::F(4) if sidebar.tab == SidebarTab::Connections => self.edit_connection(),
-            KeyCode::Delete | KeyCode::F(8) if sidebar.tab == SidebarTab::Connections => self.ask_delete_connection(),
+            KeyCode::F(7) | KeyCode::Insert if plain && sidebar.tab == SidebarTab::Connections => self.new_connection(),
+            KeyCode::F(4) if plain && sidebar.tab == SidebarTab::Connections => self.edit_connection(),
+            KeyCode::Delete | KeyCode::F(8) if plain && sidebar.tab == SidebarTab::Connections => self.ask_delete_connection(),
             // Blank on the key bar here, not the hidden panel's.
-            KeyCode::F(2 | 3 | 5 | 6) if sidebar.tab == SidebarTab::Connections => {}
+            KeyCode::F(2 | 3 | 5 | 6) if plain && sidebar.tab == SidebarTab::Connections => {}
             _ => return false,
         }
         true
@@ -533,6 +534,9 @@ mod tests {
         assert!(matches!(app.form, Some((_, Purpose::Connection(Asked::Delete(at)))) if at == ix), "asked first");
         app.key(key(KeyCode::Esc));
         assert!(saved().iter().any(|connection| connection.name == "nas2"), "kept when not confirmed");
+        // The sections' own keys pass: Ctrl+Shift+F5 is Places'.
+        app.key(KeyEvent::new(KeyCode::F(5), KeyModifiers::CONTROL | KeyModifiers::SHIFT));
+        assert!(app.sidebar.as_ref().is_some_and(|sidebar| sidebar.tab == SidebarTab::Places), "to Places");
     }
 
     #[test]
