@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "není to zip: poškozená kniha, nebo kniha chráněná DRM?"
   },
+  "viewer.book.error.too_big": {
+    "message": "po rozbalení přes {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: komprimováno metodou zip, kterou zde nelze přečíst ({method})"
   },

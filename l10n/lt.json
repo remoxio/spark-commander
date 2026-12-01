@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "ne zip: sugadinta ar DRM apsaugota knyga?"
   },
+  "viewer.book.error.too_big": {
+    "message": "išpakavus daugiau nei {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: suglaudinta zip būdu, kurio čia negalima perskaityti ({method})"
   },

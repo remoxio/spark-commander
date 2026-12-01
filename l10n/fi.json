@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "ei zip: vioittunut tai DRM-suojattu kirja?"
   },
+  "viewer.book.error.too_big": {
+    "message": "purettuna yli {megabytes} Mt"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: pakattu tavalla, jota zip-lukija ei täällä osaa ({method})"
   },

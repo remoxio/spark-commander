@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "bukan zip: buku rusak atau dilindungi DRM?"
   },
+  "viewer.book.error.too_big": {
+    "message": "lebih dari {megabytes} MB setelah diekstrak"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: dikompresi dengan cara zip yang tidak dapat dibaca di sini ({method})"
   },

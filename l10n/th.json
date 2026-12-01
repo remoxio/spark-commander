@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "ไม่ใช่ zip: หนังสือเสียหายหรือมีการป้องกันด้วย DRM หรือไม่"
   },
+  "viewer.book.error.too_big": {
+    "message": "เกิน {megabytes} MB เมื่อแตกไฟล์"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: บีบอัดด้วยวิธี zip ที่อ่านไม่ได้ที่นี่ ({method})"
   },

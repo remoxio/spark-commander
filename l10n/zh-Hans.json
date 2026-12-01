@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "不是 zip 文件：书籍可能已损坏或受 DRM 保护？"
   },
+  "viewer.book.error.too_big": {
+    "message": "解压后超过 {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}：使用了此处无法读取的 zip 压缩方式（{method}）"
   },

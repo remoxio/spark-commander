@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "nav zip: bojāta vai ar DRM aizsargāta grāmata?"
   },
+  "viewer.book.error.too_big": {
+    "message": "atarhivēts pārsniedz {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: saspiests veidā, ko šeit nevar nolasīt ({method})"
   },

@@ -6399,6 +6399,10 @@
     "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. An EPUB is a zip file.",
     "message": "not a zip: a damaged or a DRM-protected book?"
   },
+  "viewer.book.error.too_big": {
+    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. Its parts unpack to more than the viewer takes; megabytes = the limit, e.g. 256.",
+    "message": "over {megabytes} MB unpacked"
+  },
   "viewer.book.error.zip_method": {
     "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. name = a file inside the EPUB, e.g. OEBPS/chapter1.xhtml; method = the zip compression's number, e.g. 14.",
     "message": "{name}: compressed as zip cannot read here ({method})"

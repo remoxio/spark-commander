@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "zip नहीं है: खराब या DRM से सुरक्षित किताब?"
   },
+  "viewer.book.error.too_big": {
+    "message": "खोलने पर {megabytes} MB से बड़ी"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: ऐसे zip कंप्रेशन में है जो यहां पढ़ा नहीं जा सकता ({method})"
   },

@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "不是 zip：電子書可能已損毀或受 DRM 保護？"
   },
+  "viewer.book.error.too_big": {
+    "message": "解壓縮後超過 {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}：使用此處無法讀取的 zip 壓縮方式（{method}）"
   },

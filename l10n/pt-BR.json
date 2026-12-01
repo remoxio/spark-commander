@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "não é um zip: um livro danificado ou protegido por DRM?"
   },
+  "viewer.book.error.too_big": {
+    "message": "mais de {megabytes} MB descompactado"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: compactado de um jeito que o zip daqui não lê ({method})"
   },

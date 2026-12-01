@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "không phải tệp zip: sách bị hỏng hoặc được bảo vệ bằng DRM?"
   },
+  "viewer.book.error.too_big": {
+    "message": "lớn hơn {megabytes} MB khi giải nén"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: được nén theo kiểu zip chưa đọc được ở đây ({method})"
   },

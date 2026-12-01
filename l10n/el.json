@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "δεν είναι zip: κατεστραμμένο βιβλίο ή βιβλίο με DRM;"
   },
+  "viewer.book.error.too_big": {
+    "message": "άνω των {megabytes} MB μετά την αποσυμπίεση"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: συμπίεση zip που δεν υποστηρίζεται εδώ ({method})"
   },

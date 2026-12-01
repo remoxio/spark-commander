@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "pole zip: rikutud või DRM-kaitstud raamat?"
   },
+  "viewer.book.error.too_big": {
+    "message": "lahtipakituna üle {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: tihendatud viisil, mida zip siin lugeda ei saa ({method})"
   },

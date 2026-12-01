@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "to nie zip: uszkodzona lub chroniona przez DRM książka?"
   },
+  "viewer.book.error.too_big": {
+    "message": "po rozpakowaniu ponad {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: skompresowany metodą zip, której nie da się tu odczytać ({method})"
   },

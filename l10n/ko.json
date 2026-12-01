@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "zip이 아님: 손상되었거나 DRM으로 보호된 책일 수 있음"
   },
+  "viewer.book.error.too_big": {
+    "message": "압축을 풀면 {megabytes}MB 초과"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: 여기서 읽을 수 없는 zip 압축 방식({method})"
   },

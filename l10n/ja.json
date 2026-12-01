@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "zip ではありません。書籍が破損しているか、DRM で保護されていませんか？"
   },
+  "viewer.book.error.too_big": {
+    "message": "展開すると {megabytes} MB を超えます"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}：ここでは読み込めない zip 圧縮方式です（{method}）"
   },

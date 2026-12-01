@@ -53,6 +53,13 @@ fn invalid(why: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, why.into())
 }
 
+/// The most an EPUB's part unpacks to, and its whole document with the pictures inline.
+const MOST: usize = if cfg!(test) { 1 << 20 } else { 256 << 20 };
+
+fn too_big() -> io::Error {
+    invalid(crate::t!("viewer.book.error.too_big", megabytes = MOST >> 20))
+}
+
 /// A zip's files, stored or deflated, as an EPUB has them (never zip64).
 struct Zip {
     data: Vec<u8>,
@@ -100,8 +107,11 @@ impl Zip {
             0 => Ok(raw.to_vec()),
             8 => {
                 let mut out = Vec::new();
-                flate2::read::DeflateDecoder::new(raw).read_to_end(&mut out)?;
-                Ok(out)
+                flate2::read::DeflateDecoder::new(raw).take(MOST as u64 + 1).read_to_end(&mut out)?;
+                match out.len() > MOST {
+                    true => Err(too_big()),
+                    false => Ok(out),
+                }
             }
             _ => Err(invalid(crate::t!("viewer.book.error.zip_method", name = name, method = method))),
         }
@@ -195,6 +205,7 @@ fn epub(zip: &Zip) -> io::Result<String> {
         }
     }
     let mut html = String::new();
+    let pictures = std::cell::Cell::new(0);
     for id in spine {
         let Some((href, kind)) = manifest.get(id) else {
             continue;
@@ -205,7 +216,10 @@ fn epub(zip: &Zip) -> io::Result<String> {
         let chapter = resolve(base, href);
         // A chapter that is not there leaves a gap, not an unreadable book.
         if let Ok(xhtml) = zip.text(&chapter) {
-            html.push_str(&chapter_html(zip, &chapter, &xhtml, &mut sheet));
+            html.push_str(&chapter_html(zip, &chapter, &xhtml, &mut sheet, &pictures));
+        }
+        if html.len() > MOST {
+            return Err(too_big());
         }
     }
     if html.trim().is_empty() {
@@ -217,8 +231,8 @@ fn epub(zip: &Zip) -> io::Result<String> {
 /// Elements that have no end, `<br/>` and the like.
 const VOID: &[&str] = &["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"];
 
-/// A chapter's body, its pictures inline, its links only text; its own CSS to `sheet`.
-fn chapter_html(zip: &Zip, chapter: &str, xhtml: &str, sheet: &mut style::Stylesheet) -> String {
+/// A chapter's body, its pictures inline (their bytes added to `pictures`), its links only text; its own CSS to `sheet`.
+fn chapter_html(zip: &Zip, chapter: &str, xhtml: &str, sheet: &mut style::Stylesheet, pictures: &std::cell::Cell<usize>) -> String {
     use std::sync::LazyLock;
     static BODY: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?is)<body[^>]*>(.*)</body\s*>").unwrap());
     static DROPPED: LazyLock<Regex> =
@@ -236,9 +250,12 @@ fn chapter_html(zip: &Zip, chapter: &str, xhtml: &str, sheet: &mut style::Styles
     let body = BODY.captures(xhtml).and_then(|body| body.get(1)).map_or(xhtml, |body| body.as_str());
     let body = DROPPED.replace_all(body, "");
     let folder = folder_of(chapter);
+    // Past half the budget a picture stays a link: one repeated a thousand times is not a thousand copies.
     let inline = |src: &str| {
         let name = resolve(folder, src);
-        zip.read(&name).map_or_else(|_| src.to_owned(), |bytes| data_url(&name, &bytes))
+        let url = (pictures.get() <= MOST / 2).then(|| zip.read(&name).ok()).flatten().map(|bytes| data_url(&name, &bytes));
+        pictures.set(pictures.get() + url.as_ref().map_or(0, String::len));
+        url.unwrap_or_else(|| src.to_owned())
     };
     let body = SVG_IMAGE.replace_all(&body, |found: &Captures| format!(r#"<img src="{}"/>"#, inline(&found[2])));
     let body = IMG_SRC.replace_all(&body, |found: &Captures| format!(r#"{}"{}""#, &found[1], inline(&found[3])));
@@ -527,6 +544,23 @@ mod tests {
         assert!(html.contains(r#"src="data:image/png;base64,UE5H""#), "the picture inline: {html}");
         assert!(!html.contains("<style>") && !html.contains("two.xhtml"), "{html}");
         assert!(!html.contains("<a") && html.contains("page on</p>"), "links only text: {html}");
+    }
+
+    #[test]
+    fn bounds_what_a_book_unpacks_to() {
+        use std::io::Write as _;
+        let mut deflated = flate2::write::DeflateEncoder::new(vec![0u8; 30], flate2::Compression::fast());
+        deflated.write_all(&vec![0; 2 << 20]).unwrap();
+        let data = deflated.finish().unwrap();
+        let bomb = Zip { entries: HashMap::from([("bomb".to_owned(), (0, 8, data.len() - 30))]), data };
+        assert!(bomb.read("bomb").unwrap_err().to_string().contains("1 MB"));
+        let container = br#"<container><rootfiles><rootfile full-path="c.opf"/></rootfiles></container>"#;
+        let opf = br#"<package><manifest><item id="a" href="a.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="a"/></spine></package>"#;
+        let chapter = format!("<html><body>{}</body></html>", r#"<img src="p.png"/>"#.repeat(10));
+        let picture = vec![7; 300 << 10];
+        let book = zip(&[("META-INF/container.xml", container), ("c.opf", opf), ("a.xhtml", chapter.as_bytes()), ("p.png", &picture)]);
+        let html = epub(&Zip::open(book).unwrap()).unwrap();
+        assert_eq!(html.matches("data:image/png").count(), 2, "the rest stay links");
     }
 
     #[test]

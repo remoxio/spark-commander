@@ -4790,6 +4790,9 @@
   "viewer.book.error.not_zip": {
     "message": "nu este un zip: o carte deteriorată sau protejată prin DRM?"
   },
+  "viewer.book.error.too_big": {
+    "message": "peste {megabytes} MB dezarhivat"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: comprimat într-un mod zip care nu poate fi citit aici ({method})"
   },

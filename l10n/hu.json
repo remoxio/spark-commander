@@ -4799,6 +4799,9 @@
   "viewer.book.error.not_zip": {
     "message": "nem zip: sérült vagy DRM-védett könyv?"
   },
+  "viewer.book.error.too_big": {
+    "message": "kicsomagolva nagyobb, mint {megabytes} MB"
+  },
   "viewer.book.error.zip_method": {
     "message": "{name}: itt nem olvasható zip-tömörítés ({method})"
   },
