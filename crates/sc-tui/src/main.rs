@@ -993,8 +993,10 @@ impl App {
             // Not taken in time: it lands from the loop, unless dropped since.
             if let Err(mpsc::SendError(went)) = quick.send(go(&mut moved).map(|()| moved)) {
                 let _ = later.send(Box::new(move |app: &mut App| {
-                    if app.sides[ix].pending.take_if(|pending| *pending == mark).is_some() {
-                        app.land(ix, mark, from, went);
+                    // Unless dropped since; on the side Swap Panels put it.
+                    if let Some(at) = app.sides.iter().position(|side| side.pending == Some(mark)) {
+                        app.sides[at].pending = None;
+                        app.land(at, mark, from, went);
                     }
                 }));
             }

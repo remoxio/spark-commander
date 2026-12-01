@@ -2277,10 +2277,13 @@ impl Commander {
                 return;
             };
             let _ = this.update_in(cx, |this, window, cx| {
-                // Not dropped by Esc, Cancel or a newer move; its side, wherever Swap Panels put it, reads no more.
-                let wanted = this.panels.iter_mut().any(|side| side.pending.take_if(|pending| *pending == mark).is_some());
-                if wanted && this.switches == switches {
-                    this.land(ix, mark, before, went, named, window, cx);
+                // Not dropped by Esc, Cancel or a newer move; on the side Swap Panels put it.
+                let at = this.panels.iter().position(|side| side.pending == Some(mark));
+                if let Some(at) = at {
+                    this.panels[at].pending = None;
+                    if this.switches == switches {
+                        this.land(at, mark, before, went, named, window, cx);
+                    }
                 }
                 cx.notify();
             });

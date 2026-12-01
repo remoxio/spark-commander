@@ -21,9 +21,17 @@ fn at_folder(panel: &Panel) -> bool {
 impl App {
     /// Ctrl+U: the panels' folders change places; Ctrl+Shift+U, with all their tabs.
     pub(crate) fn swap_panels(&mut self, with_tabs: bool) {
+        // A folder still reading goes with its tabs; swapped alone, its tab holds the other's now: dropped.
+        if !with_tabs {
+            self.drop_move(0);
+            self.drop_move(1);
+        }
         let [left, right] = &mut self.sides;
         match with_tabs {
-            true => std::mem::swap(&mut left.tabs, &mut right.tabs),
+            true => {
+                std::mem::swap(&mut left.tabs, &mut right.tabs);
+                std::mem::swap(&mut left.pending, &mut right.pending);
+            }
             false => std::mem::swap(left.tabs.current_mut(), right.tabs.current_mut()),
         }
     }
@@ -319,6 +327,32 @@ mod tests {
         assert!(app.places.brief[1].1 >= 1, "drawn in columns");
         app.key(KeyEvent::new(KeyCode::Right, KeyModifiers::NONE));
         assert_eq!(app.panel().cursor(), rows, "Right: a column over");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// A folder still reading lands on the side its tabs went to; swapped alone, it is dropped.
+    #[test]
+    fn a_slow_move_follows_its_tabs() {
+        let root = std::env::temp_dir().join(format!("sc-tui-swap-slow-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("a/slow")).unwrap();
+        std::fs::create_dir_all(root.join("b")).unwrap();
+        let mut app = App::new(Settings::default(), &Session::default(), [root.join("a"), root.join("b")].into_iter());
+        let slow = |to: std::path::PathBuf| {
+            move |panel: &mut Panel| {
+                std::thread::sleep(std::time::Duration::from_millis(400));
+                panel.go_to_folder(to)
+            }
+        };
+        let land = |app: &mut App| app.done.1.recv_timeout(std::time::Duration::from_secs(5)).unwrap()(app);
+        let folder = |app: &App, side: usize| app.sides[side].tabs.current().folder().to_owned();
+        app.navigate_on(0, slow(root.join("a/slow")));
+        app.swap_panels(true);
+        land(&mut app);
+        assert_eq!((folder(&app, 0), folder(&app, 1)), (root.join("b"), root.join("a/slow")), "with its tabs");
+        app.navigate_on(1, slow(root.join("a")));
+        app.swap_panels(false);
+        land(&mut app);
+        assert_eq!((folder(&app, 0), folder(&app, 1)), (root.join("a/slow"), root.join("b")), "dropped, not landed in the other's");
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

@@ -40,9 +40,17 @@ impl Commander {
 
     /// Ctrl+U: the panels' folders change places; Ctrl+Shift+U, with all their tabs.
     pub(crate) fn swap_panels(&mut self, with_tabs: bool, cx: &mut Context<Self>) {
+        // A folder still reading goes with its tabs; swapped alone, its tab holds the other's now: dropped.
+        if !with_tabs {
+            self.drop_move(0, cx);
+            self.drop_move(1, cx);
+        }
         let [left, right] = &mut self.panels;
         match with_tabs {
-            true => std::mem::swap(&mut left.tabs, &mut right.tabs),
+            true => {
+                std::mem::swap(&mut left.tabs, &mut right.tabs);
+                std::mem::swap(&mut left.pending, &mut right.pending);
+            }
             false => std::mem::swap(left.tabs.current_mut(), right.tabs.current_mut()),
         }
         for side in &mut self.panels {
