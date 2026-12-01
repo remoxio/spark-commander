@@ -469,6 +469,20 @@ mod tests {
     }
 
     #[test]
+    fn a_move_out_of_an_archive_is_not_undone_into_its_scratch() {
+        let (taken_out, dir) = (crate::archive::fresh_scratch().unwrap(), std::env::temp_dir().join(format!("sc-undo-archive-{}", std::process::id())));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(taken_out.join("member.txt"), "m").unwrap();
+        let local = || -> Arc<dyn Fs> { Arc::new(Local) };
+        let moved = Operation { kind: Kind::Move, from: local(), sources: vec![taken_out.join("member.txt")], to: local(), target: Target::Into(dir.clone()), overwrite: Overwrite::Ask };
+        let (title, queue) = (moved.title(), Queue::default());
+        queue.push(moved);
+        finish(&queue);
+        assert!(dir.join("member.txt").exists() && taken(&title).is_none(), "moved, not to undo");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
     fn a_move_back_that_cannot_start_stays_to_undo() {
         let dir = std::env::temp_dir().join(format!("sc-undo-blocked-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();

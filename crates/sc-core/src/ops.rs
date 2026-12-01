@@ -535,8 +535,12 @@ impl Queue {
                         // Cancel answered in a question, not the job's own ×: the rest stop too.
                         choices.stopped = ran.0 == Status::Cancelled && !by_hand.load(Ordering::Relaxed);
                     }
+                    // Moved out of an archive: Undo would put it back in the scratch folder, not the archive.
+                    let from_archive = operation.kind == Kind::Move
+                        && operation.from.id() == "local"
+                        && operation.sources.iter().any(|source| source.starts_with(crate::archive::scratch()));
                     // What it did, also before a cancel, for Undo.
-                    if remembered && !run.done.is_empty() {
+                    if remembered && !from_archive && !run.done.is_empty() {
                         let (replaced, done) = (run.replaced, run.done);
                         let step = match operation.kind {
                             Kind::Copy => crate::ops::undo::Step::Copied { fs: Place::of(&operation.to), made: done.into_iter().map(|(_, made)| made).collect(), replaced, at },
