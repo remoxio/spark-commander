@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k σε {marked_files} / {files, plural, one {# αρχείο} other {# αρχεία}}, {marked_folders} / {folders, plural, one {# φάκελο} other {# φακέλους}}"
   },
+  "panel.status.listed": {
+    "message": "διαβάστηκε στις {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Συγχρονισμένη περιήγηση (κάντε κλικ για διακοπή)"
   },

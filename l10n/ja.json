@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k、{marked_files} / {files, plural, other {# ファイル}}、{marked_folders} / {folders, plural, other {# フォルダー}}"
   },
+  "panel.status.listed": {
+    "message": "{time} に読み込み"
+  },
   "panel.sync_browsing.stop": {
     "message": "同期ブラウズ（クリックで停止）"
   },

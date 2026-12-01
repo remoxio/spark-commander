@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size}k / {size}k, 파일 {marked_files} / {files, plural, other {#개}}, 폴더 {marked_folders} / {folders, plural, other {#개}}"
   },
+  "panel.status.listed": {
+    "message": "{time}에 읽음"
+  },
   "panel.sync_browsing.stop": {
     "message": "동기화 탐색(클릭하면 중지)"
   },

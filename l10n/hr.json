@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k u {marked_files} / {files, plural, one {# datoteci} few {# datoteke} other {# datoteka}}, {marked_folders} / {folders, plural, one {# mapi} few {# mape} other {# mapa}}"
   },
+  "panel.status.listed": {
+    "message": "pročitano u {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Sinkronizirano pregledavanje (kliknite za zaustavljanje)"
   },

@@ -3743,6 +3743,10 @@
     "description": "Status line under a panel, as Total Commander's: selected / all. {marked_size} and {size} are kilobytes (e.g. \"1 234\"), {marked_files} / {files} the selected and all files, {marked_folders} / {folders} the selected and all folders. \"k\" is kilobytes; keep it short.",
     "message": "{marked_size} k / {size} k in {marked_files} / {files, plural, one {# file} other {# files}}, {marked_folders} / {folders, plural, one {# dir} other {# dirs}}"
   },
+  "panel.status.listed": {
+    "description": "The end of a server panel's status line when its folder is shown as kept from earlier (not read from the server now): {time} is the time it was read, as 09:31. Reread (Ctrl+R) reads it again. Lowercase, short.",
+    "message": "listed at {time}"
+  },
   "panel.sync_browsing.stop": {
     "description": "Tooltip of the link button in the path bar while Synchronized Browsing is on (both panels move together). \"Synchronized Browsing\" is the command's name in the Commands menu.",
     "message": "Synchronized Browsing (click to stop)"

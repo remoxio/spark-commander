@@ -493,6 +493,11 @@ impl Queue {
                 state.version += 1;
                 found
             };
+            // The servers a job may change, their kept listings dropped after it: a copy's sides, else every one's.
+            let servers = match &work {
+                Work::Copy(operation, ..) => Some([operation.from.id(), operation.to.id()]),
+                Work::Task(_) => None,
+            };
             let (status, note) = match work {
                 Work::Copy(_, _, batch) if batch.0.lock().unwrap().stopped => (Status::Cancelled, None),
                 Work::Copy(operation, remembered, batch) => {
@@ -554,6 +559,10 @@ impl Queue {
                 _ => crate::activity::Outcome::Done,
             };
             crate::activity::record(title, outcome, note.clone());
+            match servers {
+                Some(ids) => ids.iter().filter(|id| *id != "local").for_each(|id| crate::listings::forget(Some(id))),
+                None => crate::listings::forget(None),
+            }
             self.update(id, |job| (job.view.status, job.view.note) = (status, note));
         }
     }

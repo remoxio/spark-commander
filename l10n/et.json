@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k, {marked_files} / {files, plural, one {# fail} other {# faili}}, {marked_folders} / {folders, plural, one {# kaust} other {# kausta}}"
   },
+  "panel.status.listed": {
+    "message": "loetud kell {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Sünkroonitud sirvimine (klõpsa peatamiseks)"
   },

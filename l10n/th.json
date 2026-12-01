@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k ใน {marked_files} / {files, plural, other {# ไฟล์}}, {marked_folders} / {folders, plural, other {# โฟลเดอร์}}"
   },
+  "panel.status.listed": {
+    "message": "อ่านเมื่อ {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "เรียกดูแบบซิงค์ (คลิกเพื่อหยุด)"
   },

@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k trong {marked_files} / {files, plural, other {# tệp}}, {marked_folders} / {folders, plural, other {# thư mục}}"
   },
+  "panel.status.listed": {
+    "message": "đọc lúc {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Duyệt đồng bộ (nhấp để dừng)"
   },

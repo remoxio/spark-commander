@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k i {marked_files} / {files, plural, one {# fil} other {# filer}}, {marked_folders} / {folders, plural, one {# mapp} other {# mappar}}"
   },
+  "panel.status.listed": {
+    "message": "läst kl. {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Synkroniserad bläddring (klicka för att stoppa)"
   },

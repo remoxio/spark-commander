@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k dans {marked_files} / {files, plural, one {# fichier} other {# fichiers}}, {marked_folders} / {folders, plural, one {# dossier} other {# dossiers}}"
   },
+  "panel.status.listed": {
+    "message": "lu à {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Navigation synchronisée (cliquer pour arrêter)"
   },

@@ -47,8 +47,8 @@ pub fn connect(address: &Address, ask: &Ask) -> io::Result<Arc<Sftp>> {
             }
         };
         let mut command = rclone_command(&program);
-        // A short directory cache: a refresh shows what changed elsewhere.
-        command.args(["serve", "sftp", "--stdio", backend, "--dir-cache-time", "5s", "--poll-interval", "0"]);
+        // A short folder cache shows changes made elsewhere; server times spare S3 a request per file.
+        command.args(["serve", "sftp", "--stdio", backend, "--dir-cache-time", "5s", "--poll-interval", "0", "--use-server-modtime"]);
         // Secrets go by the environment, which only the user's own programs can read.
         command.envs(options(address, &user, given, &program)?);
         let server = Address { path: None, ..address.clone() };

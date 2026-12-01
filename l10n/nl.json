@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k in {marked_files} / {files, plural, one {# bestand} other {# bestanden}}, {marked_folders} / {folders, plural, one {# map} other {# mappen}}"
   },
+  "panel.status.listed": {
+    "message": "gelezen om {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Gesynchroniseerd bladeren (klik om te stoppen)"
   },

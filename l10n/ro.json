@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k în {marked_files} / {files, plural, one {# fișier} few {# fișiere} other {# de fișiere}}, {marked_folders} / {folders, plural, one {# folder} few {# foldere} other {# de foldere}}"
   },
+  "panel.status.listed": {
+    "message": "citit la {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Navigare sincronizată (clic pentru oprire)"
   },

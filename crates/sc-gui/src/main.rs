@@ -2713,15 +2713,19 @@ impl Commander {
                                     })),
                             )
                             .into_any_element(),
-                        None => div().truncate().child(match panel.view() {
-                        // Names only: the line tells the rest, as Total Commander's.
-                        View::Brief => panel.current_entry().map_or_else(String::new, |entry| {
-                            let size = panel.size_text(entry);
-                            format!("{}   {size}   {}   {}", entry.display_name(), entry.modified_text(), entry.attributes)
-                        }),
-                        View::Full | View::Thumbnails => panel.status_text(),
-                    })
-                    .into_any_element(),
+                        None => h_flex()
+                            .gap_2()
+                            .justify_between()
+                            .child(div().truncate().child(match panel.view() {
+                                // Names only: the line tells the rest, as Total Commander's.
+                                View::Brief => panel.current_entry().map_or_else(String::new, |entry| {
+                                    let size = panel.size_text(entry);
+                                    format!("{}   {size}   {}   {}", entry.display_name(), entry.modified_text(), entry.attributes)
+                                }),
+                                View::Full | View::Thumbnails => panel.status_text(),
+                            }))
+                            .children(panel.listed_text().map(|listed| div().flex_none().child(listed)))
+                            .into_any_element(),
                     }),
             )
     }

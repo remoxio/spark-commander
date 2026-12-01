@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k，{marked_files} / {files, plural, other {# 個檔案}}，{marked_folders} / {folders, plural, other {# 個目錄}}"
   },
+  "panel.status.listed": {
+    "message": "讀取於 {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "同步瀏覽（按一下即可停止）"
   },

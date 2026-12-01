@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k: {marked_files} / {files, plural, one {# failas} few {# failai} other {# failų}}, {marked_folders} / {folders, plural, one {# aplankas} few {# aplankai} other {# aplankų}}"
   },
+  "panel.status.listed": {
+    "message": "nuskaityta {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Sinchroninis naršymas (spustelėkite, kad sustabdytumėte)"
   },

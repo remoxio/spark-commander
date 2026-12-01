@@ -204,7 +204,13 @@ fn draw_status(buf: &mut Buffer, line: Rect, side: &crate::Side, quick: Option<&
         buf.set_string(line.x, line.y, &reading, skin().panel);
         return crate::sidebar::keys_line(buf, line.right() - cancel.width() as u16, line.y, &cancel);
     }
-    buf.set_string(line.x, line.y, take_width(status(side, quick).chars(), line.width as usize), skin().panel);
+    // A kept server listing's time at the right corner, the counts cut before it.
+    let listed = side.tabs.current().listed_text().filter(|_| quick.is_none());
+    let room = listed.as_ref().map_or(line.width as usize, |listed| (line.width as usize).saturating_sub(listed.width() + 2));
+    buf.set_string(line.x, line.y, take_width(status(side, quick).chars(), room), skin().panel);
+    if let Some(listed) = listed.filter(|listed| listed.width() < line.width as usize) {
+        buf.set_string(line.right() - listed.width() as u16, line.y, &listed, skin().panel);
+    }
 }
 
 /// The panel's counts; what Quick Search has; or that a move reads on and Esc drops it.

@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k в {marked_files} / {files, plural, one {# файл} other {# файла}}, {marked_folders} / {folders, plural, one {# папка} other {# папки}}"
   },
+  "panel.status.listed": {
+    "message": "прочетено в {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Синхронизирано разглеждане (щракнете, за да спрете)"
   },

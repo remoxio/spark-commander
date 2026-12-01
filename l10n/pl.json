@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k w {marked_files} / {files, plural, one {# pliku} few {# plikach} many {# plikach} other {# pliku}}, {marked_folders} / {folders, plural, one {# folderze} few {# folderach} many {# folderach} other {# folderu}}"
   },
+  "panel.status.listed": {
+    "message": "odczytano o {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Synchroniczne przeglądanie (kliknij, aby zatrzymać)"
   },

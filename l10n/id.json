@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k dalam {marked_files} / {files, plural, other {# berkas}}, {marked_folders} / {folders, plural, other {# folder}}"
   },
+  "panel.status.listed": {
+    "message": "dibaca pukul {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Penelusuran tersinkron (klik untuk menghentikan)"
   },

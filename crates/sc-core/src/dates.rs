@@ -52,6 +52,11 @@ pub fn date_time(time: SystemTime) -> String {
     local(time, &format!("{} {}", formats.date, formats.time))
 }
 
+/// The time alone, no seconds.
+pub fn time(time: SystemTime) -> String {
+    local(time, &current().time)
+}
+
 /// With seconds, as the Properties dialog shows times.
 pub fn date_time_seconds(time: SystemTime) -> String {
     let formats = current();

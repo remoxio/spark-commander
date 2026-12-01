@@ -10,6 +10,7 @@ pub mod edit;
 pub mod icons;
 pub mod keymap;
 pub mod l10n;
+pub mod listings;
 pub mod menu;
 pub mod ops;
 pub mod remote;
@@ -324,6 +325,8 @@ pub struct Panel {
     found_label: &'static str,
     /// Where the tab has been, for Back and Forward.
     pub history: History,
+    /// A server's folder shown as kept (`listings`): when it was listed.
+    listed: Option<SystemTime>,
 }
 
 /// How many places a tab's history keeps.
@@ -404,6 +407,7 @@ impl Panel {
             found: None,
             found_label: "Search results:",
             history: History::default(),
+            listed: None,
         };
         panel.reload()?;
         Ok(panel)
@@ -511,7 +515,8 @@ impl Panel {
 
     /// Shows `path` on `remote`'s server.
     pub fn go_remote(&mut self, remote: Arc<dyn Remote>, path: PathBuf) -> io::Result<()> {
-        let entries = remote.entries(&path)?;
+        let (entries, _) = listings::entries(&remote, &path, true)?;
+        self.listed = None;
         self.remote = Some(remote);
         self.archive = None;
         self.found = None;
@@ -525,7 +530,10 @@ impl Panel {
     /// Leaves the server for the local `path`.
     pub fn disconnect(&mut self, path: PathBuf) -> io::Result<()> {
         let entries = read_dir(&path)?;
-        self.remote = None;
+        if let Some(remote) = self.remote.take() {
+            listings::forget(Some(&remote.url()));
+        }
+        self.listed = None;
         self.archive = None;
         self.found = None;
         self.marked.clear();
@@ -690,7 +698,7 @@ impl Panel {
         let read = {
             let path = path.clone();
             move || match remote {
-                Some(remote) => remote.entries(&path),
+                Some(remote) => listings::entries(&remote, &path, true).map(|(entries, _)| entries),
                 None => read_dir(&path),
             }
         };
@@ -701,6 +709,7 @@ impl Panel {
     pub fn read_again(&mut self, folder: &Path, entries: Vec<Entry>) {
         if self.archive.is_none() && self.found.is_none() && self.path == folder {
             let select = self.entries.get(self.cursor).map(|e| e.name.clone());
+            self.listed = None;
             self.show(entries, select);
         }
     }
@@ -1351,11 +1360,19 @@ impl Panel {
         )
     }
 
+    /// A server folder shown as kept, not listed now: when it was; Reread lists it afresh.
+    pub fn listed_text(&self) -> Option<String> {
+        let at = self.listed.filter(|_| self.archive.is_none() && self.found.is_none())?;
+        Some(crate::t!("panel.status.listed", time = dates::time(at)))
+    }
+
     fn go_to(&mut self, path: PathBuf, select: Option<OsString>) -> io::Result<()> {
-        let entries = match &self.remote {
-            Some(remote) => remote.entries(&path)?,
-            None => read_dir(&path)?,
+        // The folder shown read again (Reread, a change made) is listed afresh; another server folder as kept.
+        let (entries, listed) = match &self.remote {
+            Some(remote) => listings::entries(remote, &path, path == self.path)?,
+            None => (read_dir(&path)?, None),
         };
+        self.listed = listed;
         if path != self.path || self.archive.is_some() || self.found.is_some() {
             self.moved();
         }
@@ -2407,6 +2424,74 @@ mod tests {
         copy.go_to_folder(root.clone()).unwrap();
         tabs.navigated(tabs.active(), copy);
         assert_eq!(places(&tabs).len(), 4);
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// This computer's files under a server's address, listed as a server's are.
+    struct Here(String);
+
+    impl Fs for Here {
+        fn id(&self) -> String {
+            self.0.clone()
+        }
+        fn metadata(&self, path: &Path) -> io::Result<vfs::Meta> {
+            Local.metadata(path)
+        }
+        fn list(&self, dir: &Path) -> io::Result<Vec<OsString>> {
+            Local.list(dir)
+        }
+        fn open(&self, path: &Path) -> io::Result<Box<dyn io::Read + Send>> {
+            Local.open(path)
+        }
+        fn create(&self, path: &Path) -> io::Result<Box<dyn io::Write + Send>> {
+            Local.create(path)
+        }
+        fn set_meta(&self, path: &Path, meta: &vfs::Meta) -> io::Result<()> {
+            Local.set_meta(path, meta)
+        }
+        fn mkdir(&self, path: &Path) -> io::Result<()> {
+            Local.mkdir(path)
+        }
+        fn remove(&self, path: &Path, is_dir: bool) -> io::Result<()> {
+            Local.remove(path, is_dir)
+        }
+        fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+            Local.rename(from, to)
+        }
+    }
+
+    impl Remote for Here {
+        fn url(&self) -> String {
+            self.0.clone()
+        }
+        fn home(&self) -> PathBuf {
+            PathBuf::from("/")
+        }
+        fn entries(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+            read_dir(dir)
+        }
+    }
+
+    #[test]
+    fn keeps_a_server_folders_listing_until_read_again() {
+        let _held = listings::HELD.lock().unwrap_or_else(|err| err.into_inner());
+        let root = std::env::temp_dir().join(format!("sc-kept-listing-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("sub")).unwrap();
+        let url = format!("sftp://me@kept-{}.invalid", std::process::id());
+        let mut panel = Panel::new(&root, Filter::default()).unwrap();
+        panel.go_remote(Arc::new(Here(url.clone())), root.clone()).unwrap();
+        let shows = |panel: &Panel, name: &str| panel.entries().iter().any(|entry| entry.name == name);
+        fs::write(root.join("new.txt"), "").unwrap();
+        panel.go_to_folder(root.join("sub")).unwrap();
+        panel.up().unwrap();
+        assert!(!shows(&panel, "new.txt") && panel.listed_text().is_some(), "as kept");
+        panel.reload().unwrap();
+        assert!(shows(&panel, "new.txt") && panel.listed_text().is_none(), "Reread lists afresh");
+        fs::write(root.join("sub/other.txt"), "").unwrap();
+        listings::forget(Some(&url));
+        panel.go_to_folder(root.join("sub")).unwrap();
+        assert!(shows(&panel, "other.txt"), "listed afresh after a change made there");
         fs::remove_dir_all(&root).unwrap();
     }
 

@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k: {marked_files} / {files, plural, one {# फ़ाइल} other {# फ़ाइलें}}, {marked_folders} / {folders, plural, one {# फ़ोल्डर} other {# फ़ोल्डर}}"
   },
+  "panel.status.listed": {
+    "message": "{time} पर पढ़ा गया"
+  },
   "panel.sync_browsing.stop": {
     "message": "सिंक्रोनाइज़्ड ब्राउज़िंग (रोकने के लिए क्लिक करें)"
   },

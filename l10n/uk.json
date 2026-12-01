@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} К / {size} К, {marked_files} / {files, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}, {marked_folders} / {folders, plural, one {# тека} few {# теки} many {# тек} other {# теки}}"
   },
+  "panel.status.listed": {
+    "message": "прочитано о {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Синхронна навігація (клацніть, щоб зупинити)"
   },

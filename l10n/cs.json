@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k v {marked_files} / {files, plural, one {# souboru} few {# souborech} other {# souborech}}, {marked_folders} / {folders, plural, one {# složce} few {# složkách} other {# složkách}}"
   },
+  "panel.status.listed": {
+    "message": "načteno v {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Synchronizované procházení (kliknutím zastavíte)"
   },

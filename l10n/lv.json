@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k: {marked_files} / {files, plural, zero {# failu} one {# fails} other {# faili}}, {marked_folders} / {folders, plural, zero {# mapju} one {# mape} other {# mapes}}"
   },
+  "panel.status.listed": {
+    "message": "nolasīts {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Sinhronizēta pārlūkošana (noklikšķiniet, lai apturētu)"
   },

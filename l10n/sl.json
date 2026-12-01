@@ -2807,6 +2807,9 @@
   "panel.status": {
     "message": "{marked_size} k / {size} k v {marked_files} / {files, plural, one {# datoteki} two {# datotekah} few {# datotekah} other {# datotekah}}, {marked_folders} / {folders, plural, one {# mapi} two {# mapah} few {# mapah} other {# mapah}}"
   },
+  "panel.status.listed": {
+    "message": "prebrano ob {time}"
+  },
   "panel.sync_browsing.stop": {
     "message": "Sinhronizirano brskanje (kliknite za ustavitev)"
   },
