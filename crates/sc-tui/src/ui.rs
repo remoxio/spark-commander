@@ -170,9 +170,8 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
     let panel = side.tabs.current();
     app.places.brief[ix] = (0, 0);
     if brief {
-        let status = take_width(status(side, quick.as_deref()).chars(), inner.width as usize);
         app.places.brief[ix] = brief_rows(buf, rows, side, &columns, active);
-        buf.set_string(inner.x, status_y, status, skin.panel);
+        draw_status(buf, Rect::new(inner.x, status_y, inner.width, 1), side, quick.as_deref());
         return rows;
     }
     let visible = rows.height as usize;
@@ -194,9 +193,18 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         buf.set_style(Rect::new(rows.x, y, rows.width, 1), style);
         columns.row(buf, rows.x, y, entry.map(|entry| (panel, entry)), style);
     }
-    let status = take_width(status(side, quick.as_deref()).chars(), inner.width as usize);
-    buf.set_string(inner.x, status_y, status, skin.panel);
+    draw_status(buf, Rect::new(inner.x, status_y, inner.width, 1), side, quick.as_deref());
     rows
+}
+
+/// The status line; a move reading on shows Esc in the keys' colour, as the sections' footers.
+fn draw_status(buf: &mut Buffer, line: Rect, side: &crate::Side, quick: Option<&str>) {
+    let (reading, cancel) = (t!("panel.opening.reading"), format!("Esc {}", t!("panel.opening.cancel")));
+    if side.pending.is_some() && reading.width() + 2 + cancel.width() <= line.width as usize {
+        buf.set_string(line.x, line.y, &reading, skin().panel);
+        return crate::sidebar::keys_line(buf, line.x + reading.width() as u16 + 2, line.y, &cancel);
+    }
+    buf.set_string(line.x, line.y, take_width(status(side, quick).chars(), line.width as usize), skin().panel);
 }
 
 /// The panel's counts; what Quick Search has; or that a move reads on and Esc drops it.

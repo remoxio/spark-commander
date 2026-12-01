@@ -476,7 +476,7 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
 }
 
 /// `Enter Open  Esc Close`: each key in the headings' colour, what it does in the panel's.
-fn keys_line(buf: &mut Buffer, x: u16, y: u16, text: &str) {
+pub(crate) fn keys_line(buf: &mut Buffer, x: u16, y: u16, text: &str) {
     let mut at = x;
     for part in text.split("  ") {
         let (key, what) = part.split_once(' ').unwrap_or((part, ""));
