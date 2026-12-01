@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Aizvērt"
   },
+  "search.column.folder": {
+    "message": "Mape"
+  },
+  "search.column.line": {
+    "message": "Rindiņa"
+  },
   "search.depth.all": {
     "message": "visos (neierobežots dziļums)"
   },

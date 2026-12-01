@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Bezárás"
   },
+  "search.column.folder": {
+    "message": "Mappa"
+  },
+  "search.column.line": {
+    "message": "Sor"
+  },
   "search.depth.all": {
     "message": "mind (korlátlan mélység)"
   },

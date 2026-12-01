@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Stäng"
   },
+  "search.column.folder": {
+    "message": "Mapp"
+  },
+  "search.column.line": {
+    "message": "Rad"
+  },
   "search.depth.all": {
     "message": "alla (obegränsat djup)"
   },

@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Lukk"
   },
+  "search.column.folder": {
+    "message": "Mappe"
+  },
+  "search.column.line": {
+    "message": "Linje"
+  },
   "search.depth.all": {
     "message": "alle (ubegrenset dybde)"
   },

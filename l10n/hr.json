@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Zatvori"
   },
+  "search.column.folder": {
+    "message": "Mapa"
+  },
+  "search.column.line": {
+    "message": "Redak"
+  },
   "search.depth.all": {
     "message": "sve (neograničena dubina)"
   },

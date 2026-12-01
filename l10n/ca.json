@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Tanca"
   },
+  "search.column.folder": {
+    "message": "Carpeta"
+  },
+  "search.column.line": {
+    "message": "Línia"
+  },
   "search.depth.all": {
     "message": "tots (profunditat il·limitada)"
   },

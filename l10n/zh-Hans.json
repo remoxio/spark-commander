@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "关闭"
   },
+  "search.column.folder": {
+    "message": "文件夹"
+  },
+  "search.column.line": {
+    "message": "行"
+  },
   "search.depth.all": {
     "message": "全部（无深度限制）"
   },

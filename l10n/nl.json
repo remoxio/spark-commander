@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Sluiten"
   },
+  "search.column.folder": {
+    "message": "Map"
+  },
+  "search.column.line": {
+    "message": "Regel"
+  },
   "search.depth.all": {
     "message": "alle (onbeperkte diepte)"
   },

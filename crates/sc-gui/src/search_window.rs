@@ -13,7 +13,7 @@ use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::tab::{Tab, TabBar};
-use gpui_kit::component::{ActiveTheme, Disableable, IconName, MacControls, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, MacControls, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sc_core::viewer::origin::Origin;
@@ -105,6 +105,15 @@ fn push_size(cx: &App) -> gpui_kit::component::Size {
     }
 }
 
+/// What the results are listed by: a column's title chooses it.
+#[derive(Clone, Copy, PartialEq)]
+enum SortBy {
+    Name,
+    Folder,
+    Size,
+    Modified,
+}
+
 struct FindFiles {
     commander: WeakEntity<Commander>,
     separate: bool,
@@ -140,6 +149,8 @@ struct FindFiles {
     save_name: Entity<InputState>,
     results: Vec<Found>,
     cursor: Option<usize>,
+    /// And whether the other way round.
+    sort: (SortBy, bool),
     /// Earlier searches' results, for < and >; `at` is the shown one's.
     earlier: Vec<Vec<Found>>,
     at: usize,
@@ -229,6 +240,7 @@ impl FindFiles {
             save_name: input(&t!("search.saved.name_placeholder"), window, cx),
             results: Vec::new(),
             cursor: None,
+            sort: (SortBy::Folder, false),
             earlier: Vec::new(),
             at: 0,
             in_found: false,
@@ -392,18 +404,53 @@ impl FindFiles {
             return false;
         };
         let stopped = self.stop.take().is_some_and(|stop| stop.load(Ordering::Relaxed));
-        // Found on many threads at once: in path order once all are in; a cursor moved stays on its file. Duplicates stay in their sets.
-        if self.results.iter().all(|hit| hit.group.is_none()) {
-            let on = self.current().filter(|_| self.cursor != Some(0)).map(Found::shown);
-            self.results.sort_by_cached_key(|hit| hit.shown().to_lowercase());
-            self.cursor = on.and_then(|on| self.results.iter().position(|hit| hit.shown() == on)).or(self.cursor);
-        }
+        // Found on many threads at once: in order once all are in, the cursor at the top unless moved.
+        self.sort_results(true);
         self.status = match done {
             Err(err) => err,
             Ok(()) if stopped => t!("search.status.stopped", counts = self.counts()),
             Ok(()) => self.counts(),
         };
         true
+    }
+
+    /// In the order chosen; the cursor stays on its file, but for the top one when `top_stays`; duplicates' sets together.
+    fn sort_results(&mut self, top_stays: bool) {
+        let on = self.current().filter(|_| !top_stays || self.cursor != Some(0)).map(Found::shown);
+        let (by, descending) = self.sort;
+        self.results.sort_by_cached_key(|hit| {
+            let path = PathBuf::from(hit.shown().to_lowercase());
+            let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+            let folder = path.parent().unwrap_or(&path).to_string_lossy().into_owned();
+            match by {
+                SortBy::Name => (None, 0, name, folder),
+                SortBy::Folder => (None, 0, folder, name),
+                SortBy::Size => (None, hit.size, folder, name),
+                SortBy::Modified => (hit.modified, 0, folder, name),
+            }
+        });
+        if descending {
+            self.results.reverse();
+        }
+        if self.results.iter().any(|hit| hit.group.is_some()) {
+            // Each set where its first file now is.
+            let mut first = std::collections::HashMap::new();
+            for (at, hit) in self.results.iter().enumerate() {
+                first.entry(hit.group).or_insert(at);
+            }
+            self.results.sort_by_key(|hit| first[&hit.group]);
+        }
+        self.cursor = on.and_then(|on| self.results.iter().position(|hit| hit.shown() == on)).or(self.cursor);
+    }
+
+    /// A column's title clicked: by it, or by it the other way round.
+    fn sort_by(&mut self, by: SortBy, cx: &mut Context<Self>) {
+        self.sort = (by, self.sort.0 == by && !self.sort.1);
+        self.sort_results(false);
+        if let Some(at) = self.cursor {
+            self.scroll.scroll_to_item(at, ScrollStrategy::Nearest);
+        }
+        cx.notify();
     }
 
     fn counts(&self) -> String {
@@ -445,6 +492,7 @@ impl FindFiles {
             self.earlier.pop();
         }
         self.at = at;
+        self.sort_results(true);
         self.cursor = (!self.results.is_empty()).then_some(0);
         self.status = self.counts();
         cx.notify();
@@ -937,7 +985,7 @@ impl FindFiles {
             )
     }
 
-    fn render_row(&self, at: usize, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    fn render_row(&self, at: usize, lines: bool, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let theme = cx.theme();
         let found = &self.results[at];
         // Duplicates: a line between the sets.
@@ -947,6 +995,10 @@ impl FindFiles {
             false => grouped(found.size),
         };
         let time = found.modified.map(sc_core::dates::date_time).unwrap_or_default();
+        let shown = PathBuf::from(found.shown());
+        let name = shown.file_name().unwrap_or_default().to_string_lossy().into_owned();
+        let folder = shown.parent().unwrap_or(&shown).display().to_string();
+        let line = found.line.as_ref().map(|(number, line)| format!("{number}: {line}")).unwrap_or_default();
         h_flex()
             .id(("found", at))
             .w_full()
@@ -955,8 +1007,10 @@ impl FindFiles {
             .gap_4()
             .when(new_set, |row| row.border_t_1().border_color(theme.border))
             .when(self.cursor == Some(at), |row| row.bg(theme.list_active))
-            // The end of a long path: the name.
-            .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis_start().child(found.shown()))
+            .child(div().flex_1().min_w_0().truncate().child(name))
+            // The end of a long path: the folder the file is in.
+            .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis_start().text_color(theme.muted_foreground).child(folder))
+            .when(lines, |row| row.child(div().flex_1().min_w_0().truncate().child(line)))
             .child(div().w(px(110.)).flex_none().text_right().child(size))
             // As wide as the date format needs, as the panels' column.
             .child(div().w(crate::date_fits(cx)).flex_none().whitespace_nowrap().text_color(theme.muted_foreground).child(time))
@@ -968,6 +1022,41 @@ impl FindFiles {
                 }
                 cx.notify();
             }))
+    }
+}
+
+impl FindFiles {
+    /// The columns' titles, as the rows' columns; one clicked lists by it.
+    fn render_titles(&self, lines: bool, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let theme = cx.theme();
+        let (accent, head, border) = (theme.primary, theme.list_head, theme.border);
+        let (sort, descending) = self.sort;
+        let title = |id: &'static str, label: String, by: Option<SortBy>, right: bool| {
+            let sorted = by == Some(sort);
+            let arrow = || Icon::new(if descending { IconName::ArrowDown } else { IconName::ArrowUp }).small().flex_none().text_color(accent);
+            h_flex()
+                .id(id)
+                .min_w_0()
+                .gap_1()
+                .when_some(by, |el, by| el.cursor_pointer().on_click(cx.listener(move |this, _, _, cx| this.sort_by(by, cx))))
+                .when(right, |el| el.justify_end())
+                .when(sorted && right, |el| el.child(arrow()))
+                .child(div().min_w_0().truncate().child(label))
+                .when(sorted && !right, |el| el.child(arrow()))
+        };
+        h_flex()
+            .h(px(ROW_HEIGHT))
+            .px_2()
+            .gap_4()
+            .flex_none()
+            .bg(head)
+            .border_b_1()
+            .border_color(border)
+            .child(title("by-name", t!("panel.column.name"), Some(SortBy::Name), false).flex_1())
+            .child(title("by-folder", t!("search.column.folder"), Some(SortBy::Folder), false).flex_1())
+            .when(lines, |row| row.child(title("line", t!("search.column.line"), None, false).flex_1()))
+            .child(title("by-size", t!("panel.column.size"), Some(SortBy::Size), true).w(px(110.)).flex_none())
+            .child(title("by-date", t!("panel.column.date"), Some(SortBy::Modified), false).w(crate::date_fits(cx)).flex_none())
     }
 }
 
@@ -983,13 +1072,16 @@ impl Render for FindFiles {
         let some = self.current().is_some();
         let file = self.current().is_some_and(|found| !found.is_dir);
         let theme = cx.theme().clone();
+        // A text search's: the line it was found on.
+        let lines = self.results.iter().any(|hit| hit.line.is_some());
         let list = uniform_list(
             "found",
             self.results.len(),
-            cx.processor(|this, range: std::ops::Range<usize>, _, cx| range.map(|at| this.render_row(at, cx)).collect()),
+            cx.processor(move |this, range: std::ops::Range<usize>, _, cx| range.map(|at| this.render_row(at, lines, cx)).collect()),
         )
         .track_scroll(&self.scroll)
         .flex_1();
+        let titles = self.render_titles(lines, cx);
         let button = |id: &'static str, label: String| Button::new(id).with_size(push_size(cx)).outline().label(label);
         v_flex()
             .key_context(CONTEXT)
@@ -1126,6 +1218,7 @@ impl Render for FindFiles {
                         "enter" => this.go_to_found(window, cx),
                         _ => cx.propagate(),
                     }))
+                    .child(titles)
                     .child(list),
             )
             .child(

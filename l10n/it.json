@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Chiudi"
   },
+  "search.column.folder": {
+    "message": "Cartella"
+  },
+  "search.column.line": {
+    "message": "Riga"
+  },
   "search.depth.all": {
     "message": "tutte (profondità illimitata)"
   },

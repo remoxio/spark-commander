@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Затваряне"
   },
+  "search.column.folder": {
+    "message": "Папка"
+  },
+  "search.column.line": {
+    "message": "Ред"
+  },
   "search.depth.all": {
     "message": "всички (неограничена дълбочина)"
   },

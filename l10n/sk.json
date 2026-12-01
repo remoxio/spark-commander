@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Zavrieť"
   },
+  "search.column.folder": {
+    "message": "Priečinok"
+  },
+  "search.column.line": {
+    "message": "Riadok"
+  },
   "search.depth.all": {
     "message": "všetky (neobmedzená hĺbka)"
   },

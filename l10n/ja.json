@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "閉じる"
   },
+  "search.column.folder": {
+    "message": "フォルダー"
+  },
+  "search.column.line": {
+    "message": "行"
+  },
   "search.depth.all": {
     "message": "すべて（階層無制限）"
   },

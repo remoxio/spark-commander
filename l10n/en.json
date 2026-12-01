@@ -4875,6 +4875,14 @@
     "description": "Find Files window (Alt+F7): button that closes the window. Keep it short.",
     "message": "Close"
   },
+  "search.column.folder": {
+    "description": "Find Files window (Alt+F7): title of the results list's column with the folder each file found is in; click it to sort by it. A column title: short.",
+    "message": "Folder"
+  },
+  "search.column.line": {
+    "description": "Find Files window (Alt+F7): title of the results list's column, shown after a text search, with the line of the file the text was found on, as '12: the line'. Not sortable. A column title: short.",
+    "message": "Line"
+  },
   "search.depth.all": {
     "description": "Find Files window (Alt+F7), General page: choice of Search in subdirectories: every level.",
     "message": "all (unlimited depth)"

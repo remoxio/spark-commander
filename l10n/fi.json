@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Sulje"
   },
+  "search.column.folder": {
+    "message": "Kansio"
+  },
+  "search.column.line": {
+    "message": "Rivi"
+  },
   "search.depth.all": {
     "message": "kaikki (rajoittamaton syvyys)"
   },

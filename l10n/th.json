@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "ปิด"
   },
+  "search.column.folder": {
+    "message": "โฟลเดอร์"
+  },
+  "search.column.line": {
+    "message": "บรรทัด"
+  },
   "search.depth.all": {
     "message": "ทั้งหมด (ไม่จำกัดระดับ)"
   },

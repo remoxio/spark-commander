@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "बंद करें"
   },
+  "search.column.folder": {
+    "message": "फ़ोल्डर"
+  },
+  "search.column.line": {
+    "message": "पंक्ति"
+  },
   "search.depth.all": {
     "message": "सभी (असीमित गहराई)"
   },

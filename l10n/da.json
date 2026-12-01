@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Luk"
   },
+  "search.column.folder": {
+    "message": "Mappe"
+  },
+  "search.column.line": {
+    "message": "Linje"
+  },
   "search.depth.all": {
     "message": "alle (ubegrænset dybde)"
   },

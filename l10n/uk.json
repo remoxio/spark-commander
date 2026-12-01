@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Закрити"
   },
+  "search.column.folder": {
+    "message": "Тека"
+  },
+  "search.column.line": {
+    "message": "Рядок"
+  },
   "search.depth.all": {
     "message": "усі (необмежена глибина)"
   },

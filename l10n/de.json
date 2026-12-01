@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Schließen"
   },
+  "search.column.folder": {
+    "message": "Ordner"
+  },
+  "search.column.line": {
+    "message": "Zeile"
+  },
   "search.depth.all": {
     "message": "alle (unbegrenzte Tiefe)"
   },

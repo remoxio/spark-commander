@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Uždaryti"
   },
+  "search.column.folder": {
+    "message": "Aplankas"
+  },
+  "search.column.line": {
+    "message": "Eilutė"
+  },
   "search.depth.all": {
     "message": "visi (neribotas gylis)"
   },

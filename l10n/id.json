@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Tutup"
   },
+  "search.column.folder": {
+    "message": "Folder"
+  },
+  "search.column.line": {
+    "message": "Baris"
+  },
   "search.depth.all": {
     "message": "semua (kedalaman tak terbatas)"
   },

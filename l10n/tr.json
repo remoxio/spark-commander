@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Kapat"
   },
+  "search.column.folder": {
+    "message": "Klasör"
+  },
+  "search.column.line": {
+    "message": "Satır"
+  },
   "search.depth.all": {
     "message": "tümü (sınırsız derinlik)"
   },

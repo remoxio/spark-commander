@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Sulge"
   },
+  "search.column.folder": {
+    "message": "Kaust"
+  },
+  "search.column.line": {
+    "message": "Rida"
+  },
   "search.depth.all": {
     "message": "kõik (piiramatu sügavus)"
   },

@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Đóng"
   },
+  "search.column.folder": {
+    "message": "Thư mục"
+  },
+  "search.column.line": {
+    "message": "Dòng"
+  },
   "search.depth.all": {
     "message": "tất cả (không giới hạn độ sâu)"
   },

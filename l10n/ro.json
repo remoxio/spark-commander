@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Închideți"
   },
+  "search.column.folder": {
+    "message": "Folder"
+  },
+  "search.column.line": {
+    "message": "Linie"
+  },
   "search.depth.all": {
     "message": "toate (adâncime nelimitată)"
   },

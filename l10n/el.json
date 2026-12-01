@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Κλείσιμο"
   },
+  "search.column.folder": {
+    "message": "Φάκελος"
+  },
+  "search.column.line": {
+    "message": "Γραμμή"
+  },
   "search.depth.all": {
     "message": "όλα (απεριόριστο βάθος)"
   },

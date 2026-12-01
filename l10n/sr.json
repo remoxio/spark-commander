@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Затвори"
   },
+  "search.column.folder": {
+    "message": "Фасцикла"
+  },
+  "search.column.line": {
+    "message": "Ред"
+  },
   "search.depth.all": {
     "message": "све (неограничена дубина)"
   },

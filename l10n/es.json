@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Cerrar"
   },
+  "search.column.folder": {
+    "message": "Carpeta"
+  },
+  "search.column.line": {
+    "message": "Línea"
+  },
   "search.depth.all": {
     "message": "todos (profundidad ilimitada)"
   },

@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Zapri"
   },
+  "search.column.folder": {
+    "message": "Mapa"
+  },
+  "search.column.line": {
+    "message": "Vrstica"
+  },
   "search.depth.all": {
     "message": "vse (neomejena globina)"
   },

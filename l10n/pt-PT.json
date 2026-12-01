@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Fechar"
   },
+  "search.column.folder": {
+    "message": "Pasta"
+  },
+  "search.column.line": {
+    "message": "Linha"
+  },
   "search.depth.all": {
     "message": "todos (profundidade ilimitada)"
   },

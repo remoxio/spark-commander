@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Zamknij"
   },
+  "search.column.folder": {
+    "message": "Folder"
+  },
+  "search.column.line": {
+    "message": "Wiersz"
+  },
   "search.depth.all": {
     "message": "wszystkie (bez limitu głębokości)"
   },

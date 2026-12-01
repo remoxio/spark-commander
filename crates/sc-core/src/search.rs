@@ -220,6 +220,8 @@ pub struct Found {
     pub modified: Option<SystemTime>,
     /// Duplicates: the set of alike files it is in.
     pub group: Option<usize>,
+    /// Text found: the first line it is on, numbered from 1, cut short around it.
+    pub line: Option<(u64, String)>,
 }
 
 impl Found {
@@ -563,11 +565,11 @@ impl<'a> Search<'a> {
         if !self.fits(&candidate) {
             return None;
         }
-        if let Some(text) = &self.text
-            && (stat.online || !text.in_file(path, self.stop))
-        {
-            return None;
-        }
+        let line = match &self.text {
+            Some(_) if stat.online => return None,
+            Some(text) => text.in_file(path, self.stop)?,
+            None => None,
+        };
         Some(Found {
             path: path.to_owned(),
             member: None,
@@ -575,6 +577,7 @@ impl<'a> Search<'a> {
             size: stat.size,
             modified: stat.modified,
             group: None,
+            line,
         })
     }
 
@@ -646,7 +649,7 @@ impl<'a> Search<'a> {
             self.fits(&candidate)
         });
         let fits: Vec<archive::Item> = fits.collect();
-        let hit = |item: &archive::Item| Found {
+        let hit = |item: &archive::Item, line| Found {
             path: path.to_owned(),
             member: Some(archive::Member {
                 archive: path.to_owned(),
@@ -658,9 +661,10 @@ impl<'a> Search<'a> {
             size: item.entry.size,
             modified: item.entry.modified,
             group: None,
+            line,
         };
         let Some(text) = &self.text else {
-            return fits.iter().for_each(|item| out(Event::Found(hit(item))));
+            return fits.iter().for_each(|item| out(Event::Found(hit(item, None))));
         };
         if fits.is_empty() {
             return;
@@ -671,8 +675,8 @@ impl<'a> Search<'a> {
         let listed: Vec<&str> = fits.iter().map(|item| item.listed.as_str()).collect();
         if archive::extract(path, &listed, &dir, true).is_ok() {
             for item in &fits {
-                if text.in_file(&dir.join(&item.path), self.stop) {
-                    out(Event::Found(hit(item)));
+                if let Some(line) = text.in_file(&dir.join(&item.path), self.stop) {
+                    out(Event::Found(hit(item, line)));
                 }
             }
         }
@@ -1049,24 +1053,31 @@ impl TextSearch {
         })
     }
 
-    /// Whether the file has it, or has not where that is asked; an unreadable one fits neither.
-    fn in_file(&self, path: &Path, stop: &AtomicBool) -> bool {
-        let has = match self.office.then(|| office_text(path)).flatten() {
-            Some(text) => Ok(self.text.as_ref().is_some_and(|regex| regex.is_match(&text))),
+    /// Where the file has it, if it fits: the line, none for bytes or a file without it; an unreadable one fits neither.
+    fn in_file(&self, path: &Path, stop: &AtomicBool) -> Option<Option<(u64, String)>> {
+        let found = match self.office.then(|| office_text(path)).flatten() {
+            Some(text) => Ok(self.text.as_ref().and_then(|regex| regex.find(&text)).map(|found| Some(line_at(&text, found.start())))),
             None => self.in_data(path, stop),
         };
-        has.is_ok_and(|has| has != self.not_containing)
+        match (found.ok()?, self.not_containing) {
+            // Tabs and the like as spaces: a list's line.
+            (Some(line), false) => Some(line.map(|(number, text)| (number + 1, text.chars().map(|c| if c.is_control() { ' ' } else { c }).collect()))),
+            (None, true) => Some(None),
+            _ => None,
+        }
     }
 
-    /// Chunk by chunk, cut at the last line's end so ^, $ and \b see lines, not chunk edges.
-    fn in_data(&self, path: &Path, stop: &AtomicBool) -> io::Result<bool> {
+    /// Chunk by chunk, cut at the last line's end so ^, $ and \b see lines, not chunk edges; the line ends passed counted.
+    fn in_data(&self, path: &Path, stop: &AtomicBool) -> io::Result<Option<Place>> {
         let mut file = File::open(path)?;
         let mut buffer = Vec::with_capacity(2 * CHUNK as usize + OVERLAP);
         // UTF-16's byte order, as the file's start says.
         let mut big_endian = None;
+        // Lines before the buffer: byte ones, and UTF-16 ones.
+        let mut passed = (0, 0);
         loop {
             if stop.load(Ordering::Relaxed) {
-                return Ok(false);
+                return Ok(None);
             }
             let read = (&mut file).take(CHUNK).read_to_end(&mut buffer)?;
             let big = *big_endian.get_or_insert_with(|| buffer.starts_with(&[0xfe, 0xff]));
@@ -1078,11 +1089,11 @@ impl TextSearch {
                 None if lines && buffer.len() < LONGEST => continue,
                 _ => buffer.len(),
             };
-            if self.in_bytes(&buffer[..cut], big) {
-                return Ok(true);
+            if let Some(found) = self.in_bytes(&buffer[..cut], big, passed) {
+                return Ok(Some(found));
             }
             if last {
-                return Ok(false);
+                return Ok(None);
             }
             let back = cut.saturating_sub(OVERLAP.max(self.hex.as_ref().map_or(0, Vec::len)));
             let keep = match memchr::memchr(b'\n', &buffer[back..cut]) {
@@ -1090,19 +1101,57 @@ impl TextSearch {
                 _ if cut < buffer.len() => cut,
                 _ => back & !1,
             };
+            passed.0 += memchr::memchr_iter(b'\n', &buffer[..keep]).count() as u64;
+            if self.utf16 {
+                let newline = if big { [0, b'\n'] } else { [b'\n', 0] };
+                passed.1 += buffer[..keep].as_chunks::<2>().0.iter().filter(|unit| **unit == newline).count() as u64;
+            }
             buffer.drain(..keep);
         }
     }
 
-    fn in_bytes(&self, bytes: &[u8], big_endian: bool) -> bool {
+    /// Where in `bytes` it is: the line, numbered on from those `passed`.
+    fn in_bytes(&self, bytes: &[u8], big_endian: bool, passed: (u64, u64)) -> Option<Place> {
         if let Some(hex) = &self.hex {
-            return memchr::memmem::find(bytes, hex).is_some();
+            return memchr::memmem::find(bytes, hex).map(|_| None);
         }
-        let text = |decoded: &str| self.text.as_ref().is_some_and(|regex| regex.is_match(decoded));
-        (self.utf8 && self.bytes.as_ref().is_some_and(|regex| regex.is_match(bytes)))
-            || (self.utf16 && text(&utf16(bytes, big_endian)))
-            || self.ansi.is_some_and(|page| text(&codepage::decode(page, bytes)))
+        let on = |(number, line): (u64, String), passed: u64| Some(Some((number + passed, line)));
+        if self.utf8
+            && let Some(found) = self.bytes.as_ref().and_then(|regex| regex.find(bytes))
+        {
+            let start = memchr::memrchr(b'\n', &bytes[..found.start()]).map_or(0, |at| at + 1);
+            let end = memchr::memchr(b'\n', &bytes[found.start()..]).map_or(bytes.len(), |at| found.start() + at);
+            // Some way either side of it, as text: a long line's middle could be cut in a character.
+            let shown = &bytes[start.max(found.start().saturating_sub(BEFORE))..end.min(found.start() + AFTER)];
+            let number = memchr::memchr_iter(b'\n', &bytes[..start]).count() as u64;
+            let line = String::from_utf8_lossy(shown).trim_matches(|c: char| c == char::REPLACEMENT_CHARACTER || c.is_whitespace()).to_owned();
+            return on((number, line), passed.0);
+        }
+        let text = |decoded: &str| self.text.as_ref()?.find(decoded).map(|found| line_at(decoded, found.start()));
+        if self.utf16
+            && let Some(line) = text(&utf16(bytes, big_endian))
+        {
+            return on(line, passed.1);
+        }
+        let line = text(&codepage::decode(self.ansi?, bytes))?;
+        on(line, passed.0)
     }
+}
+
+/// Where the text is: the line's number from 0 and the line; none in bytes searched for.
+type Place = Option<(u64, String)>;
+
+/// Characters of a line shown before what was found, so a narrow column still shows it, and after.
+const BEFORE: usize = 20;
+const AFTER: usize = 200;
+
+/// The line `at` is in: its number from 0, and its text around `at`.
+fn line_at(text: &str, at: usize) -> (u64, String) {
+    let start = text[..at].rfind('\n').map_or(0, |n| n + 1);
+    let end = text[at..].find('\n').map_or(text.len(), |n| at + n);
+    let from = text.floor_char_boundary(start.max(at.saturating_sub(BEFORE)));
+    let to = text.ceil_char_boundary(end.min(at + AFTER));
+    (text[..start].matches('\n').count() as u64, text[from..to].trim().to_owned())
 }
 
 fn utf16(bytes: &[u8], big_endian: bool) -> String {
@@ -1390,6 +1439,21 @@ mod tests {
         long.push_str("the end\nmore\n");
         fs::write(root.join("long.txt"), &long).unwrap();
         assert_eq!(names(&query(Text { regex: true, ..text("end$") })), ["long.txt"]);
+        // The line it is on, numbered from 1, past the first chunk too; in UTF-16 as well.
+        let lines = |query: Query| {
+            let mut lines = Vec::new();
+            run(&query, &places(&query.places), &AtomicBool::new(false), &mut |event| {
+                if let Event::Found(hit) = event {
+                    lines.push(hit.line);
+                }
+            })
+            .unwrap();
+            lines
+        };
+        let only = |name: &str, text: Text| Query { names: name.into(), ..query(text) };
+        assert_eq!(lines(only("long.txt", Text { regex: true, ..text("end$") })), [Some((2, "the end".to_owned()))]);
+        assert_eq!(lines(only("wide.txt", Text { utf16: true, utf8: false, ..text("ungarn") })), [Some((1, "Grüße aus Ungarn".to_owned()))]);
+        assert_eq!(lines(only("a.txt", Text { hex: true, ..text("44 69 66") })), [None]);
         let wide: Vec<u8> = [0xfe, 0xff].into_iter().chain(("y".repeat(CHUNK as usize) + "far away").encode_utf16().flat_map(u16::to_be_bytes)).collect();
         fs::write(root.join("long.txt"), wide).unwrap();
         assert_eq!(names(&query(Text { utf16: true, utf8: false, ..text("far away") })), ["long.txt"]);

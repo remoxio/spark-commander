@@ -3656,6 +3656,12 @@
   "search.close": {
     "message": "Zavřít"
   },
+  "search.column.folder": {
+    "message": "Složka"
+  },
+  "search.column.line": {
+    "message": "Řádek"
+  },
   "search.depth.all": {
     "message": "všechny (neomezená hloubka)"
   },
