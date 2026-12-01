@@ -50,8 +50,23 @@ impl Vault {
 
 /// This run's key, once read from the keyring or made from the master password.
 static KEY: Mutex<Option<Key>> = Mutex::new(None);
-/// One change of the file at a time.
+/// One change of the file at a time in this run; `changing` also beside another (the window and scmd).
 static CHANGING: Mutex<()> = Mutex::new(());
+
+/// Held while the file is read, changed and saved, so another app's save drops no password of ours.
+fn changing() -> io::Result<(std::sync::MutexGuard<'static, ()>, Option<std::fs::File>)> {
+    let one = CHANGING.lock().unwrap_or_else(|err| err.into_inner());
+    let lock = crate::settings::config_dir().map(|dir| lock_in(&dir)).transpose()?;
+    Ok((one, lock))
+}
+
+/// `dir`'s lock file, locked: the system unlocks it when it is dropped, or the app ends.
+fn lock_in(dir: &std::path::Path) -> io::Result<std::fs::File> {
+    std::fs::create_dir_all(dir)?;
+    let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(dir.join("passwords.lock"))?;
+    file.lock()?;
+    Ok(file)
+}
 
 /// The password for `what` (`sftp://user@host:22`); an older version's keyring one moves over.
 pub fn password(what: &str) -> Option<String> {
@@ -68,7 +83,7 @@ pub fn password(what: &str) -> Option<String> {
 }
 
 pub fn remember(what: &str, password: &str) -> io::Result<()> {
-    let _one = CHANGING.lock().unwrap();
+    let _one = changing()?;
     let mut vault = load()?;
     let key = ready(&vault)?;
     vault.passwords.insert(what.to_owned(), seal(&key, what, password.as_bytes())?);
@@ -77,7 +92,7 @@ pub fn remember(what: &str, password: &str) -> io::Result<()> {
 
 pub fn forget(what: &str) -> io::Result<()> {
     {
-        let _one = CHANGING.lock().unwrap();
+        let _one = changing()?;
         let mut vault = load()?;
         if vault.passwords.remove(what).is_some() {
             save(&vault)?;
@@ -122,7 +137,7 @@ pub fn unlock(master: &str) -> io::Result<()> {
 
 /// Sets the master password, resealing all; without a keyring it is asked each run.
 pub fn set_master(master: &str) -> io::Result<()> {
-    let _one = CHANGING.lock().unwrap();
+    let _one = changing()?;
     let mut vault = load()?;
     // With nothing saved, no key is needed yet: none is asked of the keyring.
     let old = match vault.passwords.is_empty() {
@@ -258,6 +273,21 @@ mod tests {
         assert_eq!(open(&other, "sftp://me@host:22", &sealed), None, "another key");
         assert_eq!(open(&key, "sftp://you@host:22", &sealed), None, "moved to another entry");
         assert_ne!(seal(&key, "sftp://me@host:22", b"s3cret").unwrap(), sealed, "a fresh nonce each time");
+    }
+
+    #[test]
+    fn another_apps_change_is_waited_for() {
+        let dir = std::env::temp_dir().join(format!("sc-vault-lock-{}", std::process::id()));
+        let theirs = lock_in(&dir).unwrap();
+        let ours = std::thread::spawn({
+            let dir = dir.clone();
+            move || lock_in(&dir).map(drop)
+        });
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        assert!(!ours.is_finished(), "waits while the other holds it");
+        drop(theirs);
+        ours.join().unwrap().unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
