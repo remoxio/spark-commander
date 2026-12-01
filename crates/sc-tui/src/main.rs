@@ -981,6 +981,8 @@ impl App {
     /// The move runs on a copy of the tab, in a thread of its own: it lands at
     /// once when quick, else when done, the panel usable meanwhile.
     fn navigate_on(&mut self, ix: usize, go: impl FnOnce(&mut Panel) -> io::Result<()> + Send + 'static) {
+        // Before this move's listing starts, or the stop meant for the older one stops it too.
+        self.drop_move(ix);
         let tabs = &mut self.sides[ix].tabs;
         let before = tabs.current().spot();
         let mut moved = tabs.start_move();
@@ -997,7 +999,6 @@ impl App {
                 }));
             }
         });
-        self.drop_move(ix);
         match now.recv_timeout(QUICK) {
             Ok(went) => self.land(ix, mark, before, went),
             Err(_) => self.sides[ix].pending = Some(mark),
