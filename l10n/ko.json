@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "‘텍스트 찾기’에 텍스트가 없습니다"
   },
+  "search.error.ntfs_admin": {
+    "message": "{drive}의 NTFS 색인을 읽으려면 관리자 권한이 필요합니다. Spark Commander를 관리자 권한으로 실행하십시오."
+  },
   "search.error.older_number": {
     "message": "‘이 기간보다 오래됨’에는 숫자를 입력해야 합니다: {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "locate 색인 사용"
+  },
+  "search.locate.ntfs": {
+    "message": "NTFS 색인 사용 (관리자)"
   },
   "search.names.label": {
     "message": "찾을 이름:"

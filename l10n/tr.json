@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Metin bul için bir metin girin"
   },
+  "search.error.ntfs_admin": {
+    "message": "{drive} sürücüsünün NTFS indeksini okumak için yönetici hakları gerekir: Spark Commander'ı yönetici olarak çalıştırın."
+  },
   "search.error.older_number": {
     "message": "“Şundan eski” için bir sayı gerekli, {text} değil"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "locate veritabanından"
+  },
+  "search.locate.ntfs": {
+    "message": "NTFS indeksinden (yönetici)"
   },
   "search.names.label": {
     "message": "Aranacak:"

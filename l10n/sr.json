@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "„Пронађи текст“ не наводи никакав текст"
   },
+  "search.error.ntfs_admin": {
+    "message": "За читање NTFS индекса диска {drive} потребна су администраторска права: покрените Spark Commander као администратор."
+  },
   "search.error.older_number": {
     "message": "За „Старије од“ потребан је број, а не {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Из locate индекса"
+  },
+  "search.locate.ntfs": {
+    "message": "Из NTFS индекса (администратор)"
   },
   "search.names.label": {
     "message": "Тражи:"

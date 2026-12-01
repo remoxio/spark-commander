@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "“ค้นหาข้อความ” ไม่ได้ระบุข้อความ"
   },
+  "search.error.ntfs_admin": {
+    "message": "การอ่านดัชนี NTFS ของ {drive} ต้องใช้สิทธิ์ผู้ดูแลระบบ โปรดเรียกใช้ Spark Commander ในฐานะผู้ดูแลระบบ"
+  },
   "search.error.older_number": {
     "message": "“เก่ากว่า” ต้องเป็นตัวเลข ไม่ใช่ {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "จากดัชนีของ locate"
+  },
+  "search.locate.ntfs": {
+    "message": "จากดัชนี NTFS (ผู้ดูแลระบบ)"
   },
   "search.names.label": {
     "message": "ค้นหา:"

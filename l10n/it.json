@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Trova testo non indica alcun testo"
   },
+  "search.error.ntfs_admin": {
+    "message": "Per leggere l’indice NTFS di {drive} servono i diritti di amministratore: esegui Spark Commander come amministratore."
+  },
   "search.error.older_number": {
     "message": "Più vecchi di richiede un numero, non {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Dall’indice di locate"
+  },
+  "search.locate.ntfs": {
+    "message": "Dall’indice NTFS (amministratore)"
   },
   "search.names.label": {
     "message": "Cerca:"

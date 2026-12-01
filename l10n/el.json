@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Το «Εύρεση κειμένου» δεν περιέχει κείμενο"
   },
+  "search.error.ntfs_admin": {
+    "message": "Η ανάγνωση του ευρετηρίου NTFS του {drive} απαιτεί δικαιώματα διαχειριστή: εκτελέστε το Spark Commander ως διαχειριστής."
+  },
   "search.error.older_number": {
     "message": "Το «Παλαιότερα από» χρειάζεται αριθμό, όχι {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Από το ευρετήριο του locate"
+  },
+  "search.locate.ntfs": {
+    "message": "Από το ευρετήριο NTFS (διαχειριστής)"
   },
   "search.names.label": {
     "message": "Αναζήτηση:"

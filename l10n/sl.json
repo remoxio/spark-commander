@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Najdi besedilo ne navaja nobenega besedila"
   },
+  "search.error.ntfs_admin": {
+    "message": "Za branje indeksa NTFS pogona {drive} so potrebne skrbniške pravice: zaženite Spark Commander kot skrbnik."
+  },
   "search.error.older_number": {
     "message": "Starejše od potrebuje število, ne {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Iz indeksa locate"
+  },
+  "search.locate.ntfs": {
+    "message": "Iz indeksa NTFS (skrbnik)"
   },
   "search.names.label": {
     "message": "Išči:"

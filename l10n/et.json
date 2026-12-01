@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "„Otsi teksti“ ei sisalda teksti"
   },
+  "search.error.ntfs_admin": {
+    "message": "Draivi {drive} NTFS-i indeksi lugemiseks on vaja administraatori õigusi: käivita Spark Commander administraatorina."
+  },
   "search.error.older_number": {
     "message": "„Vanem kui“ vajab arvu, mitte {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Programmi locate indeksist"
+  },
+  "search.locate.ntfs": {
+    "message": "NTFS-i indeksist (administraator)"
   },
   "search.names.label": {
     "message": "Otsi faile:"

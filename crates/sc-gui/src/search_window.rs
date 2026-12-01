@@ -746,7 +746,8 @@ impl FindFiles {
                     )
                     .child(self.check("archives", t!("search.archives"), self.query.archives, |this, on| this.query.archives = on, cx))
                     .when(self.has_locate, |row| {
-                        row.child(self.check("locate", t!("search.locate"), self.query.locate, |this, on| this.query.locate = on, cx))
+                        let label = if cfg!(windows) { t!("search.locate.ntfs") } else { t!("search.locate") };
+                        row.child(self.check("locate", label, self.query.locate, |this, on| this.query.locate = on, cx))
                     }),
             )
             .child(

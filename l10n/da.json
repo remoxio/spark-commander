@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Find tekst angiver ingen tekst"
   },
+  "search.error.ntfs_admin": {
+    "message": "Det kræver administratorrettigheder at læse NTFS-indekset på {drive}: kør Spark Commander som administrator."
+  },
   "search.error.older_number": {
     "message": "Ældre end kræver et tal, ikke {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Fra locate-indekset"
+  },
+  "search.locate.ntfs": {
+    "message": "Fra NTFS-indekset (administrator)"
   },
   "search.names.label": {
     "message": "Søg efter:"

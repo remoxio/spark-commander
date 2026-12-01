@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "«Cerca el text» no indica cap text"
   },
+  "search.error.ntfs_admin": {
+    "message": "Per llegir l’índex NTFS de {drive} calen drets d’administrador: executa Spark Commander com a administrador."
+  },
   "search.error.older_number": {
     "message": "«Més antic de» necessita un nombre, no {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "De l’índex de locate"
+  },
+  "search.locate.ntfs": {
+    "message": "De l’índex NTFS (administrador)"
   },
   "search.names.label": {
     "message": "Cerca:"

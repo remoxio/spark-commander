@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Pole Hledat text neobsahuje žádný text"
   },
+  "search.error.ntfs_admin": {
+    "message": "Čtení indexu NTFS jednotky {drive} vyžaduje oprávnění správce: spusťte Spark Commander jako správce."
+  },
   "search.error.older_number": {
     "message": "Pole Starší než vyžaduje číslo, ne {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "Z indexu locate"
+  },
+  "search.locate.ntfs": {
+    "message": "Z indexu NTFS (správce)"
   },
   "search.names.label": {
     "message": "Hledat:"

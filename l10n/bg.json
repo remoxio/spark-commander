@@ -3713,6 +3713,9 @@
   "search.error.no_text": {
     "message": "Не е зададен текст за търсене"
   },
+  "search.error.ntfs_admin": {
+    "message": "Четенето на индекса на NTFS на {drive} изисква права на администратор: стартирайте Spark Commander като администратор."
+  },
   "search.error.older_number": {
     "message": "„По-стари от“ изисква число, не {text}"
   },
@@ -3736,6 +3739,9 @@
   },
   "search.locate": {
     "message": "От индекса на locate"
+  },
+  "search.locate.ntfs": {
+    "message": "От индекса на NTFS (администратор)"
   },
   "search.names.label": {
     "message": "Търсене на:"

@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex, mpsc};
 use std::time::SystemTime;
@@ -245,16 +245,7 @@ pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn
         (reported, _) => event(reported),
     };
     match query.locate {
-        true => {
-            for path in search.located(places)? {
-                if stop.load(Ordering::Relaxed) {
-                    break;
-                }
-                if let Some(hit) = search.check_path(&path) {
-                    out(Event::Found(hit));
-                }
-            }
-        }
+        true => search.check_paths(&search.located(places)?, &mut out),
         false => {
             let mut dirs = Vec::new();
             for place in places {
@@ -280,10 +271,10 @@ pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn
     Ok(())
 }
 
-/// Whether the locate index can be searched.
+/// Whether the locate index can be searched; Windows' drives have their NTFS one.
 pub fn has_locate() -> bool {
     let path = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&path).any(|dir| dir.join("locate").is_file())
+    cfg!(windows) || std::env::split_paths(&path).any(|dir| dir.join("locate").is_file())
 }
 
 /// Where "Drives" offers to search: the root, home, and mounted disks.
@@ -335,6 +326,7 @@ struct Search<'a> {
     size: Option<(SizeOp, u64, Unit)>,
     attributes: Vec<(Attribute, bool)>,
     /// What locate is asked: names' globs, or a regular expression.
+    #[cfg(not(windows))]
     locate_args: Vec<String>,
 }
 
@@ -388,6 +380,7 @@ impl<'a> Search<'a> {
             false => masks_regex(&masks),
         };
         // Globs on the name let plocate use its index; a regular expression reads it all.
+        #[cfg(not(windows))]
         let locate_args = match query.regex {
             true => vec!["--regex".into(), wanted.trim().to_owned()],
             false if masks.is_empty() => vec!["-b".into(), "*".into()],
@@ -422,6 +415,7 @@ impl<'a> Search<'a> {
             until,
             size: query.size,
             attributes: query.attributes.clone(),
+            #[cfg(not(windows))]
             locate_args,
         })
     }
@@ -471,7 +465,7 @@ impl<'a> Search<'a> {
     }
 
     /// A folder's entries that fit go to `out`; the folders in it to look in come back.
-    /// The listing tells a folder from a file; the rest is read only for a name that fits, a link or an archive.
+    /// The listing tells a folder from a file; the rest is read only for a name that fits or an archive.
     fn look_in(&self, dir: &Path, depth: u32, out: &mut dyn FnMut(Event)) -> Vec<PathBuf> {
         if self.stop.load(Ordering::Relaxed) {
             return Vec::new();
@@ -488,7 +482,7 @@ impl<'a> Search<'a> {
             if entry.is_dir && self.folders_left_out.as_ref().is_some_and(|out| out.is_match(&text)) {
                 continue;
             }
-            let named = entry.is_link || self.named(&text, entry.is_dir);
+            let named = self.named(&text, (!entry.is_link).then_some(entry.is_dir));
             let archived = self.archives && !entry.is_dir && archive::is_archive(name);
             if (named || archived)
                 && let Some(stat) = entry.stat.or_else(|| Self::stat_path(&entry.path))
@@ -528,6 +522,28 @@ impl<'a> Search<'a> {
         })
     }
 
+    /// The index's paths, a thread a core.
+    fn check_paths(&self, paths: &[PathBuf], out: &mut dyn FnMut(Event)) {
+        let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
+        let (sent, heard) = mpsc::channel();
+        std::thread::scope(|scope| {
+            for part in paths.chunks(paths.len().div_ceil(threads).max(1)) {
+                let sent = sent.clone();
+                scope.spawn(move || {
+                    for path in part.iter().take_while(|_| !self.stop.load(Ordering::Relaxed)) {
+                        if let Some(hit) = self.check_path(path) {
+                            drop(sent.send(Event::Found(hit)));
+                        }
+                    }
+                });
+            }
+            drop(sent);
+            for event in heard {
+                out(event);
+            }
+        });
+    }
+
     /// A path named, not walked to: the locate index's, or one chosen.
     fn check_path(&self, path: &Path) -> Option<Found> {
         let stat = Self::stat_path(path)?;
@@ -562,15 +578,19 @@ impl<'a> Search<'a> {
         })
     }
 
-    /// The name is one searched for, not one left out.
-    fn named(&self, name: &str, is_dir: bool) -> bool {
-        let left_out = if is_dir { &self.folders_left_out } else { &self.left_out };
-        self.names.as_ref().is_none_or(|names| names.is_match(name)) && !left_out.as_ref().is_some_and(|out| out.is_match(name))
+    /// The name is one searched for, not one left out; a link's kind, and so its left-out names, known only once read.
+    fn named(&self, name: &str, is_dir: Option<bool>) -> bool {
+        let left_out = match is_dir {
+            Some(true) => self.folders_left_out.as_ref(),
+            Some(false) => self.left_out.as_ref(),
+            None => None,
+        };
+        self.names.as_ref().is_none_or(|names| names.is_match(name)) && !left_out.is_some_and(|out| out.is_match(name))
     }
 
     /// All but the text.
     fn fits(&self, candidate: &Candidate) -> bool {
-        if !self.named(candidate.name, candidate.is_dir) {
+        if !self.named(candidate.name, Some(candidate.is_dir)) {
             return false;
         }
         // Folders have no text, nor a size to compare.
@@ -659,9 +679,34 @@ impl<'a> Search<'a> {
         let _ = fs::remove_dir_all(&dir);
     }
 
-    /// The index's paths in `places`, as deep as asked.
+    /// The index's paths in `places`, as deep as asked: locate's, or on Windows the drives' NTFS index.
     fn located(&self, places: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
-        let output = Command::new("locate")
+        #[cfg(windows)]
+        let paths = self.ntfs_names(places)?;
+        #[cfg(not(windows))]
+        let paths = self.locate()?;
+        // Windows' names are case aside, `\\?\C:\` is C:\.
+        let key = |path: &Path| match cfg!(windows) {
+            true => PathBuf::from(path.to_string_lossy().trim_start_matches(r"\\?\").to_lowercase()),
+            false => path.to_owned(),
+        };
+        let places: Vec<PathBuf> = places.iter().map(|place| key(place)).collect();
+        let within = |path: &PathBuf| {
+            let path = key(path);
+            places.iter().any(|place| {
+                let Ok(below) = path.strip_prefix(place) else {
+                    return false;
+                };
+                let levels = below.components().count() as u32;
+                levels > 0 && self.depth.is_none_or(|depth| levels <= depth + 1)
+            })
+        };
+        Ok(paths.into_iter().filter(within).collect())
+    }
+
+    #[cfg(not(windows))]
+    fn locate(&self) -> Result<Vec<PathBuf>, String> {
+        let output = std::process::Command::new("locate")
             .args(["-0", "-e", "-i"])
             .args(&self.locate_args)
             .stdin(Stdio::null())
@@ -673,18 +718,120 @@ impl<'a> Search<'a> {
             return Err(format!("locate: {}", String::from_utf8_lossy(&output.stderr).trim()));
         }
         let paths = output.stdout.split(|&byte| byte == 0).filter(|path| !path.is_empty());
-        let paths = paths.map(|path| PathBuf::from(String::from_utf8_lossy(path).into_owned()));
-        let within = |path: &PathBuf| {
-            places.iter().any(|place| {
-                let Ok(below) = path.strip_prefix(place) else {
-                    return false;
-                };
-                let levels = below.components().count() as u32;
-                levels > 0 && self.depth.is_none_or(|depth| levels <= depth + 1)
-            })
-        };
-        Ok(paths.filter(within).collect())
+        Ok(paths.map(|path| PathBuf::from(String::from_utf8_lossy(path).into_owned())).collect())
     }
+
+    /// The names that fit on the places' drives, from each one's master file table as Everything reads it; as administrator only.
+    // shortcut: a file with hard links is found by one of its names (System32's are WinSxS's); read the table's own records for all.
+    #[cfg(windows)]
+    fn ntfs_names(&self, places: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
+        use std::ffi::OsString;
+        use std::os::windows::ffi::OsStringExt;
+        use std::os::windows::io::AsRawHandle;
+        use std::path::{Component, Prefix};
+        use windows::Win32::Foundation::{ERROR_HANDLE_EOF, HANDLE};
+        const FSCTL_ENUM_USN_DATA: u32 = 0x0009_00b3;
+        const DIRECTORY: u32 = 0x10;
+        const REPARSE_POINT: u32 = 0x400;
+        // A record's number; the top 16 bits are its reuse count.
+        const NUMBER: u64 = 0xffff_ffff_ffff;
+        const ROOT: u64 = 5;
+        let mut drives: Vec<u8> = places
+            .iter()
+            .filter_map(|place| match place.components().next() {
+                Some(Component::Prefix(prefix)) => match prefix.kind() {
+                    Prefix::Disk(letter) | Prefix::VerbatimDisk(letter) => Some(letter.to_ascii_uppercase()),
+                    _ => None,
+                },
+                _ => None,
+            })
+            .collect();
+        drives.sort_unstable();
+        drives.dedup();
+        let mut paths = Vec::new();
+        for letter in drives {
+            let drive = format!("{}:", letter as char);
+            let volume = File::open(format!(r"\\.\{drive}")).map_err(|err| match err.kind() {
+                io::ErrorKind::PermissionDenied => crate::t!("search.error.ntfs_admin", drive = drive),
+                _ => format!("{drive} {err}"),
+            })?;
+            // Folders by number, to make paths of once all are read; the names that fit, by their folder's number.
+            let mut folders: HashMap<u64, (u64, OsString)> = HashMap::new();
+            let mut fit: Vec<(u64, OsString)> = Vec::new();
+            let mut buf = vec![0u8; 1 << 20];
+            // MFT_ENUM_DATA_V0: from this record on, all changes.
+            let mut from = [0, 0, i64::MAX as u64];
+            loop {
+                if self.stop.load(Ordering::Relaxed) {
+                    return Ok(Vec::new());
+                }
+                let mut got = 0u32;
+                // SAFETY: the volume is open; both buffers live through the call, with their sizes.
+                let read = unsafe {
+                    windows::Win32::System::IO::DeviceIoControl(
+                        HANDLE(volume.as_raw_handle()),
+                        FSCTL_ENUM_USN_DATA,
+                        Some(from.as_ptr().cast()),
+                        size_of_val(&from) as u32,
+                        Some(buf.as_mut_ptr().cast()),
+                        buf.len() as u32,
+                        Some(&mut got),
+                        None,
+                    )
+                };
+                match read {
+                    Err(err) if err.code() == ERROR_HANDLE_EOF.to_hresult() => break,
+                    Err(err) => return Err(format!("{drive} {}", err.message())),
+                    Ok(()) => {}
+                }
+                let got = &buf[..(got as usize).min(buf.len())];
+                let Some(next) = got.get(..8) else { break };
+                from[0] = u64::from_ne_bytes(next.try_into().expect("8"));
+                // USN_RECORD_V2s: length, numbers at 8 and 16, attributes at 52, the name's length and place at 56 and 58.
+                let mut rest = &got[8..];
+                while rest.len() >= 60 {
+                    let n = |at: usize, len: usize| rest[at..at + len].iter().rev().fold(0u64, |n, &b| n << 8 | u64::from(b));
+                    let length = n(0, 4) as usize;
+                    if length < 60 || length > rest.len() {
+                        break;
+                    }
+                    let (number, parent, attributes) = (n(8, 8) & NUMBER, n(16, 8) & NUMBER, n(52, 4) as u32);
+                    let (name_len, name_at) = (n(56, 2) as usize, n(58, 2) as usize);
+                    let wide: Vec<u16> = rest.get(name_at..name_at + name_len).unwrap_or_default().chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).collect();
+                    let name = OsString::from_wide(&wide);
+                    let is_dir = attributes & DIRECTORY != 0;
+                    if number != ROOT && self.named(&name.to_string_lossy(), (attributes & REPARSE_POINT == 0).then_some(is_dir)) {
+                        fit.push((parent, name.clone()));
+                    }
+                    if is_dir {
+                        folders.insert(number, (parent, name));
+                    }
+                    rest = &rest[length..];
+                }
+            }
+            let mut made = HashMap::from([(ROOT, Some(PathBuf::from(format!("{drive}\\"))))]);
+            paths.extend(fit.into_iter().filter_map(|(parent, name)| Some(folder_path(parent, &folders, &mut made, 0)?.join(name))));
+        }
+        Ok(paths)
+    }
+}
+
+/// A folder's path by its folders up to the root, each made once; None for one not on the way to the root.
+#[cfg(windows)]
+fn folder_path(
+    number: u64,
+    folders: &HashMap<u64, (u64, std::ffi::OsString)>,
+    made: &mut HashMap<u64, Option<PathBuf>>,
+    depth: usize,
+) -> Option<PathBuf> {
+    if let Some(path) = made.get(&number) {
+        return path.clone();
+    }
+    let (parent, name) = folders.get(&number)?;
+    // A loop of folders, in a damaged table.
+    let path = (depth < 1024).then(|| folder_path(*parent, folders, made, depth + 1)).flatten().map(|dir| dir.join(name));
+    made.insert(number, path.clone());
+    path
 }
 
 struct Stat {
@@ -1151,7 +1298,8 @@ mod tests {
         run(query, &places(&query.places), &stop, &mut |event| {
             if let Event::Found(hit) = event {
                 let root = Path::new(&query.places);
-                let shown = hit.path.strip_prefix(root).unwrap().display().to_string();
+                // The same on Windows.
+                let shown = hit.path.strip_prefix(root).unwrap().display().to_string().replace('\\', "/");
                 found.push(match hit.group {
                     Some(group) => format!("{group}:{shown}"),
                     None => shown,
@@ -1331,6 +1479,32 @@ mod tests {
         found.sort();
         // One level down: crates/sc-core/Cargo.toml is two.
         assert_eq!(found, ["Cargo.toml"]);
+    }
+
+    /// Reads C:'s NTFS index, as administrator: `cargo test -p sc-core ntfs -- --ignored --nocapture`.
+    #[cfg(windows)]
+    #[test]
+    #[ignore]
+    fn reads_the_ntfs_index() {
+        let root = PathBuf::from(format!(r"C:\sc-ntfs-{}", std::process::id()));
+        for path in ["a.txt", "Sub/b.TXT", "Sub/Deeper/c.txt", "Sub/d.md"] {
+            fs::create_dir_all(root.join(path).parent().unwrap()).unwrap();
+            fs::write(root.join(path), "x").unwrap();
+        }
+        let query = |names: &str, depth, locate| Query { names: names.into(), places: root.display().to_string(), depth, locate, ..Query::default() };
+        for (names_, depth) in [("*.txt", None), ("*.txt", Some(0)), ("*", None), ("deep", Some(1))] {
+            let (indexed, walked) = (names(&query(names_, depth, true)), names(&query(names_, depth, false)));
+            assert_eq!(indexed, walked, "{names_} {depth:?}");
+            assert!(!walked.is_empty());
+        }
+        fs::remove_dir_all(&root).unwrap();
+        // The whole drive, for the time it takes.
+        for (names, locate) in [("no-such-name-at-all", true), ("*.dll", true), ("*.dll", false)] {
+            let (start, mut count) = (std::time::Instant::now(), 0);
+            let all = Query { names: names.into(), locate, ..Query::default() };
+            run(&all, &[PathBuf::from(r"C:\")], &AtomicBool::new(false), &mut |event| count += matches!(event, Event::Found(_)) as usize).unwrap();
+            println!("C: {names}, index {locate}: {count} in {:?}", start.elapsed());
+        }
     }
 
     #[test]

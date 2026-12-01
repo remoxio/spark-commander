@@ -4951,6 +4951,10 @@
     "description": "Find Files window (Alt+F7): error when Find text is on but its field is empty.",
     "message": "Find text names no text"
   },
+  "search.error.ntfs_admin": {
+    "description": "Find Files: error when 'From the NTFS index (administrator)' is ticked but the app does not run as administrator. {drive} is a drive, as C:. Spark Commander is the app's name; keep it.",
+    "message": "Reading the NTFS index of {drive} needs administrator rights: run Spark Commander as administrator."
+  },
   "search.error.older_number": {
     "description": "Find Files window (Alt+F7), Advanced page: error when the Older than field is no number. {text}: what was typed, e.g. abc.",
     "message": "Older than needs a number, not {text}"
@@ -4982,6 +4986,10 @@
   "search.locate": {
     "description": "Find Files window (Alt+F7), General page: checkbox: take the names from the system's locate database instead of reading the disk. locate is a program's name; keep it.",
     "message": "From the locate index"
+  },
+  "search.locate.ntfs": {
+    "description": "Find Files window (Alt+F7), General page, on Windows: checkbox: take the names from the drive's NTFS index (its master file table) instead of reading the folders, as fast as Everything; it works only when the app runs as administrator. NTFS is a name; keep it.",
+    "message": "From the NTFS index (administrator)"
   },
   "search.names.label": {
     "description": "Find Files window (Alt+F7), General page: label before the file names or masks field; the label column is narrow (90 px). Keep it short.",
