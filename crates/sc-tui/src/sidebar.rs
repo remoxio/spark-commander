@@ -173,6 +173,8 @@ impl App {
             KeyCode::F(7) | KeyCode::Insert if sidebar.tab == SidebarTab::Connections => self.new_connection(),
             KeyCode::F(4) if sidebar.tab == SidebarTab::Connections => self.edit_connection(),
             KeyCode::Delete | KeyCode::F(8) if sidebar.tab == SidebarTab::Connections => self.ask_delete_connection(),
+            // Blank on the key bar here, not the hidden panel's.
+            KeyCode::F(2 | 3 | 5 | 6) if sidebar.tab == SidebarTab::Connections => {}
             _ => return false,
         }
         true
@@ -390,7 +392,9 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
         return Rect::default();
     };
     let room = area.width as usize;
-    let height = area.height.saturating_sub(1) as usize;
+    // Connections' keys are on the key bar; the others have their line under the list.
+    let hint = sidebar.tab != SidebarTab::Connections;
+    let height = area.height.saturating_sub(u16::from(hint)) as usize;
     sidebar.at = sidebar.at.min(sidebar.rows.len().saturating_sub(1));
     if sidebar.at < sidebar.top {
         sidebar.top = sidebar.at;
@@ -443,11 +447,12 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
     }
     let keys = match sidebar.tab {
         SidebarTab::Tree => t!("scmd.sidebar.tree_keys"),
-        SidebarTab::Connections => t!("scmd.connections.keys"),
         SidebarTab::Operations => t!("scmd.jobs.keys"),
         _ => t!("scmd.list.keys"),
     };
-    buf.set_string(area.x, area.bottom().saturating_sub(1), fit(&keys, room), skin().panel);
+    if hint {
+        buf.set_string(area.x, area.bottom().saturating_sub(1), fit(&keys, room), skin().panel);
+    }
     sidebar.area = Rect::new(area.x, area.y, area.width, height as u16);
     sidebar.area
 }
@@ -475,6 +480,12 @@ mod tests {
         let typed = |app: &mut App, text: &str| text.chars().for_each(|c| app.key(key(KeyCode::Char(c))));
         let saved = || Connections::load().unwrap().saved;
         app.command(sc_core::menu::Command::SidebarConnections);
+        let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(100, 20)).unwrap();
+        terminal.draw(|frame| crate::ui::draw(frame, &mut app)).unwrap();
+        let bar: String = (0..100).map(|x| terminal.backend().buffer()[(x, 19)].symbol().to_owned()).collect();
+        assert!(bar.contains("4Edit") && bar.contains("7New") && bar.contains("8Delete") && !bar.contains("Copy"), "{bar}");
+        app.key(key(KeyCode::F(5)));
+        assert!(app.form.is_none() && app.chooser.is_none(), "F5 blank here");
         app.key(key(KeyCode::F(7)));
         assert!(matches!(app.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Protocols(None))), "its protocol first");
         app.key(key(KeyCode::Enter));

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Die Verbindung {name} löschen?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Öffnen  F7 Neu  F4 Bearbeiten  F8 Löschen  Esc Schließen"
-  },
   "scmd.copying": {
     "message": "{name} wird kopiert..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Versch"
+  },
+  "scmd.key_bar.new": {
+    "message": "Neu"
   },
   "scmd.key_bar.quit": {
     "message": "Ende"

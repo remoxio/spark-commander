@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "接続「{name}」を削除しますか？"
   },
-  "scmd.connections.keys": {
-    "message": "Enter 開く  F7 新規  F4 編集  F8 削除  Esc 閉じる"
-  },
   "scmd.copying": {
     "message": "{name} をコピーしています..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "移動"
+  },
+  "scmd.key_bar.new": {
+    "message": "新規"
   },
   "scmd.key_bar.quit": {
     "message": "終了"

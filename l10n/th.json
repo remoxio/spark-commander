@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "ลบการเชื่อมต่อ {name} หรือไม่"
   },
-  "scmd.connections.keys": {
-    "message": "Enter เปิด  F7 ใหม่  F4 แก้ไข  F8 ลบ  Esc ปิด"
-  },
   "scmd.copying": {
     "message": "กำลังคัดลอก {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "ย้าย"
+  },
+  "scmd.key_bar.new": {
+    "message": "ใหม่"
   },
   "scmd.key_bar.quit": {
     "message": "ออก"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "कनेक्शन {name} डिलीट करें?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter खोलें  F7 नया  F4 संपादित करें  F8 हटाएँ  Esc बंद करें"
-  },
   "scmd.copying": {
     "message": "{name} कॉपी हो रहा है..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "मूव"
+  },
+  "scmd.key_bar.new": {
+    "message": "नया"
   },
   "scmd.key_bar.quit": {
     "message": "बंद"

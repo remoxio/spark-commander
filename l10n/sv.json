@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Ta bort anslutningen {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Öppna  F7 Ny  F4 Redigera  F8 Ta bort  Esc Stäng"
-  },
   "scmd.copying": {
     "message": "Kopierar {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Flytta"
+  },
+  "scmd.key_bar.new": {
+    "message": "Ny"
   },
   "scmd.key_bar.quit": {
     "message": "Avsl."

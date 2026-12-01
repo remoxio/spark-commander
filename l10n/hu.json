@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Törli ezt a kapcsolatot: {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Megnyitás  F7 Új  F4 Szerkesztés  F8 Törlés  Esc Bezárás"
-  },
   "scmd.copying": {
     "message": "{name} másolása..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Mozgat"
+  },
+  "scmd.key_bar.new": {
+    "message": "Új"
   },
   "scmd.key_bar.quit": {
     "message": "Kilép"

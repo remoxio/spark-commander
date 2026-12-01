@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Kas kustutada ühendus {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Ava  F7 Uus  F4 Muuda  F8 Kustuta  Esc Sulge"
-  },
   "scmd.copying": {
     "message": "Faili {name} kopeerimine..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Nihuta"
+  },
+  "scmd.key_bar.new": {
+    "message": "Uus"
   },
   "scmd.key_bar.quit": {
     "message": "Välju"

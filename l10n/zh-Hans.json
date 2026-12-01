@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "删除连接“{name}”？"
   },
-  "scmd.connections.keys": {
-    "message": "Enter 打开  F7 新建  F4 编辑  F8 删除  Esc 关闭"
-  },
   "scmd.copying": {
     "message": "正在复制 {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "移动"
+  },
+  "scmd.key_bar.new": {
+    "message": "新建"
   },
   "scmd.key_bar.quit": {
     "message": "退出"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Dzēst savienojumu {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Atvērt  F7 Jauns  F4 Rediģēt  F8 Dzēst  Esc Aizvērt"
-  },
   "scmd.copying": {
     "message": "Kopē {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Pārv."
+  },
+  "scmd.key_bar.new": {
+    "message": "Jauns"
   },
   "scmd.key_bar.quit": {
     "message": "Iziet"

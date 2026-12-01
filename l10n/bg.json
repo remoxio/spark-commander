@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Да се изтрие ли връзката {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Отвори  F7 Нова  F4 Редактирай  F8 Изтрий  Esc Затвори"
-  },
   "scmd.copying": {
     "message": "Копиране на {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Прем."
+  },
+  "scmd.key_bar.new": {
+    "message": "Нова"
   },
   "scmd.key_bar.quit": {
     "message": "Изход"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Видалити підключення {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Відкрити  F7 Нове  F4 Змінити  F8 Видалити  Esc Закрити"
-  },
   "scmd.copying": {
     "message": "Копіювання {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Перем"
+  },
+  "scmd.key_bar.new": {
+    "message": "Нове"
   },
   "scmd.key_bar.quit": {
     "message": "Вихід"

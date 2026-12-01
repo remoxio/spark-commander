@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Ištrinti ryšį {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Atverti  F7 Naujas  F4 Taisyti  F8 Šalinti  Esc Uždaryti"
-  },
   "scmd.copying": {
     "message": "Kopijuojama {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Perkel"
+  },
+  "scmd.key_bar.new": {
+    "message": "Naujas"
   },
   "scmd.key_bar.quit": {
     "message": "Išeiti"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "De verbinding {name} verwijderen?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Openen  F7 Nieuw  F4 Bewerken  F8 Verwijderen  Esc Sluiten"
-  },
   "scmd.copying": {
     "message": "{name} kopiëren..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Verpl"
+  },
+  "scmd.key_bar.new": {
+    "message": "Nieuw"
   },
   "scmd.key_bar.quit": {
     "message": "Stop"

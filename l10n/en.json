@@ -4411,10 +4411,6 @@
     "description": "scmd: asked before a saved connection is deleted (F8 in the sidebar's Connections list). {name} is the connection's name.",
     "message": "Delete the connection {name}?"
   },
-  "scmd.connections.keys": {
-    "description": "scmd: the keys under the sidebar's Connections list. Keep it short; the keys' names stay.",
-    "message": "Enter Open  F7 New  F4 Edit  F8 Delete  Esc Close"
-  },
   "scmd.copying": {
     "description": "scmd (the terminal app), message while a server's or an archive's file is copied out to be viewed or edited. {name} is the file's name, e.g. \"report.pdf\".",
     "message": "Copying {name}..."
@@ -4586,6 +4582,10 @@
   "scmd.key_bar.move": {
     "description": "F6, move or rename: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",
     "message": "Move"
+  },
+  "scmd.key_bar.new": {
+    "description": "F7, a new saved connection: scmd's function key bar at the bottom while the sidebar's Connections list is open; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible (a connection: its gender where it matters).",
+    "message": "New"
   },
   "scmd.key_bar.quit": {
     "description": "F10, leaves scmd: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",

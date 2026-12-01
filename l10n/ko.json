@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "연결 {name}을(를) 삭제할까요?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter 열기  F7 새로 만들기  F4 편집  F8 삭제  Esc 닫기"
-  },
   "scmd.copying": {
     "message": "{name} 복사 중..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "이동"
+  },
+  "scmd.key_bar.new": {
+    "message": "새로"
   },
   "scmd.key_bar.quit": {
     "message": "종료"

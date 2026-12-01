@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Eliminare la connessione {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Invio Apri  F7 Nuova  F4 Modifica  F8 Elimina  Esc Chiudi"
-  },
   "scmd.copying": {
     "message": "Copia di {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Sposta"
+  },
+  "scmd.key_bar.new": {
+    "message": "Nuova"
   },
   "scmd.key_bar.quit": {
     "message": "Esci"

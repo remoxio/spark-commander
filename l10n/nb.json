@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Slette tilkoblingen {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Åpne  F7 Ny  F4 Rediger  F8 Slett  Esc Lukk"
-  },
   "scmd.copying": {
     "message": "Kopierer {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Flytt"
+  },
+  "scmd.key_bar.new": {
+    "message": "Ny"
   },
   "scmd.key_bar.quit": {
     "message": "Slutt"

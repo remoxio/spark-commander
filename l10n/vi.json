@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Xóa kết nối {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Mở  F7 Mới  F4 Sửa  F8 Xóa  Esc Đóng"
-  },
   "scmd.copying": {
     "message": "Đang sao chép {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Chuyển"
+  },
+  "scmd.key_bar.new": {
+    "message": "Mới"
   },
   "scmd.key_bar.quit": {
     "message": "Thoát"

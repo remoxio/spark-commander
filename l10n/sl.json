@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Izbrišem povezavo {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Odpri  F7 Nova  F4 Uredi  F8 Izbriši  Esc Zapri"
-  },
   "scmd.copying": {
     "message": "Kopiranje {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Premik"
+  },
+  "scmd.key_bar.new": {
+    "message": "Nova"
   },
   "scmd.key_bar.quit": {
     "message": "Izhod"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Voleu suprimir la connexió {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Obre  F7 Nova  F4 Edita  F8 Suprimeix  Esc Tanca"
-  },
   "scmd.copying": {
     "message": "S’està copiant {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Mou"
+  },
+  "scmd.key_bar.new": {
+    "message": "Nova"
   },
   "scmd.key_bar.quit": {
     "message": "Surt"

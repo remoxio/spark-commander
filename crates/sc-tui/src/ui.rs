@@ -12,8 +12,13 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use crate::App;
 use crate::skin::skin;
 
-/// The panels' function keys.
-fn keys() -> [String; 10] {
+/// The function keys: the panels', or the sidebar's Connections'.
+fn keys(app: &App) -> [String; 10] {
+    if app.sidebar.as_ref().is_some_and(|sidebar| sidebar.tab == sc_core::sidebar::SidebarTab::Connections) {
+        let none = String::new;
+        let [help, edit, new, delete, menu, quit] = ["help", "edit", "new", "delete", "menu", "quit"].map(|key| sc_core::l10n::tr(&format!("scmd.key_bar.{key}")));
+        return [help, none(), none(), edit, none(), none(), new, delete, menu, quit];
+    }
     [
         t!("scmd.key_bar.help"),
         sc_core::menu::button_label(sc_core::menu::Command::RenameInPlace),
@@ -95,7 +100,7 @@ fn draw_panels(frame: &mut Frame, app: &mut App) {
     }
     app.places.keys = keys;
     if key_bar_shown {
-        key_bar(buf, keys, &self::keys());
+        key_bar(buf, keys, &self::keys(app));
     }
     command_line(frame, command, app);
     let screen = frame.area();

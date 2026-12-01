@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Smazat připojení {name}?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Otevřít  F7 Nové  F4 Upravit  F8 Smazat  Esc Zavřít"
-  },
   "scmd.copying": {
     "message": "Kopírování {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Přesun"
+  },
+  "scmd.key_bar.new": {
+    "message": "Nové"
   },
   "scmd.key_bar.quit": {
     "message": "Konec"

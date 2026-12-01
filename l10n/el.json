@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "Διαγραφή της σύνδεσης {name};"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Άνοιγμα  F7 Νέα  F4 Επεξεργασία  F8 Διαγραφή  Esc Κλείσιμο"
-  },
   "scmd.copying": {
     "message": "Αντιγραφή του {name}..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Μετακ"
+  },
+  "scmd.key_bar.new": {
+    "message": "Νέα"
   },
   "scmd.key_bar.quit": {
     "message": "Έξοδος"

@@ -3308,9 +3308,6 @@
   "scmd.connections.delete_confirm": {
     "message": "{name} bağlantısı silinsin mi?"
   },
-  "scmd.connections.keys": {
-    "message": "Enter Aç  F7 Yeni  F4 Düzenle  F8 Sil  Esc Kapat"
-  },
   "scmd.copying": {
     "message": "{name} kopyalanıyor..."
   },
@@ -3439,6 +3436,9 @@
   },
   "scmd.key_bar.move": {
     "message": "Taşı"
+  },
+  "scmd.key_bar.new": {
+    "message": "Yeni"
   },
   "scmd.key_bar.quit": {
     "message": "Çık"
