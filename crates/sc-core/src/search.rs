@@ -1200,20 +1200,10 @@ fn duplicates(found: Vec<Found>, how: Duplicates, stop: &AtomicBool) -> Vec<Foun
     }
     let mut sets: Vec<Vec<Found>> = sets.into_values().filter(|set| set.len() > 1).collect();
     if how.content {
-        let mut same = Vec::new();
-        for set in sets {
-            let mut by_content: HashMap<[u8; 16], Vec<Found>> = HashMap::new();
-            for hit in set {
-                if stop.load(Ordering::Relaxed) {
-                    break;
-                }
-                if let Ok(digest) = md5_of(&hit.path) {
-                    by_content.entry(digest).or_default().push(hit);
-                }
-            }
-            same.extend(by_content.into_values().filter(|set| set.len() > 1));
-        }
-        sets = same;
+        // Files of a size mostly differ early: their first 64 KiB first, then the whole of those still alike.
+        let (whole, partly) = split_by(sets, stop, |path| md5_of(path, HEAD)).into_iter().partition(|set| set[0].size <= HEAD);
+        sets = whole;
+        sets.extend(split_by(partly, stop, |path| md5_of(path, u64::MAX)));
     }
     for set in &mut sets {
         set.sort_by(|a, b| a.path.cmp(&b.path));
@@ -1223,13 +1213,50 @@ fn duplicates(found: Vec<Found>, how: Duplicates, stop: &AtomicBool) -> Vec<Foun
     numbered.flat_map(|(group, set)| set.into_iter().map(move |hit| Found { group: Some(group), ..hit })).collect()
 }
 
-fn md5_of(path: &Path) -> io::Result<[u8; 16]> {
+const HEAD: u64 = 64 << 10;
+
+/// Each set split by its files' digests, a thread a core: those alike stay together, one alone goes.
+fn split_by(sets: Vec<Vec<Found>>, stop: &AtomicBool, digest: impl Fn(&Path) -> io::Result<[u8; 16]> + Sync) -> Vec<Vec<Found>> {
+    let files: Vec<&Path> = sets.iter().flatten().map(|hit| hit.path.as_path()).collect();
+    let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
+    let mut digests = vec![None; files.len()];
+    std::thread::scope(|scope| {
+        let (files, digest) = (&files, &digest);
+        // Every n-th file a thread: a set's files, one size, go to different ones.
+        let parts: Vec<_> = (0..threads)
+            .map(|first| {
+                scope.spawn(move || {
+                    let mine = files.iter().enumerate().skip(first).step_by(threads);
+                    mine.map(|(at, path)| (at, (!stop.load(Ordering::Relaxed)).then(|| digest(path).ok()).flatten())).collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        for part in parts {
+            for (at, found) in part.join().expect("digests") {
+                digests[at] = found;
+            }
+        }
+    });
+    let mut digests = digests.into_iter();
+    let split = sets.into_iter().flat_map(|set| {
+        let mut alike: HashMap<[u8; 16], Vec<Found>> = HashMap::new();
+        for hit in set {
+            if let Some(Some(digest)) = digests.next() {
+                alike.entry(digest).or_default().push(hit);
+            }
+        }
+        alike.into_values().filter(|set| set.len() > 1)
+    });
+    split.collect()
+}
+
+/// The MD5 of a file's first `limit` bytes; an online-only file is not downloaded for it.
+fn md5_of(path: &Path, limit: u64) -> io::Result<[u8; 16]> {
     if fs::metadata(path).is_ok_and(|meta| crate::online_only(&meta)) {
         return Err(io::ErrorKind::Unsupported.into());
     }
-    let mut file = File::open(path)?;
     let mut hasher = md5::Md5::new();
-    io::copy(&mut file, &mut hasher)?;
+    io::copy(&mut io::BufReader::with_capacity(256 << 10, File::open(path)?.take(limit)), &mut hasher)?;
     Ok(hasher.finalize().into())
 }
 
@@ -1409,6 +1436,15 @@ mod tests {
         assert_eq!(names(&query(named)), ["0:a.txt", "0:copy/a.txt", "0:other/a.txt"]);
         let same = Duplicates { name: true, size: true, content: true };
         assert_eq!(names(&query(same)), ["0:a.txt", "0:copy/a.txt"]);
+        // Alike in their first 64 KiB, one differing after them: the whole is compared.
+        let big = vec![7; HEAD as usize + 10];
+        let mut other = big.clone();
+        other[HEAD as usize + 5] = 8;
+        for (path, data) in [("big1.bin", &big), ("sub/big2.bin", &big), ("big3.bin", &other)] {
+            fs::write(root.join(path), data).unwrap();
+        }
+        let content = Duplicates { name: false, size: true, content: true };
+        assert_eq!(names(&Query { names: "big*".into(), ..query(content) }), ["0:big1.bin", "0:sub/big2.bin"]);
         fs::remove_dir_all(root).unwrap();
     }
 
