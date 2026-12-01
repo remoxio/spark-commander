@@ -22,7 +22,7 @@ for vendored in 7zip/$PLATFORM/7zz:fetch.sh pdfium/$PLATFORM/libpdfium.dylib:fet
 done
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
 
-cargo build --release -p sc-gui --target "$TRIPLE"
+cargo build --release --locked -p sc-gui --target "$TRIPLE"
 
 # Programs in MacOS, libraries in Frameworks (sc-core's bundled.rs looks there), the rest in Resources.
 APP="$OUT/Spark Commander.app"

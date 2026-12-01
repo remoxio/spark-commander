@@ -21,7 +21,7 @@ VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
 
 if [ -z "${BIN:-}" ]; then
     [ "$ARCH" = "$(uname -m)" ] || { echo "BIN: a folder with the programs built for $ARCH" >&2; exit 1; }
-    cargo build --release -p sc-gui -p sc-tui
+    cargo build --release --locked -p sc-gui -p sc-tui
     BIN=${CARGO_TARGET_DIR:-target}/release
 fi
 

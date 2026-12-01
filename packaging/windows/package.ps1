@@ -12,7 +12,7 @@ foreach ($file in "7zip\$platform\7z.exe", "pdfium\$platform\pdfium.dll") {
 $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"$' | Select-Object -First 1).Matches.Groups[1].Value
 
 $target = "$Arch-pc-windows-msvc"
-cargo build --release --target $target -p sc-gui -p sc-tui
+cargo build --release --locked --target $target -p sc-gui -p sc-tui
 if ($LASTEXITCODE) { throw 'cargo build failed' }
 $bin = "target\$target\release"
 
