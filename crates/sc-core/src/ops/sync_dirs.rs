@@ -1,6 +1,6 @@
 //! Synchronize Dirs as Total Commander's: two trees compared, made alike in one queued job.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::ffi::OsString;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
@@ -139,10 +139,12 @@ impl Walk<'_> {
         at(rel);
         let left = if sides.0 { listing(self.left, rel)? } else { Vec::new() };
         let right = if sides.1 { listing(self.right, rel)? } else { Vec::new() };
-        let names: BTreeSet<&OsString> = left.iter().chain(&right).map(|entry| &entry.name).collect();
-        for name in names {
-            let find = |list: &[Entry]| list.iter().find(|entry| entry.name == *name).cloned();
-            let (l, r) = (find(&left), find(&right));
+        // By name: a folder of 20,000 is not searched 20,000 times.
+        let by_name = |list: Vec<Entry>| -> HashMap<OsString, Entry> { list.into_iter().map(|entry| (entry.name.clone(), entry)).collect() };
+        let (mut left, mut right) = (by_name(left), by_name(right));
+        let names: BTreeSet<OsString> = left.keys().chain(right.keys()).cloned().collect();
+        for name in &names {
+            let (l, r) = (left.remove(name), right.remove(name));
             let path = rel.join(name);
             let dir = l.as_ref().or(r.as_ref()).is_some_and(|entry| entry.is_dir);
             match (&l, &r) {
