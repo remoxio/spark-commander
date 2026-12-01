@@ -463,8 +463,8 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
     let rest = rest.trim_end();
     match rest.width() + 1 + last.width() <= room && !rest.is_empty() {
         true => {
-            buf.set_string(area.x, footer, rest, skin().panel);
-            buf.set_string(area.right() - last.width() as u16, footer, last, skin().panel);
+            keys_line(buf, area.x, footer, rest);
+            keys_line(buf, area.right() - last.width() as u16, footer, last);
         }
         false => {
             buf.set_string(area.x, footer, fit(&keys, room), skin().panel);
@@ -472,6 +472,17 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
     }
     sidebar.area = Rect::new(area.x, area.y, area.width, height as u16);
     sidebar.area
+}
+
+/// `Enter Open  Esc Close`: each key in the headings' colour, what it does in the panel's.
+fn keys_line(buf: &mut Buffer, x: u16, y: u16, text: &str) {
+    let mut at = x;
+    for part in text.split("  ") {
+        let (key, what) = part.split_once(' ').unwrap_or((part, ""));
+        buf.set_string(at, y, key, skin().header);
+        buf.set_string(at + key.width() as u16 + 1, y, what, skin().panel);
+        at += (part.width() + 2) as u16;
+    }
 }
 
 /// The section's name, for the panel's top border.
