@@ -78,6 +78,8 @@ pub fn split(file: PathBuf, dir: PathBuf, size: u64) -> Task {
                 );
                 crc_out.write_all(text.as_bytes())
             })();
+            // Closed before a removal below: Windows deletes no open file.
+            drop(crc_out);
             if result.is_err() {
                 for path in written {
                     let _ = std::fs::remove_file(path);
@@ -202,6 +204,8 @@ pub fn combine(parts: Parts, target: PathBuf) -> Task {
                 }
                 Ok::<_, io::Error>(crc.finalize())
             })();
+            // Closed before a removal below: Windows deletes no open file.
+            drop(out);
             let found = match combined {
                 Ok(found) => found,
                 Err(err) => {
