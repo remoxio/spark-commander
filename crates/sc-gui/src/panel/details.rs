@@ -28,7 +28,8 @@ impl DetailsCache {
         let (read, mut reads) = futures::channel::mpsc::unbounded();
         std::thread::spawn(move || {
             for (key, is_dir) in asked {
-                let details = sc_core::details::read(&key.0, is_dir);
+                // A file that panics its reader shows no details; the files after it still do.
+                let details = std::panic::catch_unwind(|| sc_core::details::read(&key.0, is_dir)).unwrap_or_default();
                 if read.unbounded_send((key, details)).is_err() {
                     break;
                 }

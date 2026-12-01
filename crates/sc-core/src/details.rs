@@ -131,7 +131,8 @@ fn bytes<const N: usize>(file: &mut File, at: u64) -> Option<[u8; N]> {
 }
 
 fn seconds(count: f64, per_second: f64) -> Option<Duration> {
-    (per_second > 0. && count >= 0. && count.is_finite()).then(|| Duration::from_secs_f64(count / per_second))
+    // A broken header's count (huge, negative, NaN) is no length, not a panic.
+    (per_second > 0.).then(|| Duration::try_from_secs_f64(count / per_second).ok()).flatten()
 }
 
 /// The box `kind` between `at` and `end`: where its content starts and ends.
@@ -377,6 +378,7 @@ mod tests {
         mp4.extend(90_500u32.to_be_bytes());
         let mp4 = file_of("a.mp4", &mp4);
         assert_eq!(length(&mp4, "mp4"), Some(Duration::from_millis(90_500)));
+        assert_eq!([seconds(1e300, 1e-9), seconds(-1., 1.), seconds(f64::NAN, 1.), seconds(1., 0.)], [None; 4]);
         for path in [wav, flac, mp4] {
             let _ = std::fs::remove_file(path);
         }
