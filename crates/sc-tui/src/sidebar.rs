@@ -10,6 +10,7 @@ use sc_core::remote::{Address, Scheme};
 use sc_core::sidebar::{FolderTree, Group, SidebarTab};
 use sc_core::system::devices::{self, Device, Volume, VolumeKind};
 use sc_core::t;
+use unicode_width::UnicodeWidthStr;
 
 use crate::dialog::{Choice, Chooser, Form, List};
 use crate::skin::skin;
@@ -392,9 +393,8 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
         return Rect::default();
     };
     let room = area.width as usize;
-    // Connections' keys are on the key bar; the others have their line under the list.
-    let hint = sidebar.tab != SidebarTab::Connections;
-    let height = area.height.saturating_sub(u16::from(hint)) as usize;
+    // Under the list, as a panel's: a line, then the keys (Connections' F-keys are on the key bar).
+    let height = area.height.saturating_sub(2) as usize;
     sidebar.at = sidebar.at.min(sidebar.rows.len().saturating_sub(1));
     if sidebar.at < sidebar.top {
         sidebar.top = sidebar.at;
@@ -450,8 +450,25 @@ pub fn draw(buf: &mut Buffer, area: Rect, app: &mut App) -> Rect {
         SidebarTab::Operations => t!("scmd.jobs.keys"),
         _ => t!("scmd.list.keys"),
     };
-    if hint {
-        buf.set_string(area.x, area.bottom().saturating_sub(1), fit(&keys, room), skin().panel);
+    if area.height > 2 && area.x > 0 {
+        let [horiz, left, right, _] = skin().split;
+        let line = area.bottom() - 2;
+        buf.set_string(area.x - 1, line, left, skin().panel);
+        buf.set_string(area.right(), line, right, skin().panel);
+        (area.x..area.right()).for_each(|x| buf.set_string(x, line, horiz, skin().panel));
+    }
+    // Esc's at the right corner, the rest at the left.
+    let footer = area.bottom().saturating_sub(1);
+    let (rest, last) = keys.rsplit_once("  ").unwrap_or(("", &keys));
+    let rest = rest.trim_end();
+    match rest.width() + 1 + last.width() <= room && !rest.is_empty() {
+        true => {
+            buf.set_string(area.x, footer, rest, skin().panel);
+            buf.set_string(area.right() - last.width() as u16, footer, last, skin().panel);
+        }
+        false => {
+            buf.set_string(area.x, footer, fit(&keys, room), skin().panel);
+        }
     }
     sidebar.area = Rect::new(area.x, area.y, area.width, height as u16);
     sidebar.area
