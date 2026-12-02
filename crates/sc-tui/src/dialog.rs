@@ -215,7 +215,7 @@ impl Form {
         // Within the frame and its padding.
         let room = width.saturating_sub(4) as usize;
         let buttons = button_rows(&self.buttons, room);
-        let rows: u16 = self
+        let heights: Vec<u16> = self
             .fields
             .iter()
             .map(|field| match field {
@@ -223,7 +223,8 @@ impl Form {
                 Field::Check { .. } | Field::Choice { .. } => 1,
                 Field::Note(text) => wrap(text, room).len() as u16,
             })
-            .sum();
+            .collect();
+        let rows: u16 = heights.iter().sum();
         let height = (rows + 3 + buttons.len().max(1) as u16).min(area.height);
         let at = Rect::new(
             area.x + area.width.saturating_sub(width) / 2,
@@ -243,8 +244,15 @@ impl Form {
         let room = inner.width as usize;
         let mut y = inner.y;
         let mut cursor = None;
-        for (ix, field) in self.fields.iter().enumerate() {
-            if y >= inner.bottom() {
+        // Taller than the screen: from a field that shows the focused one.
+        let shown = inner.height.saturating_sub(1 + buttons.len().max(1) as u16);
+        // A question's notes leave the focus past them.
+        let (focus, mut first) = (self.focus.min(heights.len().saturating_sub(1)), 0);
+        while first < focus && heights[first..=focus].iter().sum::<u16>() > shown {
+            first += 1;
+        }
+        for (ix, field) in self.fields.iter().enumerate().skip(first) {
+            if y + heights[ix] > inner.y + shown {
                 break;
             }
             let focused = ix == self.focus;

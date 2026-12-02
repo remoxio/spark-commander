@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use sc_core::search::{self, Age, Duplicates, Event, Query, SizeOp, Text, Unit};
+use sc_core::search::{self, Age, Attribute, Duplicates, Event, Found, Query, SizeOp, Text, Unit};
 use sc_core::{TabMark, t};
 
 use crate::dialog::Form;
@@ -61,15 +61,23 @@ impl App {
         if !form.checked(8) {
             return self.search(query);
         }
-        // The Advanced page's: dates, size and duplicates, as the window's; empty, not asked.
+        // The Advanced page's, as the window's; empty or Either, not asked.
         let ages: Vec<String> = Age::ALL.iter().map(|age| age.name()).collect();
         let days = Age::ALL.iter().position(|&age| age == Age::Days).unwrap_or(0);
-        let form = Form::new(format!("{}: {}", t!("search.title"), t!("search.page.advanced")))
+        let wanted = vec![t!("search.attribute.either"), t!("search.attribute.must"), t!("search.attribute.must_not")];
+        let mut form = Form::new(format!("{}: {}", t!("search.title"), t!("search.page.advanced")))
+            .text(&format!("{} ({})", t!("search.between.label"), search::today()), "", Vec::new())
+            .text(&t!("search.between.and"), "", Vec::new())
             .text(&t!("search.newer.label"), "", Vec::new())
             .choice("", ages.clone(), days)
             .text(&t!("search.older.label"), "", Vec::new())
             .choice("", ages, days)
             .text(&format!("{} (> 10 MB, < 1 KB)", t!("search.size.label")), "", Vec::new())
+            .note(&t!("search.attributes.label"));
+        for attribute in Attribute::ALL {
+            form = form.choice(&format!("  {}", attribute.name()), wanted.clone(), 0);
+        }
+        let form = form
             .check(&t!("search.duplicates.label"), false)
             .check(&t!("search.duplicates.name"), true)
             .check(&t!("search.duplicates.size"), true)
@@ -78,6 +86,12 @@ impl App {
     }
 
     pub(crate) fn find_files_advanced(&mut self, mut query: Query, form: &Form) {
+        // Fields: 0 and 1 the days, 2 to 5 the ages, 6 the size, 7 a note, 8 to 12 the attributes, 13 to 16 duplicates.
+        let between = || match (form.value(0).trim(), form.value(1).trim()) {
+            ("", "") => Ok(None),
+            ("", _) | (_, "") => Err(t!("search.error.between_days")),
+            (from, to) => Ok(Some((from.to_owned(), to.to_owned()))),
+        };
         let age = |at: usize, error: fn(&str) -> String| -> Result<Option<(u32, Age)>, String> {
             let text = form.value(at).trim();
             let unit = Age::ALL[form.chosen(at + 1).min(Age::ALL.len() - 1)];
@@ -87,7 +101,7 @@ impl App {
             }
         };
         let size = || -> Result<Option<(SizeOp, u64, Unit)>, String> {
-            let text = form.value(4).trim();
+            let text = form.value(6).trim();
             if text.is_empty() {
                 return Ok(None);
             }
@@ -101,15 +115,22 @@ impl App {
             bytes.map(|bytes| Some((op, bytes, Unit::Bytes))).ok_or_else(|| t!("search.error.size_number", text = text))
         };
         let read = (|| {
-            query.newer = age(0, |text| t!("search.error.newer_number", text = text))?;
-            query.older = age(2, |text| t!("search.error.older_number", text = text))?;
+            query.between = between()?;
+            query.newer = age(2, |text| t!("search.error.newer_number", text = text))?;
+            query.older = age(4, |text| t!("search.error.older_number", text = text))?;
             query.size = size()?;
             Ok::<_, String>(())
         })();
         if let Err(err) = read {
             return self.say(err, true);
         }
-        query.duplicates = form.checked(5).then(|| Duplicates { name: form.checked(6), size: form.checked(7), content: form.checked(8) });
+        let attributes = Attribute::ALL.into_iter().enumerate().filter_map(|(at, attribute)| match form.chosen(8 + at) {
+            1 => Some((attribute, true)),
+            2 => Some((attribute, false)),
+            _ => None,
+        });
+        query.attributes = attributes.collect();
+        query.duplicates = form.checked(13).then(|| Duplicates { name: form.checked(14), size: form.checked(15), content: form.checked(16) });
         self.search(query);
     }
 
@@ -128,20 +149,20 @@ impl App {
         self.searching = Some(Searching { stop: stop.clone(), folder: folder.clone(), side: self.active, root, tab: None });
         let sender = self.done.0.clone();
         self.background(move || {
-            let (mut batch, mut sent, mut found, mut dirs) = (Vec::<PathBuf>::new(), Instant::now(), 0usize, 0usize);
+            let (mut batch, mut sent, mut found, mut dirs) = (Vec::<Found>::new(), Instant::now(), 0usize, 0usize);
             let ran = search::run(&query, &places, &stop, &mut |event| {
                 match event {
                     Event::Folder(at) => *folder.lock().unwrap_or_else(|err| err.into_inner()) = at.display().to_string(),
                     // A file inside an archive is shown by its archive in the window's list; here the panel lists files.
                     Event::Found(hit) if hit.member.is_none() => {
                         (found, dirs) = (found + 1, dirs + usize::from(hit.is_dir));
-                        batch.push(hit.path);
+                        batch.push(hit);
                     }
                     Event::Found(_) => {}
                 }
                 if !batch.is_empty() && sent.elapsed() >= EVERY {
-                    let paths = std::mem::take(&mut batch);
-                    let _ = sender.send(Box::new(move |app: &mut App| app.found_more(paths)));
+                    let found = std::mem::take(&mut batch);
+                    let _ = sender.send(Box::new(move |app: &mut App| app.found_more(found)));
                     sent = Instant::now();
                 }
             });
@@ -161,15 +182,15 @@ impl App {
     }
 
     /// Found meanwhile: the first files show the search's list in the panel, the others join it there.
-    fn found_more(&mut self, paths: Vec<PathBuf>) {
-        let Some(side) = self.searching.as_ref().map(|searching| searching.side).filter(|_| !paths.is_empty()) else {
+    fn found_more(&mut self, found: Vec<Found>) {
+        let Some(side) = self.searching.as_ref().map(|searching| searching.side).filter(|_| !found.is_empty()) else {
             return;
         };
         let Some(searching) = &mut self.searching else { return };
         if let Some(mark) = searching.tab {
             // Unless the tab went elsewhere since.
             if let Some(panel) = self.sides[side].tabs.marked_mut(mark) {
-                panel.add_found(paths);
+                panel.add_found(found);
             }
             return;
         }
@@ -177,7 +198,7 @@ impl App {
         self.drop_move(side);
         let tabs = &mut self.sides[side].tabs;
         let mut moved = tabs.start_move();
-        moved.show_found_in(root, paths);
+        moved.show_found_in(root, found);
         match tabs.current().is_locked() {
             // A locked tab keeps its folder: the list in a tab beside it.
             true => tabs.add(moved.copy_elsewhere()),
@@ -263,37 +284,66 @@ mod tests {
         searched(&mut app);
         assert!(app.panel().is_found(), "the panel lists what it found");
         assert_eq!(listed(&app), ["deep/er/notes.txt"], "the .txt with the text; not other.txt, nor readme.md");
+        let found = &app.panel().entries()[1];
+        assert_eq!(app.panel().found_line(found), Some(&(1, "the needle is here".to_owned())), "the line, for the status line");
         std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
-    fn finds_by_size_and_duplicates_from_the_advanced_page() {
+    fn finds_by_the_advanced_page_and_keeps_duplicates_together() {
         let root = std::env::temp_dir().join(format!("sc-tui-search-more-{}", std::process::id()));
         std::fs::create_dir_all(root.join("copy")).unwrap();
-        for (path, data) in [("big.bin", "0123456789"), ("copy/big.bin", "0123456789"), ("small.bin", "01"), ("copy/small.bin", "ab")] {
+        for (path, data) in [("a.bin", "0123456789"), ("copy/a.bin", "0123456789"), ("b.bin", "01"), ("copy/b.bin", "ab"), (".hidden", "x"), ("old.txt", "old")] {
             std::fs::write(root.join(path), data).unwrap();
         }
+        let january = std::time::UNIX_EPOCH + Duration::from_secs(1_579_089_600);
+        std::fs::File::options().write(true).open(root.join("old.txt")).unwrap().set_modified(january).unwrap();
         let mut app = App::new(Settings::default(), &Session::default(), [root.clone()].into_iter());
-        let search = |app: &mut App, size: &str, duplicates: bool| {
+        let tabs = |app: &mut App, n: usize| (0..n).for_each(|_| key(app, KeyCode::Tab));
+        let search = |app: &mut App, page: &dyn Fn(&mut App)| {
             app.command(sc_core::menu::Command::Search);
-            (0..8).for_each(|_| key(app, KeyCode::Tab));
+            tabs(app, 8);
             key(app, KeyCode::Char(' '));
             key(app, KeyCode::Enter);
-            (0..4).for_each(|_| key(app, KeyCode::Tab));
-            typed(app, size);
-            if duplicates {
-                key(app, KeyCode::Tab);
-                key(app, KeyCode::Char(' '));
-            }
+            page(app);
             key(app, KeyCode::Enter);
             searched(app);
         };
-        search(&mut app, "> 5", false);
-        assert_eq!(listed(&app), ["big.bin", "copy/big.bin"]);
+        search(&mut app, &|app| {
+            tabs(app, 6);
+            typed(app, "> 5");
+        });
+        assert_eq!(listed(&app), ["a.bin", "copy/a.bin"]);
         key(&mut app, KeyCode::Backspace);
-        // Same name and size: both pairs; the small ones differ in content, but that is not asked.
-        search(&mut app, "", true);
-        assert_eq!(listed(&app), ["big.bin", "copy/big.bin", "copy/small.bin", "small.bin"]);
+        search(&mut app, &|app| {
+            typed(app, "2020-01-01");
+            tabs(app, 1);
+            typed(app, "2020-01-31");
+        });
+        assert_eq!(listed(&app), ["old.txt"]);
+        key(&mut app, KeyCode::Backspace);
+        // Not a folder, and hidden; the note before the attributes is passed over.
+        search(&mut app, &|app| {
+            tabs(app, 7);
+            (0..2).for_each(|_| key(app, KeyCode::Right));
+            tabs(app, 1);
+            key(app, KeyCode::Right);
+        });
+        assert_eq!(listed(&app), [".hidden"]);
+        key(&mut app, KeyCode::Backspace);
+        // Same name and size: both pairs, each set together though by name they are not.
+        search(&mut app, &|app| {
+            tabs(app, 12);
+            key(app, KeyCode::Char(' '));
+        });
+        let panel = app.panel();
+        let names: Vec<String> = panel.entries().iter().skip(1).map(|entry| entry.name.to_string_lossy().replace('\\', "/")).collect();
+        assert_eq!(names, ["a.bin", "copy/a.bin", "b.bin", "copy/b.bin"]);
+        assert_eq!((1..=4).map(|at| panel.ends_set(at)).collect::<Vec<_>>(), [false, true, false, true]);
+        key(&mut app, KeyCode::Backspace);
+        // One day of two: said, not searched.
+        search(&mut app, &|app| typed(app, "2020-01-01"));
+        assert!(app.message.as_ref().is_some_and(|message| message.error), "Date between needs both days");
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

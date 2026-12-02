@@ -323,6 +323,8 @@ pub struct Panel {
     found: Option<Vec<PathBuf>>,
     /// What the path bar calls them.
     found_label: &'static str,
+    /// A search's found files by their name here, those in a set of duplicates or with a line.
+    notes: HashMap<OsString, search::Found>,
     /// Where the tab has been, for Back and Forward.
     pub history: History,
     /// A server's folder shown as kept (`listings`): when it was listed.
@@ -406,6 +408,7 @@ impl Panel {
             view: View::Full,
             found: None,
             found_label: "Search results:",
+            notes: HashMap::new(),
             history: History::default(),
             listed: None,
         };
@@ -522,6 +525,7 @@ impl Panel {
         self.found = None;
         self.marked.clear();
         self.measured.clear();
+        self.notes.clear();
         self.path = path;
         self.show(entries, None);
         Ok(())
@@ -538,6 +542,7 @@ impl Panel {
         self.found = None;
         self.marked.clear();
         self.measured.clear();
+        self.notes.clear();
         self.path = path;
         self.show(entries, None);
         Ok(())
@@ -1132,6 +1137,9 @@ impl Panel {
         match &mut self.found {
             Some(found) => {
                 found.iter_mut().filter(|path| **path == from).for_each(|path| *path = target.clone());
+                if let Some(note) = self.notes.remove(name) {
+                    self.notes.insert(shown.clone(), note);
+                }
                 let entries = self.found_entries();
                 self.show(entries, Some(shown));
                 Ok(())
@@ -1264,14 +1272,22 @@ impl Panel {
     }
 
     /// A search's list while it goes on: by their path from `root`, the folder searched.
-    pub fn show_found_in(&mut self, root: PathBuf, paths: Vec<PathBuf>) {
-        self.show_listed(root, paths, "Search results:");
+    pub fn show_found_in(&mut self, root: PathBuf, found: Vec<search::Found>) {
+        self.show_listed(root, Vec::new(), "Search results:");
+        self.add_found(found);
     }
 
     /// More found meanwhile, with those listed; the cursor stays on its entry.
-    pub fn add_found(&mut self, paths: Vec<PathBuf>) {
+    pub fn add_found(&mut self, found: Vec<search::Found>) {
         if self.found.is_none() {
             return;
+        }
+        let mut paths = Vec::with_capacity(found.len());
+        for hit in found {
+            paths.push(hit.path.clone());
+            if hit.group.is_some() || hit.line.is_some() {
+                self.notes.insert(self.listed_name(&hit.path), hit);
+            }
         }
         let at = self.entries.get(self.cursor).map(|entry| entry.name.clone());
         let mut entries = std::mem::take(&mut self.entries);
@@ -1311,6 +1327,7 @@ impl Panel {
         self.archive = None;
         self.marked.clear();
         self.measured.clear();
+        self.notes.clear();
         self.path = root;
         self.found = Some(paths);
         let entries = self.found_entries();
@@ -1320,6 +1337,21 @@ impl Panel {
     /// Showing search results.
     pub fn is_found(&self) -> bool {
         self.found.is_some()
+    }
+
+    /// The first line with the text searched for in this found file, numbered.
+    pub fn found_line(&self, entry: &Entry) -> Option<&(u64, String)> {
+        self.notes.get(&entry.name)?.line.as_ref()
+    }
+
+    /// The last of a set of duplicates, the next being of another.
+    pub fn ends_set(&self, at: usize) -> bool {
+        let set = |at: usize| self.entries.get(at).and_then(|entry| self.notes.get(&entry.name)?.group);
+        set(at).is_some() && set(at) != set(at + 1)
+    }
+
+    fn listed_name(&self, path: &Path) -> OsString {
+        path.strip_prefix(&self.path).unwrap_or(path).as_os_str().to_owned()
     }
 
     /// The found that are still there.
@@ -1338,7 +1370,7 @@ impl Panel {
             let own = if cfg!(windows) { fs::symlink_metadata(path).ok() } else { None };
             let (hidden, system, attributes) = attributes(path.file_name().unwrap_or_default(), Some(own.as_ref().unwrap_or(&meta)));
             entries.push(Entry {
-                name: path.strip_prefix(&self.path).unwrap_or(path).as_os_str().to_owned(),
+                name: self.listed_name(path),
                 is_dir: meta.is_dir(),
                 size: meta.len(),
                 modified: meta.modified().ok(),
@@ -1421,6 +1453,7 @@ impl Panel {
     fn moved(&mut self) {
         self.marked.clear();
         self.measured.clear();
+        self.notes.clear();
         if matches!(self.file_filter, FileFilter::Selected(_) | FileFilter::Quick(_)) {
             self.file_filter = FileFilter::All;
         }
@@ -1433,6 +1466,13 @@ impl Panel {
         let names: HashSet<&OsString> = entries.iter().map(|e| &e.name).collect();
         self.marked.retain(|name| names.contains(name));
         entries.sort_by(|a, b| self.sort.compare(a, b));
+        // Duplicates' sets together, where their first one is.
+        if self.notes.values().any(|note| note.group.is_some()) {
+            let set = |entry: &Entry| self.notes.get(&entry.name).and_then(|note| note.group);
+            let mut first = HashMap::new();
+            entries.iter().enumerate().for_each(|(at, entry)| _ = first.entry(set(entry)).or_insert(at));
+            entries.sort_by_key(|entry| first[&set(entry)]);
+        }
         self.cursor = select
             .and_then(|name| entries.iter().position(|e| e.name == name))
             .unwrap_or(0);

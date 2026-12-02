@@ -5,7 +5,7 @@ use sc_core::{Entry, Panel, archive};
 use ratatui::Frame;
 use ratatui::buffer::Buffer;
 use ratatui::layout::{Constraint, Layout, Position, Rect};
-use ratatui::style::Style;
+use ratatui::style::{Modifier, Style};
 use ratatui::widgets::{Block, Clear, Paragraph, Widget, Wrap};
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
@@ -187,7 +187,7 @@ fn panel(buf: &mut Buffer, area: Rect, app: &mut App, ix: usize) -> Rect {
         let y = rows.y + row as u16;
         let entry = panel.entries().get(at);
         let style = match entry {
-            Some(entry) => entry_style(panel, entry, active && at == cursor),
+            Some(entry) => entry_style(panel, at, entry, active && at == cursor),
             None => skin.panel,
         };
         buf.set_style(Rect::new(rows.x, y, rows.width, 1), style);
@@ -221,7 +221,15 @@ fn status(side: &crate::Side, quick: Option<&str>) -> String {
             let shown = if typed.is_empty() { t!("panel.quick_search.hint") } else { typed.to_owned() };
             format!("{}: {shown}", sc_core::menu::name(sc_core::menu::Command::QuickSearch))
         }
-        (None, None) => side.tabs.current().status_text(),
+        (None, None) => {
+            // A text search's find: the line it is on, unless files are marked.
+            let panel = side.tabs.current();
+            let line = panel.entries().get(panel.cursor()).and_then(|entry| panel.found_line(entry));
+            match line.filter(|_| !panel.entries().iter().any(|entry| panel.is_marked(entry))) {
+                Some((number, text)) => format!("{number}: {text}"),
+                None => panel.status_text(),
+            }
+        }
     }
 }
 
@@ -250,21 +258,25 @@ fn tab_strip(buf: &mut Buffer, area: Rect, app: &App, ix: usize) -> Vec<Rect> {
     labels
 }
 
-fn entry_style(panel: &Panel, entry: &Entry, cursor: bool) -> Style {
+fn entry_style(panel: &Panel, at: usize, entry: &Entry, cursor: bool) -> Style {
     let skin = skin();
     let file = match () {
-        _ if panel.is_marked(entry) && cursor => return skin.mark_selected,
-        _ if panel.is_marked(entry) => return skin.marked,
-        _ if cursor => return skin.selected,
-        _ if entry.is_dir => skin.directory,
-        _ if archive::is_archive(&entry.name) => skin.archive,
-        _ if entry.attributes.contains('x') => skin.executable,
+        _ if panel.is_marked(entry) && cursor => skin.mark_selected,
+        _ if panel.is_marked(entry) => skin.marked,
+        _ if cursor => skin.selected,
+        _ if entry.is_dir => skin.panel.patch(skin.directory),
+        _ if archive::is_archive(&entry.name) => skin.panel.patch(skin.archive),
+        _ if entry.attributes.contains('x') => skin.panel.patch(skin.executable),
         // By the name alone: a TypeScript file is no video.
-        _ if sc_core::viewer::media::is_media(std::path::Path::new(&entry.name)) => skin.media,
-        _ if is_picture(entry) => skin.picture,
-        _ => Style::new(),
+        _ if sc_core::viewer::media::is_media(std::path::Path::new(&entry.name)) => skin.panel.patch(skin.media),
+        _ if is_picture(entry) => skin.panel.patch(skin.picture),
+        _ => skin.panel,
     };
-    skin.panel.patch(file)
+    // Duplicates: a line under each set.
+    match panel.ends_set(at) {
+        true => file.add_modifier(Modifier::UNDERLINED),
+        false => file,
+    }
 }
 
 fn is_picture(entry: &Entry) -> bool {
@@ -295,7 +307,7 @@ fn brief_rows(buf: &mut Buffer, rows: Rect, side: &mut crate::Side, columns: &Co
             let y = rows.y + row as u16;
             let entry = panel.entries().get(at);
             let style = match entry {
-                Some(entry) => entry_style(panel, entry, active && at == cursor),
+                Some(entry) => entry_style(panel, at, entry, active && at == cursor),
                 None => skin().panel,
             };
             let name = entry.map(|entry| match entry.is_dir {

@@ -301,6 +301,11 @@ pub fn drives() -> Vec<PathBuf> {
     drives
 }
 
+/// Today as `day` reads it.
+pub fn today() -> String {
+    Local::now().format("%Y-%m-%d").to_string()
+}
+
 /// A day as saved searches keep it: `2026-11-12`.
 pub fn day(text: &str) -> Option<NaiveDate> {
     NaiveDate::parse_from_str(text.trim(), "%Y-%m-%d").ok()
