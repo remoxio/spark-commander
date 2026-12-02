@@ -185,7 +185,7 @@ impl Commander {
     /// A new file in the active panel's folder, empty or from a template.
     fn new_file(&mut self, template: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
         let side = self.active;
-        let name = template.as_ref().and_then(|t| t.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let name = template.as_ref().and_then(|t| t.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| self.cursor_name());
         let commander = cx.entity().downgrade();
         let (title, label) = (sc_core::t!("context_menu.new_file_dialog.title"), sc_core::t!("context_menu.new_file_dialog.label"));
         name_dialog::open(title, label, sc_core::t!("button.create"), name, window, cx, move |name, window, cx| {

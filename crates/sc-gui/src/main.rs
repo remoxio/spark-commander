@@ -1223,6 +1223,13 @@ impl Commander {
         .detach();
     }
 
+    /// The name at the active panel's cursor, none on `..`: what New Folder and New File start
+    /// with, selected, as Total Commander's.
+    pub(crate) fn cursor_name(&self) -> String {
+        let entry = self.panels[self.active].tabs.current().current_entry().filter(|entry| entry.name != "..");
+        entry.map(|entry| entry.name.to_string_lossy().into_owned()).unwrap_or_default()
+    }
+
     fn new_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let side = self.active;
         let commander = cx.entity().downgrade();
@@ -1231,7 +1238,7 @@ impl Commander {
             sc_core::t!("main.new_folder.title"),
             label,
             sc_core::t!("button.create"),
-            String::new(),
+            self.cursor_name(),
             window,
             cx,
             move |name, window, cx| {

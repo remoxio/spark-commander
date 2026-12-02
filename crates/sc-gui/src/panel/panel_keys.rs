@@ -294,7 +294,7 @@ impl Commander {
     pub(crate) fn new_text_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let side = self.active;
         let commander = cx.entity().downgrade();
-        name_dialog::open(sc_core::t!("panel.new_text_file.title"), sc_core::t!("panel.new_text_file.label"), sc_core::t!("button.create"), String::new(), window, cx, move |name, window, cx| {
+        name_dialog::open(sc_core::t!("panel.new_text_file.title"), sc_core::t!("panel.new_text_file.label"), sc_core::t!("button.create"), self.cursor_name(), window, cx, move |name, window, cx| {
             let name = name.trim().to_owned();
             if name.is_empty() {
                 return;
