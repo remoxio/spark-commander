@@ -22,6 +22,7 @@ futures = "0.3"
 # The panels' folders watched for changes; GPUI Kit builds it already.
 notify = "8"
 sc-core.workspace = true
+gpui-look.workspace = true
 # The built-in terminal's emulation and pty (Apache-2.0).
 alacritty_terminal = { version = "0.26", default-features = false }
 

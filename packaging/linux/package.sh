@@ -34,14 +34,14 @@ cp "$BIN/sparkcommander" "$BIN/scmd" "$DIR/"
 ln -s scmd "$DIR/scview"
 ln -s scmd "$DIR/scedit"
 # The desktop's look through its toolkit, KDE's Qt style, the GTK 3 theme
-# of Xfce, MATE and Cinnamon, GNOME's libadwaita: built with the oldest Qt 6,
-# GTK 3 and libadwaita the release is for.
-for helper in sc-qtstyle:Qt6Widgets sc-gtkstyle:gtk+-3.0 sc-adwstyle:libadwaita-1; do
+# of Xfce, MATE and Cinnamon, GNOME's libadwaita (desktop-look's helpers, from
+# gpui-helper): built with the oldest Qt 6, GTK 3 and libadwaita the release is for.
+for helper in desktop-look-qt:Qt6Widgets desktop-look-gtk:gtk+-3.0 desktop-look-adw:libadwaita-1; do
     name=${helper%%:*}
     if [ -e "$BIN/$name" ]; then
         cp "$BIN/$name" "$DIR/"
     elif [ "$ARCH" = "$(uname -m)" ] && pkg-config --exists "${helper#*:}"; then
-        "crates/$name/build.sh" "$DIR" >/dev/null
+        "$(packaging/linux/helpers.sh)/build.sh" "${name#desktop-look-}" "$DIR" >/dev/null
     else
         echo "No $name (no ${helper#*:} development files): the app draws those controls itself." >&2
     fi

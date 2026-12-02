@@ -1,7 +1,8 @@
 //! What the system and the desktop give: look, disks, menus, clipboard, shells, admin rights.
+//! The look (`theme`, `toolkit_style`, `adwaita`) is desktop-look's, kept at these paths.
 
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-pub mod adwaita;
+pub use desktop_look::adwaita;
 pub mod clipboard;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub mod desktop;
@@ -17,6 +18,6 @@ pub mod shell_icon;
 pub mod shell_menu;
 pub mod shells;
 pub mod tags;
-pub mod theme;
+pub use desktop_look::theme;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-pub mod toolkit_style;
+pub use desktop_look::toolkit_style;

@@ -1,4 +1,6 @@
 /target
+# gpui-helper from a checkout beside this one (.cargo/config.toml).
+/.cargo/local.toml
 # Fetched by vendor/7zip/fetch.sh or fetch.bat.
 /vendor/7zip/*/
 /vendor/7zip/*.tar.xz

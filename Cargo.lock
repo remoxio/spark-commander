@@ -1712,6 +1712,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "desktop-look"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/gpui-helper?rev=1cb1264f2fd166ff4e06ff95b991278253e1df58#1cb1264f2fd166ff4e06ff95b991278253e1df58"
+dependencies = [
+ "dirs 6.0.0",
+ "flate2",
+ "roxmltree 0.21.1",
+ "serde",
+ "wayland-client",
+ "wayland-protocols",
+ "windows 0.62.2",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2706,6 +2720,7 @@ dependencies = [
 [[package]]
 name = "gpui-base"
 version = "0.7.3"
+source = "git+https://github.com/remoxio/gpui-helper?rev=1cb1264f2fd166ff4e06ff95b991278253e1df58#1cb1264f2fd166ff4e06ff95b991278253e1df58"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -2745,6 +2760,7 @@ dependencies = [
 [[package]]
 name = "gpui-component"
 version = "0.7.3"
+source = "git+https://github.com/remoxio/gpui-helper?rev=1cb1264f2fd166ff4e06ff95b991278253e1df58#1cb1264f2fd166ff4e06ff95b991278253e1df58"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2862,6 +2878,21 @@ dependencies = [
  "rust-embed",
  "wasm-bindgen",
  "wasm-bindgen-futures",
+]
+
+[[package]]
+name = "gpui-look"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/gpui-helper?rev=1cb1264f2fd166ff4e06ff95b991278253e1df58#1cb1264f2fd166ff4e06ff95b991278253e1df58"
+dependencies = [
+ "block2 0.6.2",
+ "desktop-look",
+ "gpui-kit",
+ "image",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "raw-window-handle",
 ]
 
 [[package]]
@@ -3015,6 +3046,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-linux"
 version = "0.3.9"
+source = "git+https://github.com/remoxio/gpui-helper?rev=1cb1264f2fd166ff4e06ff95b991278253e1df58#1cb1264f2fd166ff4e06ff95b991278253e1df58"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -7280,6 +7312,7 @@ dependencies = [
  "base64 0.22.1",
  "chrono",
  "crc32fast",
+ "desktop-look",
  "dirs 6.0.0",
  "encoding_rs",
  "flate2",
@@ -7315,8 +7348,6 @@ dependencies = [
  "trash",
  "ureq",
  "url",
- "wayland-client",
- "wayland-protocols",
  "windows 0.62.2",
  "zbus",
 ]
@@ -7329,6 +7360,7 @@ dependencies = [
  "block2 0.6.2",
  "futures",
  "gpui-kit",
+ "gpui-look",
  "image",
  "libc",
  "notify",

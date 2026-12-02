@@ -134,7 +134,11 @@ with them, see [Linux](packaging/linux/README.md),
 | `sc-core` | everything the file manager does: panels, operations, archives, servers, viewers' content, settings |
 | `sc-gui` | the desktop app, on [GPUI](https://www.gpui.rs) and GPUI Kit |
 | `sc-tui` | scmd, on [ratatui](https://ratatui.rs) |
-| `sc-qtstyle`, `sc-gtkstyle` | small helpers that let KDE's Qt style or a GTK 3 theme draw the controls |
+
+The desktop's look and the patched GPUI Kit come from [gpui-helper](https://github.com/remoxio/gpui-helper),
+shared with other apps: `desktop-look` (colours, fonts, the control style, and small helpers
+through which KDE's Qt style, a GTK 3 theme or libadwaita draw the controls) and `gpui-look`
+(that look on GPUI Kit).
 
 ## Add-ons
 
@@ -178,4 +182,4 @@ under the terms of the [GNU General Public License](LICENSE), version 3 or
 
 The programs and libraries that come with it keep their own licenses: Help ›
 About lists them, and a release folder carries their license files. The
-patched GPUI Kit crates in [`vendor/`](vendor) are Apache-2.0.
+patched GPUI Kit crates in [gpui-helper](https://github.com/remoxio/gpui-helper) are Apache-2.0.
