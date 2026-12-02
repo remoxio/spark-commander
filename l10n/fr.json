@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH et SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Chiffrement des mots de passe enregistrés : Argon2 et XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Compresser"
+  },
+  "button.remove_password": {
+    "message": "Supprimer le mot de passe"
   },
   "button.rename": {
     "message": "Renommer"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Renommer « {name} » en « {to} »"
   },
-  "passwords.about.first": {
-    "message": "Les mots de passe enregistrés sont chiffrés avec un mot de passe principal : choisissez-en un maintenant. Cet ordinateur le retient, il ne vous sera donc plus demandé ici ; sur un autre ordinateur, une fois le dossier des réglages copié, il les ouvre dès qu’il y est saisi. En cas d’oubli, seuls les mots de passe enregistrés sont perdus."
+  "passwords.about.master": {
+    "message": "Avec un mot de passe principal, les mots de passe enregistrés s’ouvrent sur un autre ordinateur dès qu’il y est saisi, une fois le profil copié. En cas d’oubli, seuls ces mots de passe sont perdus : il suffit de les saisir à nouveau."
+  },
+  "passwords.about.remove": {
+    "message": "Sans mot de passe principal, les mots de passe enregistrés ne s’ouvrent que sur cet ordinateur : après une réinstallation du système, ou sur un autre ordinateur, il faut les saisir à nouveau."
   },
   "passwords.about.reveal": {
     "message": "Saisissez le mot de passe principal pour voir le mot de passe enregistré."
   },
-  "passwords.about.set": {
-    "message": "Avec un mot de passe principal, les mots de passe enregistrés s’ouvrent sur un autre ordinateur dès qu’il y est saisi, une fois le dossier des réglages copié. En cas d’oubli, seuls ces mots de passe sont perdus : il suffit de les saisir à nouveau."
-  },
   "passwords.about.unlock": {
-    "message": "Les réglages viennent d’un autre ordinateur, ou celui-ci n’a pas de trousseau : le mot de passe principal ouvre ici les mots de passe enregistrés."
+    "message": "Ce profil vient d’un autre ordinateur, ou celui-ci n’a pas de trousseau : le mot de passe principal ouvre ici ses mots de passe enregistrés."
   },
   "passwords.cancel": {
     "message": "Annuler"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Cet ordinateur a oublié la clé : le mot de passe principal sera demandé au prochain démarrage."
+  },
+  "passwords.done.removed": {
+    "message": "Le mot de passe principal est supprimé."
   },
   "passwords.done.set": {
     "message": "Le mot de passe principal est défini."
@@ -2841,7 +2853,7 @@
     "message": "Les mots de passe enregistrés sont ouverts."
   },
   "passwords.error.locked": {
-    "message": "les mots de passe enregistrés sont verrouillés : déverrouillez-les avec le mot de passe principal (Configuration › Réglages › Mots de passe)"
+    "message": "les mots de passe enregistrés sont verrouillés : déverrouillez-les avec le mot de passe principal (Configuration › Réglages › Profil)"
   },
   "passwords.error.no_master": {
     "message": "aucun mot de passe principal n’est défini"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "aucun nombre aléatoire disponible"
   },
-  "passwords.error.not_opened": {
-    "message": "le mot de passe de {what} ne peut pas être ouvert"
-  },
   "passwords.error.not_sealed": {
     "message": "le mot de passe n’a pas pu être chiffré"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "le sel du mot de passe principal est endommagé"
   },
   "passwords.error.wrong": {
     "message": "le mot de passe principal est incorrect"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Confirmation"
   },
+  "passwords.field.current": {
+    "message": "Mot de passe actuel"
+  },
   "passwords.field.master": {
     "message": "Mot de passe principal"
   },
-  "passwords.locked_note": {
-    "message": "Les mots de passe enregistrés sont verrouillés sur cet ordinateur : le mot de passe principal les ouvre."
+  "passwords.field.new": {
+    "message": "Nouveau mot de passe"
+  },
+  "passwords.forgot.ask": {
+    "message": "Je l’ai oublié"
+  },
+  "passwords.forgot.button": {
+    "message": "Oublier les mots de passe"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Oublier les mots de passe enregistrés ? Les réglages, les connexions et les signets sont conservés ; chaque mot de passe devra être saisi à nouveau lors de la connexion."
+  },
+  "passwords.forgot.title": {
+    "message": "Oublier les mots de passe enregistrés"
   },
   "passwords.problem.differ": {
     "message": "Les deux ne sont pas identiques."
   },
   "passwords.problem.empty": {
     "message": "Saisissez le mot de passe principal."
+  },
+  "passwords.problem.short": {
+    "message": "Au moins 8 caractères."
+  },
+  "passwords.reset_note": {
+    "message": "Les mots de passe enregistrés n’ont pas pu être ouverts sur cet ordinateur : saisissez-les à nouveau lors de la connexion. Un mot de passe principal (Réglages › Profil) l’évitera la prochaine fois."
+  },
+  "passwords.title.remove": {
+    "message": "Supprimer le mot de passe principal"
   },
   "passwords.title.reveal": {
     "message": "Afficher le mot de passe"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Déverrouiller les mots de passe enregistrés"
   },
-  "passwords.unlock_button": {
-    "message": "Déverrouiller…"
-  },
   "passwords.working": {
     "message": "En cours…"
+  },
+  "profile.error.inside": {
+    "message": "Choisissez un dossier en dehors du profil."
+  },
+  "profile.error.newer": {
+    "message": "Ce profil a été créé par une version plus récente de Spark Commander. Mettez à jour Spark Commander pour l’ouvrir."
   },
   "properties.accessed": {
     "message": "Dernier accès :"
@@ -3099,7 +3132,7 @@
     "message": "Mot de passe"
   },
   "remote.remember_password": {
-    "message": "Le mémoriser (Réglages › Mots de passe)"
+    "message": "Le mémoriser (Réglages › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Impossible de le renvoyer : {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Opérations"
   },
-  "settings.page.passwords": {
-    "message": "Mots de passe"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Ils sont verrouillés sur cet ordinateur : le mot de passe principal les ouvre."
   },
-  "settings.passwords.master_set": {
-    "message": "Un mot de passe principal est défini : une fois le dossier des réglages copié, ils s’ouvrent sur un autre ordinateur dès qu’il y est saisi."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Aucun mot de passe principal n’est défini : les mots de passe ne sont enregistrés qu’une fois qu’il l’est."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# mot de passe est enregistré} other {# mots de passe sont enregistrés}} (serveurs, partages, disques chiffrés), scellés dans le dossier des réglages ; la clé qui les ouvre se trouve dans le trousseau de cet ordinateur."
-  },
   "settings.passwords.set_master": {
     "message": "Définir un mot de passe principal…"
   },
   "settings.passwords.unlock": {
     "message": "Déverrouiller…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil sauvegardé dans {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Sauvegarder le profil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Sauvegarder ici"
+  },
+  "settings.profile.backup_into": {
+    "message": "Dossier de la sauvegarde"
+  },
+  "settings.profile.folder": {
+    "message": "Dossier du profil"
+  },
+  "settings.profile.folder_about": {
+    "message": "Les réglages, les connexions, les signets et les mots de passe enregistrés sont conservés ici. Pour passer à un nouvel ordinateur, restaurez une sauvegarde dans le dossier du profil de celui-ci."
+  },
+  "settings.profile.forget_here": {
+    "message": "Oublier sur cet ordinateur"
+  },
+  "settings.profile.master": {
+    "message": "Mot de passe principal"
+  },
+  "settings.profile.master_set": {
+    "message": "Un mot de passe principal les verrouille : après la restauration de ce profil sur un autre ordinateur, il y est saisi une seule fois."
+  },
+  "settings.profile.no_master": {
+    "message": "Sans mot de passe principal, ils ne s’ouvrent que sur cet ordinateur : après une réinstallation du système, il faut les saisir à nouveau."
+  },
+  "settings.profile.remove_master": {
+    "message": "Supprimer le mot de passe principal…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# mot de passe est enregistré} many {# de mots de passe sont enregistrés} other {# mots de passe sont enregistrés}} (serveurs, partages, disques chiffrés), scellés dans le profil ; la clé qui les ouvre se trouve dans le trousseau de cet ordinateur."
   },
   "settings.queue.clear_after": {
     "message": "Effacer les opérations terminées après"

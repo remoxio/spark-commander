@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH og SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Kryptering av lagrede passord: Argon2 og XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Pakk"
+  },
+  "button.remove_password": {
+    "message": "Fjern passord"
   },
   "button.rename": {
     "message": "Gi nytt navn"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Endre navn på «{name}» til «{to}»"
   },
-  "passwords.about.first": {
-    "message": "Lagrede passord krypteres med et hovedpassord: velg et nå. Denne datamaskinen husker det, så du blir ikke spurt igjen her; på en annen datamaskin åpner det dem når innstillingsmappen er kopiert og du skriver det inn. Glemmer du det, mister du bare de lagrede passordene."
+  "passwords.about.master": {
+    "message": "Med et hovedpassord åpnes de lagrede passordene på en annen datamaskin når profilen er kopiert dit og hovedpassordet skrives inn der. Glemmer du det, mister du bare de lagrede passordene: de må skrives inn på nytt."
+  },
+  "passwords.about.remove": {
+    "message": "Uten hovedpassord åpnes de lagrede passordene bare på denne datamaskinen: etter en ny systeminstallasjon, eller på en annen datamaskin, må de skrives inn på nytt."
   },
   "passwords.about.reveal": {
     "message": "Skriv inn hovedpassordet for å se det lagrede passordet."
   },
-  "passwords.about.set": {
-    "message": "Med et hovedpassord kan de lagrede passordene åpnes på en annen datamaskin når innstillingsmappen er kopiert og hovedpassordet skrives inn der. Glemmer du det, mister du bare de lagrede passordene: de må skrives inn på nytt."
-  },
   "passwords.about.unlock": {
-    "message": "Innstillingene kom fra en annen datamaskin, eller denne har ingen nøkkelring: hovedpassordet åpner de lagrede passordene her."
+    "message": "Profilen kom fra en annen datamaskin, eller denne har ingen nøkkelring: hovedpassordet åpner de lagrede passordene her."
   },
   "passwords.cancel": {
     "message": "Avbryt"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Denne datamaskinen har glemt nøkkelen: du blir spurt om hovedpassordet ved neste oppstart."
+  },
+  "passwords.done.removed": {
+    "message": "Hovedpassordet er fjernet."
   },
   "passwords.done.set": {
     "message": "Hovedpassordet er angitt."
@@ -2841,7 +2853,7 @@
     "message": "De lagrede passordene er åpnet."
   },
   "passwords.error.locked": {
-    "message": "de lagrede passordene er låst: lås dem opp med hovedpassordet (Konfigurasjon › Innstillinger › Passord)"
+    "message": "de lagrede passordene er låst: lås dem opp med hovedpassordet (Konfigurasjon › Innstillinger › Profil)"
   },
   "passwords.error.no_master": {
     "message": "ingen hovedpassord er angitt"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "ingen tilfeldige tall"
   },
-  "passwords.error.not_opened": {
-    "message": "passordet for {what} kan ikke åpnes"
-  },
   "passwords.error.not_sealed": {
     "message": "passordet kunne ikke krypteres"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "hovedpassordets salt er skadet"
   },
   "passwords.error.wrong": {
     "message": "hovedpassordet er feil"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Gjenta"
   },
+  "passwords.field.current": {
+    "message": "Nåværende passord"
+  },
   "passwords.field.master": {
     "message": "Hovedpassord"
   },
-  "passwords.locked_note": {
-    "message": "De lagrede passordene er låst på denne datamaskinen: hovedpassordet åpner dem."
+  "passwords.field.new": {
+    "message": "Nytt passord"
+  },
+  "passwords.forgot.ask": {
+    "message": "Jeg har glemt det"
+  },
+  "passwords.forgot.button": {
+    "message": "Glem passord"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Glemme de lagrede passordene? Innstillinger, tilkoblinger og bokmerker blir værende; hvert passord skrives inn på nytt ved tilkobling."
+  },
+  "passwords.forgot.title": {
+    "message": "Glem lagrede passord"
   },
   "passwords.problem.differ": {
     "message": "De to passordene er ikke like."
   },
   "passwords.problem.empty": {
     "message": "Skriv inn hovedpassordet."
+  },
+  "passwords.problem.short": {
+    "message": "Minst 8 tegn."
+  },
+  "passwords.reset_note": {
+    "message": "De lagrede passordene kunne ikke åpnes på denne datamaskinen: skriv dem inn på nytt når du kobler til. Et hovedpassord (Innstillinger › Profil) unngår dette neste gang."
+  },
+  "passwords.title.remove": {
+    "message": "Fjern hovedpassord"
   },
   "passwords.title.reveal": {
     "message": "Vis passord"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Lås opp lagrede passord"
   },
-  "passwords.unlock_button": {
-    "message": "Lås opp…"
-  },
   "passwords.working": {
     "message": "Arbeider…"
+  },
+  "profile.error.inside": {
+    "message": "Velg en mappe utenfor profilen."
+  },
+  "profile.error.newer": {
+    "message": "Denne profilen ble laget av en nyere versjon av Spark Commander. Oppdater Spark Commander for å åpne den."
   },
   "properties.accessed": {
     "message": "Åpnet:"
@@ -3099,7 +3132,7 @@
     "message": "Passord"
   },
   "remote.remember_password": {
-    "message": "Husk det (Innstillinger › Passord)"
+    "message": "Husk det (Innstillinger › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Kunne ikke lagre den tilbake: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operasjoner"
   },
-  "settings.page.passwords": {
-    "message": "Passord"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "De er låst på denne datamaskinen: hovedpassordet åpner dem."
   },
-  "settings.passwords.master_set": {
-    "message": "Et hovedpassord er angitt: når innstillingsmappen er kopiert, åpnes de på en annen datamaskin når det skrives inn der."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Ingen hovedpassord er angitt: passord lagres først når et er angitt."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# passord er lagret} other {# passord er lagret}} (for servere, delinger og krypterte stasjoner), kryptert i innstillingsmappen; nøkkelen som åpner dem, ligger i nøkkelringen på denne datamaskinen."
-  },
   "settings.passwords.set_master": {
     "message": "Angi hovedpassord…"
   },
   "settings.passwords.unlock": {
     "message": "Lås opp…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profilen er sikkerhetskopiert til {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Sikkerhetskopier profilen…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Sikkerhetskopier hit"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mappe for sikkerhetskopien"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmappe"
+  },
+  "settings.profile.folder_about": {
+    "message": "Innstillinger, tilkoblinger, bokmerker og lagrede passord lagres her. For å flytte til en ny datamaskin gjenoppretter du en sikkerhetskopi i profilmappen der."
+  },
+  "settings.profile.forget_here": {
+    "message": "Glem på denne datamaskinen"
+  },
+  "settings.profile.master": {
+    "message": "Hovedpassord"
+  },
+  "settings.profile.master_set": {
+    "message": "Et hovedpassord låser dem: etter at profilen er gjenopprettet på en annen datamaskin, skrives det inn én gang der."
+  },
+  "settings.profile.no_master": {
+    "message": "Uten hovedpassord åpnes de bare på denne datamaskinen: etter en ny systeminstallasjon må de skrives inn på nytt."
+  },
+  "settings.profile.remove_master": {
+    "message": "Fjern hovedpassord…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# passord er lagret} other {# passord er lagret}} (for servere, delinger og krypterte stasjoner), kryptert i profilen; nøkkelen som åpner dem, ligger i nøkkelringen på denne datamaskinen."
   },
   "settings.queue.clear_after": {
     "message": "Fjern fullførte operasjoner etter"

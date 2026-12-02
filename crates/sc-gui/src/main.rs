@@ -257,8 +257,14 @@ fn main() {
         let asking = asking.clone();
         move |shown: Vec<Show>| drop(asking.unbounded_send(shown))
     };
-    // Folders and files to show, as a file manager's command line has them (`%U`).
-    let args = std::env::args_os().skip(1).filter(|arg| !arg.to_string_lossy().starts_with('-'));
+    // Folders and files to show, as a file manager's command line has them (`%U`); --profile first.
+    let args = sc_core::profile::take_flag(std::env::args_os().skip(1));
+    if let Err(err) = sc_core::profile::open() {
+        // shortcut: said on the terminal only; a window for it once a profile format 2 exists.
+        eprintln!("{err}");
+        std::process::exit(1);
+    }
+    let args = args.into_iter().filter(|arg| !arg.to_string_lossy().starts_with('-'));
     let shown: Vec<Show> = args.filter_map(|arg| Show::from_argument(&arg)).collect();
     if !instance::single(&shown, ask(&asking)) {
         return;

@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH un SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Saglabāto paroļu šifrēšana: Argon2 un XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Iepakot"
+  },
+  "button.remove_password": {
+    "message": "Noņemt paroli"
   },
   "button.rename": {
     "message": "Pārdēvēt"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Pārdēvēt „{name}” par „{to}”"
   },
-  "passwords.about.first": {
-    "message": "Saglabātās paroles tiek šifrētas ar galveno paroli: izvēlieties to tagad. Šis dators to atceras, tāpēc šeit tā vairs netiks prasīta; citā datorā, kurā nokopēta iestatījumu mape, tās atveras, ievadot galveno paroli. Ja galvenā parole aizmirsta, tiek zaudētas tikai saglabātās paroles."
+  "passwords.about.master": {
+    "message": "Ar galveno paroli saglabātās paroles atveras arī citā datorā, kurā nokopēts profils, tur to ievadot. Ja galvenā parole aizmirsta, tiek zaudētas tikai saglabātās paroles: tās būs jāievada vēlreiz."
+  },
+  "passwords.about.remove": {
+    "message": "Bez galvenās paroles saglabātās paroles atveras tikai šajā datorā: pēc sistēmas pārinstalēšanas vai citā datorā tās būs jāievada vēlreiz."
   },
   "passwords.about.reveal": {
     "message": "Ievadiet galveno paroli, lai redzētu saglabāto paroli."
   },
-  "passwords.about.set": {
-    "message": "Ar galveno paroli saglabātās paroles var atvērt arī citā datorā, kurā nokopēta iestatījumu mape, ievadot to tur. Ja galvenā parole aizmirsta, tiek zaudētas tikai saglabātās paroles: tās būs jāievada vēlreiz."
-  },
   "passwords.about.unlock": {
-    "message": "Iestatījumi ir no cita datora, vai arī šajā datorā nav atslēgu glabātuves: galvenā parole šeit atver saglabātās paroles."
+    "message": "Profils ir no cita datora, vai arī šajā datorā nav atslēgu glabātuves: galvenā parole šeit atver tā saglabātās paroles."
   },
   "passwords.cancel": {
     "message": "Atcelt"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Šis dators aizmirsa atslēgu: galvenā parole tiks prasīta nākamajā palaišanas reizē."
+  },
+  "passwords.done.removed": {
+    "message": "Galvenā parole ir noņemta."
   },
   "passwords.done.set": {
     "message": "Galvenā parole ir iestatīta."
@@ -2841,7 +2853,7 @@
     "message": "Saglabātās paroles ir atbloķētas."
   },
   "passwords.error.locked": {
-    "message": "saglabātās paroles ir bloķētas: atbloķējiet tās ar galveno paroli (Konfigurācija › Iestatījumi › Paroles)"
+    "message": "saglabātās paroles ir bloķētas: atbloķējiet tās ar galveno paroli (Konfigurācija › Iestatījumi › Profils)"
   },
   "passwords.error.no_master": {
     "message": "galvenā parole nav iestatīta"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nav nejaušu skaitļu"
   },
-  "passwords.error.not_opened": {
-    "message": "paroli serverim {what} nevar atvērt"
-  },
   "passwords.error.not_sealed": {
     "message": "paroli neizdevās šifrēt"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "galvenās paroles sāls ir bojāts"
   },
   "passwords.error.wrong": {
     "message": "galvenā parole ir nepareiza"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Vēlreiz"
   },
+  "passwords.field.current": {
+    "message": "Pašreizējā parole"
+  },
   "passwords.field.master": {
     "message": "Galvenā parole"
   },
-  "passwords.locked_note": {
-    "message": "Saglabātās paroles šajā datorā ir bloķētas: tās atver galvenā parole."
+  "passwords.field.new": {
+    "message": "Jaunā parole"
+  },
+  "passwords.forgot.ask": {
+    "message": "Aizmirsu to"
+  },
+  "passwords.forgot.button": {
+    "message": "Aizmirst paroles"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Aizmirst saglabātās paroles? Iestatījumi, savienojumi un grāmatzīmes paliek; katra parole būs jāievada vēlreiz, savienojoties."
+  },
+  "passwords.forgot.title": {
+    "message": "Aizmirst saglabātās paroles"
   },
   "passwords.problem.differ": {
     "message": "Abas paroles nesakrīt."
   },
   "passwords.problem.empty": {
     "message": "Ievadiet galveno paroli."
+  },
+  "passwords.problem.short": {
+    "message": "Vismaz 8 rakstzīmes."
+  },
+  "passwords.reset_note": {
+    "message": "Saglabātās paroles šajā datorā nevarēja atvērt: ievadiet tās vēlreiz, kad savienojaties. Galvenā parole (Iestatījumi › Profils) to nākamreiz novērsīs."
+  },
+  "passwords.title.remove": {
+    "message": "Noņemt galveno paroli"
   },
   "passwords.title.reveal": {
     "message": "Paroles rādīšana"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Atbloķēt saglabātās paroles"
   },
-  "passwords.unlock_button": {
-    "message": "Atbloķēt…"
-  },
   "passwords.working": {
     "message": "Apstrādā…"
+  },
+  "profile.error.inside": {
+    "message": "Izvēlieties mapi ārpus profila."
+  },
+  "profile.error.newer": {
+    "message": "Šo profilu izveidoja jaunāka Spark Commander versija. Atjauniniet Spark Commander, lai to atvērtu."
   },
   "properties.accessed": {
     "message": "Piekļūts:"
@@ -3099,7 +3132,7 @@
     "message": "Parole"
   },
   "remote.remember_password": {
-    "message": "Atcerēties (Iestatījumi › Paroles)"
+    "message": "Atcerēties (Iestatījumi › Profils)"
   },
   "remote.save_back_failed": {
     "message": "Neizdevās saglabāt atpakaļ: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Darbības"
   },
-  "settings.page.passwords": {
-    "message": "Paroles"
+  "settings.page.profile": {
+    "message": "Profils"
   },
   "settings.page.terminal": {
     "message": "Terminālis"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Šajā datorā tās ir bloķētas: tās atver galvenā parole."
   },
-  "settings.passwords.master_set": {
-    "message": "Galvenā parole ir iestatīta: nokopējot iestatījumu mapi, tās var atvērt citā datorā, tur ievadot galveno paroli."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Galvenā parole nav iestatīta: paroles tiek saglabātas tikai pēc tās iestatīšanas."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, zero {Saglabātas # paroles} one {Saglabāta # parole} other {Saglabātas # paroles}} (serveru, koplietojumu, šifrētu disku), šifrētas iestatījumu mapē; atslēga, kas tās atver, glabājas šī datora atslēgu glabātuvē."
-  },
   "settings.passwords.set_master": {
     "message": "Iestatīt galveno paroli…"
   },
   "settings.passwords.unlock": {
     "message": "Atbloķēt…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profils dublēts mapē {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Dublēt profilu…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Dublēt šeit"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mape dublējumam"
+  },
+  "settings.profile.folder": {
+    "message": "Profila mape"
+  },
+  "settings.profile.folder_about": {
+    "message": "Šeit glabājas iestatījumi, savienojumi, grāmatzīmes un saglabātās paroles. Lai pārietu uz jaunu datoru, atjaunojiet dublējumu tā profila mapē."
+  },
+  "settings.profile.forget_here": {
+    "message": "Aizmirst šajā datorā"
+  },
+  "settings.profile.master": {
+    "message": "Galvenā parole"
+  },
+  "settings.profile.master_set": {
+    "message": "Tās aizsargā galvenā parole: pēc šī profila atjaunošanas citā datorā tā tur jāievada vienreiz."
+  },
+  "settings.profile.no_master": {
+    "message": "Bez galvenās paroles tās atveras tikai šajā datorā: pēc sistēmas pārinstalēšanas tās būs jāievada vēlreiz."
+  },
+  "settings.profile.remove_master": {
+    "message": "Noņemt galveno paroli…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, zero {Saglabātas # paroles} one {Saglabāta # parole} other {Saglabātas # paroles}} (serveru, koplietojumu, šifrētu disku), šifrētas profilā; atslēga, kas tās atver, glabājas šī datora atslēgu glabātuvē."
   },
   "settings.queue.clear_after": {
     "message": "Notīrīt pabeigtās darbības pēc"

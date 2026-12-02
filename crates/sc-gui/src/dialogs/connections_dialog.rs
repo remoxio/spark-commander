@@ -226,8 +226,7 @@ impl EditConnection {
                 .detach();
         };
         use super::passwords_dialog::{Ask, ask};
-        // An earlier version's, saved without one: a master password is set first.
-        ask(if secrets::has_master() { Ask::Reveal } else { Ask::First }, window, cx, show);
+        ask(Ask::Reveal, window, cx, show);
     }
 
     /// Deletes the saved password, once that is confirmed.

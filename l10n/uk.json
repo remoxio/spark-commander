@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH і SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Шифрування збережених паролів: Argon2 і XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Запакувати"
+  },
+  "button.remove_password": {
+    "message": "Вилучити пароль"
   },
   "button.rename": {
     "message": "Перейменувати"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Перейменування «{name}» на «{to}»"
   },
-  "passwords.about.first": {
-    "message": "Збережені паролі шифруються головним паролем: виберіть його зараз. Цей комп’ютер його запам’ятає, тож тут його більше не питатимуть; на іншому комп’ютері, куди скопійовано теку параметрів, він відкриє їх, щойно його введуть. Якщо його забути, втратяться лише збережені паролі."
+  "passwords.about.master": {
+    "message": "З головним паролем збережені паролі відкриються на іншому комп’ютері, куди скопійовано профіль, щойно там введуть цей пароль. Якщо його забути, втратяться лише збережені паролі: їх доведеться ввести знову."
+  },
+  "passwords.about.remove": {
+    "message": "Без головного пароля збережені паролі відкриваються лише на цьому комп’ютері: після перевстановлення системи або на іншому комп’ютері їх доведеться ввести знову."
   },
   "passwords.about.reveal": {
     "message": "Введіть головний пароль, щоб побачити збережений пароль."
   },
-  "passwords.about.set": {
-    "message": "З головним паролем збережені паролі відкриються на іншому комп’ютері, куди скопійовано теку параметрів, щойно там введуть цей пароль. Якщо його забути, втратяться лише збережені паролі: їх доведеться ввести знову."
-  },
   "passwords.about.unlock": {
-    "message": "Параметри перенесено з іншого комп’ютера, або на цьому немає сховища ключів: головний пароль відкриває тут збережені паролі."
+    "message": "Цей профіль перенесено з іншого комп’ютера, або на цьому немає сховища ключів: головний пароль відкриває тут його збережені паролі."
   },
   "passwords.cancel": {
     "message": "Скасувати"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Цей комп’ютер забув ключ: головний пароль буде запитано під час наступного запуску."
+  },
+  "passwords.done.removed": {
+    "message": "Головний пароль вилучено."
   },
   "passwords.done.set": {
     "message": "Головний пароль встановлено."
@@ -2841,7 +2853,7 @@
     "message": "Збережені паролі відкрито."
   },
   "passwords.error.locked": {
-    "message": "збережені паролі заблоковано: розблокуйте їх головним паролем (Конфігурація › Параметри › Паролі)"
+    "message": "збережені паролі заблоковано: розблокуйте їх головним паролем (Конфігурація › Параметри › Профіль)"
   },
   "passwords.error.no_master": {
     "message": "головний пароль не встановлено"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "немає випадкових чисел"
   },
-  "passwords.error.not_opened": {
-    "message": "пароль для {what} не вдається відкрити"
-  },
   "passwords.error.not_sealed": {
     "message": "не вдалося зашифрувати пароль"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "сіль головного пароля пошкоджено"
   },
   "passwords.error.wrong": {
     "message": "неправильний головний пароль"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Ще раз"
   },
+  "passwords.field.current": {
+    "message": "Поточний пароль"
+  },
   "passwords.field.master": {
     "message": "Головний пароль"
   },
-  "passwords.locked_note": {
-    "message": "Збережені паролі на цьому комп’ютері заблоковано: їх відкриває головний пароль."
+  "passwords.field.new": {
+    "message": "Новий пароль"
+  },
+  "passwords.forgot.ask": {
+    "message": "Не пам’ятаю"
+  },
+  "passwords.forgot.button": {
+    "message": "Забути паролі"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Забути збережені паролі? Параметри, підключення й закладки залишаться; кожен пароль доведеться ввести знову під час підключення."
+  },
+  "passwords.forgot.title": {
+    "message": "Забути збережені паролі"
   },
   "passwords.problem.differ": {
     "message": "Паролі не збігаються."
   },
   "passwords.problem.empty": {
     "message": "Введіть головний пароль."
+  },
+  "passwords.problem.short": {
+    "message": "Щонайменше 8 символів."
+  },
+  "passwords.reset_note": {
+    "message": "Не вдалося відкрити збережені паролі на цьому комп’ютері: введіть їх знову під час підключення. Головний пароль (Параметри › Профіль) запобіжить цьому наступного разу."
+  },
+  "passwords.title.remove": {
+    "message": "Вилучити головний пароль"
   },
   "passwords.title.reveal": {
     "message": "Показ пароля"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Розблокувати збережені паролі"
   },
-  "passwords.unlock_button": {
-    "message": "Розблокувати…"
-  },
   "passwords.working": {
     "message": "Обробка…"
+  },
+  "profile.error.inside": {
+    "message": "Виберіть теку поза профілем."
+  },
+  "profile.error.newer": {
+    "message": "Цей профіль створено новішою версією Spark Commander. Оновіть Spark Commander, щоб відкрити його."
   },
   "properties.accessed": {
     "message": "Відкрито:"
@@ -3099,7 +3132,7 @@
     "message": "Пароль"
   },
   "remote.remember_password": {
-    "message": "Запам’ятати (Параметри › Паролі)"
+    "message": "Запам’ятати (Параметри › Профіль)"
   },
   "remote.save_back_failed": {
     "message": "Не вдалося зберегти на сервері: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Операції"
   },
-  "settings.page.passwords": {
-    "message": "Паролі"
+  "settings.page.profile": {
+    "message": "Профіль"
   },
   "settings.page.terminal": {
     "message": "Термінал"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "На цьому комп’ютері їх заблоковано: їх відкриває головний пароль."
   },
-  "settings.passwords.master_set": {
-    "message": "Головний пароль встановлено: якщо скопіювати теку параметрів, вони відкриються на іншому комп’ютері, щойно там введуть цей пароль."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Головний пароль не встановлено: паролі зберігаються лише після його встановлення."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Збережено # пароль} few {Збережено # паролі} many {Збережено # паролів} other {Збережено # пароля}} (серверів, спільних ресурсів, зашифрованих дисків), зашифровано в теці параметрів; ключ до них зберігається в сховищі ключів цього комп’ютера."
-  },
   "settings.passwords.set_master": {
     "message": "Встановити головний пароль…"
   },
   "settings.passwords.unlock": {
     "message": "Розблокувати…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Резервну копію профілю збережено в {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Створити резервну копію профілю…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Зберегти сюди"
+  },
+  "settings.profile.backup_into": {
+    "message": "Тека для резервної копії"
+  },
+  "settings.profile.folder": {
+    "message": "Тека профілю"
+  },
+  "settings.profile.folder_about": {
+    "message": "Тут зберігаються параметри, підключення, закладки та збережені паролі. Щоб перейти на новий комп’ютер, відновіть там резервну копію в теку профілю."
+  },
+  "settings.profile.forget_here": {
+    "message": "Забути на цьому комп’ютері"
+  },
+  "settings.profile.master": {
+    "message": "Головний пароль"
+  },
+  "settings.profile.master_set": {
+    "message": "Їх блокує головний пароль: після відновлення цього профілю на іншому комп’ютері його вводять там один раз."
+  },
+  "settings.profile.no_master": {
+    "message": "Без головного пароля вони відкриваються лише на цьому комп’ютері: після перевстановлення системи їх доведеться ввести знову."
+  },
+  "settings.profile.remove_master": {
+    "message": "Вилучити головний пароль…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Збережено # пароль} few {Збережено # паролі} many {Збережено # паролів} other {Збережено # пароля}} (серверів, спільних ресурсів, зашифрованих дисків), зашифровано в профілі; ключ до них зберігається в сховищі ключів цього комп’ютера."
   },
   "settings.queue.clear_after": {
     "message": "Очищати завершені операції через"

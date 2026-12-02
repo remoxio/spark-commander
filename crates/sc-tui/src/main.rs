@@ -15,6 +15,7 @@ mod palette;
 mod panels;
 mod search;
 mod picture;
+mod profile;
 mod preview;
 mod rename_tool;
 mod sidebar;
@@ -93,6 +94,8 @@ pub enum Purpose {
     Association(associations::Asked),
     /// A page of the settings.
     Settings(usize),
+    /// Settings › Profile's, and the master password asked at start.
+    Profile(profile::Asked),
     /// The sidebar's saved connections.
     Connection(sidebar::Asked),
     /// Select (true) or Unselect Group.
@@ -264,6 +267,11 @@ const TICK: Duration = Duration::from_millis(100);
 fn main() -> io::Result<()> {
     #[cfg(windows)]
     sc_core::system::elevate::hand_volume();
+    let args = sc_core::profile::take_flag(std::env::args_os().skip(1));
+    if let Err(err) = sc_core::profile::open() {
+        eprintln!("{err}");
+        std::process::exit(1);
+    }
     let mut problems = Vec::new();
     let settings = Settings::load().unwrap_or_else(|err| {
         problems.push(t!("scmd.error.read_settings", err = err));
@@ -277,7 +285,7 @@ fn main() -> io::Result<()> {
     let stem = called.as_deref().and_then(Path::file_stem);
     let (mut view, mut edit) = (stem.is_some_and(|stem| stem == "scview"), stem.is_some_and(|stem| stem == "scedit"));
     let (mut paths, mut skin) = (Vec::new(), settings.scmd_skin.clone());
-    let mut args = std::env::args_os().skip(1);
+    let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("-S" | "--skin") => skin = args.next().map(|name| name.to_string_lossy().into_owned()),
@@ -321,6 +329,7 @@ fn main() -> io::Result<()> {
     if !problems.is_empty() {
         app.say(problems.join("\n"), true);
     }
+    app.open_vault();
     let mut terminal = start();
     app.picker = Some(picture::ask_terminal());
     let ran = app.run(&mut terminal);
@@ -924,10 +933,9 @@ impl App {
             }
             Prompt::Secret { title, text, keyring } => {
                 let form = Form::new(title).secret(&text);
-                // Kept only under a master password, set in the window's Settings.
                 let form = match keyring {
-                    Some(_) if secrets::has_master() => form.check(&t!("remote.remember_password"), false),
-                    _ => form,
+                    Some(_) => form.check(&t!("remote.remember_password"), false),
+                    None => form,
                 };
                 (form, Purpose::Secret { reply, keyring, keep })
             }
@@ -1082,7 +1090,7 @@ impl App {
         }
         if let Some((form, _)) = self.form.as_mut() {
             let answer = form.key(&key);
-            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_) | Purpose::Settings(_) | Purpose::Connection(_)))) {
+            if answer != Answer::Open && matches!(self.form, Some((_, Purpose::Ops(_) | Purpose::Panel(_) | Purpose::Tool(_) | Purpose::UserTool(_) | Purpose::Association(_) | Purpose::Settings(_) | Purpose::Profile(_) | Purpose::Connection(_)))) {
                 match self.form.take() {
                     Some((form, Purpose::Ops(asked))) => self.ops_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Panel(asked))) => self.panel_answered(asked, &form, answer == Answer::Ok),
@@ -1090,6 +1098,7 @@ impl App {
                     Some((form, Purpose::UserTool(asked))) => self.user_tool_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Association(asked))) => self.association_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Settings(page))) => self.settings_answered(page, &form, answer == Answer::Ok),
+                    Some((form, Purpose::Profile(asked))) => self.profile_answered(asked, &form, answer == Answer::Ok),
                     Some((form, Purpose::Connection(asked))) => self.connection_answered(asked, &form, answer == Answer::Ok),
                     _ => {}
                 }

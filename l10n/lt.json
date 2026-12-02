@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH ir SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Įrašytų slaptažodžių šifravimas: Argon2 ir XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Supakuoti"
+  },
+  "button.remove_password": {
+    "message": "Šalinti slaptažodį"
   },
   "button.rename": {
     "message": "Pervardyti"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Pervardyti „{name}“ į „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Įrašyti slaptažodžiai šifruojami pagrindiniu slaptažodžiu: pasirinkite jį dabar. Šis kompiuteris jį įsimena, todėl čia jo nebeklaus; kitame kompiuteryje, nukopijavus nustatymų aplanką, jį įvedus slaptažodžiai atsidaro. Jį pamiršus, prarandami tik įrašyti slaptažodžiai."
+  "passwords.about.master": {
+    "message": "Su pagrindiniu slaptažodžiu įrašyti slaptažodžiai atsidaro ir kitame kompiuteryje: nukopijuokite profilį ir įveskite jį ten. Jį pamiršus, prarandami tik įrašyti slaptažodžiai: juos tereikės įvesti iš naujo."
+  },
+  "passwords.about.remove": {
+    "message": "Be pagrindinio slaptažodžio įrašyti slaptažodžiai atsidaro tik šiame kompiuteryje: įdiegus sistemą iš naujo arba kitame kompiuteryje juos reikės įvesti vėl."
   },
   "passwords.about.reveal": {
     "message": "Įveskite pagrindinį slaptažodį, kad pamatytumėte įrašytą slaptažodį."
   },
-  "passwords.about.set": {
-    "message": "Su pagrindiniu slaptažodžiu įrašyti slaptažodžiai atsidaro ir kitame kompiuteryje: nukopijuokite nustatymų aplanką ir įveskite jį ten. Jį pamiršus, prarandami tik įrašyti slaptažodžiai: juos tereikės įvesti iš naujo."
-  },
   "passwords.about.unlock": {
-    "message": "Nustatymai perkelti iš kito kompiuterio arba šiame kompiuteryje nėra raktinės: pagrindinis slaptažodis čia atrakina įrašytus slaptažodžius."
+    "message": "Šis profilis perkeltas iš kito kompiuterio arba šiame kompiuteryje nėra raktinės: pagrindinis slaptažodis čia atrakina jo įrašytus slaptažodžius."
   },
   "passwords.cancel": {
     "message": "Atšaukti"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Šis kompiuteris pamiršo raktą: kitą kartą paleidus bus paprašyta pagrindinio slaptažodžio."
+  },
+  "passwords.done.removed": {
+    "message": "Pagrindinis slaptažodis pašalintas."
   },
   "passwords.done.set": {
     "message": "Pagrindinis slaptažodis nustatytas."
@@ -2841,7 +2853,7 @@
     "message": "Įrašyti slaptažodžiai atrakinti."
   },
   "passwords.error.locked": {
-    "message": "įrašyti slaptažodžiai užrakinti: atrakinkite juos pagrindiniu slaptažodžiu (Konfigūracija › Nustatymai › Slaptažodžiai)"
+    "message": "įrašyti slaptažodžiai užrakinti: atrakinkite juos pagrindiniu slaptažodžiu (Konfigūracija › Nustatymai › Profilis)"
   },
   "passwords.error.no_master": {
     "message": "pagrindinis slaptažodis nenustatytas"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nėra atsitiktinių skaičių"
   },
-  "passwords.error.not_opened": {
-    "message": "nepavyksta atrakinti {what} slaptažodžio"
-  },
   "passwords.error.not_sealed": {
     "message": "nepavyko užšifruoti slaptažodžio"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "pagrindinio slaptažodžio druska sugadinta"
   },
   "passwords.error.wrong": {
     "message": "neteisingas pagrindinis slaptažodis"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Pakartokite"
   },
+  "passwords.field.current": {
+    "message": "Dabartinis slaptažodis"
+  },
   "passwords.field.master": {
     "message": "Pagrindinis slaptažodis"
   },
-  "passwords.locked_note": {
-    "message": "Įrašyti slaptažodžiai šiame kompiuteryje užrakinti: juos atrakina pagrindinis slaptažodis."
+  "passwords.field.new": {
+    "message": "Naujas slaptažodis"
+  },
+  "passwords.forgot.ask": {
+    "message": "Pamiršau"
+  },
+  "passwords.forgot.button": {
+    "message": "Pamiršti slaptažodžius"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Pamiršti įrašytus slaptažodžius? Nustatymai, ryšiai ir žymelės lieka; jungiantis kiekvieną slaptažodį reikės įvesti iš naujo."
+  },
+  "passwords.forgot.title": {
+    "message": "Pamiršti įrašytus slaptažodžius"
   },
   "passwords.problem.differ": {
     "message": "Slaptažodžiai nesutampa."
   },
   "passwords.problem.empty": {
     "message": "Įveskite pagrindinį slaptažodį."
+  },
+  "passwords.problem.short": {
+    "message": "Ne mažiau kaip 8 simboliai."
+  },
+  "passwords.reset_note": {
+    "message": "Įrašytų slaptažodžių šiame kompiuteryje atverti nepavyko: jungdamiesi įveskite juos iš naujo. Pagrindinis slaptažodis (Nustatymai › Profilis) padės to išvengti kitą kartą."
+  },
+  "passwords.title.remove": {
+    "message": "Šalinti pagrindinį slaptažodį"
   },
   "passwords.title.reveal": {
     "message": "Slaptažodžio rodymas"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Atrakinti įrašytus slaptažodžius"
   },
-  "passwords.unlock_button": {
-    "message": "Atrakinti…"
-  },
   "passwords.working": {
     "message": "Vykdoma…"
+  },
+  "profile.error.inside": {
+    "message": "Pasirinkite aplanką už profilio ribų."
+  },
+  "profile.error.newer": {
+    "message": "Šį profilį sukūrė naujesnė Spark Commander versija. Norėdami jį atverti, atnaujinkite Spark Commander."
   },
   "properties.accessed": {
     "message": "Paskutinė prieiga:"
@@ -3099,7 +3132,7 @@
     "message": "Slaptažodis"
   },
   "remote.remember_password": {
-    "message": "Įsiminti (Nustatymai › Slaptažodžiai)"
+    "message": "Įsiminti (Nustatymai › Profilis)"
   },
   "remote.save_back_failed": {
     "message": "Nepavyko įrašyti atgal: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operacijos"
   },
-  "settings.page.passwords": {
-    "message": "Slaptažodžiai"
+  "settings.page.profile": {
+    "message": "Profilis"
   },
   "settings.page.terminal": {
     "message": "Terminalas"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Šiame kompiuteryje jie užrakinti: juos atrakina pagrindinis slaptažodis."
   },
-  "settings.passwords.master_set": {
-    "message": "Pagrindinis slaptažodis nustatytas: nukopijavus nustatymų aplanką, kitame kompiuteryje jie atsidaro, kai ten įvedamas šis slaptažodis."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Pagrindinis slaptažodis nenustatytas: slaptažodžiai įrašomi tik jį nustačius."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Įrašytas # slaptažodis} few {Įrašyti # slaptažodžiai} other {Įrašyta # slaptažodžių}} (serverių, bendrinamų išteklių, šifruotų diskų), užšifruoti nustatymų aplanke; juos atrakinantis raktas yra šio kompiuterio raktinėje."
-  },
   "settings.passwords.set_master": {
     "message": "Nustatyti pagrindinį slaptažodį…"
   },
   "settings.passwords.unlock": {
     "message": "Atrakinti…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profilio atsarginė kopija sukurta: {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Kurti profilio atsarginę kopiją…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Kopijuoti čia"
+  },
+  "settings.profile.backup_into": {
+    "message": "Atsarginės kopijos aplankas"
+  },
+  "settings.profile.folder": {
+    "message": "Profilio aplankas"
+  },
+  "settings.profile.folder_about": {
+    "message": "Čia laikomi nustatymai, ryšiai, žymelės ir įrašyti slaptažodžiai. Norėdami pereiti į naują kompiuterį, atkurkite atsarginę kopiją į jo profilio aplanką."
+  },
+  "settings.profile.forget_here": {
+    "message": "Pamiršti šiame kompiuteryje"
+  },
+  "settings.profile.master": {
+    "message": "Pagrindinis slaptažodis"
+  },
+  "settings.profile.master_set": {
+    "message": "Juos užrakina pagrindinis slaptažodis: atkūrus šį profilį kitame kompiuteryje, jį ten reikia įvesti vieną kartą."
+  },
+  "settings.profile.no_master": {
+    "message": "Be pagrindinio slaptažodžio jie atsidaro tik šiame kompiuteryje: įdiegus sistemą iš naujo, juos reikės įvesti vėl."
+  },
+  "settings.profile.remove_master": {
+    "message": "Šalinti pagrindinį slaptažodį…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Įrašytas # slaptažodis} few {Įrašyti # slaptažodžiai} many {Įrašyta # slaptažodžio} other {Įrašyta # slaptažodžių}} (serverių, bendrinamų išteklių, šifruotų diskų), užšifruoti profilyje; juos atrakinantis raktas yra šio kompiuterio raktinėje."
   },
   "settings.queue.clear_after": {
     "message": "Išvalyti atliktas operacijas po"

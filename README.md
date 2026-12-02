@@ -52,7 +52,10 @@ GPL.
   OpenStack Swift, alike on every system. Google Drive, OneDrive, Dropbox and
   other services are on the way: each needs the app registered with the
   provider first.
-- Passwords are kept in the system's keychain.
+- Settings, connections and saved passwords are in one profile folder;
+  Settings › Profile backs it up. The passwords are encrypted, their key in
+  the system's keychain; with a master password, a backup restored on a new
+  computer opens them once it is typed. `--profile FOLDER` uses another one.
 - A terminal inside the window, with tabs, and a command line under the
   panels.
 - Your own commands in the Tools menu, with placeholders for the panel's

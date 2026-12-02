@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH ja SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Salvestatud paroolide krüptimine: Argon2 ja XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Paki"
+  },
+  "button.remove_password": {
+    "message": "Eemalda parool"
   },
   "button.rename": {
     "message": "Nimeta ümber"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Nimeta „{name}“ ümber nimeks „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Salvestatud paroolid krüpteeritakse ülemparooliga: vali see nüüd. See arvuti jätab selle meelde, nii et siin seda enam ei küsita; teises arvutis avab see paroolid, kui seadete kaust on sinna kopeeritud ja ülemparool sisestatud. Kui see ununeb, lähevad kaotsi ainult salvestatud paroolid."
+  "passwords.about.master": {
+    "message": "Ülemparooliga avanevad salvestatud paroolid ka teises arvutis, kui profiil sinna kopeerida ja ülemparool seal sisestada. Kui see ununeb, lähevad kaotsi ainult need paroolid: need tuleb uuesti sisestada."
+  },
+  "passwords.about.remove": {
+    "message": "Ilma ülemparoolita avanevad salvestatud paroolid ainult selles arvutis: pärast süsteemi uuesti installimist või teises arvutis tuleb need uuesti sisestada."
   },
   "passwords.about.reveal": {
     "message": "Salvestatud parooli nägemiseks sisesta ülemparool."
   },
-  "passwords.about.set": {
-    "message": "Ülemparooliga avanevad salvestatud paroolid ka teises arvutis, kui seadete kaust sinna kopeerida ja ülemparool seal sisestada. Kui see ununeb, lähevad kaotsi ainult need paroolid: need tuleb uuesti sisestada."
-  },
   "passwords.about.unlock": {
-    "message": "Seaded tulid teisest arvutist või see arvuti ei kasuta võtmerõngast: ülemparool avab siin salvestatud paroolid."
+    "message": "See profiil tuli teisest arvutist või see arvuti ei kasuta võtmerõngast: ülemparool avab siin profiili salvestatud paroolid."
   },
   "passwords.cancel": {
     "message": "Tühista"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "See arvuti unustas võtme: ülemparooli küsitakse järgmisel käivitamisel."
+  },
+  "passwords.done.removed": {
+    "message": "Ülemparool on eemaldatud."
   },
   "passwords.done.set": {
     "message": "Ülemparool on määratud."
@@ -2841,7 +2853,7 @@
     "message": "Salvestatud paroolid on avatud."
   },
   "passwords.error.locked": {
-    "message": "salvestatud paroolid on lukus: ava need ülemparooliga (Seadistus › Seaded › Paroolid)"
+    "message": "salvestatud paroolid on lukus: ava need ülemparooliga (Seadistus › Seaded › Profiil)"
   },
   "passwords.error.no_master": {
     "message": "ülemparooli pole määratud"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "juhuslikke arve pole"
   },
-  "passwords.error.not_opened": {
-    "message": "parooli serverile {what} ei saa avada"
-  },
   "passwords.error.not_sealed": {
     "message": "parooli ei õnnestunud krüptida"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "ülemparooli sool on rikutud"
   },
   "passwords.error.wrong": {
     "message": "ülemparool on vale"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Uuesti"
   },
+  "passwords.field.current": {
+    "message": "Praegune parool"
+  },
   "passwords.field.master": {
     "message": "Ülemparool"
   },
-  "passwords.locked_note": {
-    "message": "Salvestatud paroolid on selles arvutis lukus: ülemparool avab need."
+  "passwords.field.new": {
+    "message": "Uus parool"
+  },
+  "passwords.forgot.ask": {
+    "message": "Unustasin"
+  },
+  "passwords.forgot.button": {
+    "message": "Unusta paroolid"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Kas unustada salvestatud paroolid? Seaded, ühendused ja järjehoidjad jäävad alles; iga parool tuleb ühendamisel uuesti sisestada."
+  },
+  "passwords.forgot.title": {
+    "message": "Unusta salvestatud paroolid"
   },
   "passwords.problem.differ": {
     "message": "Need kaks ei ühti."
   },
   "passwords.problem.empty": {
     "message": "Sisesta ülemparool."
+  },
+  "passwords.problem.short": {
+    "message": "Vähemalt 8 märki."
+  },
+  "passwords.reset_note": {
+    "message": "Salvestatud paroole ei õnnestunud selles arvutis avada: sisesta need ühendamisel uuesti. Ülemparool (Seaded › Profiil) hoiab selle järgmisel korral ära."
+  },
+  "passwords.title.remove": {
+    "message": "Eemalda ülemparool"
   },
   "passwords.title.reveal": {
     "message": "Näita parooli"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Ava salvestatud paroolid"
   },
-  "passwords.unlock_button": {
-    "message": "Ava…"
-  },
   "passwords.working": {
     "message": "Töötlemine…"
+  },
+  "profile.error.inside": {
+    "message": "Vali kaust väljaspool profiili."
+  },
+  "profile.error.newer": {
+    "message": "Selle profiili on loonud Spark Commanderi uuem versioon. Selle avamiseks uuenda Spark Commanderit."
   },
   "properties.accessed": {
     "message": "Kasutatud:"
@@ -3099,7 +3132,7 @@
     "message": "Parool"
   },
   "remote.remember_password": {
-    "message": "Jäta meelde (Seaded › Paroolid)"
+    "message": "Jäta meelde (Seaded › Profiil)"
   },
   "remote.save_back_failed": {
     "message": "Ei õnnestunud tagasi salvestada: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Toimingud"
   },
-  "settings.page.passwords": {
-    "message": "Paroolid"
+  "settings.page.profile": {
+    "message": "Profiil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Need on selles arvutis lukus: ülemparool avab need."
   },
-  "settings.passwords.master_set": {
-    "message": "Ülemparool on määratud: kui seadete kaust kopeerida, avanevad need teises arvutis pärast ülemparooli sisestamist."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Ülemparool pole määratud: paroolid salvestatakse alles siis, kui see on määratud."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# parool on salvestatud} other {# parooli on salvestatud}} (serverite, jagatud kaustade, krüptitud ketaste), krüptituna seadete kaustas; neid avav võti on selle arvuti võtmerõngas."
-  },
   "settings.passwords.set_master": {
     "message": "Määra ülemparool…"
   },
   "settings.passwords.unlock": {
     "message": "Ava…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profiil varundati kausta {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Varunda profiil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Varunda siia"
+  },
+  "settings.profile.backup_into": {
+    "message": "Varukoopia kaust"
+  },
+  "settings.profile.folder": {
+    "message": "Profiili kaust"
+  },
+  "settings.profile.folder_about": {
+    "message": "Siin hoitakse seadeid, ühendusi, järjehoidjaid ja salvestatud paroole. Uude arvutisse kolimiseks taasta seal varukoopia profiili kausta."
+  },
+  "settings.profile.forget_here": {
+    "message": "Unusta selles arvutis"
+  },
+  "settings.profile.master": {
+    "message": "Ülemparool"
+  },
+  "settings.profile.master_set": {
+    "message": "Ülemparool lukustab need: pärast selle profiili taastamist teises arvutis sisestatakse see seal üks kord."
+  },
+  "settings.profile.no_master": {
+    "message": "Ilma ülemparoolita avanevad need ainult selles arvutis: pärast süsteemi uuesti installimist tuleb need uuesti sisestada."
+  },
+  "settings.profile.remove_master": {
+    "message": "Eemalda ülemparool…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# parool on salvestatud} other {# parooli on salvestatud}} (serverite, jagatud kaustade, krüptitud ketaste), krüptituna profiilis; neid avav võti on selle arvuti võtmerõngas."
   },
   "settings.queue.clear_after": {
     "message": "Eemalda lõpetatud toimingud pärast"

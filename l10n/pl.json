@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH i SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Szyfrowanie zapisanych haseł: Argon2 i XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Spakuj"
+  },
+  "button.remove_password": {
+    "message": "Usuń hasło"
   },
   "button.rename": {
     "message": "Zmień nazwę"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Zmiana nazwy „{name}” na „{to}”"
   },
-  "passwords.about.first": {
-    "message": "Zapisane hasła są szyfrowane hasłem głównym: wybierz je teraz. Ten komputer je zapamięta, więc tutaj nie zapyta o nie ponownie; na innym komputerze, po skopiowaniu folderu ustawień, otworzy je po wpisaniu hasła głównego. Jeśli je zapomnisz, przepadną tylko zapisane hasła."
+  "passwords.about.master": {
+    "message": "Z hasłem głównym zapisane hasła otworzą się na innym komputerze po skopiowaniu tam profilu i wpisaniu hasła głównego. Jeśli je zapomnisz, przepadną tylko zapisane hasła: trzeba będzie wpisać je ponownie."
+  },
+  "passwords.about.remove": {
+    "message": "Bez hasła głównego zapisane hasła otwierają się tylko na tym komputerze: po nowej instalacji systemu lub na innym komputerze trzeba będzie wpisać je ponownie."
   },
   "passwords.about.reveal": {
     "message": "Wpisz hasło główne, aby zobaczyć zapisane hasło."
   },
-  "passwords.about.set": {
-    "message": "Z hasłem głównym zapisane hasła otworzą się na innym komputerze po skopiowaniu folderu ustawień i wpisaniu tam hasła głównego. Jeśli je zapomnisz, przepadną tylko zapisane hasła: trzeba będzie wpisać je ponownie."
-  },
   "passwords.about.unlock": {
-    "message": "Ustawienia pochodzą z innego komputera albo ten komputer nie ma pęku kluczy: hasło główne otwiera tu zapisane hasła."
+    "message": "Ten profil pochodzi z innego komputera albo ten komputer nie ma pęku kluczy: hasło główne otwiera tu jego zapisane hasła."
   },
   "passwords.cancel": {
     "message": "Anuluj"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Ten komputer zapomniał klucza: przy następnym uruchomieniu pojawi się prośba o hasło główne."
+  },
+  "passwords.done.removed": {
+    "message": "Hasło główne zostało usunięte."
   },
   "passwords.done.set": {
     "message": "Hasło główne zostało ustawione."
@@ -2841,7 +2853,7 @@
     "message": "Zapisane hasła są otwarte."
   },
   "passwords.error.locked": {
-    "message": "zapisane hasła są zablokowane: odblokuj je hasłem głównym (Konfiguracja › Ustawienia › Hasła)"
+    "message": "zapisane hasła są zablokowane: odblokuj je hasłem głównym (Konfiguracja › Ustawienia › Profil)"
   },
   "passwords.error.no_master": {
     "message": "nie ustawiono hasła głównego"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "brak liczb losowych"
   },
-  "passwords.error.not_opened": {
-    "message": "nie można otworzyć hasła dla {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "nie udało się zaszyfrować hasła"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "sól hasła głównego jest uszkodzona"
   },
   "passwords.error.wrong": {
     "message": "hasło główne jest błędne"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Powtórz"
   },
+  "passwords.field.current": {
+    "message": "Obecne hasło"
+  },
   "passwords.field.master": {
     "message": "Hasło główne"
   },
-  "passwords.locked_note": {
-    "message": "Zapisane hasła są zablokowane na tym komputerze: otworzy je hasło główne."
+  "passwords.field.new": {
+    "message": "Nowe hasło"
+  },
+  "passwords.forgot.ask": {
+    "message": "Nie pamiętam"
+  },
+  "passwords.forgot.button": {
+    "message": "Zapomnij hasła"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Zapomnieć zapisane hasła? Ustawienia, połączenia i zakładki pozostaną; każde hasło trzeba będzie wpisać ponownie przy łączeniu."
+  },
+  "passwords.forgot.title": {
+    "message": "Zapomnij zapisane hasła"
   },
   "passwords.problem.differ": {
     "message": "Hasła nie są takie same."
   },
   "passwords.problem.empty": {
     "message": "Wpisz hasło główne."
+  },
+  "passwords.problem.short": {
+    "message": "Co najmniej 8 znaków."
+  },
+  "passwords.reset_note": {
+    "message": "Nie udało się otworzyć zapisanych haseł na tym komputerze: wpisz je ponownie przy łączeniu. Hasło główne (Ustawienia › Profil) zapobiegnie temu następnym razem."
+  },
+  "passwords.title.remove": {
+    "message": "Usuń hasło główne"
   },
   "passwords.title.reveal": {
     "message": "Pokaż hasło"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Odblokuj zapisane hasła"
   },
-  "passwords.unlock_button": {
-    "message": "Odblokuj…"
-  },
   "passwords.working": {
     "message": "Przetwarzanie…"
+  },
+  "profile.error.inside": {
+    "message": "Wybierz folder poza profilem."
+  },
+  "profile.error.newer": {
+    "message": "Ten profil został utworzony przez nowszą wersję Spark Commander. Zaktualizuj Spark Commander, aby go otworzyć."
   },
   "properties.accessed": {
     "message": "Dostęp:"
@@ -3099,7 +3132,7 @@
     "message": "Hasło"
   },
   "remote.remember_password": {
-    "message": "Zapamiętaj (Ustawienia › Hasła)"
+    "message": "Zapamiętaj (Ustawienia › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Nie udało się zapisać z powrotem: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operacje"
   },
-  "settings.page.passwords": {
-    "message": "Hasła"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Są zablokowane na tym komputerze: otworzy je hasło główne."
   },
-  "settings.passwords.master_set": {
-    "message": "Hasło główne jest ustawione: po skopiowaniu folderu ustawień hasła otworzą się na innym komputerze, gdy wpiszesz tam hasło główne."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nie ustawiono hasła głównego: hasła są zapisywane dopiero po jego ustawieniu."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Zapisano # hasło} few {Zapisano # hasła} many {Zapisano # haseł} other {Zapisano # hasła}} (do serwerów, udziałów, zaszyfrowanych dysków), zaszyfrowane w folderze ustawień; klucz, który je otwiera, jest w pęku kluczy tego komputera."
-  },
   "settings.passwords.set_master": {
     "message": "Ustaw hasło główne…"
   },
   "settings.passwords.unlock": {
     "message": "Odblokuj…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Utworzono kopię zapasową profilu w {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Utwórz kopię zapasową profilu…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Utwórz kopię tutaj"
+  },
+  "settings.profile.backup_into": {
+    "message": "Folder na kopię zapasową"
+  },
+  "settings.profile.folder": {
+    "message": "Folder profilu"
+  },
+  "settings.profile.folder_about": {
+    "message": "Tu są przechowywane ustawienia, połączenia, zakładki i zapisane hasła. Aby przenieść się na nowy komputer, przywróć kopię zapasową do folderu profilu na tamtym komputerze."
+  },
+  "settings.profile.forget_here": {
+    "message": "Zapomnij na tym komputerze"
+  },
+  "settings.profile.master": {
+    "message": "Hasło główne"
+  },
+  "settings.profile.master_set": {
+    "message": "Chroni je hasło główne: po przywróceniu tego profilu na innym komputerze trzeba je tam wpisać jeden raz."
+  },
+  "settings.profile.no_master": {
+    "message": "Bez hasła głównego otwierają się tylko na tym komputerze: po nowej instalacji systemu trzeba będzie wpisać je ponownie."
+  },
+  "settings.profile.remove_master": {
+    "message": "Usuń hasło główne…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Zapisano # hasło} few {Zapisano # hasła} many {Zapisano # haseł} other {Zapisano # hasła}} (do serwerów, udziałów, zaszyfrowanych dysków), zaszyfrowane w profilu; klucz, który je otwiera, jest w pęku kluczy tego komputera."
   },
   "settings.queue.clear_after": {
     "message": "Usuwaj ukończone operacje po"

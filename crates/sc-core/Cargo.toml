@@ -19,8 +19,14 @@ dirs = "6"
 encoding_rs = "0.8"
 # Finds the line ends of big files fast.
 memchr = "2"
-# Saved server passwords: KWallet or GNOME Keyring, macOS Keychain, Windows Credential Manager.
+# The profile's key for saved passwords: KWallet or GNOME Keyring, macOS Keychain, Windows Credential Manager.
 keyring = "4"
+# Saved passwords sealed in the profile, the key wrapped by the master password; SSH builds argon2 and zeroize already.
+argon2 = "0.6"
+chacha20poly1305 = "0.11"
+zeroize = "1"
+# profile.toml and secrets.toml.
+toml = "1"
 # PDF pages for the viewer, by the bundled PDFium (vendor/pdfium).
 pdfium-render = { version = "0.9", default-features = false, features = ["pdfium_8125", "thread_safe"] }
 # libmpv, loaded when there for video and sound; GPUI builds it already.

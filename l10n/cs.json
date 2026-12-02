@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH a SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Šifrování uložených hesel: Argon2 a XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Zabalit"
+  },
+  "button.remove_password": {
+    "message": "Odebrat heslo"
   },
   "button.rename": {
     "message": "Přejmenovat"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Přejmenovat „{name}“ na „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Uložená hesla se šifrují hlavním heslem: zvolte si ho teď. Tento počítač si ho pamatuje, takže se tu na něj znovu ptát nebude; na jiném počítači, kam zkopírujete složku nastavení, je otevře, jakmile ho zadáte. Když ho zapomenete, přijdete jen o uložená hesla."
+  "passwords.about.master": {
+    "message": "S hlavním heslem se uložená hesla otevřou i na jiném počítači, kam zkopírujete profil, jakmile tam hlavní heslo zadáte. Když ho zapomenete, přijdete jen o uložená hesla: zadáte je znovu."
+  },
+  "passwords.about.remove": {
+    "message": "Bez hlavního hesla se uložená hesla otevřou jen na tomto počítači: po nové instalaci systému nebo na jiném počítači je zadáte znovu."
   },
   "passwords.about.reveal": {
     "message": "Zadejte hlavní heslo, abyste viděli uložené heslo."
   },
-  "passwords.about.set": {
-    "message": "S hlavním heslem se uložená hesla otevřou i na jiném počítači, kam zkopírujete složku nastavení, jakmile ho tam zadáte. Když ho zapomenete, přijdete jen o uložená hesla: zadáte je znovu."
-  },
   "passwords.about.unlock": {
-    "message": "Nastavení pochází z jiného počítače, nebo tento nemá klíčenku: hlavní heslo zde otevře uložená hesla."
+    "message": "Tento profil pochází z jiného počítače, nebo tento počítač nemá klíčenku: hlavní heslo zde otevře jeho uložená hesla."
   },
   "passwords.cancel": {
     "message": "Zrušit"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Tento počítač zapomněl klíč: o hlavní heslo požádá při příštím spuštění."
+  },
+  "passwords.done.removed": {
+    "message": "Hlavní heslo je odebráno."
   },
   "passwords.done.set": {
     "message": "Hlavní heslo je nastaveno."
@@ -2841,7 +2853,7 @@
     "message": "Uložená hesla jsou otevřena."
   },
   "passwords.error.locked": {
-    "message": "uložená hesla jsou zamčená: odemkněte je hlavním heslem (Konfigurace › Nastavení › Hesla)"
+    "message": "uložená hesla jsou zamčená: odemkněte je hlavním heslem (Konfigurace › Nastavení › Profil)"
   },
   "passwords.error.no_master": {
     "message": "není nastaveno hlavní heslo"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nejsou k dispozici náhodná čísla"
   },
-  "passwords.error.not_opened": {
-    "message": "heslo pro {what} nelze otevřít"
-  },
   "passwords.error.not_sealed": {
     "message": "heslo se nepodařilo zašifrovat"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "sůl hlavního hesla je poškozená"
   },
   "passwords.error.wrong": {
     "message": "hlavní heslo je chybné"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Znovu"
   },
+  "passwords.field.current": {
+    "message": "Současné heslo"
+  },
   "passwords.field.master": {
     "message": "Hlavní heslo"
   },
-  "passwords.locked_note": {
-    "message": "Uložená hesla jsou na tomto počítači zamčená: otevře je hlavní heslo."
+  "passwords.field.new": {
+    "message": "Nové heslo"
+  },
+  "passwords.forgot.ask": {
+    "message": "Nepamatuji si ho"
+  },
+  "passwords.forgot.button": {
+    "message": "Zapomenout hesla"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Zapomenout uložená hesla? Nastavení, připojení a záložky zůstanou; každé heslo se při připojení zadá znovu."
+  },
+  "passwords.forgot.title": {
+    "message": "Zapomenout uložená hesla"
   },
   "passwords.problem.differ": {
     "message": "Hesla se neshodují."
   },
   "passwords.problem.empty": {
     "message": "Zadejte hlavní heslo."
+  },
+  "passwords.problem.short": {
+    "message": "Alespoň 8 znaků."
+  },
+  "passwords.reset_note": {
+    "message": "Uložená hesla nešlo na tomto počítači otevřít: při připojení je zadejte znovu. Hlavní heslo (Nastavení › Profil) tomu příště zabrání."
+  },
+  "passwords.title.remove": {
+    "message": "Odebrat hlavní heslo"
   },
   "passwords.title.reveal": {
     "message": "Zobrazit heslo"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Odemknout uložená hesla"
   },
-  "passwords.unlock_button": {
-    "message": "Odemknout…"
-  },
   "passwords.working": {
     "message": "Pracuji…"
+  },
+  "profile.error.inside": {
+    "message": "Vyberte složku mimo profil."
+  },
+  "profile.error.newer": {
+    "message": "Tento profil vytvořila novější verze aplikace Spark Commander. Aktualizujte Spark Commander, abyste ho mohli otevřít."
   },
   "properties.accessed": {
     "message": "Přístup:"
@@ -3099,7 +3132,7 @@
     "message": "Heslo"
   },
   "remote.remember_password": {
-    "message": "Zapamatovat (Nastavení › Hesla)"
+    "message": "Zapamatovat (Nastavení › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Soubor nelze uložit zpět: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operace"
   },
-  "settings.page.passwords": {
-    "message": "Hesla"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminál"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Na tomto počítači jsou zamčená: otevře je hlavní heslo."
   },
-  "settings.passwords.master_set": {
-    "message": "Hlavní heslo je nastaveno: po zkopírování složky nastavení se hesla otevřou i na jiném počítači, jakmile ho tam zadáte."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Hlavní heslo není nastavené: hesla se ukládají, až když je nastavené."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Je uloženo # heslo} few {Jsou uložena # hesla} other {Je uloženo # hesel}} (k serverům, sdíleným složkám, šifrovaným jednotkám), zašifrovaná ve složce nastavení; klíč, který je otevírá, je v klíčence tohoto počítače."
-  },
   "settings.passwords.set_master": {
     "message": "Nastavit hlavní heslo…"
   },
   "settings.passwords.unlock": {
     "message": "Odemknout…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil byl zálohován do {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Zálohovat profil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Zálohovat sem"
+  },
+  "settings.profile.backup_into": {
+    "message": "Složka pro zálohu"
+  },
+  "settings.profile.folder": {
+    "message": "Složka profilu"
+  },
+  "settings.profile.folder_about": {
+    "message": "Zde se uchovávají nastavení, připojení, záložky a uložená hesla. Při přechodu na nový počítač obnovte zálohu do složky profilu na něm."
+  },
+  "settings.profile.forget_here": {
+    "message": "Zapomenout na tomto počítači"
+  },
+  "settings.profile.master": {
+    "message": "Hlavní heslo"
+  },
+  "settings.profile.master_set": {
+    "message": "Zamyká je hlavní heslo: po obnovení tohoto profilu na jiném počítači ho tam jednou zadáte."
+  },
+  "settings.profile.no_master": {
+    "message": "Bez hlavního hesla se otevřou jen na tomto počítači: po nové instalaci systému je zadáte znovu."
+  },
+  "settings.profile.remove_master": {
+    "message": "Odebrat hlavní heslo…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Je uloženo # heslo} few {Jsou uložena # hesla} many {Je uloženo # hesla} other {Je uloženo # hesel}} (k serverům, sdíleným složkám, šifrovaným jednotkám), zašifrovaná v profilu; klíč, který je otevírá, je v klíčence tohoto počítače."
   },
   "settings.queue.clear_after": {
     "message": "Vymazat dokončené operace po"

@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH i SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Xifratge de les contrasenyes desades: Argon2 i XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Empaqueta"
+  },
+  "button.remove_password": {
+    "message": "Elimina la contrasenya"
   },
   "button.rename": {
     "message": "Canvia el nom"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Canvia el nom de «{name}» a «{to}»"
   },
-  "passwords.about.first": {
-    "message": "Les contrasenyes desades es xifren amb una contrasenya mestra: tria-la ara. Aquest ordinador la recorda, així que aquí no te la tornarà a demanar; en un altre ordinador, un cop copiada la carpeta de configuració, les obre quan l’hi escrius. Si l’oblides, només es perden les contrasenyes desades."
+  "passwords.about.master": {
+    "message": "Amb una contrasenya mestra, les contrasenyes desades s’obren en un altre ordinador quan s’hi escriu, un cop copiat el perfil. Si l’oblides, només es perden elles: les tornes a escriure."
+  },
+  "passwords.about.remove": {
+    "message": "Sense contrasenya mestra, les contrasenyes desades només s’obren en aquest ordinador: després d’una instal·lació nova del sistema, o en un altre ordinador, s’han de tornar a escriure."
   },
   "passwords.about.reveal": {
     "message": "Escriu la contrasenya mestra per veure la contrasenya desada."
   },
-  "passwords.about.set": {
-    "message": "Amb una contrasenya mestra, les contrasenyes desades s’obren en un altre ordinador quan s’hi escriu, un cop copiada la carpeta de configuració. Si l’oblides, només es perden elles: les tornes a escriure."
-  },
   "passwords.about.unlock": {
-    "message": "La configuració prové d’un altre ordinador, o aquest no té anell de claus: la contrasenya mestra obre aquí les contrasenyes desades."
+    "message": "Aquest perfil prové d’un altre ordinador, o aquest no té anell de claus: la contrasenya mestra obre aquí les seves contrasenyes desades."
   },
   "passwords.cancel": {
     "message": "Cancel·la"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Aquest ordinador ha oblidat la clau: la contrasenya mestra es demanarà en el proper inici."
+  },
+  "passwords.done.removed": {
+    "message": "S’ha eliminat la contrasenya mestra."
   },
   "passwords.done.set": {
     "message": "S’ha definit la contrasenya mestra."
@@ -2841,7 +2853,7 @@
     "message": "Les contrasenyes desades estan obertes."
   },
   "passwords.error.locked": {
-    "message": "les contrasenyes desades estan bloquejades: desbloqueja-les amb la contrasenya mestra (Arranjament › Configuració › Contrasenyes)"
+    "message": "les contrasenyes desades estan bloquejades: desbloqueja-les amb la contrasenya mestra (Arranjament › Configuració › Perfil)"
   },
   "passwords.error.no_master": {
     "message": "no s’ha definit cap contrasenya mestra"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "no hi ha nombres aleatoris"
   },
-  "passwords.error.not_opened": {
-    "message": "no es pot obrir la contrasenya de {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "no s’ha pogut xifrar la contrasenya"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "la sal de la contrasenya mestra està malmesa"
   },
   "passwords.error.wrong": {
     "message": "la contrasenya mestra és incorrecta"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Repeteix-la"
   },
+  "passwords.field.current": {
+    "message": "Contrasenya actual"
+  },
   "passwords.field.master": {
     "message": "Contrasenya mestra"
   },
-  "passwords.locked_note": {
-    "message": "Les contrasenyes desades estan bloquejades en aquest ordinador: la contrasenya mestra les obre."
+  "passwords.field.new": {
+    "message": "Contrasenya nova"
+  },
+  "passwords.forgot.ask": {
+    "message": "L’he oblidada"
+  },
+  "passwords.forgot.button": {
+    "message": "Oblida les contrasenyes"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Vols oblidar les contrasenyes desades? La configuració, les connexions i les adreces d’interès es mantenen; cada contrasenya es torna a escriure en connectar."
+  },
+  "passwords.forgot.title": {
+    "message": "Oblida les contrasenyes desades"
   },
   "passwords.problem.differ": {
     "message": "Les dues no coincideixen."
   },
   "passwords.problem.empty": {
     "message": "Escriu la contrasenya mestra."
+  },
+  "passwords.problem.short": {
+    "message": "Com a mínim 8 caràcters."
+  },
+  "passwords.reset_note": {
+    "message": "No s’han pogut obrir les contrasenyes desades en aquest ordinador: torna-les a escriure en connectar. Una contrasenya mestra (Configuració › Perfil) ho evita la propera vegada."
+  },
+  "passwords.title.remove": {
+    "message": "Elimina la contrasenya mestra"
   },
   "passwords.title.reveal": {
     "message": "Mostra la contrasenya"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Desbloqueja les contrasenyes desades"
   },
-  "passwords.unlock_button": {
-    "message": "Desbloqueja…"
-  },
   "passwords.working": {
     "message": "Un moment…"
+  },
+  "profile.error.inside": {
+    "message": "Tria una carpeta fora del perfil."
+  },
+  "profile.error.newer": {
+    "message": "Aquest perfil l’ha creat una versió més nova de Spark Commander. Actualitza Spark Commander per obrir-lo."
   },
   "properties.accessed": {
     "message": "Darrer accés:"
@@ -3099,7 +3132,7 @@
     "message": "Contrasenya"
   },
   "remote.remember_password": {
-    "message": "Recorda-la (Configuració › Contrasenyes)"
+    "message": "Recorda-la (Configuració › Perfil)"
   },
   "remote.save_back_failed": {
     "message": "No s’ha pogut tornar a desar: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operacions"
   },
-  "settings.page.passwords": {
-    "message": "Contrasenyes"
+  "settings.page.profile": {
+    "message": "Perfil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Estan bloquejades en aquest ordinador: la contrasenya mestra les obre."
   },
-  "settings.passwords.master_set": {
-    "message": "Hi ha una contrasenya mestra: si copies la carpeta de configuració, s’obren en un altre ordinador quan s’hi escriu."
-  },
-  "settings.passwords.needs_master": {
-    "message": "No hi ha cap contrasenya mestra: les contrasenyes només es desen quan n'hi ha una."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Hi ha # contrasenya desada} other {Hi ha # contrasenyes desades}} (de servidors, recursos compartits i unitats xifrades), xifrades a la carpeta de configuració; la clau que les obre és a l’anell de claus d’aquest ordinador."
-  },
   "settings.passwords.set_master": {
     "message": "Defineix una contrasenya mestra…"
   },
   "settings.passwords.unlock": {
     "message": "Desbloqueja…"
+  },
+  "settings.profile.backed_up": {
+    "message": "S’ha fet una còpia de seguretat del perfil a {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Fes una còpia de seguretat del perfil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Copia aquí"
+  },
+  "settings.profile.backup_into": {
+    "message": "Carpeta per a la còpia de seguretat"
+  },
+  "settings.profile.folder": {
+    "message": "Carpeta del perfil"
+  },
+  "settings.profile.folder_about": {
+    "message": "Aquí es desen la configuració, les connexions, les adreces d’interès i les contrasenyes desades. Per passar a un ordinador nou, restaura-hi una còpia de seguretat a la carpeta del perfil."
+  },
+  "settings.profile.forget_here": {
+    "message": "Oblida-la en aquest ordinador"
+  },
+  "settings.profile.master": {
+    "message": "Contrasenya mestra"
+  },
+  "settings.profile.master_set": {
+    "message": "Una contrasenya mestra les bloqueja: després de restaurar aquest perfil en un altre ordinador, s’hi escriu una vegada."
+  },
+  "settings.profile.no_master": {
+    "message": "Sense contrasenya mestra, només s’obren en aquest ordinador: després d’una instal·lació nova del sistema, s’han de tornar a escriure."
+  },
+  "settings.profile.remove_master": {
+    "message": "Elimina la contrasenya mestra…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Hi ha # contrasenya desada} many {Hi ha # contrasenyes desades} other {Hi ha # contrasenyes desades}} (de servidors, recursos compartits i unitats xifrades), xifrades al perfil; la clau que les obre és a l’anell de claus d’aquest ordinador."
   },
   "settings.queue.clear_after": {
     "message": "Neteja les operacions acabades al cap de"

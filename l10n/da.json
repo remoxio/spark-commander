@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH og SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Kryptering af gemte adgangskoder: Argon2 og XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Pak"
+  },
+  "button.remove_password": {
+    "message": "Fjern adgangskode"
   },
   "button.rename": {
     "message": "Omdøb"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Omdøb »{name}« til »{to}«"
   },
-  "passwords.about.first": {
-    "message": "Gemte adgangskoder krypteres med en hovedadgangskode: vælg en nu. Denne computer husker den, så du bliver ikke spurgt igen her; på en anden computer åbner den dem, når indstillingsmappen er kopieret, og du indtaster den. Glemmer du den, mistes kun de gemte adgangskoder."
+  "passwords.about.master": {
+    "message": "Med en hovedadgangskode kan de gemte adgangskoder åbnes på en anden computer, når profilen er kopieret, og den indtastes der. Glemmer du den, mistes kun de gemte adgangskoder: de skal så indtastes igen."
+  },
+  "passwords.about.remove": {
+    "message": "Uden en hovedadgangskode kan de gemte adgangskoder kun åbnes på denne computer: efter en ny installation af systemet eller på en anden computer skal de indtastes igen."
   },
   "passwords.about.reveal": {
     "message": "Skriv hovedadgangskoden for at se den gemte adgangskode."
   },
-  "passwords.about.set": {
-    "message": "Med en hovedadgangskode kan de gemte adgangskoder åbnes på en anden computer, når indstillingsmappen er kopieret, og den indtastes der. Glemmer du den, mistes kun de gemte adgangskoder: de skal så indtastes igen."
-  },
   "passwords.about.unlock": {
-    "message": "Indstillingerne kom fra en anden computer, eller denne har ingen nøglering: hovedadgangskoden åbner de gemte adgangskoder her."
+    "message": "Denne profil kom fra en anden computer, eller denne computer har ingen nøglering: hovedadgangskoden åbner profilens gemte adgangskoder her."
   },
   "passwords.cancel": {
     "message": "Annuller"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Denne computer har glemt nøglen: du bliver spurgt om hovedadgangskoden ved næste start."
+  },
+  "passwords.done.removed": {
+    "message": "Hovedadgangskoden er fjernet."
   },
   "passwords.done.set": {
     "message": "Hovedadgangskoden er angivet."
@@ -2841,7 +2853,7 @@
     "message": "De gemte adgangskoder er åbnet."
   },
   "passwords.error.locked": {
-    "message": "de gemte adgangskoder er låst: lås dem op med hovedadgangskoden (Konfiguration › Indstillinger › Adgangskoder)"
+    "message": "de gemte adgangskoder er låst: lås dem op med hovedadgangskoden (Konfiguration › Indstillinger › Profil)"
   },
   "passwords.error.no_master": {
     "message": "der er ikke angivet nogen hovedadgangskode"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "ingen tilfældige tal"
   },
-  "passwords.error.not_opened": {
-    "message": "adgangskoden til {what} kan ikke åbnes"
-  },
   "passwords.error.not_sealed": {
     "message": "adgangskoden kunne ikke krypteres"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "hovedadgangskodens salt er beskadiget"
   },
   "passwords.error.wrong": {
     "message": "hovedadgangskoden er forkert"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Igen"
   },
+  "passwords.field.current": {
+    "message": "Nuværende adgangskode"
+  },
   "passwords.field.master": {
     "message": "Hovedadgangskode"
   },
-  "passwords.locked_note": {
-    "message": "De gemte adgangskoder er låst på denne computer: hovedadgangskoden åbner dem."
+  "passwords.field.new": {
+    "message": "Ny adgangskode"
+  },
+  "passwords.forgot.ask": {
+    "message": "Jeg har glemt den"
+  },
+  "passwords.forgot.button": {
+    "message": "Glem adgangskoder"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Vil du glemme de gemte adgangskoder? Indstillinger, forbindelser og bogmærker bliver; hver adgangskode skal indtastes igen, når du forbinder."
+  },
+  "passwords.forgot.title": {
+    "message": "Glem gemte adgangskoder"
   },
   "passwords.problem.differ": {
     "message": "De to er ikke ens."
   },
   "passwords.problem.empty": {
     "message": "Skriv hovedadgangskoden."
+  },
+  "passwords.problem.short": {
+    "message": "Mindst 8 tegn."
+  },
+  "passwords.reset_note": {
+    "message": "De gemte adgangskoder kunne ikke åbnes på denne computer: indtast dem igen, når du forbinder. En hovedadgangskode (Indstillinger › Profil) forhindrer det næste gang."
+  },
+  "passwords.title.remove": {
+    "message": "Fjern hovedadgangskode"
   },
   "passwords.title.reveal": {
     "message": "Vis adgangskode"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Lås gemte adgangskoder op"
   },
-  "passwords.unlock_button": {
-    "message": "Lås op…"
-  },
   "passwords.working": {
     "message": "Arbejder…"
+  },
+  "profile.error.inside": {
+    "message": "Vælg en mappe uden for profilen."
+  },
+  "profile.error.newer": {
+    "message": "Denne profil er lavet af en nyere version af Spark Commander. Opdater Spark Commander for at åbne den."
   },
   "properties.accessed": {
     "message": "Åbnet:"
@@ -3099,7 +3132,7 @@
     "message": "Adgangskode"
   },
   "remote.remember_password": {
-    "message": "Husk den (Indstillinger › Adgangskoder)"
+    "message": "Husk den (Indstillinger › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Kunne ikke gemme den tilbage: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Handlinger"
   },
-  "settings.page.passwords": {
-    "message": "Adgangskoder"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "De er låst på denne computer: hovedadgangskoden åbner dem."
   },
-  "settings.passwords.master_set": {
-    "message": "Der er angivet en hovedadgangskode: når indstillingsmappen er kopieret, kan de åbnes på en anden computer, når den indtastes der."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Der er ingen hovedadgangskode: adgangskoder gemmes først, når der er valgt en."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# adgangskode er gemt} other {# adgangskoder er gemt}} (til servere, delinger og krypterede drev), krypteret i indstillingsmappen; nøglen, der åbner dem, ligger i denne computers nøglering."
-  },
   "settings.passwords.set_master": {
     "message": "Angiv hovedadgangskode…"
   },
   "settings.passwords.unlock": {
     "message": "Lås op…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profilen er sikkerhedskopieret til {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Sikkerhedskopiér profil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Sikkerhedskopiér her"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mappe til sikkerhedskopien"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmappe"
+  },
+  "settings.profile.folder_about": {
+    "message": "Indstillinger, forbindelser, bogmærker og gemte adgangskoder opbevares her. Skifter du til en ny computer, så gendan en sikkerhedskopi i profilmappen der."
+  },
+  "settings.profile.forget_here": {
+    "message": "Glem på denne computer"
+  },
+  "settings.profile.master": {
+    "message": "Hovedadgangskode"
+  },
+  "settings.profile.master_set": {
+    "message": "En hovedadgangskode låser dem: når denne profil er gendannet på en anden computer, skal den indtastes én gang der."
+  },
+  "settings.profile.no_master": {
+    "message": "Uden en hovedadgangskode kan de kun åbnes på denne computer: efter en ny installation af systemet skal de indtastes igen."
+  },
+  "settings.profile.remove_master": {
+    "message": "Fjern hovedadgangskode…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# adgangskode er gemt} other {# adgangskoder er gemt}} (til servere, delinger og krypterede drev), krypteret i profilen; nøglen, der åbner dem, ligger i denne computers nøglering."
   },
   "settings.queue.clear_after": {
     "message": "Ryd færdige handlinger efter"

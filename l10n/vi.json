@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH và SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Mã hóa mật khẩu đã lưu: Argon2 và XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Nén"
+  },
+  "button.remove_password": {
+    "message": "Xóa mật khẩu"
   },
   "button.rename": {
     "message": "Đổi tên"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Đổi tên “{name}” thành “{to}”"
   },
-  "passwords.about.first": {
-    "message": "Các mật khẩu đã lưu được mã hóa bằng mật khẩu chính: hãy chọn một mật khẩu ngay bây giờ. Máy tính này ghi nhớ nó nên sẽ không hỏi lại ở đây; trên máy tính khác, sau khi sao chép thư mục cài đặt, chỉ cần nhập mật khẩu chính là mở được. Nếu quên mật khẩu chính, chỉ các mật khẩu đã lưu bị mất."
+  "passwords.about.master": {
+    "message": "Với mật khẩu chính, các mật khẩu đã lưu sẽ mở được trên máy tính khác sau khi nhập mật khẩu chính ở đó, khi đã sao chép hồ sơ sang. Nếu quên mật khẩu chính, chỉ các mật khẩu đã lưu bị mất: bạn sẽ nhập lại chúng."
+  },
+  "passwords.about.remove": {
+    "message": "Không có mật khẩu chính, các mật khẩu đã lưu chỉ mở được trên máy tính này: sau khi cài lại hệ thống, hoặc trên máy tính khác, bạn sẽ nhập lại chúng."
   },
   "passwords.about.reveal": {
     "message": "Hãy nhập mật khẩu chính để xem mật khẩu đã lưu."
   },
-  "passwords.about.set": {
-    "message": "Với mật khẩu chính, các mật khẩu đã lưu sẽ mở được trên máy tính khác sau khi nhập mật khẩu chính ở đó, khi đã sao chép thư mục cài đặt sang. Nếu quên mật khẩu chính, chỉ các mật khẩu đã lưu bị mất: bạn sẽ nhập lại chúng."
-  },
   "passwords.about.unlock": {
-    "message": "Cài đặt được chuyển từ máy tính khác, hoặc máy này không có kho khóa: mật khẩu chính sẽ mở các mật khẩu đã lưu tại đây."
+    "message": "Hồ sơ này được chuyển từ máy tính khác, hoặc máy này không có kho khóa: mật khẩu chính sẽ mở các mật khẩu đã lưu của hồ sơ tại đây."
   },
   "passwords.cancel": {
     "message": "Hủy"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Máy tính này đã quên khóa: mật khẩu chính sẽ được hỏi ở lần khởi động tới."
+  },
+  "passwords.done.removed": {
+    "message": "Đã xóa mật khẩu chính."
   },
   "passwords.done.set": {
     "message": "Đã đặt mật khẩu chính."
@@ -2841,7 +2853,7 @@
     "message": "Đã mở các mật khẩu đã lưu."
   },
   "passwords.error.locked": {
-    "message": "các mật khẩu đã lưu đang bị khóa: hãy mở khóa bằng mật khẩu chính (Cấu hình › Cài đặt › Mật khẩu)"
+    "message": "các mật khẩu đã lưu đang bị khóa: hãy mở khóa bằng mật khẩu chính (Cấu hình › Cài đặt › Hồ sơ)"
   },
   "passwords.error.no_master": {
     "message": "chưa đặt mật khẩu chính"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "không có số ngẫu nhiên"
   },
-  "passwords.error.not_opened": {
-    "message": "không mở được mật khẩu cho {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "không mã hóa được mật khẩu"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "giá trị salt của mật khẩu chính bị hỏng"
   },
   "passwords.error.wrong": {
     "message": "mật khẩu chính không đúng"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Nhập lại"
   },
+  "passwords.field.current": {
+    "message": "Mật khẩu hiện tại"
+  },
   "passwords.field.master": {
     "message": "Mật khẩu chính"
   },
-  "passwords.locked_note": {
-    "message": "Các mật khẩu đã lưu đang bị khóa trên máy tính này: mật khẩu chính sẽ mở chúng."
+  "passwords.field.new": {
+    "message": "Mật khẩu mới"
+  },
+  "passwords.forgot.ask": {
+    "message": "Tôi đã quên"
+  },
+  "passwords.forgot.button": {
+    "message": "Quên các mật khẩu"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Quên các mật khẩu đã lưu? Cài đặt, kết nối và dấu trang vẫn được giữ; mỗi mật khẩu sẽ được nhập lại khi kết nối."
+  },
+  "passwords.forgot.title": {
+    "message": "Quên các mật khẩu đã lưu"
   },
   "passwords.problem.differ": {
     "message": "Hai mật khẩu không giống nhau."
   },
   "passwords.problem.empty": {
     "message": "Hãy nhập mật khẩu chính."
+  },
+  "passwords.problem.short": {
+    "message": "Ít nhất 8 ký tự."
+  },
+  "passwords.reset_note": {
+    "message": "Không mở được các mật khẩu đã lưu trên máy tính này: hãy nhập lại khi kết nối. Đặt mật khẩu chính (Cài đặt › Hồ sơ) để tránh điều này lần sau."
+  },
+  "passwords.title.remove": {
+    "message": "Xóa mật khẩu chính"
   },
   "passwords.title.reveal": {
     "message": "Hiện mật khẩu"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Mở khóa mật khẩu đã lưu"
   },
-  "passwords.unlock_button": {
-    "message": "Mở khóa…"
-  },
   "passwords.working": {
     "message": "Đang xử lý…"
+  },
+  "profile.error.inside": {
+    "message": "Hãy chọn một thư mục nằm ngoài hồ sơ."
+  },
+  "profile.error.newer": {
+    "message": "Hồ sơ này được tạo bởi phiên bản Spark Commander mới hơn. Hãy cập nhật Spark Commander để mở nó."
   },
   "properties.accessed": {
     "message": "Truy cập:"
@@ -3099,7 +3132,7 @@
     "message": "Mật khẩu"
   },
   "remote.remember_password": {
-    "message": "Ghi nhớ (Cài đặt › Mật khẩu)"
+    "message": "Ghi nhớ (Cài đặt › Hồ sơ)"
   },
   "remote.save_back_failed": {
     "message": "Không lưu lại lên máy chủ được: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Thao tác"
   },
-  "settings.page.passwords": {
-    "message": "Mật khẩu"
+  "settings.page.profile": {
+    "message": "Hồ sơ"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Các mật khẩu đang bị khóa trên máy tính này: mật khẩu chính sẽ mở chúng."
   },
-  "settings.passwords.master_set": {
-    "message": "Đã đặt mật khẩu chính: khi sao chép thư mục cài đặt, các mật khẩu sẽ mở được trên máy tính khác sau khi nhập mật khẩu chính ở đó."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Chưa đặt mật khẩu chính: mật khẩu chỉ được lưu sau khi đặt mật khẩu chính."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, other {Đã lưu # mật khẩu}} (của máy chủ, thư mục chia sẻ, ổ đĩa mã hóa), được mã hóa trong thư mục cài đặt; khóa để mở chúng nằm trong kho khóa của máy tính này."
-  },
   "settings.passwords.set_master": {
     "message": "Đặt mật khẩu chính…"
   },
   "settings.passwords.unlock": {
     "message": "Mở khóa…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Đã sao lưu hồ sơ vào {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Sao lưu hồ sơ…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Sao lưu vào đây"
+  },
+  "settings.profile.backup_into": {
+    "message": "Thư mục chứa bản sao lưu"
+  },
+  "settings.profile.folder": {
+    "message": "Thư mục hồ sơ"
+  },
+  "settings.profile.folder_about": {
+    "message": "Cài đặt, kết nối, dấu trang và mật khẩu đã lưu được giữ tại đây. Để chuyển sang máy tính mới, hãy khôi phục một bản sao lưu vào thư mục hồ sơ trên máy đó."
+  },
+  "settings.profile.forget_here": {
+    "message": "Quên trên máy tính này"
+  },
+  "settings.profile.master": {
+    "message": "Mật khẩu chính"
+  },
+  "settings.profile.master_set": {
+    "message": "Mật khẩu chính khóa chúng lại: sau khi khôi phục hồ sơ này trên máy tính khác, chỉ cần nhập mật khẩu chính một lần ở đó."
+  },
+  "settings.profile.no_master": {
+    "message": "Không có mật khẩu chính, chúng chỉ mở được trên máy tính này: sau khi cài lại hệ thống, bạn sẽ nhập lại chúng."
+  },
+  "settings.profile.remove_master": {
+    "message": "Xóa mật khẩu chính…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, other {Đã lưu # mật khẩu}} (của máy chủ, thư mục chia sẻ, ổ đĩa mã hóa), được mã hóa trong hồ sơ; khóa để mở chúng nằm trong kho khóa của máy tính này."
   },
   "settings.queue.clear_after": {
     "message": "Xóa thao tác đã xong sau"

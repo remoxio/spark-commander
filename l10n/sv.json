@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH och SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Kryptering av sparade lösenord: Argon2 och XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Packa"
+  },
+  "button.remove_password": {
+    "message": "Ta bort lösenord"
   },
   "button.rename": {
     "message": "Byt namn"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Byt namn på ”{name}” till ”{to}”"
   },
-  "passwords.about.first": {
-    "message": "Sparade lösenord krypteras med ett huvudlösenord: välj ett nu. Den här datorn minns det, så du tillfrågas inte igen här; på en annan dator öppnar det dem när du skriver in det, sedan inställningsmappen har kopierats. Glömmer du det förloras bara de sparade lösenorden."
+  "passwords.about.master": {
+    "message": "Med ett huvudlösenord öppnas de sparade lösenorden på en annan dator när det skrivs in där, sedan profilen har kopierats dit. Glömmer du det förloras bara de sparade lösenorden: de skrivs in igen."
+  },
+  "passwords.about.remove": {
+    "message": "Utan huvudlösenord öppnas de sparade lösenorden bara på den här datorn: efter en ny systeminstallation, eller på en annan dator, skrivs de in igen."
   },
   "passwords.about.reveal": {
     "message": "Skriv huvudlösenordet för att se det sparade lösenordet."
   },
-  "passwords.about.set": {
-    "message": "Med ett huvudlösenord kan de sparade lösenorden öppnas på en annan dator när det skrivs in där, sedan inställningsmappen har kopierats. Glömmer du det förloras bara de sparade lösenorden: de skrivs in igen."
-  },
   "passwords.about.unlock": {
-    "message": "Inställningarna kom från en annan dator, eller så har den här datorn ingen nyckelring: huvudlösenordet öppnar de sparade lösenorden här."
+    "message": "Profilen kom från en annan dator, eller så har den här datorn ingen nyckelring: huvudlösenordet öppnar dess sparade lösenord här."
   },
   "passwords.cancel": {
     "message": "Avbryt"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Den här datorn har glömt nyckeln: huvudlösenordet efterfrågas vid nästa start."
+  },
+  "passwords.done.removed": {
+    "message": "Huvudlösenordet är borttaget."
   },
   "passwords.done.set": {
     "message": "Huvudlösenordet är inställt."
@@ -2841,7 +2853,7 @@
     "message": "De sparade lösenorden är öppna."
   },
   "passwords.error.locked": {
-    "message": "de sparade lösenorden är låsta: lås upp dem med huvudlösenordet (Konfiguration › Inställningar › Lösenord)"
+    "message": "de sparade lösenorden är låsta: lås upp dem med huvudlösenordet (Konfiguration › Inställningar › Profil)"
   },
   "passwords.error.no_master": {
     "message": "inget huvudlösenord är inställt"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "inga slumptal"
   },
-  "passwords.error.not_opened": {
-    "message": "lösenordet för {what} kan inte öppnas"
-  },
   "passwords.error.not_sealed": {
     "message": "lösenordet kunde inte förseglas"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "huvudlösenordets salt är skadat"
   },
   "passwords.error.wrong": {
     "message": "huvudlösenordet är fel"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Igen"
   },
+  "passwords.field.current": {
+    "message": "Nuvarande lösenord"
+  },
   "passwords.field.master": {
     "message": "Huvudlösenord"
   },
-  "passwords.locked_note": {
-    "message": "De sparade lösenorden är låsta på den här datorn: huvudlösenordet öppnar dem."
+  "passwords.field.new": {
+    "message": "Nytt lösenord"
+  },
+  "passwords.forgot.ask": {
+    "message": "Jag har glömt det"
+  },
+  "passwords.forgot.button": {
+    "message": "Glöm lösenorden"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Vill du glömma de sparade lösenorden? Inställningar, anslutningar och bokmärken finns kvar; varje lösenord skrivs in igen vid anslutning."
+  },
+  "passwords.forgot.title": {
+    "message": "Glöm sparade lösenord"
   },
   "passwords.problem.differ": {
     "message": "De två stämmer inte överens."
   },
   "passwords.problem.empty": {
     "message": "Skriv huvudlösenordet."
+  },
+  "passwords.problem.short": {
+    "message": "Minst 8 tecken."
+  },
+  "passwords.reset_note": {
+    "message": "De sparade lösenorden kunde inte öppnas på den här datorn: skriv in dem igen när du ansluter. Med ett huvudlösenord (Inställningar › Profil) händer det inte nästa gång."
+  },
+  "passwords.title.remove": {
+    "message": "Ta bort huvudlösenord"
   },
   "passwords.title.reveal": {
     "message": "Visa lösenord"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Lås upp sparade lösenord"
   },
-  "passwords.unlock_button": {
-    "message": "Lås upp…"
-  },
   "passwords.working": {
     "message": "Arbetar…"
+  },
+  "profile.error.inside": {
+    "message": "Välj en mapp utanför profilen."
+  },
+  "profile.error.newer": {
+    "message": "Den här profilen skapades av en nyare version av Spark Commander. Uppdatera Spark Commander för att öppna den."
   },
   "properties.accessed": {
     "message": "Öppnad:"
@@ -3099,7 +3132,7 @@
     "message": "Lösenord"
   },
   "remote.remember_password": {
-    "message": "Kom ihåg det (Inställningar › Lösenord)"
+    "message": "Kom ihåg det (Inställningar › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Det gick inte att spara tillbaka den: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Åtgärder"
   },
-  "settings.page.passwords": {
-    "message": "Lösenord"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "De är låsta på den här datorn: huvudlösenordet öppnar dem."
   },
-  "settings.passwords.master_set": {
-    "message": "Ett huvudlösenord är inställt: med inställningsmappen kopierad öppnas de på en annan dator när det skrivs in där."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Inget huvudlösenord är angivet: lösenord sparas först när ett är angivet."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# lösenord är sparat} other {# lösenord är sparade}} (för servrar, resurser, krypterade enheter), förseglade i inställningsmappen; nyckeln som öppnar dem finns i den här datorns nyckelring."
-  },
   "settings.passwords.set_master": {
     "message": "Ange huvudlösenord…"
   },
   "settings.passwords.unlock": {
     "message": "Lås upp…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profilen säkerhetskopierades till {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Säkerhetskopiera profilen…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Säkerhetskopiera hit"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mapp för säkerhetskopian"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmapp"
+  },
+  "settings.profile.folder_about": {
+    "message": "Inställningar, anslutningar, bokmärken och sparade lösenord lagras här. För att flytta till en ny dator återställer du en säkerhetskopia till profilmappen där."
+  },
+  "settings.profile.forget_here": {
+    "message": "Glöm på den här datorn"
+  },
+  "settings.profile.master": {
+    "message": "Huvudlösenord"
+  },
+  "settings.profile.master_set": {
+    "message": "Ett huvudlösenord låser dem: när profilen har återställts på en annan dator skrivs det in en gång där."
+  },
+  "settings.profile.no_master": {
+    "message": "Utan huvudlösenord öppnas de bara på den här datorn: efter en ny systeminstallation skrivs de in igen."
+  },
+  "settings.profile.remove_master": {
+    "message": "Ta bort huvudlösenord…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# lösenord är sparat} other {# lösenord är sparade}} (för servrar, resurser, krypterade enheter), förseglade i profilen; nyckeln som öppnar dem finns i den här datorns nyckelring."
   },
   "settings.queue.clear_after": {
     "message": "Rensa klara åtgärder efter"

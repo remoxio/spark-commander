@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH und SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Verschlüsselung der gespeicherten Passwörter: Argon2 und XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Packen"
+  },
+  "button.remove_password": {
+    "message": "Passwort entfernen"
   },
   "button.rename": {
     "message": "Umbenennen"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "„{name}“ in „{to}“ umbenennen"
   },
-  "passwords.about.first": {
-    "message": "Gespeicherte Passwörter werden mit einem Master-Passwort verschlüsselt: Wähle jetzt eines. Dieser Computer merkt es sich, hier wirst du also nicht wieder gefragt; auf einem anderen Computer öffnet es sie, sobald du es dort eingibst, nachdem der Einstellungsordner kopiert wurde. Vergisst du es, gehen nur die gespeicherten Passwörter verloren."
+  "passwords.about.master": {
+    "message": "Mit einem Master-Passwort öffnen sich die gespeicherten Passwörter auch auf einem anderen Computer, sobald du es dort eingibst, nachdem das Profil kopiert wurde. Vergisst du es, gehen nur die gespeicherten Passwörter verloren: Du gibst sie neu ein."
+  },
+  "passwords.about.remove": {
+    "message": "Ohne Master-Passwort öffnen sich die gespeicherten Passwörter nur auf diesem Computer: Nach einer Neuinstallation des Systems oder auf einem anderen Computer gibst du sie neu ein."
   },
   "passwords.about.reveal": {
     "message": "Gib das Master-Passwort ein, um das gespeicherte Passwort zu sehen."
   },
-  "passwords.about.set": {
-    "message": "Mit einem Master-Passwort öffnen sich die gespeicherten Passwörter auch auf einem anderen Computer, sobald du es dort eingibst, nachdem der Einstellungsordner kopiert wurde. Vergisst du es, gehen nur die gespeicherten Passwörter verloren: Du gibst sie neu ein."
-  },
   "passwords.about.unlock": {
-    "message": "Die Einstellungen stammen von einem anderen Computer, oder dieser hat keinen Schlüsselbund: Das Master-Passwort öffnet hier die gespeicherten Passwörter."
+    "message": "Dieses Profil stammt von einem anderen Computer, oder dieser hat keinen Schlüsselbund: Das Master-Passwort öffnet hier seine gespeicherten Passwörter."
   },
   "passwords.cancel": {
     "message": "Abbrechen"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Dieser Computer hat den Schlüssel vergessen: Beim nächsten Start wird nach dem Master-Passwort gefragt."
+  },
+  "passwords.done.removed": {
+    "message": "Das Master-Passwort ist entfernt."
   },
   "passwords.done.set": {
     "message": "Das Master-Passwort ist festgelegt."
@@ -2841,7 +2853,7 @@
     "message": "Die gespeicherten Passwörter sind entsperrt."
   },
   "passwords.error.locked": {
-    "message": "die gespeicherten Passwörter sind gesperrt: Entsperre sie mit dem Master-Passwort (Konfiguration › Einstellungen › Passwörter)"
+    "message": "die gespeicherten Passwörter sind gesperrt: Entsperre sie mit dem Master-Passwort (Konfiguration › Einstellungen › Profil)"
   },
   "passwords.error.no_master": {
     "message": "kein Master-Passwort festgelegt"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "keine Zufallszahlen"
   },
-  "passwords.error.not_opened": {
-    "message": "das Passwort für {what} kann nicht geöffnet werden"
-  },
   "passwords.error.not_sealed": {
     "message": "das Passwort konnte nicht verschlüsselt werden"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "das Salt des Master-Passworts ist beschädigt"
   },
   "passwords.error.wrong": {
     "message": "das Master-Passwort ist falsch"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Wiederholen"
   },
+  "passwords.field.current": {
+    "message": "Aktuelles Passwort"
+  },
   "passwords.field.master": {
     "message": "Master-Passwort"
   },
-  "passwords.locked_note": {
-    "message": "Die gespeicherten Passwörter sind auf diesem Computer gesperrt: Das Master-Passwort entsperrt sie."
+  "passwords.field.new": {
+    "message": "Neues Passwort"
+  },
+  "passwords.forgot.ask": {
+    "message": "Passwort vergessen"
+  },
+  "passwords.forgot.button": {
+    "message": "Passwörter vergessen"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Die gespeicherten Passwörter vergessen? Einstellungen, Verbindungen und Lesezeichen bleiben; jedes Passwort wird beim Verbinden neu eingegeben."
+  },
+  "passwords.forgot.title": {
+    "message": "Gespeicherte Passwörter vergessen"
   },
   "passwords.problem.differ": {
     "message": "Die beiden stimmen nicht überein."
   },
   "passwords.problem.empty": {
     "message": "Gib das Master-Passwort ein."
+  },
+  "passwords.problem.short": {
+    "message": "Mindestens 8 Zeichen."
+  },
+  "passwords.reset_note": {
+    "message": "Die gespeicherten Passwörter ließen sich auf diesem Computer nicht öffnen: Gib sie beim Verbinden neu ein. Ein Master-Passwort (Einstellungen › Profil) verhindert das beim nächsten Mal."
+  },
+  "passwords.title.remove": {
+    "message": "Master-Passwort entfernen"
   },
   "passwords.title.reveal": {
     "message": "Passwort anzeigen"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Gespeicherte Passwörter entsperren"
   },
-  "passwords.unlock_button": {
-    "message": "Entsperren…"
-  },
   "passwords.working": {
     "message": "Bitte warten…"
+  },
+  "profile.error.inside": {
+    "message": "Wähle einen Ordner außerhalb des Profils."
+  },
+  "profile.error.newer": {
+    "message": "Dieses Profil wurde von einer neueren Version von Spark Commander erstellt. Aktualisiere Spark Commander, um es zu öffnen."
   },
   "properties.accessed": {
     "message": "Letzter Zugriff:"
@@ -3099,7 +3132,7 @@
     "message": "Passwort"
   },
   "remote.remember_password": {
-    "message": "Merken (Einstellungen › Passwörter)"
+    "message": "Merken (Einstellungen › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Konnte nicht zurückgespeichert werden: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Vorgänge"
   },
-  "settings.page.passwords": {
-    "message": "Passwörter"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Sie sind auf diesem Computer gesperrt: Das Master-Passwort entsperrt sie."
   },
-  "settings.passwords.master_set": {
-    "message": "Ein Master-Passwort ist festgelegt: Wird der Einstellungsordner kopiert, öffnen sie sich auf einem anderen Computer, sobald es dort eingegeben wird."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Kein Master-Passwort festgelegt: Passwörter werden erst gespeichert, wenn eines festgelegt ist."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# Passwort ist gespeichert} other {# Passwörter sind gespeichert}} (für Server, Freigaben, verschlüsselte Laufwerke), verschlüsselt im Einstellungsordner; der Schlüssel dazu liegt im Schlüsselbund dieses Computers."
-  },
   "settings.passwords.set_master": {
     "message": "Master-Passwort festlegen…"
   },
   "settings.passwords.unlock": {
     "message": "Entsperren…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil in {folder} gesichert"
+  },
+  "settings.profile.backup": {
+    "message": "Profil sichern…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Hier sichern"
+  },
+  "settings.profile.backup_into": {
+    "message": "Ordner für die Sicherung"
+  },
+  "settings.profile.folder": {
+    "message": "Profilordner"
+  },
+  "settings.profile.folder_about": {
+    "message": "Hier liegen Einstellungen, Verbindungen, Lesezeichen und gespeicherte Passwörter. Für den Umzug auf einen neuen Computer stelle dort eine Sicherung im Profilordner wieder her."
+  },
+  "settings.profile.forget_here": {
+    "message": "Auf diesem Computer vergessen"
+  },
+  "settings.profile.master": {
+    "message": "Master-Passwort"
+  },
+  "settings.profile.master_set": {
+    "message": "Ein Master-Passwort sperrt sie: Nach dem Wiederherstellen dieses Profils auf einem anderen Computer wird es dort einmal eingegeben."
+  },
+  "settings.profile.no_master": {
+    "message": "Ohne Master-Passwort öffnen sie sich nur auf diesem Computer: Nach einer Neuinstallation des Systems werden sie neu eingegeben."
+  },
+  "settings.profile.remove_master": {
+    "message": "Master-Passwort entfernen…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# Passwort ist gespeichert} other {# Passwörter sind gespeichert}} (für Server, Freigaben, verschlüsselte Laufwerke), verschlüsselt im Profil; der Schlüssel dazu liegt im Schlüsselbund dieses Computers."
   },
   "settings.queue.clear_after": {
     "message": "Erledigte Vorgänge entfernen nach"

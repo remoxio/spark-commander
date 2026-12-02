@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH y SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Cifrado de las contraseñas guardadas: Argon2 y XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Comprimir"
+  },
+  "button.remove_password": {
+    "message": "Quitar contraseña"
   },
   "button.rename": {
     "message": "Cambiar nombre"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Cambiar el nombre de «{name}» a «{to}»"
   },
-  "passwords.about.first": {
-    "message": "Las contraseñas guardadas se cifran con una contraseña maestra: elige una ahora. Este equipo la recuerda, así que aquí no se te volverá a pedir; en otro equipo, tras copiar la carpeta de configuración, las abre al escribirla allí. Si la olvidas, solo se pierden las contraseñas guardadas."
+  "passwords.about.master": {
+    "message": "Con una contraseña maestra, las contraseñas guardadas se abren en otro equipo al escribirla allí, tras copiar el perfil. Si la olvidas, solo se pierden ellas: basta con volver a escribirlas."
+  },
+  "passwords.about.remove": {
+    "message": "Sin contraseña maestra, las contraseñas guardadas solo se abren en este equipo: tras reinstalar el sistema, o en otro equipo, hay que volver a escribirlas."
   },
   "passwords.about.reveal": {
     "message": "Escribe la contraseña maestra para ver la contraseña guardada."
   },
-  "passwords.about.set": {
-    "message": "Con una contraseña maestra, las contraseñas guardadas se abren en otro equipo al escribirla allí, tras copiar la carpeta de configuración. Si la olvidas, solo se pierden ellas: basta con volver a escribirlas."
-  },
   "passwords.about.unlock": {
-    "message": "La configuración procede de otro equipo, o este no tiene llavero: la contraseña maestra abre aquí las contraseñas guardadas."
+    "message": "Este perfil procede de otro equipo, o este equipo no tiene llavero: la contraseña maestra abre aquí sus contraseñas guardadas."
   },
   "passwords.cancel": {
     "message": "Cancelar"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Este equipo ha olvidado la clave: la contraseña maestra se pedirá en el próximo inicio."
+  },
+  "passwords.done.removed": {
+    "message": "Se ha quitado la contraseña maestra."
   },
   "passwords.done.set": {
     "message": "Se ha establecido la contraseña maestra."
@@ -2841,7 +2853,7 @@
     "message": "Las contraseñas guardadas están abiertas."
   },
   "passwords.error.locked": {
-    "message": "las contraseñas guardadas están bloqueadas: desbloquéalas con la contraseña maestra (Configuración › Opciones › Contraseñas)"
+    "message": "las contraseñas guardadas están bloqueadas: desbloquéalas con la contraseña maestra (Configuración › Opciones › Perfil)"
   },
   "passwords.error.no_master": {
     "message": "no hay ninguna contraseña maestra establecida"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "no hay números aleatorios"
   },
-  "passwords.error.not_opened": {
-    "message": "no se puede abrir la contraseña de {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "no se pudo cifrar la contraseña"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "la sal de la contraseña maestra está dañada"
   },
   "passwords.error.wrong": {
     "message": "la contraseña maestra es incorrecta"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Repetir"
   },
+  "passwords.field.current": {
+    "message": "Contraseña actual"
+  },
   "passwords.field.master": {
     "message": "Contraseña maestra"
   },
-  "passwords.locked_note": {
-    "message": "Las contraseñas guardadas están bloqueadas en este equipo: la contraseña maestra las abre."
+  "passwords.field.new": {
+    "message": "Contraseña nueva"
+  },
+  "passwords.forgot.ask": {
+    "message": "No la recuerdo"
+  },
+  "passwords.forgot.button": {
+    "message": "Olvidar contraseñas"
+  },
+  "passwords.forgot.confirm": {
+    "message": "¿Olvidar las contraseñas guardadas? La configuración, las conexiones y los marcadores se mantienen; cada contraseña se vuelve a escribir al conectar."
+  },
+  "passwords.forgot.title": {
+    "message": "Olvidar contraseñas guardadas"
   },
   "passwords.problem.differ": {
     "message": "Las dos no coinciden."
   },
   "passwords.problem.empty": {
     "message": "Escribe la contraseña maestra."
+  },
+  "passwords.problem.short": {
+    "message": "Al menos 8 caracteres."
+  },
+  "passwords.reset_note": {
+    "message": "No se pudieron abrir las contraseñas guardadas en este equipo: vuelve a escribirlas al conectar. Una contraseña maestra (Opciones › Perfil) lo evita la próxima vez."
+  },
+  "passwords.title.remove": {
+    "message": "Quitar contraseña maestra"
   },
   "passwords.title.reveal": {
     "message": "Mostrar contraseña"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Desbloquear contraseñas guardadas"
   },
-  "passwords.unlock_button": {
-    "message": "Desbloquear…"
-  },
   "passwords.working": {
     "message": "Procesando…"
+  },
+  "profile.error.inside": {
+    "message": "Elige una carpeta fuera del perfil."
+  },
+  "profile.error.newer": {
+    "message": "Este perfil lo creó una versión más reciente de Spark Commander. Actualiza Spark Commander para abrirlo."
   },
   "properties.accessed": {
     "message": "Último acceso:"
@@ -3099,7 +3132,7 @@
     "message": "Contraseña"
   },
   "remote.remember_password": {
-    "message": "Recordarla (Opciones › Contraseñas)"
+    "message": "Recordarla (Opciones › Perfil)"
   },
   "remote.save_back_failed": {
     "message": "No se pudo devolver al servidor: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operaciones"
   },
-  "settings.page.passwords": {
-    "message": "Contraseñas"
+  "settings.page.profile": {
+    "message": "Perfil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Están bloqueadas en este equipo: la contraseña maestra las abre."
   },
-  "settings.passwords.master_set": {
-    "message": "Hay una contraseña maestra: si copias la carpeta de configuración, se abren en otro equipo al escribirla allí."
-  },
-  "settings.passwords.needs_master": {
-    "message": "No hay contraseña maestra: las contraseñas solo se guardan cuando haya una."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Hay # contraseña guardada (de servidores, recursos compartidos y unidades cifradas), cifrada en la carpeta de configuración; la clave que la abre está en el llavero de este equipo.} other {Hay # contraseñas guardadas (de servidores, recursos compartidos y unidades cifradas), cifradas en la carpeta de configuración; la clave que las abre está en el llavero de este equipo.}}"
-  },
   "settings.passwords.set_master": {
     "message": "Establecer contraseña maestra…"
   },
   "settings.passwords.unlock": {
     "message": "Desbloquear…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Se ha hecho una copia de seguridad del perfil en {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Hacer copia de seguridad del perfil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Copiar aquí"
+  },
+  "settings.profile.backup_into": {
+    "message": "Carpeta para la copia de seguridad"
+  },
+  "settings.profile.folder": {
+    "message": "Carpeta del perfil"
+  },
+  "settings.profile.folder_about": {
+    "message": "Aquí están la configuración, las conexiones, los marcadores y las contraseñas guardadas. Para pasar a un equipo nuevo, restaura allí una copia de seguridad en la carpeta del perfil."
+  },
+  "settings.profile.forget_here": {
+    "message": "Olvidar en este equipo"
+  },
+  "settings.profile.master": {
+    "message": "Contraseña maestra"
+  },
+  "settings.profile.master_set": {
+    "message": "Una contraseña maestra las bloquea: tras restaurar este perfil en otro equipo, se escribe allí una vez."
+  },
+  "settings.profile.no_master": {
+    "message": "Sin contraseña maestra, solo se abren en este equipo: tras reinstalar el sistema, hay que volver a escribirlas."
+  },
+  "settings.profile.remove_master": {
+    "message": "Quitar contraseña maestra…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Hay # contraseña guardada (de servidores, recursos compartidos y unidades cifradas), cifrada en el perfil; la clave que la abre está en el llavero de este equipo.} many {Hay # contraseñas guardadas (de servidores, recursos compartidos y unidades cifradas), cifradas en el perfil; la clave que las abre está en el llavero de este equipo.} other {Hay # contraseñas guardadas (de servidores, recursos compartidos y unidades cifradas), cifradas en el perfil; la clave que las abre está en el llavero de este equipo.}}"
   },
   "settings.queue.clear_after": {
     "message": "Quitar las operaciones terminadas tras"

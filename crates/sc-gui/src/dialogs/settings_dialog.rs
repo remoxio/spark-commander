@@ -4,6 +4,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::notification::Notification;
 use gpui_kit::component::radio::RadioGroup;
 use gpui_kit::component::slider::{Slider, SliderEvent, SliderState};
 use gpui_kit::component::{ActiveTheme, Disableable, MacControls, Sizable, StyledExt, WindowExt, h_flex, v_flex};
@@ -222,7 +223,7 @@ pub fn open(
     if PAGES[page] == "Add-ons" {
         crate::addons::shown(cx);
     }
-    if PAGES[page] == "Passwords" {
+    if PAGES[page] == "Profile" {
         view.update(cx, |this, cx| this.read_passwords(cx));
     }
     // Closed however, the sidebar and the terminal are back as applied.
@@ -299,7 +300,7 @@ fn page_name(page: &str) -> String {
         "Edit/View" => t!("settings.page.edit_view"),
         "Terminal" => t!("settings.page.terminal"),
         "Operations" => t!("settings.page.operations"),
-        "Passwords" => t!("settings.page.passwords"),
+        "Profile" => t!("settings.page.profile"),
         "Add-ons" => t!("settings.page.addons"),
         _ => page.to_owned(),
     }
@@ -552,7 +553,7 @@ impl SettingsDialog {
                         if label == "Add-ons" {
                             crate::addons::shown(cx);
                         }
-                        if label == "Passwords" {
+                        if label == "Profile" {
                             this.read_passwords(cx);
                         }
                         cx.notify();
@@ -1031,35 +1032,73 @@ impl SettingsDialog {
         cx.notify();
     }
 
-    /// The saved passwords' place and master password; its buttons act at once, not by OK.
-    fn render_passwords(&self, cx: &mut Context<Self>) -> GroupBox {
+    /// Where everything is kept, and a copy of it made; for a new computer.
+    fn render_profile_folder(&self, cx: &mut Context<Self>) -> GroupBox {
+        let folder = sc_core::settings::config_dir().map(|dir| dir.display().to_string()).unwrap_or_default();
+        let backup = Button::new("profile-backup").outline().label(t!("settings.profile.backup")).on_click(|_, window, cx| {
+            let paths = cx.prompt_for_paths(PathPromptOptions { files: false, directories: true, multiple: false, prompt: Some(t!("settings.profile.backup_here").into()) });
+            window
+                .spawn(cx, async move |cx| {
+                    let into = match paths.await {
+                        Ok(Ok(Some(mut paths))) if !paths.is_empty() => paths.swap_remove(0),
+                        Ok(Err(err)) => return drop(cx.update(|window, cx| window.push_notification(Notification::error(err.to_string()), cx))),
+                        _ => return,
+                    };
+                    let made = cx.background_spawn(async move { sc_core::profile::backup(&into) }).await;
+                    let _ = cx.update(|window, cx| {
+                        let note = match made {
+                            Ok(folder) => Notification::success(t!("settings.profile.backed_up", folder = folder.display().to_string())),
+                            Err(err) => Notification::error(err.to_string()),
+                        };
+                        window.push_notification(note, cx);
+                    });
+                })
+                .detach();
+        });
+        GroupBox::new().outline().title(t!("settings.profile.folder")).child(
+            v_flex()
+                .gap_3()
+                .child(div().whitespace_normal().child(folder))
+                .child(h_flex().child(backup))
+                .child(div().whitespace_normal().text_color(cx.theme().muted_foreground).child(t!("settings.profile.folder_about"))),
+        )
+    }
+
+    /// The saved passwords and their master password; its buttons act at once, not by OK.
+    fn render_master(&self, cx: &mut Context<Self>) -> GroupBox {
         use crate::dialogs::passwords_dialog::{Ask, ask};
         let (saved, master, locked) = self.passwords;
-        let place = t!("settings.passwords.saved", count = saved);
         let state = match (master, locked) {
             (_, true) => t!("settings.passwords.locked"),
-            (true, false) => t!("settings.passwords.master_set"),
-            (false, false) => t!("settings.passwords.needs_master"),
+            (true, false) => t!("settings.profile.master_set"),
+            (false, false) => t!("settings.profile.no_master"),
         };
         let this = cx.weak_entity();
         let read_again = move |_: &mut Window, cx: &mut App| {
             let _ = this.update(cx, |this, cx| this.read_passwords(cx));
         };
-        let mut buttons = h_flex().gap_2();
-        if locked {
+        let button = |id: &'static str, label: String, what: Ask| {
             let done = read_again.clone();
-            buttons = buttons.child(Button::new("passwords-unlock").primary().label(t!("settings.passwords.unlock")).on_click(move |_, window, cx| ask(Ask::Unlock, window, cx, done.clone())));
-        } else {
-            let done = read_again.clone();
-            let label = if master { t!("settings.passwords.change_master") } else { t!("settings.passwords.set_master") };
-            buttons = buttons.child(Button::new("passwords-master").outline().label(label).on_click(move |_, window, cx| ask(Ask::Set, window, cx, done.clone())));
-        }
-        GroupBox::new().child(
+            Button::new(id).outline().label(label).on_click(move |_, window, cx| ask(what, window, cx, done.clone()))
+        };
+        let buttons = match (master, locked) {
+            (_, true) => vec![button("passwords-unlock", t!("settings.passwords.unlock"), Ask::Unlock).primary()],
+            (true, false) => {
+                let forget_here = Button::new("passwords-forget-here").outline().label(t!("settings.profile.forget_here")).on_click(cx.listener(|this, _, window, cx| {
+                    cx.background_spawn(async { sc_core::remote::secrets::forget_here() }).detach();
+                    window.push_notification(Notification::success(t!("passwords.done.forgotten_here")), cx);
+                    this.read_passwords(cx);
+                }));
+                vec![button("passwords-change", t!("settings.passwords.change_master"), Ask::Change), button("passwords-remove", t!("settings.profile.remove_master"), Ask::Remove), forget_here]
+            }
+            (false, false) => vec![button("passwords-master", t!("settings.passwords.set_master"), Ask::Set)],
+        };
+        GroupBox::new().outline().title(t!("settings.profile.master")).child(
             v_flex()
                 .gap_3()
-                .child(div().whitespace_normal().child(place))
+                .child(div().whitespace_normal().child(t!("settings.profile.saved", count = saved)))
                 .child(div().whitespace_normal().text_color(cx.theme().muted_foreground).child(state))
-                .child(buttons),
+                .child(h_flex().gap_2().flex_wrap().children(buttons)),
         )
     }
 
@@ -1336,7 +1375,7 @@ impl SettingsDialog {
                 groups
             }
             "Operations" => vec![self.render_queue(cx), self.render_exit(cx)],
-            "Passwords" => vec![self.render_passwords(cx)],
+            "Profile" => vec![self.render_profile_folder(cx), self.render_master(cx)],
             "Add-ons" => self.render_addons(cx),
             _ => Vec::new(),
         };

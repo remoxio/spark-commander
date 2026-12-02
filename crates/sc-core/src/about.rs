@@ -35,6 +35,7 @@ pub const LIBRARIES: &[Part] = &[
     part("suppaftp", || crate::t!("about.part.suppaftp"), "MIT or Apache 2.0", "https://github.com/veeso/suppaftp"),
     part("rustls", || crate::t!("about.part.rustls"), "Apache 2.0, ISC or MIT", "https://github.com/rustls/rustls"),
     part("keyring", || crate::t!("about.part.keyring"), "MIT or Apache 2.0", "https://github.com/open-source-cooperative/keyring-rs"),
+    part("RustCrypto", || crate::t!("about.part.rustcrypto"), "MIT or Apache 2.0", "https://github.com/RustCrypto"),
     part("zbus", || crate::t!("about.part.zbus"), "MIT", "https://github.com/z-galaxy/zbus"),
     part("trash", || crate::t!("about.part.trash"), "MIT", "https://github.com/ArturKovacs/trash"),
     part("html5ever", || crate::t!("about.part.html5ever"), "MIT or Apache 2.0", "https://github.com/servo/html5ever"),

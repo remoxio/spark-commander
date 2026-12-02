@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH dan SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Enkripsi kata sandi yang disimpan: Argon2 dan XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Kemas"
+  },
+  "button.remove_password": {
+    "message": "Hapus kata sandi"
   },
   "button.rename": {
     "message": "Ganti nama"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Ganti nama “{name}” menjadi “{to}”"
   },
-  "passwords.about.first": {
-    "message": "Kata sandi yang disimpan dienkripsi dengan kata sandi utama: pilih satu sekarang. Komputer ini mengingatnya, jadi tidak akan ditanyakan lagi di sini; di komputer lain, setelah folder pengaturan disalin, kata sandi utama membukanya begitu diketik. Jika terlupa, hanya kata sandi yang disimpan yang hilang."
+  "passwords.about.master": {
+    "message": "Dengan kata sandi utama, kata sandi yang disimpan dapat dibuka di komputer lain setelah profil disalin dan kata sandi utama diketik di sana. Jika terlupa, hanya kata sandi yang disimpan yang hilang: kata sandi itu cukup diketik lagi."
+  },
+  "passwords.about.remove": {
+    "message": "Tanpa kata sandi utama, kata sandi yang disimpan hanya dapat dibuka di komputer ini: setelah sistem diinstal ulang, atau di komputer lain, kata sandi itu harus diketik lagi."
   },
   "passwords.about.reveal": {
     "message": "Ketik kata sandi utama untuk melihat kata sandi yang disimpan."
   },
-  "passwords.about.set": {
-    "message": "Dengan kata sandi utama, kata sandi yang disimpan dapat dibuka di komputer lain setelah folder pengaturan disalin dan kata sandi utama diketik di sana. Jika terlupa, hanya kata sandi yang disimpan yang hilang: kata sandi itu cukup diketik lagi."
-  },
   "passwords.about.unlock": {
-    "message": "Pengaturan berasal dari komputer lain, atau komputer ini tidak memiliki keyring: kata sandi utama membuka kata sandi yang disimpan di sini."
+    "message": "Profil ini berasal dari komputer lain, atau komputer ini tidak memiliki keyring: di sini, kata sandi utama membuka kata sandi yang disimpan di profil ini."
   },
   "passwords.cancel": {
     "message": "Batal"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Komputer ini telah melupakan kuncinya: kata sandi utama akan ditanyakan saat mulai berikutnya."
+  },
+  "passwords.done.removed": {
+    "message": "Kata sandi utama telah dihapus."
   },
   "passwords.done.set": {
     "message": "Kata sandi utama telah diatur."
@@ -2841,7 +2853,7 @@
     "message": "Kata sandi yang disimpan telah dibuka."
   },
   "passwords.error.locked": {
-    "message": "kata sandi yang disimpan terkunci: buka dengan kata sandi utama (Konfigurasi › Pengaturan › Kata sandi)"
+    "message": "kata sandi yang disimpan terkunci: buka dengan kata sandi utama (Konfigurasi › Pengaturan › Profil)"
   },
   "passwords.error.no_master": {
     "message": "kata sandi utama belum diatur"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "tidak ada angka acak"
   },
-  "passwords.error.not_opened": {
-    "message": "kata sandi untuk {what} tidak dapat dibuka"
-  },
   "passwords.error.not_sealed": {
     "message": "kata sandi tidak dapat dienkripsi"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "salt kata sandi utama rusak"
   },
   "passwords.error.wrong": {
     "message": "kata sandi utama salah"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Ulangi"
   },
+  "passwords.field.current": {
+    "message": "Kata sandi saat ini"
+  },
   "passwords.field.master": {
     "message": "Kata sandi utama"
   },
-  "passwords.locked_note": {
-    "message": "Kata sandi yang disimpan terkunci di komputer ini: kata sandi utama membukanya."
+  "passwords.field.new": {
+    "message": "Kata sandi baru"
+  },
+  "passwords.forgot.ask": {
+    "message": "Saya lupa"
+  },
+  "passwords.forgot.button": {
+    "message": "Lupakan kata sandi"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Lupakan kata sandi yang disimpan? Pengaturan, koneksi, dan markah tetap ada; setiap kata sandi diketik lagi saat menghubungkan."
+  },
+  "passwords.forgot.title": {
+    "message": "Lupakan kata sandi yang disimpan"
   },
   "passwords.problem.differ": {
     "message": "Keduanya tidak sama."
   },
   "passwords.problem.empty": {
     "message": "Ketik kata sandi utama."
+  },
+  "passwords.problem.short": {
+    "message": "Minimal 8 karakter."
+  },
+  "passwords.reset_note": {
+    "message": "Kata sandi yang disimpan tidak dapat dibuka di komputer ini: ketik lagi saat menghubungkan. Kata sandi utama (Pengaturan › Profil) mencegah hal ini lain kali."
+  },
+  "passwords.title.remove": {
+    "message": "Hapus kata sandi utama"
   },
   "passwords.title.reveal": {
     "message": "Tampilkan kata sandi"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Buka kunci kata sandi yang disimpan"
   },
-  "passwords.unlock_button": {
-    "message": "Buka kunci…"
-  },
   "passwords.working": {
     "message": "Memproses…"
+  },
+  "profile.error.inside": {
+    "message": "Pilih folder di luar profil."
+  },
+  "profile.error.newer": {
+    "message": "Profil ini dibuat oleh versi Spark Commander yang lebih baru. Perbarui Spark Commander untuk membukanya."
   },
   "properties.accessed": {
     "message": "Diakses:"
@@ -3099,7 +3132,7 @@
     "message": "Kata sandi"
   },
   "remote.remember_password": {
-    "message": "Ingat (Pengaturan › Kata sandi)"
+    "message": "Ingat (Pengaturan › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Tidak dapat menyimpannya kembali: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operasi"
   },
-  "settings.page.passwords": {
-    "message": "Kata sandi"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Kata sandi tersebut terkunci di komputer ini: kata sandi utama membukanya."
   },
-  "settings.passwords.master_set": {
-    "message": "Kata sandi utama telah diatur: dengan folder pengaturan disalin, kata sandi tersebut dapat dibuka di komputer lain setelah kata sandi utama diketik di sana."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Belum ada kata sandi utama: kata sandi baru disimpan setelah kata sandi utama diatur."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, other {# kata sandi disimpan}} (server, folder bersama, drive terenkripsi), terenkripsi di folder pengaturan; kunci yang membukanya ada di keyring komputer ini."
-  },
   "settings.passwords.set_master": {
     "message": "Atur kata sandi utama…"
   },
   "settings.passwords.unlock": {
     "message": "Buka kunci…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil dicadangkan ke {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Cadangkan profil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Cadangkan di sini"
+  },
+  "settings.profile.backup_into": {
+    "message": "Folder untuk cadangan"
+  },
+  "settings.profile.folder": {
+    "message": "Folder profil"
+  },
+  "settings.profile.folder_about": {
+    "message": "Pengaturan, koneksi, markah, dan kata sandi yang disimpan ada di sini. Untuk pindah ke komputer baru, pulihkan cadangan ke folder profil di komputer itu."
+  },
+  "settings.profile.forget_here": {
+    "message": "Lupakan di komputer ini"
+  },
+  "settings.profile.master": {
+    "message": "Kata sandi utama"
+  },
+  "settings.profile.master_set": {
+    "message": "Kata sandi utama menguncinya: setelah profil ini dipulihkan di komputer lain, kata sandi utama diketik sekali di sana."
+  },
+  "settings.profile.no_master": {
+    "message": "Tanpa kata sandi utama, kata sandi tersebut hanya dapat dibuka di komputer ini: setelah sistem diinstal ulang, kata sandi itu harus diketik lagi."
+  },
+  "settings.profile.remove_master": {
+    "message": "Hapus kata sandi utama…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, other {# kata sandi disimpan}} (server, folder bersama, drive terenkripsi), terenkripsi di profil; kunci yang membukanya ada di keyring komputer ini."
   },
   "settings.queue.clear_after": {
     "message": "Bersihkan operasi selesai setelah"

@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH i SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Šifriranje spremljenih lozinki: Argon2 i XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Zapakiraj"
+  },
+  "button.remove_password": {
+    "message": "Ukloni lozinku"
   },
   "button.rename": {
     "message": "Preimenuj"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Preimenuj „{name}“ u „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Spremljene lozinke šifriraju se glavnom lozinkom: odaberite je sada. Ovo je računalo pamti, pa vas ovdje više neće pitati za nju; na drugom računalu, na koje ste kopirali mapu postavki, otvara ih čim je upišete. Ako je zaboravite, gube se samo spremljene lozinke."
+  "passwords.about.master": {
+    "message": "Uz glavnu lozinku spremljene se lozinke otvaraju i na drugom računalu, na koje ste kopirali profil, kad je ondje upišete. Ako je zaboravite, gube se samo spremljene lozinke: upisat ćete ih ponovno."
+  },
+  "passwords.about.remove": {
+    "message": "Bez glavne lozinke spremljene se lozinke otvaraju samo na ovom računalu: nakon nove instalacije sustava ili na drugom računalu upisat ćete ih ponovno."
   },
   "passwords.about.reveal": {
     "message": "Upišite glavnu lozinku da biste vidjeli spremljenu lozinku."
   },
-  "passwords.about.set": {
-    "message": "Uz glavnu lozinku spremljene se lozinke otvaraju i na drugom računalu, na koje ste kopirali mapu postavki, kad je ondje upišete. Ako je zaboravite, gube se samo spremljene lozinke: upisat ćete ih ponovno."
-  },
   "passwords.about.unlock": {
-    "message": "Postavke su došle s drugog računala ili ovo računalo nema spremište ključeva: glavna lozinka ovdje otvara spremljene lozinke."
+    "message": "Ovaj je profil došao s drugog računala ili ovo računalo nema spremište ključeva: glavna lozinka ovdje otvara njegove spremljene lozinke."
   },
   "passwords.cancel": {
     "message": "Odustani"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Ovo je računalo zaboravilo ključ: glavna lozinka tražit će se pri sljedećem pokretanju."
+  },
+  "passwords.done.removed": {
+    "message": "Glavna lozinka je uklonjena."
   },
   "passwords.done.set": {
     "message": "Glavna lozinka je postavljena."
@@ -2841,7 +2853,7 @@
     "message": "Spremljene lozinke su otvorene."
   },
   "passwords.error.locked": {
-    "message": "spremljene lozinke su zaključane: otključajte ih glavnom lozinkom (Konfiguracija › Postavke › Lozinke)"
+    "message": "spremljene lozinke su zaključane: otključajte ih glavnom lozinkom (Konfiguracija › Postavke › Profil)"
   },
   "passwords.error.no_master": {
     "message": "glavna lozinka nije postavljena"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nema slučajnih brojeva"
   },
-  "passwords.error.not_opened": {
-    "message": "lozinku za {what} nije moguće otvoriti"
-  },
   "passwords.error.not_sealed": {
     "message": "lozinku nije moguće šifrirati"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "sol glavne lozinke je oštećena"
   },
   "passwords.error.wrong": {
     "message": "glavna lozinka je pogrešna"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Ponovno"
   },
+  "passwords.field.current": {
+    "message": "Trenutna lozinka"
+  },
   "passwords.field.master": {
     "message": "Glavna lozinka"
   },
-  "passwords.locked_note": {
-    "message": "Spremljene lozinke na ovom su računalu zaključane: otvara ih glavna lozinka."
+  "passwords.field.new": {
+    "message": "Nova lozinka"
+  },
+  "passwords.forgot.ask": {
+    "message": "Zaboravljena lozinka"
+  },
+  "passwords.forgot.button": {
+    "message": "Zaboravi lozinke"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Zaboraviti spremljene lozinke? Postavke, veze i oznake ostaju; svaka se lozinka pri povezivanju upisuje ponovno."
+  },
+  "passwords.forgot.title": {
+    "message": "Zaboravi spremljene lozinke"
   },
   "passwords.problem.differ": {
     "message": "Lozinke se ne podudaraju."
   },
   "passwords.problem.empty": {
     "message": "Upišite glavnu lozinku."
+  },
+  "passwords.problem.short": {
+    "message": "Najmanje 8 znakova."
+  },
+  "passwords.reset_note": {
+    "message": "Spremljene lozinke nije bilo moguće otvoriti na ovom računalu: upišite ih ponovno pri povezivanju. Glavna lozinka (Postavke › Profil) to će sljedeći put spriječiti."
+  },
+  "passwords.title.remove": {
+    "message": "Ukloni glavnu lozinku"
   },
   "passwords.title.reveal": {
     "message": "Prikaz lozinke"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Otključaj spremljene lozinke"
   },
-  "passwords.unlock_button": {
-    "message": "Otključaj…"
-  },
   "passwords.working": {
     "message": "Obrada…"
+  },
+  "profile.error.inside": {
+    "message": "Odaberite mapu izvan profila."
+  },
+  "profile.error.newer": {
+    "message": "Ovaj je profil izradila novija verzija programa Spark Commander. Ažurirajte Spark Commander da biste ga otvorili."
   },
   "properties.accessed": {
     "message": "Zadnji pristup:"
@@ -3099,7 +3132,7 @@
     "message": "Lozinka"
   },
   "remote.remember_password": {
-    "message": "Zapamti je (Postavke › Lozinke)"
+    "message": "Zapamti je (Postavke › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Nije moguće spremiti natrag: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operacije"
   },
-  "settings.page.passwords": {
-    "message": "Lozinke"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Na ovom su računalu zaključane: otvara ih glavna lozinka."
   },
-  "settings.passwords.master_set": {
-    "message": "Glavna lozinka je postavljena: kad se kopira mapa postavki, lozinke se na drugom računalu otvaraju čim je ondje upišete."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Glavna lozinka nije postavljena: lozinke se spremaju tek kad se postavi."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Spremljena je # lozinka} few {Spremljene su # lozinke} other {Spremljeno je # lozinki}} (za poslužitelje, dijeljene mape, šifrirane pogone), šifrirano u mapi postavki; ključ koji ih otvara nalazi se u spremištu ključeva ovog računala."
-  },
   "settings.passwords.set_master": {
     "message": "Postavi glavnu lozinku…"
   },
   "settings.passwords.unlock": {
     "message": "Otključaj…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Sigurnosna kopija profila spremljena je u {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Izradi sigurnosnu kopiju profila…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Spremi ovdje"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mapa za sigurnosnu kopiju"
+  },
+  "settings.profile.folder": {
+    "message": "Mapa profila"
+  },
+  "settings.profile.folder_about": {
+    "message": "Ovdje se čuvaju postavke, veze, oznake i spremljene lozinke. Za prelazak na novo računalo vratite sigurnosnu kopiju u mapu profila na njemu."
+  },
+  "settings.profile.forget_here": {
+    "message": "Zaboravi na ovom računalu"
+  },
+  "settings.profile.master": {
+    "message": "Glavna lozinka"
+  },
+  "settings.profile.master_set": {
+    "message": "Zaključava ih glavna lozinka: nakon vraćanja ovog profila na drugo računalo ondje se upisuje jednom."
+  },
+  "settings.profile.no_master": {
+    "message": "Bez glavne lozinke otvaraju se samo na ovom računalu: nakon nove instalacije sustava upisat ćete ih ponovno."
+  },
+  "settings.profile.remove_master": {
+    "message": "Ukloni glavnu lozinku…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Spremljena je # lozinka} few {Spremljene su # lozinke} other {Spremljeno je # lozinki}} (za poslužitelje, dijeljene mape, šifrirane pogone), šifrirano u profilu; ključ koji ih otvara nalazi se u spremištu ključeva ovog računala."
   },
   "settings.queue.clear_after": {
     "message": "Ukloni završene operacije nakon"

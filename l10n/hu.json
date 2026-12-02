@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH és SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "A mentett jelszavak titkosítása: Argon2 és XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Csomagolás"
+  },
+  "button.remove_password": {
+    "message": "Jelszó eltávolítása"
   },
   "button.rename": {
     "message": "Átnevezés"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "„{name}” átnevezése erre: „{to}”"
   },
-  "passwords.about.first": {
-    "message": "A mentett jelszavakat mesterjelszó titkosítja: válassz most egyet. Ez a gép megjegyzi, így itt többé nem kérdezi; egy másik gépen, a beállítások mappájának átmásolása után, beírva megnyitja őket. Ha elfelejted, csak a mentett jelszavak vesznek el."
+  "passwords.about.master": {
+    "message": "Mesterjelszóval a mentett jelszavak egy másik gépen is megnyithatók: másold át a profilt, és írd be ott a mesterjelszót. Ha elfelejted, csak a mentett jelszavak vesznek el: azokat újra be kell írni."
+  },
+  "passwords.about.remove": {
+    "message": "Mesterjelszó nélkül a mentett jelszavak csak ezen a gépen nyithatók meg: a rendszer újratelepítése után vagy egy másik gépen újra be kell írni őket."
   },
   "passwords.about.reveal": {
     "message": "A mentett jelszó megtekintéséhez írd be a mesterjelszót."
   },
-  "passwords.about.set": {
-    "message": "Mesterjelszóval a mentett jelszavak egy másik gépen is megnyithatók: másold át a beállítások mappáját, és írd be ott a mesterjelszót. Ha elfelejted, csak a mentett jelszavak vesznek el: azokat újra be kell írni."
-  },
   "passwords.about.unlock": {
-    "message": "A beállítások egy másik gépről származnak, vagy ezen a gépen nincs kulcstartó: a mesterjelszóval itt is megnyithatók a mentett jelszavak."
+    "message": "Ez a profil egy másik gépről származik, vagy ezen a gépen nincs kulcstartó: a mesterjelszóval itt is megnyithatók a mentett jelszavai."
   },
   "passwords.cancel": {
     "message": "Mégse"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Ez a gép elfelejtette a kulcsot: a következő indításkor kéri a mesterjelszót."
+  },
+  "passwords.done.removed": {
+    "message": "A mesterjelszó eltávolítva."
   },
   "passwords.done.set": {
     "message": "A mesterjelszó beállítva."
@@ -2841,7 +2853,7 @@
     "message": "A mentett jelszavak feloldva."
   },
   "passwords.error.locked": {
-    "message": "a mentett jelszavak zárolva vannak: oldd fel őket a mesterjelszóval (Konfiguráció › Beállítások › Jelszavak)"
+    "message": "a mentett jelszavak zárolva vannak: oldd fel őket a mesterjelszóval (Konfiguráció › Beállítások › Profil)"
   },
   "passwords.error.no_master": {
     "message": "nincs beállítva mesterjelszó"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nincsenek véletlenszámok"
   },
-  "passwords.error.not_opened": {
-    "message": "a jelszó nem nyitható meg ehhez: {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "a jelszót nem sikerült titkosítani"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "a mesterjelszó sója sérült"
   },
   "passwords.error.wrong": {
     "message": "a mesterjelszó hibás"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Még egyszer"
   },
+  "passwords.field.current": {
+    "message": "Jelenlegi jelszó"
+  },
   "passwords.field.master": {
     "message": "Mesterjelszó"
   },
-  "passwords.locked_note": {
-    "message": "A mentett jelszavak zárolva vannak ezen a gépen: a mesterjelszóval feloldhatók."
+  "passwords.field.new": {
+    "message": "Új jelszó"
+  },
+  "passwords.forgot.ask": {
+    "message": "Elfelejtettem"
+  },
+  "passwords.forgot.button": {
+    "message": "Jelszavak elfelejtése"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Elfelejted a mentett jelszavakat? A beállítások, a kapcsolatok és a könyvjelzők megmaradnak; csatlakozáskor minden jelszót újra be kell írni."
+  },
+  "passwords.forgot.title": {
+    "message": "Mentett jelszavak elfelejtése"
   },
   "passwords.problem.differ": {
     "message": "A két jelszó nem egyezik."
   },
   "passwords.problem.empty": {
     "message": "Írd be a mesterjelszót."
+  },
+  "passwords.problem.short": {
+    "message": "Legalább 8 karakter."
+  },
+  "passwords.reset_note": {
+    "message": "A mentett jelszavakat nem sikerült megnyitni ezen a gépen: csatlakozáskor írd be őket újra. Mesterjelszóval (Beállítások › Profil) ez legközelebb elkerülhető."
+  },
+  "passwords.title.remove": {
+    "message": "Mesterjelszó eltávolítása"
   },
   "passwords.title.reveal": {
     "message": "Jelszó megjelenítése"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Mentett jelszavak feloldása"
   },
-  "passwords.unlock_button": {
-    "message": "Feloldás…"
-  },
   "passwords.working": {
     "message": "Folyamatban…"
+  },
+  "profile.error.inside": {
+    "message": "Válassz a profilon kívüli mappát."
+  },
+  "profile.error.newer": {
+    "message": "Ezt a profilt a Spark Commander egy újabb verziója hozta létre. A megnyitásához frissítsd a Spark Commandert."
   },
   "properties.accessed": {
     "message": "Hozzáférés:"
@@ -3099,7 +3132,7 @@
     "message": "Jelszó"
   },
   "remote.remember_password": {
-    "message": "Jelszó megjegyzése (Beállítások › Jelszavak)"
+    "message": "Jelszó megjegyzése (Beállítások › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Nem sikerült visszamenteni: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Műveletek"
   },
-  "settings.page.passwords": {
-    "message": "Jelszavak"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminál"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Ezen a gépen zárolva vannak: a mesterjelszóval feloldhatók."
   },
-  "settings.passwords.master_set": {
-    "message": "Mesterjelszó beállítva: a beállítások mappáját átmásolva egy másik gépen is megnyithatók, ha ott beírod a mesterjelszót."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nincs mesterjelszó: jelszó csak a mesterjelszó beállítása után menthető."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# mentett jelszó} other {# mentett jelszó}} (kiszolgálókhoz, megosztásokhoz, titkosított meghajtókhoz), titkosítva a beállítások mappájában; a feloldásukhoz szükséges kulcs ennek a gépnek a kulcstartójában van."
-  },
   "settings.passwords.set_master": {
     "message": "Mesterjelszó beállítása…"
   },
   "settings.passwords.unlock": {
     "message": "Feloldás…"
+  },
+  "settings.profile.backed_up": {
+    "message": "A profil biztonsági mentése elkészült: {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Profil biztonsági mentése…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Mentés ide"
+  },
+  "settings.profile.backup_into": {
+    "message": "A biztonsági mentés mappája"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmappa"
+  },
+  "settings.profile.folder_about": {
+    "message": "A beállítások, a kapcsolatok, a könyvjelzők és a mentett jelszavak itt vannak. Új gépre költözéshez állíts vissza egy biztonsági mentést az ottani profilmappába."
+  },
+  "settings.profile.forget_here": {
+    "message": "Elfelejtés ezen a gépen"
+  },
+  "settings.profile.master": {
+    "message": "Mesterjelszó"
+  },
+  "settings.profile.master_set": {
+    "message": "Mesterjelszó zárolja őket: ha ezt a profilt egy másik gépen visszaállítod, ott egyszer be kell írni."
+  },
+  "settings.profile.no_master": {
+    "message": "Mesterjelszó nélkül csak ezen a gépen nyithatók meg: a rendszer újratelepítése után újra be kell írni őket."
+  },
+  "settings.profile.remove_master": {
+    "message": "Mesterjelszó eltávolítása…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# mentett jelszó} other {# mentett jelszó}} (kiszolgálókhoz, megosztásokhoz, titkosított meghajtókhoz), titkosítva a profilban; a feloldásukhoz szükséges kulcs ennek a gépnek a kulcstartójában van."
   },
   "settings.queue.clear_after": {
     "message": "Befejezett műveletek törlése ennyi idő után:"

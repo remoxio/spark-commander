@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH と SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "保存したパスワードの暗号化：Argon2 と XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "圧縮"
+  },
+  "button.remove_password": {
+    "message": "パスワードを削除"
   },
   "button.rename": {
     "message": "名前の変更"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "「{name}」を「{to}」に名前変更"
   },
-  "passwords.about.first": {
-    "message": "保存するパスワードはマスターパスワードで暗号化されます。今すぐ決めてください。このコンピューターが記憶するため、ここで再び尋ねられることはありません。設定フォルダーをコピーした別のコンピューターでは、マスターパスワードを入力すれば開けます。忘れても失われるのは保存したパスワードだけです。"
+  "passwords.about.master": {
+    "message": "マスターパスワードを設定すると、プロファイルをコピーした別のコンピューターでも、そこでマスターパスワードを入力すれば保存したパスワードを開けます。忘れても失われるのは保存したパスワードだけで、入力し直せば済みます。"
+  },
+  "passwords.about.remove": {
+    "message": "マスターパスワードがないと、保存したパスワードはこのコンピューターでしか開けません。システムを再インストールした後や別のコンピューターでは、入力し直す必要があります。"
   },
   "passwords.about.reveal": {
     "message": "保存したパスワードを表示するには、マスターパスワードを入力してください。"
   },
-  "passwords.about.set": {
-    "message": "マスターパスワードを設定すると、設定フォルダーをコピーした別のコンピューターでも、そこでマスターパスワードを入力すれば保存したパスワードを開けます。忘れても失われるのは保存したパスワードだけで、入力し直せば済みます。"
-  },
   "passwords.about.unlock": {
-    "message": "設定が別のコンピューターから移されたか、このコンピューターにキーリングがありません。マスターパスワードを入力すると、ここで保存したパスワードを開けます。"
+    "message": "このプロファイルは別のコンピューターから移されたか、このコンピューターにキーリングがありません。マスターパスワードを入力すると、ここでその保存したパスワードを開けます。"
   },
   "passwords.cancel": {
     "message": "キャンセル"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "このコンピューターはキーを破棄しました。次回の起動時にマスターパスワードを尋ねます。"
+  },
+  "passwords.done.removed": {
+    "message": "マスターパスワードを削除しました。"
   },
   "passwords.done.set": {
     "message": "マスターパスワードを設定しました。"
@@ -2841,7 +2853,7 @@
     "message": "保存したパスワードを開きました。"
   },
   "passwords.error.locked": {
-    "message": "保存したパスワードはロックされています。マスターパスワードでロックを解除してください（構成 › 設定 › パスワード）"
+    "message": "保存したパスワードはロックされています。マスターパスワードでロックを解除してください（構成 › 設定 › プロファイル）"
   },
   "passwords.error.no_master": {
     "message": "マスターパスワードが設定されていません"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "乱数を取得できません"
   },
-  "passwords.error.not_opened": {
-    "message": "{what} のパスワードを開けません"
-  },
   "passwords.error.not_sealed": {
     "message": "パスワードを暗号化できませんでした"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "マスターパスワードのソルトが破損しています"
   },
   "passwords.error.wrong": {
     "message": "マスターパスワードが違います"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "確認"
   },
+  "passwords.field.current": {
+    "message": "現在のパスワード"
+  },
   "passwords.field.master": {
     "message": "マスターパスワード"
   },
-  "passwords.locked_note": {
-    "message": "このコンピューターでは保存したパスワードがロックされています。マスターパスワードで開けます。"
+  "passwords.field.new": {
+    "message": "新しいパスワード"
+  },
+  "passwords.forgot.ask": {
+    "message": "忘れた場合"
+  },
+  "passwords.forgot.button": {
+    "message": "パスワードを破棄"
+  },
+  "passwords.forgot.confirm": {
+    "message": "保存したパスワードを破棄しますか？設定、接続、ブックマークはそのまま残ります。各パスワードは接続時に入力し直します。"
+  },
+  "passwords.forgot.title": {
+    "message": "保存したパスワードの破棄"
   },
   "passwords.problem.differ": {
     "message": "2 つのパスワードが一致しません。"
   },
   "passwords.problem.empty": {
     "message": "マスターパスワードを入力してください。"
+  },
+  "passwords.problem.short": {
+    "message": "8 文字以上必要です。"
+  },
+  "passwords.reset_note": {
+    "message": "このコンピューターでは保存したパスワードを開けませんでした。接続時に入力し直してください。マスターパスワード（設定 › プロファイル）を設定すると、次回からはこうなりません。"
+  },
+  "passwords.title.remove": {
+    "message": "マスターパスワードの削除"
   },
   "passwords.title.reveal": {
     "message": "パスワードの表示"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "保存したパスワードのロック解除"
   },
-  "passwords.unlock_button": {
-    "message": "ロック解除…"
-  },
   "passwords.working": {
     "message": "処理中…"
+  },
+  "profile.error.inside": {
+    "message": "プロファイルの外にあるフォルダーを選んでください。"
+  },
+  "profile.error.newer": {
+    "message": "このプロファイルは新しいバージョンの Spark Commander で作成されました。開くには Spark Commander を更新してください。"
   },
   "properties.accessed": {
     "message": "アクセス日時："
@@ -3099,7 +3132,7 @@
     "message": "パスワード"
   },
   "remote.remember_password": {
-    "message": "パスワードを保存（設定 › パスワード）"
+    "message": "パスワードを保存（設定 › プロファイル）"
   },
   "remote.save_back_failed": {
     "message": "サーバーに保存し直せませんでした：{err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "操作"
   },
-  "settings.page.passwords": {
-    "message": "パスワード"
+  "settings.page.profile": {
+    "message": "プロファイル"
   },
   "settings.page.terminal": {
     "message": "ターミナル"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "このコンピューターではロックされています。マスターパスワードで開けます。"
   },
-  "settings.passwords.master_set": {
-    "message": "マスターパスワードが設定されています。設定フォルダーをコピーすれば、別のコンピューターでもマスターパスワードを入力して開けます。"
-  },
-  "settings.passwords.needs_master": {
-    "message": "マスターパスワードは設定されていません。パスワードはマスターパスワードを設定してから保存されます。"
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, other {# 件のパスワード}}（サーバー、共有、暗号化ドライブ）が設定フォルダーに暗号化して保存されています。それを開くキーは、このコンピューターのキーリングにあります。"
-  },
   "settings.passwords.set_master": {
     "message": "マスターパスワードの設定…"
   },
   "settings.passwords.unlock": {
     "message": "ロック解除…"
+  },
+  "settings.profile.backed_up": {
+    "message": "プロファイルを {folder} にバックアップしました"
+  },
+  "settings.profile.backup": {
+    "message": "プロファイルをバックアップ…"
+  },
+  "settings.profile.backup_here": {
+    "message": "ここにバックアップ"
+  },
+  "settings.profile.backup_into": {
+    "message": "バックアップ先フォルダー"
+  },
+  "settings.profile.folder": {
+    "message": "プロファイルフォルダー"
+  },
+  "settings.profile.folder_about": {
+    "message": "設定、接続、ブックマーク、保存したパスワードはここに保存されます。新しいコンピューターに移るには、そのコンピューターのプロファイルフォルダーにバックアップを復元してください。"
+  },
+  "settings.profile.forget_here": {
+    "message": "このコンピューターで破棄"
+  },
+  "settings.profile.master": {
+    "message": "マスターパスワード"
+  },
+  "settings.profile.master_set": {
+    "message": "マスターパスワードでロックされています。このプロファイルを別のコンピューターに復元した後、そこで一度入力します。"
+  },
+  "settings.profile.no_master": {
+    "message": "マスターパスワードがないと、このコンピューターでしか開けません。システムを再インストールした後は、入力し直す必要があります。"
+  },
+  "settings.profile.remove_master": {
+    "message": "マスターパスワードの削除…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, other {# 件のパスワード}}（サーバー、共有、暗号化ドライブ）がプロファイルに暗号化して保存されています。それを開くキーは、このコンピューターのキーリングにあります。"
   },
   "settings.queue.clear_after": {
     "message": "完了した操作を消去するまでの時間"

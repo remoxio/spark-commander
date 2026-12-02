@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH 與 SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "已儲存密碼的加密：Argon2 與 XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "壓縮"
+  },
+  "button.remove_password": {
+    "message": "移除密碼"
   },
   "button.rename": {
     "message": "重新命名"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "將「{name}」重新命名為「{to}」"
   },
-  "passwords.about.first": {
-    "message": "已儲存的密碼會以主密碼加密：請現在設定一個。這台電腦會記住它，因此這裡不會再次詢問；在複製了設定資料夾的另一台電腦上，輸入主密碼即可開啟。若忘記主密碼，只會遺失已儲存的密碼。"
+  "passwords.about.master": {
+    "message": "設定主密碼後，只要複製設定檔，並在另一台電腦上輸入主密碼，就能在那裡開啟已儲存的密碼。若忘記主密碼，只會遺失這些已儲存的密碼：重新輸入即可。"
+  },
+  "passwords.about.remove": {
+    "message": "沒有主密碼時，已儲存的密碼只能在這台電腦上開啟：重新安裝系統後或在另一台電腦上，需要重新輸入。"
   },
   "passwords.about.reveal": {
     "message": "請輸入主密碼以檢視已儲存的密碼。"
   },
-  "passwords.about.set": {
-    "message": "設定主密碼後，只要複製設定資料夾，並在另一台電腦上輸入主密碼，就能在那裡開啟已儲存的密碼。若忘記主密碼，只會遺失這些已儲存的密碼：重新輸入即可。"
-  },
   "passwords.about.unlock": {
-    "message": "設定來自另一台電腦，或這台電腦沒有金鑰圈：請用主密碼在這裡開啟已儲存的密碼。"
+    "message": "此設定檔來自另一台電腦，或這台電腦沒有金鑰圈：請用主密碼在這裡開啟其中已儲存的密碼。"
   },
   "passwords.cancel": {
     "message": "取消"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "這台電腦已忘記金鑰：下次啟動時將要求輸入主密碼。"
+  },
+  "passwords.done.removed": {
+    "message": "已移除主密碼。"
   },
   "passwords.done.set": {
     "message": "已設定主密碼。"
@@ -2841,7 +2853,7 @@
     "message": "已開啟儲存的密碼。"
   },
   "passwords.error.locked": {
-    "message": "已儲存的密碼已鎖定：請用主密碼解鎖（組態 › 設定 › 密碼）"
+    "message": "已儲存的密碼已鎖定：請用主密碼解鎖（組態 › 設定 › 設定檔）"
   },
   "passwords.error.no_master": {
     "message": "尚未設定主密碼"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "無法取得亂數"
   },
-  "passwords.error.not_opened": {
-    "message": "無法開啟 {what} 的密碼"
-  },
   "passwords.error.not_sealed": {
     "message": "無法加密密碼"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "主密碼的 salt 已損毀"
   },
   "passwords.error.wrong": {
     "message": "主密碼錯誤"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "再次輸入"
   },
+  "passwords.field.current": {
+    "message": "目前密碼"
+  },
   "passwords.field.master": {
     "message": "主密碼"
   },
-  "passwords.locked_note": {
-    "message": "這台電腦上已儲存的密碼已鎖定：請用主密碼開啟。"
+  "passwords.field.new": {
+    "message": "新密碼"
+  },
+  "passwords.forgot.ask": {
+    "message": "我忘記了"
+  },
+  "passwords.forgot.button": {
+    "message": "忘記密碼"
+  },
+  "passwords.forgot.confirm": {
+    "message": "要忘記已儲存的密碼嗎？設定、連線和書籤都會保留；連線時需重新輸入每組密碼。"
+  },
+  "passwords.forgot.title": {
+    "message": "忘記已儲存的密碼"
   },
   "passwords.problem.differ": {
     "message": "兩次輸入的密碼不一致。"
   },
   "passwords.problem.empty": {
     "message": "請輸入主密碼。"
+  },
+  "passwords.problem.short": {
+    "message": "至少 8 個字元。"
+  },
+  "passwords.reset_note": {
+    "message": "無法在這台電腦上開啟已儲存的密碼：連線時請重新輸入。設定主密碼（設定 › 設定檔）可避免下次再發生這種情況。"
+  },
+  "passwords.title.remove": {
+    "message": "移除主密碼"
   },
   "passwords.title.reveal": {
     "message": "顯示密碼"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "解鎖已儲存的密碼"
   },
-  "passwords.unlock_button": {
-    "message": "解鎖…"
-  },
   "passwords.working": {
     "message": "處理中…"
+  },
+  "profile.error.inside": {
+    "message": "請選擇設定檔以外的資料夾。"
+  },
+  "profile.error.newer": {
+    "message": "此設定檔是由較新版本的 Spark Commander 建立的。請更新 Spark Commander 後再開啟。"
   },
   "properties.accessed": {
     "message": "存取時間："
@@ -3099,7 +3132,7 @@
     "message": "密碼"
   },
   "remote.remember_password": {
-    "message": "記住密碼（設定 › 密碼）"
+    "message": "記住密碼（設定 › 設定檔）"
   },
   "remote.save_back_failed": {
     "message": "無法存回：{err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "作業"
   },
-  "settings.page.passwords": {
-    "message": "密碼"
+  "settings.page.profile": {
+    "message": "設定檔"
   },
   "settings.page.terminal": {
     "message": "終端機"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "這些密碼在這台電腦上已鎖定：主密碼可以開啟它們。"
   },
-  "settings.passwords.master_set": {
-    "message": "已設定主密碼：複製設定資料夾後，只要在另一台電腦上輸入主密碼即可開啟。"
-  },
-  "settings.passwords.needs_master": {
-    "message": "尚未設定主密碼：設定主密碼後才會儲存密碼。"
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, other {已儲存 # 組密碼}}（伺服器、共用資料夾、加密磁碟機），加密保存在設定資料夾中；開啟它們的金鑰位於這台電腦的金鑰圈中。"
-  },
   "settings.passwords.set_master": {
     "message": "設定主密碼…"
   },
   "settings.passwords.unlock": {
     "message": "解鎖…"
+  },
+  "settings.profile.backed_up": {
+    "message": "已將設定檔備份到 {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "備份設定檔…"
+  },
+  "settings.profile.backup_here": {
+    "message": "備份到這裡"
+  },
+  "settings.profile.backup_into": {
+    "message": "存放備份的資料夾"
+  },
+  "settings.profile.folder": {
+    "message": "設定檔資料夾"
+  },
+  "settings.profile.folder_about": {
+    "message": "設定、連線、書籤和已儲存的密碼都保存在這裡。若要移轉到新電腦，請在那裡將備份還原到設定檔資料夾中。"
+  },
+  "settings.profile.forget_here": {
+    "message": "在這台電腦上忘記"
+  },
+  "settings.profile.master": {
+    "message": "主密碼"
+  },
+  "settings.profile.master_set": {
+    "message": "主密碼會鎖定這些密碼：在另一台電腦上還原此設定檔後，只需在那裡輸入一次主密碼。"
+  },
+  "settings.profile.no_master": {
+    "message": "沒有主密碼時，這些密碼只能在這台電腦上開啟：重新安裝系統後需要重新輸入。"
+  },
+  "settings.profile.remove_master": {
+    "message": "移除主密碼…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, other {已儲存 # 組密碼}}（伺服器、共用資料夾、加密磁碟機），加密保存在設定檔中；開啟它們的金鑰位於這台電腦的金鑰圈中。"
   },
   "settings.queue.clear_after": {
     "message": "已完成的作業在多久後清除"

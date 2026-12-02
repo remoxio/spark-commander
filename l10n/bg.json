@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH и SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Шифроване на запазените пароли: Argon2 и XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Архивиране"
+  },
+  "button.remove_password": {
+    "message": "Премахване на паролата"
   },
   "button.rename": {
     "message": "Преименуване"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Преименуване на „{name}“ на „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Запазените пароли се шифроват с главна парола: изберете я сега. Този компютър я запомня, затова тук няма да ви бъде поискана отново; на друг компютър, след като копирате папката с настройки, тя ги отваря, щом я въведете. Ако я забравите, губят се само запазените пароли."
+  "passwords.about.master": {
+    "message": "С главна парола запазените пароли се отварят на друг компютър, след като копирате профила там и въведете паролата. Ако я забравите, губят се само те: въвеждат се отново."
+  },
+  "passwords.about.remove": {
+    "message": "Без главна парола запазените пароли се отварят само на този компютър: след нова инсталация на системата или на друг компютър те се въвеждат отново."
   },
   "passwords.about.reveal": {
     "message": "Въведете главната парола, за да видите запазената парола."
   },
-  "passwords.about.set": {
-    "message": "С главна парола запазените пароли се отварят на друг компютър, след като я въведете там и копирате папката с настройки. Ако я забравите, губят се само те: въвеждат се отново."
-  },
   "passwords.about.unlock": {
-    "message": "Настройките са дошли от друг компютър или този няма ключодържател: главната парола отваря запазените пароли тук."
+    "message": "Този профил е дошъл от друг компютър или този няма ключодържател: главната парола отваря запазените му пароли тук."
   },
   "passwords.cancel": {
     "message": "Отказ"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Този компютър забрави ключа: главната парола ще бъде поискана при следващото стартиране."
+  },
+  "passwords.done.removed": {
+    "message": "Главната парола е премахната."
   },
   "passwords.done.set": {
     "message": "Главната парола е зададена."
@@ -2841,7 +2853,7 @@
     "message": "Запазените пароли са отключени."
   },
   "passwords.error.locked": {
-    "message": "запазените пароли са заключени: отключете ги с главната парола (Конфигурация › Настройки › Пароли)"
+    "message": "запазените пароли са заключени: отключете ги с главната парола (Конфигурация › Настройки › Профил)"
   },
   "passwords.error.no_master": {
     "message": "не е зададена главна парола"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "няма случайни числа"
   },
-  "passwords.error.not_opened": {
-    "message": "паролата за {what} не може да се отвори"
-  },
   "passwords.error.not_sealed": {
     "message": "паролата не можа да се шифрова"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "солта на главната парола е повредена"
   },
   "passwords.error.wrong": {
     "message": "главната парола е грешна"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Повторно"
   },
+  "passwords.field.current": {
+    "message": "Текуща парола"
+  },
   "passwords.field.master": {
     "message": "Главна парола"
   },
-  "passwords.locked_note": {
-    "message": "Запазените пароли са заключени на този компютър: главната парола ги отключва."
+  "passwords.field.new": {
+    "message": "Нова парола"
+  },
+  "passwords.forgot.ask": {
+    "message": "Забравих я"
+  },
+  "passwords.forgot.button": {
+    "message": "Забравяне на паролите"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Да се забравят ли запазените пароли? Настройките, връзките и отметките остават; всяка парола се въвежда отново при свързване."
+  },
+  "passwords.forgot.title": {
+    "message": "Забравяне на запазените пароли"
   },
   "passwords.problem.differ": {
     "message": "Двете не съвпадат."
   },
   "passwords.problem.empty": {
     "message": "Въведете главната парола."
+  },
+  "passwords.problem.short": {
+    "message": "Поне 8 знака."
+  },
+  "passwords.reset_note": {
+    "message": "Запазените пароли не можаха да се отворят на този компютър: въвеждайте ги отново при свързване. Главна парола (Настройки › Профил) ще предотврати това следващия път."
+  },
+  "passwords.title.remove": {
+    "message": "Премахване на главната парола"
   },
   "passwords.title.reveal": {
     "message": "Показване на паролата"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Отключване на запазените пароли"
   },
-  "passwords.unlock_button": {
-    "message": "Отключване…"
-  },
   "passwords.working": {
     "message": "Обработка…"
+  },
+  "profile.error.inside": {
+    "message": "Изберете папка извън профила."
+  },
+  "profile.error.newer": {
+    "message": "Този профил е създаден от по-нова версия на Spark Commander. Обновете Spark Commander, за да го отворите."
   },
   "properties.accessed": {
     "message": "Достъп:"
@@ -3099,7 +3132,7 @@
     "message": "Парола"
   },
   "remote.remember_password": {
-    "message": "Запомняне (Настройки › Пароли)"
+    "message": "Запомняне (Настройки › Профил)"
   },
   "remote.save_back_failed": {
     "message": "Не можа да се запази обратно: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Операции"
   },
-  "settings.page.passwords": {
-    "message": "Пароли"
+  "settings.page.profile": {
+    "message": "Профил"
   },
   "settings.page.terminal": {
     "message": "Терминал"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Те са заключени на този компютър: главната парола ги отключва."
   },
-  "settings.passwords.master_set": {
-    "message": "Зададена е главна парола: при копиране на папката с настройки те се отварят на друг компютър, след като я въведете там."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Няма зададена главна парола: паролите се запазват едва след като бъде зададена."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# парола е запазена} other {# пароли са запазени}} (на сървъри, споделени ресурси, шифровани дискове), шифровани в папката с настройки; ключът, който ги отваря, е в ключодържателя на този компютър."
-  },
   "settings.passwords.set_master": {
     "message": "Задаване на главна парола…"
   },
   "settings.passwords.unlock": {
     "message": "Отключване…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Резервното копие на профила е създадено в {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Резервно копие на профила…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Резервно копие тук"
+  },
+  "settings.profile.backup_into": {
+    "message": "Папка за резервното копие"
+  },
+  "settings.profile.folder": {
+    "message": "Папка на профила"
+  },
+  "settings.profile.folder_about": {
+    "message": "Тук се съхраняват настройките, връзките, отметките и запазените пароли. За преминаване на нов компютър възстановете резервно копие в папката на профила там."
+  },
+  "settings.profile.forget_here": {
+    "message": "Забравяне на този компютър"
+  },
+  "settings.profile.master": {
+    "message": "Главна парола"
+  },
+  "settings.profile.master_set": {
+    "message": "Главна парола ги заключва: след възстановяване на този профил на друг компютър тя се въвежда там веднъж."
+  },
+  "settings.profile.no_master": {
+    "message": "Без главна парола те се отварят само на този компютър: след нова инсталация на системата се въвеждат отново."
+  },
+  "settings.profile.remove_master": {
+    "message": "Премахване на главната парола…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# парола е запазена} other {# пароли са запазени}} (на сървъри, споделени ресурси, шифровани дискове), шифровани в профила; ключът, който ги отваря, е в ключодържателя на този компютър."
   },
   "settings.queue.clear_after": {
     "message": "Изчистване на завършените операции след"

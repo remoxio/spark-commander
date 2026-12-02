@@ -303,7 +303,7 @@ impl Default for ViewerSettings {
 }
 
 /// The settings dialog's pages.
-pub const PAGES: &[&str] = &["Layout", "Toolbar", "Display", "Font", "Date", "Language", "Edit/View", "Terminal", "Operations", "Passwords", "Add-ons"];
+pub const PAGES: &[&str] = &["Layout", "Toolbar", "Display", "Font", "Date", "Language", "Edit/View", "Terminal", "Operations", "Profile", "Add-ons"];
 
 /// This computer's own folder, not a server's as kio-fuse, gvfs or `\\server\share` show them.
 pub fn bookmarkable(path: &Path) -> bool {
@@ -312,9 +312,13 @@ pub fn bookmarkable(path: &Path) -> bool {
     path.is_absolute() && !unc && path.is_dir() && crate::remote::mounts::url_of(path).is_none()
 }
 
+/// The profile folder: everything the app keeps, but caches and add-ons.
 pub fn config_dir() -> Option<PathBuf> {
     if let Some(dir) = sandboxed() {
         return Some(dir.join("config"));
+    }
+    if let Some(dir) = crate::profile::chosen() {
+        return Some(dir.to_owned());
     }
     Some(dirs::config_dir()?.join("sparkcommander"))
 }
@@ -420,20 +424,26 @@ pub(crate) fn read_json<T: Default + DeserializeOwned>(file: &str) -> io::Result
 pub(crate) fn write_json(file: &str, value: &impl Serialize) -> io::Result<()> {
     let dir = config_dir().ok_or_else(|| io::Error::other(crate::t!("settings.error.no_folder")))?;
     fs::create_dir_all(&dir)?;
+    write_file(&dir.join(file), serde_json::to_string_pretty(value)?.as_bytes())
+}
+
+/// Only the user's, written beside then renamed over it.
+pub(crate) fn write_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
     // Each save its own, beside another window's or app's; the last one in place wins.
     static SAVES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let save = SAVES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let temp = dir.join(format!("{file}.{}-{save}.new", std::process::id()));
+    let mut temp = path.as_os_str().to_owned();
+    temp.push(format!(".{}-{save}.new", std::process::id()));
+    let temp = PathBuf::from(temp);
     let written = (|| {
-        // Only the user's, as the saved passwords' file is too.
         let mut options = fs::OpenOptions::new();
         options.write(true).create_new(true);
         #[cfg(unix)]
         std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
         let mut out = options.open(&temp)?;
-        io::Write::write_all(&mut out, serde_json::to_string_pretty(value)?.as_bytes())?;
+        io::Write::write_all(&mut out, bytes)?;
         out.sync_all()?;
-        fs::rename(&temp, dir.join(file))
+        fs::rename(&temp, path)
     })();
     if written.is_err() {
         let _ = fs::remove_file(&temp);

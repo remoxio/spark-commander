@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH e SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Cifragem das palavras-passe guardadas: Argon2 e XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Compactar"
+  },
+  "button.remove_password": {
+    "message": "Remover palavra-passe"
   },
   "button.rename": {
     "message": "Mudar o nome"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Mudar o nome de «{name}» para «{to}»"
   },
-  "passwords.about.first": {
-    "message": "As palavras-passe guardadas são cifradas com uma palavra-passe mestra: escolha uma agora. Este computador memoriza-a, por isso não voltará a ser pedida aqui; noutro computador, depois de copiar a pasta de definições, abre-as quando a introduzir. Se a esquecer, perdem-se apenas as palavras-passe guardadas."
+  "passwords.about.master": {
+    "message": "Com uma palavra-passe mestra, as palavras-passe guardadas abrem-se noutro computador quando a introduzir lá, depois de copiar o perfil. Se a esquecer, perdem-se apenas as palavras-passe guardadas: basta introduzi-las novamente."
+  },
+  "passwords.about.remove": {
+    "message": "Sem palavra-passe mestra, as palavras-passe guardadas só se abrem neste computador: após uma nova instalação do sistema, ou noutro computador, terá de as introduzir novamente."
   },
   "passwords.about.reveal": {
     "message": "Introduza a palavra-passe mestra para ver a palavra-passe guardada."
   },
-  "passwords.about.set": {
-    "message": "Com uma palavra-passe mestra, as palavras-passe guardadas abrem-se noutro computador quando a introduzir lá, depois de copiar a pasta de definições. Se a esquecer, perdem-se apenas as palavras-passe guardadas: basta introduzi-las novamente."
-  },
   "passwords.about.unlock": {
-    "message": "As definições vieram de outro computador, ou este não tem porta-chaves: a palavra-passe mestra desbloqueia aqui as palavras-passe guardadas."
+    "message": "Este perfil veio de outro computador, ou este não tem porta-chaves: a palavra-passe mestra desbloqueia aqui as suas palavras-passe guardadas."
   },
   "passwords.cancel": {
     "message": "Cancelar"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Este computador esqueceu a chave: a palavra-passe mestra será pedida no próximo arranque."
+  },
+  "passwords.done.removed": {
+    "message": "A palavra-passe mestra foi removida."
   },
   "passwords.done.set": {
     "message": "A palavra-passe mestra está definida."
@@ -2841,7 +2853,7 @@
     "message": "As palavras-passe guardadas estão desbloqueadas."
   },
   "passwords.error.locked": {
-    "message": "as palavras-passe guardadas estão bloqueadas: desbloqueie-as com a palavra-passe mestra (Configuração › Definições › Palavras-passe)"
+    "message": "as palavras-passe guardadas estão bloqueadas: desbloqueie-as com a palavra-passe mestra (Configuração › Definições › Perfil)"
   },
   "passwords.error.no_master": {
     "message": "não está definida nenhuma palavra-passe mestra"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "não há números aleatórios"
   },
-  "passwords.error.not_opened": {
-    "message": "não é possível abrir a palavra-passe de {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "não foi possível cifrar a palavra-passe"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "o salt da palavra-passe mestra está danificado"
   },
   "passwords.error.wrong": {
     "message": "a palavra-passe mestra está incorreta"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Repetir"
   },
+  "passwords.field.current": {
+    "message": "Palavra-passe atual"
+  },
   "passwords.field.master": {
     "message": "Palavra-passe mestra"
   },
-  "passwords.locked_note": {
-    "message": "As palavras-passe guardadas estão bloqueadas neste computador: a palavra-passe mestra desbloqueia-as."
+  "passwords.field.new": {
+    "message": "Nova palavra-passe"
+  },
+  "passwords.forgot.ask": {
+    "message": "Esqueci-me"
+  },
+  "passwords.forgot.button": {
+    "message": "Esquecer palavras-passe"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Esquecer as palavras-passe guardadas? As definições, ligações e marcadores mantêm-se; cada palavra-passe volta a ser introduzida ao ligar."
+  },
+  "passwords.forgot.title": {
+    "message": "Esquecer palavras-passe guardadas"
   },
   "passwords.problem.differ": {
     "message": "As duas não são iguais."
   },
   "passwords.problem.empty": {
     "message": "Introduza a palavra-passe mestra."
+  },
+  "passwords.problem.short": {
+    "message": "Pelo menos 8 caracteres."
+  },
+  "passwords.reset_note": {
+    "message": "Não foi possível abrir as palavras-passe guardadas neste computador: introduza-as novamente ao ligar. Uma palavra-passe mestra (Definições › Perfil) evita isto da próxima vez."
+  },
+  "passwords.title.remove": {
+    "message": "Remover palavra-passe mestra"
   },
   "passwords.title.reveal": {
     "message": "Mostrar palavra-passe"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Desbloquear palavras-passe guardadas"
   },
-  "passwords.unlock_button": {
-    "message": "Desbloquear…"
-  },
   "passwords.working": {
     "message": "A processar…"
+  },
+  "profile.error.inside": {
+    "message": "Escolha uma pasta fora do perfil."
+  },
+  "profile.error.newer": {
+    "message": "Este perfil foi criado por uma versão mais recente do Spark Commander. Atualize o Spark Commander para o abrir."
   },
   "properties.accessed": {
     "message": "Acedido:"
@@ -3099,7 +3132,7 @@
     "message": "Palavra-passe"
   },
   "remote.remember_password": {
-    "message": "Memorizar (Definições › Palavras-passe)"
+    "message": "Memorizar (Definições › Perfil)"
   },
   "remote.save_back_failed": {
     "message": "Não foi possível guardá-lo de volta: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operações"
   },
-  "settings.page.passwords": {
-    "message": "Palavras-passe"
+  "settings.page.profile": {
+    "message": "Perfil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Estão bloqueadas neste computador: a palavra-passe mestra desbloqueia-as."
   },
-  "settings.passwords.master_set": {
-    "message": "Está definida uma palavra-passe mestra: depois de copiar a pasta de definições, abrem-se noutro computador quando a introduzir lá."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nenhuma palavra-passe mestra definida: as palavras-passe só são guardadas depois de definir uma."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# palavra-passe guardada} other {# palavras-passe guardadas}} (de servidores, partilhas e unidades cifradas), cifradas na pasta de definições; a chave que as abre está no porta-chaves deste computador."
-  },
   "settings.passwords.set_master": {
     "message": "Definir palavra-passe mestra…"
   },
   "settings.passwords.unlock": {
     "message": "Desbloquear…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Cópia de segurança do perfil criada em {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Criar cópia de segurança do perfil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Guardar cópia aqui"
+  },
+  "settings.profile.backup_into": {
+    "message": "Pasta para a cópia de segurança"
+  },
+  "settings.profile.folder": {
+    "message": "Pasta do perfil"
+  },
+  "settings.profile.folder_about": {
+    "message": "As definições, ligações, marcadores e palavras-passe guardadas ficam aqui. Para mudar para um novo computador, restaure uma cópia de segurança na pasta do perfil desse computador."
+  },
+  "settings.profile.forget_here": {
+    "message": "Esquecer neste computador"
+  },
+  "settings.profile.master": {
+    "message": "Palavra-passe mestra"
+  },
+  "settings.profile.master_set": {
+    "message": "Uma palavra-passe mestra protege-as: depois de restaurar este perfil noutro computador, é introduzida lá uma vez."
+  },
+  "settings.profile.no_master": {
+    "message": "Sem palavra-passe mestra, só se abrem neste computador: após uma nova instalação do sistema, terá de as introduzir novamente."
+  },
+  "settings.profile.remove_master": {
+    "message": "Remover palavra-passe mestra…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# palavra-passe guardada} many {# palavras-passe guardadas} other {# palavras-passe guardadas}} (de servidores, partilhas e unidades cifradas), cifradas no perfil; a chave que as abre está no porta-chaves deste computador."
   },
   "settings.queue.clear_after": {
     "message": "Limpar operações concluídas após"

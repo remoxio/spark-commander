@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH ve SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Kayıtlı parolaların şifrelenmesi: Argon2 ve XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Paketle"
+  },
+  "button.remove_password": {
+    "message": "Parolayı kaldır"
   },
   "button.rename": {
     "message": "Yeniden adlandır"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "“{name}” adını “{to}” olarak değiştir"
   },
-  "passwords.about.first": {
-    "message": "Kayıtlı parolalar bir ana parolayla şifrelenir: şimdi bir tane seçin. Bu bilgisayar onu hatırlar, bu yüzden burada yeniden sorulmaz; ayarlar klasörünün kopyalandığı başka bir bilgisayarda ise yazıldığında parolaları açar. Ana parola unutulursa yalnızca kayıtlı parolalar kaybolur."
+  "passwords.about.master": {
+    "message": "Ana parola belirlerseniz, profil kopyalandığında kayıtlı parolalar başka bir bilgisayarda da ana parola yazılınca açılır. Ana parola unutulursa yalnızca kayıtlı parolalar kaybolur: bunlar yeniden yazılır."
+  },
+  "passwords.about.remove": {
+    "message": "Ana parola olmadan kayıtlı parolalar yalnızca bu bilgisayarda açılır: sistem yeniden kurulduktan sonra ya da başka bir bilgisayarda yeniden yazılırlar."
   },
   "passwords.about.reveal": {
     "message": "Kayıtlı parolayı görmek için ana parolayı yazın."
   },
-  "passwords.about.set": {
-    "message": "Ana parola belirlerseniz, ayarlar klasörü kopyalandığında kayıtlı parolalar başka bir bilgisayarda da ana parola yazılınca açılır. Ana parola unutulursa yalnızca kayıtlı parolalar kaybolur: bunlar yeniden yazılır."
-  },
   "passwords.about.unlock": {
-    "message": "Ayarlar başka bir bilgisayardan geldi ya da bu bilgisayarda anahtarlık yok: kayıtlı parolaları burada ana parola açar."
+    "message": "Bu profil başka bir bilgisayardan geldi ya da bu bilgisayarda anahtarlık yok: profilin kayıtlı parolalarını burada ana parola açar."
   },
   "passwords.cancel": {
     "message": "İptal"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Bu bilgisayar anahtarı unuttu: ana parola bir sonraki başlatmada sorulacak."
+  },
+  "passwords.done.removed": {
+    "message": "Ana parola kaldırıldı."
   },
   "passwords.done.set": {
     "message": "Ana parola belirlendi."
@@ -2841,7 +2853,7 @@
     "message": "Kayıtlı parolaların kilidi açıldı."
   },
   "passwords.error.locked": {
-    "message": "kayıtlı parolalar kilitli: kilidi ana parolayla açın (Yapılandırma › Ayarlar › Parolalar)"
+    "message": "kayıtlı parolalar kilitli: kilidi ana parolayla açın (Yapılandırma › Ayarlar › Profil)"
   },
   "passwords.error.no_master": {
     "message": "ana parola belirlenmemiş"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "rastgele sayı alınamadı"
   },
-  "passwords.error.not_opened": {
-    "message": "{what} için parola açılamıyor"
-  },
   "passwords.error.not_sealed": {
     "message": "parola şifrelenemedi"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "ana parolanın tuzu bozuk"
   },
   "passwords.error.wrong": {
     "message": "ana parola yanlış"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Yeniden"
   },
+  "passwords.field.current": {
+    "message": "Geçerli parola"
+  },
   "passwords.field.master": {
     "message": "Ana parola"
   },
-  "passwords.locked_note": {
-    "message": "Kayıtlı parolalar bu bilgisayarda kilitli: ana parola kilidi açar."
+  "passwords.field.new": {
+    "message": "Yeni parola"
+  },
+  "passwords.forgot.ask": {
+    "message": "Unuttum"
+  },
+  "passwords.forgot.button": {
+    "message": "Parolaları unut"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Kayıtlı parolalar unutulsun mu? Ayarlar, bağlantılar ve yer imleri kalır; her parola bağlanırken yeniden yazılır."
+  },
+  "passwords.forgot.title": {
+    "message": "Kayıtlı parolaları unut"
   },
   "passwords.problem.differ": {
     "message": "İki parola aynı değil."
   },
   "passwords.problem.empty": {
     "message": "Ana parolayı yazın."
+  },
+  "passwords.problem.short": {
+    "message": "En az 8 karakter."
+  },
+  "passwords.reset_note": {
+    "message": "Kayıtlı parolalar bu bilgisayarda açılamadı: bağlanırken yeniden yazın. Bir ana parola (Ayarlar › Profil) bir dahaki sefere bunu önler."
+  },
+  "passwords.title.remove": {
+    "message": "Ana parolayı kaldır"
   },
   "passwords.title.reveal": {
     "message": "Parolayı göster"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Kayıtlı parolaların kilidini aç"
   },
-  "passwords.unlock_button": {
-    "message": "Kilidi aç…"
-  },
   "passwords.working": {
     "message": "Çalışıyor…"
+  },
+  "profile.error.inside": {
+    "message": "Profilin dışında bir klasör seçin."
+  },
+  "profile.error.newer": {
+    "message": "Bu profil Spark Commander’ın daha yeni bir sürümüyle oluşturulmuş. Açmak için Spark Commander’ı güncelleyin."
   },
   "properties.accessed": {
     "message": "Erişilme:"
@@ -3099,7 +3132,7 @@
     "message": "Parola"
   },
   "remote.remember_password": {
-    "message": "Hatırla (Ayarlar › Parolalar)"
+    "message": "Hatırla (Ayarlar › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Geri kaydedilemedi: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "İşlemler"
   },
-  "settings.page.passwords": {
-    "message": "Parolalar"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Bu bilgisayarda kilitliler: ana parola kilidi açar."
   },
-  "settings.passwords.master_set": {
-    "message": "Ana parola belirlendi: ayarlar klasörü kopyalanırsa, başka bir bilgisayarda ana parola yazılınca açılırlar."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Ana parola ayarlanmadı: parolalar ancak bir ana parola ayarlandıktan sonra kaydedilir."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# parola kayıtlı} other {# parola kayıtlı}} (sunucular, paylaşımlar, şifreli sürücüler için); ayarlar klasöründe şifreli olarak saklanır, onları açan anahtar bu bilgisayarın anahtarlığındadır."
-  },
   "settings.passwords.set_master": {
     "message": "Ana parola belirle…"
   },
   "settings.passwords.unlock": {
     "message": "Kilidi aç…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil {folder} konumuna yedeklendi"
+  },
+  "settings.profile.backup": {
+    "message": "Profili yedekle…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Buraya yedekle"
+  },
+  "settings.profile.backup_into": {
+    "message": "Yedekleme klasörü"
+  },
+  "settings.profile.folder": {
+    "message": "Profil klasörü"
+  },
+  "settings.profile.folder_about": {
+    "message": "Ayarlar, bağlantılar, yer imleri ve kayıtlı parolalar burada tutulur. Yeni bir bilgisayara geçmek için oradaki profil klasörüne bir yedeği geri yükleyin."
+  },
+  "settings.profile.forget_here": {
+    "message": "Bu bilgisayarda unut"
+  },
+  "settings.profile.master": {
+    "message": "Ana parola"
+  },
+  "settings.profile.master_set": {
+    "message": "Bir ana parola onları kilitler: bu profil başka bir bilgisayara geri yüklendikten sonra orada bir kez yazılır."
+  },
+  "settings.profile.no_master": {
+    "message": "Ana parola olmadan yalnızca bu bilgisayarda açılırlar: sistem yeniden kurulduktan sonra yeniden yazılırlar."
+  },
+  "settings.profile.remove_master": {
+    "message": "Ana parolayı kaldır…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# parola kayıtlı} other {# parola kayıtlı}} (sunucular, paylaşımlar, şifreli sürücüler için); profilde şifreli olarak saklanır, onları açan anahtar bu bilgisayarın anahtarlığındadır."
   },
   "settings.queue.clear_after": {
     "message": "Biten işlemleri temizleme süresi:"

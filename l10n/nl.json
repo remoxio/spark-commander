@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH en SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Versleuteling van opgeslagen wachtwoorden: Argon2 en XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Inpakken"
+  },
+  "button.remove_password": {
+    "message": "Wachtwoord verwijderen"
   },
   "button.rename": {
     "message": "Naam wijzigen"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Naam van “{name}” wijzigen in “{to}”"
   },
-  "passwords.about.first": {
-    "message": "Opgeslagen wachtwoorden worden versleuteld met een hoofdwachtwoord: kies er nu een. Deze computer onthoudt het, dus hier wordt er niet meer naar gevraagd; op een andere computer opent het ze zodra je het daar typt, nadat de instellingenmap is gekopieerd. Vergeet je het, dan raak je alleen de opgeslagen wachtwoorden kwijt."
+  "passwords.about.master": {
+    "message": "Met een hoofdwachtwoord gaan de opgeslagen wachtwoorden ook op een andere computer open zodra je het daar typt, nadat het profiel is gekopieerd. Vergeet je het, dan raak je alleen die wachtwoorden kwijt: je typt ze opnieuw."
+  },
+  "passwords.about.remove": {
+    "message": "Zonder hoofdwachtwoord gaan de opgeslagen wachtwoorden alleen op deze computer open: na een nieuwe systeeminstallatie of op een andere computer typ je ze opnieuw."
   },
   "passwords.about.reveal": {
     "message": "Typ het hoofdwachtwoord om het opgeslagen wachtwoord te zien."
   },
-  "passwords.about.set": {
-    "message": "Met een hoofdwachtwoord gaan de opgeslagen wachtwoorden ook op een andere computer open zodra je het daar typt, nadat de instellingenmap is gekopieerd. Vergeet je het, dan raak je alleen die wachtwoorden kwijt: je typt ze opnieuw."
-  },
   "passwords.about.unlock": {
-    "message": "De instellingen komen van een andere computer, of deze computer heeft geen sleutelbos: het hoofdwachtwoord ontgrendelt hier de opgeslagen wachtwoorden."
+    "message": "Dit profiel komt van een andere computer, of deze computer heeft geen sleutelbos: het hoofdwachtwoord ontgrendelt hier de opgeslagen wachtwoorden."
   },
   "passwords.cancel": {
     "message": "Annuleren"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Deze computer is de sleutel vergeten: bij de volgende start wordt om het hoofdwachtwoord gevraagd."
+  },
+  "passwords.done.removed": {
+    "message": "Het hoofdwachtwoord is verwijderd."
   },
   "passwords.done.set": {
     "message": "Het hoofdwachtwoord is ingesteld."
@@ -2841,7 +2853,7 @@
     "message": "De opgeslagen wachtwoorden zijn ontgrendeld."
   },
   "passwords.error.locked": {
-    "message": "de opgeslagen wachtwoorden zijn vergrendeld: ontgrendel ze met het hoofdwachtwoord (Configuratie › Instellingen › Wachtwoorden)"
+    "message": "de opgeslagen wachtwoorden zijn vergrendeld: ontgrendel ze met het hoofdwachtwoord (Configuratie › Instellingen › Profiel)"
   },
   "passwords.error.no_master": {
     "message": "er is geen hoofdwachtwoord ingesteld"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "geen willekeurige getallen"
   },
-  "passwords.error.not_opened": {
-    "message": "het wachtwoord voor {what} kan niet worden geopend"
-  },
   "passwords.error.not_sealed": {
     "message": "het wachtwoord kon niet worden versleuteld"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "de salt van het hoofdwachtwoord is beschadigd"
   },
   "passwords.error.wrong": {
     "message": "het hoofdwachtwoord is onjuist"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Herhalen"
   },
+  "passwords.field.current": {
+    "message": "Huidig wachtwoord"
+  },
   "passwords.field.master": {
     "message": "Hoofdwachtwoord"
   },
-  "passwords.locked_note": {
-    "message": "De opgeslagen wachtwoorden zijn op deze computer vergrendeld: het hoofdwachtwoord ontgrendelt ze."
+  "passwords.field.new": {
+    "message": "Nieuw wachtwoord"
+  },
+  "passwords.forgot.ask": {
+    "message": "Ik ben het vergeten"
+  },
+  "passwords.forgot.button": {
+    "message": "Wachtwoorden vergeten"
+  },
+  "passwords.forgot.confirm": {
+    "message": "De opgeslagen wachtwoorden vergeten? Instellingen, verbindingen en bladwijzers blijven; elk wachtwoord typ je opnieuw bij het verbinden."
+  },
+  "passwords.forgot.title": {
+    "message": "Opgeslagen wachtwoorden vergeten"
   },
   "passwords.problem.differ": {
     "message": "De twee zijn niet gelijk."
   },
   "passwords.problem.empty": {
     "message": "Typ het hoofdwachtwoord."
+  },
+  "passwords.problem.short": {
+    "message": "Minstens 8 tekens."
+  },
+  "passwords.reset_note": {
+    "message": "De opgeslagen wachtwoorden konden op deze computer niet worden geopend: typ ze opnieuw bij het verbinden. Met een hoofdwachtwoord (Instellingen › Profiel) gebeurt dit de volgende keer niet."
+  },
+  "passwords.title.remove": {
+    "message": "Hoofdwachtwoord verwijderen"
   },
   "passwords.title.reveal": {
     "message": "Wachtwoord tonen"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Opgeslagen wachtwoorden ontgrendelen"
   },
-  "passwords.unlock_button": {
-    "message": "Ontgrendelen…"
-  },
   "passwords.working": {
     "message": "Bezig…"
+  },
+  "profile.error.inside": {
+    "message": "Kies een map buiten het profiel."
+  },
+  "profile.error.newer": {
+    "message": "Dit profiel is gemaakt door een nieuwere versie van Spark Commander. Werk Spark Commander bij om het te openen."
   },
   "properties.accessed": {
     "message": "Geopend:"
@@ -3099,7 +3132,7 @@
     "message": "Wachtwoord"
   },
   "remote.remember_password": {
-    "message": "Onthouden (Instellingen › Wachtwoorden)"
+    "message": "Onthouden (Instellingen › Profiel)"
   },
   "remote.save_back_failed": {
     "message": "Kan het niet terugzetten: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Bewerkingen"
   },
-  "settings.page.passwords": {
-    "message": "Wachtwoorden"
+  "settings.page.profile": {
+    "message": "Profiel"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Ze zijn op deze computer vergrendeld: het hoofdwachtwoord ontgrendelt ze."
   },
-  "settings.passwords.master_set": {
-    "message": "Er is een hoofdwachtwoord ingesteld: met de instellingenmap gekopieerd, gaan ze ook op een andere computer open zodra je het daar typt."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Er is geen hoofdwachtwoord ingesteld: wachtwoorden worden pas opgeslagen als er een is."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# wachtwoord is opgeslagen} other {# wachtwoorden zijn opgeslagen}} (van servers, gedeelde mappen, versleutelde schijven), versleuteld in de instellingenmap; de sleutel die ze opent, staat in de sleutelbos van deze computer."
-  },
   "settings.passwords.set_master": {
     "message": "Hoofdwachtwoord instellen…"
   },
   "settings.passwords.unlock": {
     "message": "Ontgrendelen…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Back-up van profiel gemaakt in {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Back-up van profiel maken…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Hier back-uppen"
+  },
+  "settings.profile.backup_into": {
+    "message": "Map voor de back-up"
+  },
+  "settings.profile.folder": {
+    "message": "Profielmap"
+  },
+  "settings.profile.folder_about": {
+    "message": "Instellingen, verbindingen, bladwijzers en opgeslagen wachtwoorden worden hier bewaard. Ga je naar een nieuwe computer, zet dan daar een back-up terug in de profielmap."
+  },
+  "settings.profile.forget_here": {
+    "message": "Vergeten op deze computer"
+  },
+  "settings.profile.master": {
+    "message": "Hoofdwachtwoord"
+  },
+  "settings.profile.master_set": {
+    "message": "Een hoofdwachtwoord vergrendelt ze: na het terugzetten van dit profiel op een andere computer typ je het daar één keer."
+  },
+  "settings.profile.no_master": {
+    "message": "Zonder hoofdwachtwoord gaan ze alleen op deze computer open: na een nieuwe systeeminstallatie typ je ze opnieuw."
+  },
+  "settings.profile.remove_master": {
+    "message": "Hoofdwachtwoord verwijderen…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# wachtwoord is opgeslagen} other {# wachtwoorden zijn opgeslagen}} (van servers, gedeelde mappen, versleutelde schijven), versleuteld in het profiel; de sleutel die ze opent, staat in de sleutelbos van deze computer."
   },
   "settings.queue.clear_after": {
     "message": "Voltooide bewerkingen wissen na"

@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH ja SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Tallennettujen salasanojen salaus: Argon2 ja XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Pakkaa"
+  },
+  "button.remove_password": {
+    "message": "Poista salasana"
   },
   "button.rename": {
     "message": "Nimeä uudelleen"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Nimeä ”{name}” uudelleen nimeksi ”{to}”"
   },
-  "passwords.about.first": {
-    "message": "Tallennetut salasanat salataan pääsalasanalla: valitse se nyt. Tämä tietokone muistaa sen, joten sitä ei kysytä täällä uudelleen; toisella tietokoneella se avaa ne, kun asetuskansio on kopioitu sinne ja kirjoitat sen. Jos unohdat sen, menetät vain tallennetut salasanat."
+  "passwords.about.master": {
+    "message": "Pääsalasanan avulla tallennetut salasanat avautuvat toisella tietokoneella, kun profiili on kopioitu sinne ja pääsalasana kirjoitetaan siellä. Jos unohdat sen, menetät vain tallennetut salasanat: ne kirjoitetaan uudelleen."
+  },
+  "passwords.about.remove": {
+    "message": "Ilman pääsalasanaa tallennetut salasanat avautuvat vain tällä tietokoneella: järjestelmän uudelleenasennuksen jälkeen tai toisella tietokoneella ne kirjoitetaan uudelleen."
   },
   "passwords.about.reveal": {
     "message": "Kirjoita pääsalasana nähdäksesi tallennetun salasanan."
   },
-  "passwords.about.set": {
-    "message": "Pääsalasanan avulla tallennetut salasanat avautuvat toisella tietokoneella, kun asetuskansio on kopioitu sinne ja pääsalasana kirjoitetaan siellä. Jos unohdat sen, menetät vain tallennetut salasanat: ne kirjoitetaan uudelleen."
-  },
   "passwords.about.unlock": {
-    "message": "Asetukset tulivat toiselta tietokoneelta, tai tällä tietokoneella ei ole avainnippua: pääsalasana avaa tallennetut salasanat täällä."
+    "message": "Tämä profiili tuli toiselta tietokoneelta, tai tällä tietokoneella ei ole avainnippua: pääsalasana avaa profiilin tallennetut salasanat täällä."
   },
   "passwords.cancel": {
     "message": "Peruuta"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Tämä tietokone unohti avaimen: pääsalasana kysytään seuraavalla käynnistyskerralla."
+  },
+  "passwords.done.removed": {
+    "message": "Pääsalasana on poistettu."
   },
   "passwords.done.set": {
     "message": "Pääsalasana on asetettu."
@@ -2841,7 +2853,7 @@
     "message": "Tallennetut salasanat ovat auki."
   },
   "passwords.error.locked": {
-    "message": "tallennetut salasanat ovat lukittuina: avaa ne pääsalasanalla (Määritykset › Asetukset › Salasanat)"
+    "message": "tallennetut salasanat ovat lukittuina: avaa ne pääsalasanalla (Määritykset › Asetukset › Profiili)"
   },
   "passwords.error.no_master": {
     "message": "pääsalasanaa ei ole asetettu"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "ei satunnaislukuja"
   },
-  "passwords.error.not_opened": {
-    "message": "kohteen {what} salasanaa ei voi avata"
-  },
   "passwords.error.not_sealed": {
     "message": "salasanaa ei voitu salata"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "pääsalasanan suola on vioittunut"
   },
   "passwords.error.wrong": {
     "message": "pääsalasana on väärä"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Uudelleen"
   },
+  "passwords.field.current": {
+    "message": "Nykyinen salasana"
+  },
   "passwords.field.master": {
     "message": "Pääsalasana"
   },
-  "passwords.locked_note": {
-    "message": "Tallennetut salasanat ovat lukittuina tällä tietokoneella: pääsalasana avaa ne."
+  "passwords.field.new": {
+    "message": "Uusi salasana"
+  },
+  "passwords.forgot.ask": {
+    "message": "Unohdin sen"
+  },
+  "passwords.forgot.button": {
+    "message": "Unohda salasanat"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Unohdetaanko tallennetut salasanat? Asetukset, yhteydet ja kirjanmerkit säilyvät; jokainen salasana kirjoitetaan uudelleen yhdistettäessä."
+  },
+  "passwords.forgot.title": {
+    "message": "Unohda tallennetut salasanat"
   },
   "passwords.problem.differ": {
     "message": "Salasanat eivät täsmää."
   },
   "passwords.problem.empty": {
     "message": "Kirjoita pääsalasana."
+  },
+  "passwords.problem.short": {
+    "message": "Vähintään 8 merkkiä."
+  },
+  "passwords.reset_note": {
+    "message": "Tallennettuja salasanoja ei voitu avata tällä tietokoneella: kirjoita ne uudelleen yhdistettäessä. Pääsalasana (Asetukset › Profiili) estää tämän ensi kerralla."
+  },
+  "passwords.title.remove": {
+    "message": "Poista pääsalasana"
   },
   "passwords.title.reveal": {
     "message": "Näytä salasana"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Avaa tallennetut salasanat"
   },
-  "passwords.unlock_button": {
-    "message": "Avaa…"
-  },
   "passwords.working": {
     "message": "Käsitellään…"
+  },
+  "profile.error.inside": {
+    "message": "Valitse kansio profiilin ulkopuolelta."
+  },
+  "profile.error.newer": {
+    "message": "Tämän profiilin on tehnyt Spark Commanderin uudempi versio. Päivitä Spark Commander avataksesi sen."
   },
   "properties.accessed": {
     "message": "Käytetty:"
@@ -3099,7 +3132,7 @@
     "message": "Salasana"
   },
   "remote.remember_password": {
-    "message": "Muista salasana (Asetukset › Salasanat)"
+    "message": "Muista salasana (Asetukset › Profiili)"
   },
   "remote.save_back_failed": {
     "message": "Tallennus takaisin epäonnistui: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Tehtävät"
   },
-  "settings.page.passwords": {
-    "message": "Salasanat"
+  "settings.page.profile": {
+    "message": "Profiili"
   },
   "settings.page.terminal": {
     "message": "Pääte"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Ne ovat lukittuina tällä tietokoneella: pääsalasana avaa ne."
   },
-  "settings.passwords.master_set": {
-    "message": "Pääsalasana on asetettu: kun asetuskansio kopioidaan toiselle tietokoneelle, salasanat avautuvat siellä pääsalasanan kirjoittamalla."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Pääsalasanaa ei ole asetettu: salasanat tallennetaan vasta, kun se on asetettu."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# salasana on tallennettu} other {# salasanaa on tallennettu}} (palvelinten, jakojen, salattujen asemien) salattuna asetuskansioon; avain, joka avaa ne, on tämän tietokoneen avainnipussa."
-  },
   "settings.passwords.set_master": {
     "message": "Aseta pääsalasana…"
   },
   "settings.passwords.unlock": {
     "message": "Avaa…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profiili varmuuskopioitu kansioon {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Varmuuskopioi profiili…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Varmuuskopioi tähän"
+  },
+  "settings.profile.backup_into": {
+    "message": "Varmuuskopion kansio"
+  },
+  "settings.profile.folder": {
+    "message": "Profiilikansio"
+  },
+  "settings.profile.folder_about": {
+    "message": "Asetukset, yhteydet, kirjanmerkit ja tallennetut salasanat säilytetään täällä. Kun siirryt uudelle tietokoneelle, palauta siellä varmuuskopio profiilikansioon."
+  },
+  "settings.profile.forget_here": {
+    "message": "Unohda tällä tietokoneella"
+  },
+  "settings.profile.master": {
+    "message": "Pääsalasana"
+  },
+  "settings.profile.master_set": {
+    "message": "Pääsalasana lukitsee ne: kun tämä profiili on palautettu toiselle tietokoneelle, pääsalasana kirjoitetaan siellä kerran."
+  },
+  "settings.profile.no_master": {
+    "message": "Ilman pääsalasanaa ne avautuvat vain tällä tietokoneella: järjestelmän uudelleenasennuksen jälkeen ne kirjoitetaan uudelleen."
+  },
+  "settings.profile.remove_master": {
+    "message": "Poista pääsalasana…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# salasana on tallennettu} other {# salasanaa on tallennettu}} (palvelinten, jakojen, salattujen asemien) salattuna profiiliin; avain, joka avaa ne, on tämän tietokoneen avainnipussa."
   },
   "settings.queue.clear_after": {
     "message": "Tyhjennä valmiit tehtävät, kun on kulunut"

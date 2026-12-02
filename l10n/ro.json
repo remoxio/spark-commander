@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH și SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Criptarea parolelor salvate: Argon2 și XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Arhivați"
+  },
+  "button.remove_password": {
+    "message": "Eliminați parola"
   },
   "button.rename": {
     "message": "Redenumiți"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Redenumire „{name}” în „{to}”"
   },
-  "passwords.about.first": {
-    "message": "Parolele salvate sunt criptate cu o parolă principală: alegeți una acum. Acest computer o reține, așa că aici nu vi se va mai cere; pe alt computer, cu folderul de setări copiat, le deschide după ce o tastați. Dacă o uitați, se pierd doar parolele salvate."
+  "passwords.about.master": {
+    "message": "Cu o parolă principală, parolele salvate se deschid pe alt computer după ce o tastați acolo, cu profilul copiat. Dacă o uitați, se pierd doar parolele salvate: le tastați din nou."
+  },
+  "passwords.about.remove": {
+    "message": "Fără o parolă principală, parolele salvate se deschid doar pe acest computer: după o nouă instalare a sistemului sau pe alt computer, le tastați din nou."
   },
   "passwords.about.reveal": {
     "message": "Introduceți parola principală pentru a vedea parola salvată."
   },
-  "passwords.about.set": {
-    "message": "Cu o parolă principală, parolele salvate se deschid pe alt computer după ce o tastați acolo, cu folderul de setări copiat. Dacă o uitați, se pierd doar parolele salvate: le tastați din nou."
-  },
   "passwords.about.unlock": {
-    "message": "Setările provin de pe alt computer sau acesta nu are un depozit de chei: parola principală deschide aici parolele salvate."
+    "message": "Acest profil provine de pe alt computer sau acesta nu are un depozit de chei: parola principală deschide aici parolele lui salvate."
   },
   "passwords.cancel": {
     "message": "Anulați"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Acest computer a uitat cheia: parola principală va fi cerută la următoarea pornire."
+  },
+  "passwords.done.removed": {
+    "message": "Parola principală a fost eliminată."
   },
   "passwords.done.set": {
     "message": "Parola principală este setată."
@@ -2841,7 +2853,7 @@
     "message": "Parolele salvate sunt deschise."
   },
   "passwords.error.locked": {
-    "message": "parolele salvate sunt blocate: deblocați-le cu parola principală (Configurare › Setări › Parole)"
+    "message": "parolele salvate sunt blocate: deblocați-le cu parola principală (Configurare › Setări › Profil)"
   },
   "passwords.error.no_master": {
     "message": "nu este setată nicio parolă principală"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nu există numere aleatorii"
   },
-  "passwords.error.not_opened": {
-    "message": "parola pentru {what} nu poate fi deschisă"
-  },
   "passwords.error.not_sealed": {
     "message": "parola nu a putut fi criptată"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "sarea parolei principale este deteriorată"
   },
   "passwords.error.wrong": {
     "message": "parola principală este greșită"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Din nou"
   },
+  "passwords.field.current": {
+    "message": "Parola actuală"
+  },
   "passwords.field.master": {
     "message": "Parola principală"
   },
-  "passwords.locked_note": {
-    "message": "Parolele salvate sunt blocate pe acest computer: parola principală le deschide."
+  "passwords.field.new": {
+    "message": "Parola nouă"
+  },
+  "passwords.forgot.ask": {
+    "message": "Am uitat-o"
+  },
+  "passwords.forgot.button": {
+    "message": "Uitați parolele"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Uitați parolele salvate? Setările, conexiunile și marcajele rămân; fiecare parolă se tastează din nou la conectare."
+  },
+  "passwords.forgot.title": {
+    "message": "Uitați parolele salvate"
   },
   "passwords.problem.differ": {
     "message": "Cele două nu coincid."
   },
   "passwords.problem.empty": {
     "message": "Tastați parola principală."
+  },
+  "passwords.problem.short": {
+    "message": "Cel puțin 8 caractere."
+  },
+  "passwords.reset_note": {
+    "message": "Parolele salvate nu au putut fi deschise pe acest computer: tastați-le din nou la conectare. O parolă principală (Setări › Profil) evită acest lucru data viitoare."
+  },
+  "passwords.title.remove": {
+    "message": "Eliminați parola principală"
   },
   "passwords.title.reveal": {
     "message": "Afișare parolă"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Deblocați parolele salvate"
   },
-  "passwords.unlock_button": {
-    "message": "Deblocați…"
-  },
   "passwords.working": {
     "message": "Se lucrează…"
+  },
+  "profile.error.inside": {
+    "message": "Alegeți un folder din afara profilului."
+  },
+  "profile.error.newer": {
+    "message": "Acest profil a fost creat de o versiune mai nouă a Spark Commander. Actualizați Spark Commander pentru a-l deschide."
   },
   "properties.accessed": {
     "message": "Accesat:"
@@ -3099,7 +3132,7 @@
     "message": "Parolă"
   },
   "remote.remember_password": {
-    "message": "Memorați parola (Setări › Parole)"
+    "message": "Memorați parola (Setări › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Nu s-a putut salva înapoi: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operații"
   },
-  "settings.page.passwords": {
-    "message": "Parole"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Sunt blocate pe acest computer: parola principală le deschide."
   },
-  "settings.passwords.master_set": {
-    "message": "Este setată o parolă principală: cu folderul de setări copiat, parolele se deschid pe alt computer după ce o tastați acolo."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nu este setată nicio parolă principală: parolele se salvează doar după ce setați una."
-  },
-  "settings.passwords.saved": {
-    "message": "Parole salvate: {count, plural, one {#} few {#} other {#}} (pentru servere, partajări, unități criptate), sigilate în folderul de setări; cheia care le deschide se află în depozitul de chei al acestui computer."
-  },
   "settings.passwords.set_master": {
     "message": "Setați parola principală…"
   },
   "settings.passwords.unlock": {
     "message": "Deblocați…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Copie de rezervă a profilului creată în {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Faceți o copie de rezervă a profilului…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Salvați copia aici"
+  },
+  "settings.profile.backup_into": {
+    "message": "Folder pentru copia de rezervă"
+  },
+  "settings.profile.folder": {
+    "message": "Folderul profilului"
+  },
+  "settings.profile.folder_about": {
+    "message": "Aici se păstrează setările, conexiunile, marcajele și parolele salvate. Pentru a trece la un computer nou, restaurați o copie de rezervă în folderul profilului de acolo."
+  },
+  "settings.profile.forget_here": {
+    "message": "Uitați pe acest computer"
+  },
+  "settings.profile.master": {
+    "message": "Parolă principală"
+  },
+  "settings.profile.master_set": {
+    "message": "O parolă principală le protejează: după restaurarea acestui profil pe alt computer, o tastați o singură dată acolo."
+  },
+  "settings.profile.no_master": {
+    "message": "Fără o parolă principală, se deschid doar pe acest computer: după o nouă instalare a sistemului, le tastați din nou."
+  },
+  "settings.profile.remove_master": {
+    "message": "Eliminați parola principală…"
+  },
+  "settings.profile.saved": {
+    "message": "Parole salvate: {count, plural, one {#} few {#} other {#}} (pentru servere, partajări, unități criptate), sigilate în profil; cheia care le deschide se află în depozitul de chei al acestui computer."
   },
   "settings.queue.clear_after": {
     "message": "Eliminați operațiile finalizate după"

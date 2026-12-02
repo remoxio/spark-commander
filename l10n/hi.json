@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH और SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "सेव किए गए पासवर्ड का एन्क्रिप्शन: Argon2 और XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "पैक करें"
+  },
+  "button.remove_password": {
+    "message": "पासवर्ड हटाएं"
   },
   "button.rename": {
     "message": "नाम बदलें"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "“{name}” का नाम बदलकर “{to}” करें"
   },
-  "passwords.about.first": {
-    "message": "सेव किए गए पासवर्ड एक मास्टर पासवर्ड से एन्क्रिप्ट किए जाते हैं: अभी एक चुनें। यह कंप्यूटर इसे याद रखता है, इसलिए यहां यह दोबारा नहीं पूछा जाएगा; दूसरे कंप्यूटर पर, सेटिंग फ़ोल्डर कॉपी करने के बाद, इसे टाइप करते ही वे पासवर्ड खुल जाते हैं। इसे भूल जाने पर सिर्फ़ सेव किए गए पासवर्ड खोते हैं।"
+  "passwords.about.master": {
+    "message": "मास्टर पासवर्ड होने पर, प्रोफ़ाइल कॉपी करके दूसरे कंप्यूटर पर यह पासवर्ड टाइप करते ही सेव किए गए पासवर्ड वहां भी खुल जाते हैं। इसे भूल जाने पर सिर्फ़ वे पासवर्ड खोते हैं: उन्हें फिर से टाइप करना होगा।"
+  },
+  "passwords.about.remove": {
+    "message": "मास्टर पासवर्ड के बिना, सेव किए गए पासवर्ड सिर्फ़ इसी कंप्यूटर पर खुलते हैं: सिस्टम दोबारा इंस्टॉल करने के बाद, या दूसरे कंप्यूटर पर, उन्हें फिर से टाइप करना होगा।"
   },
   "passwords.about.reveal": {
     "message": "सेव किया गया पासवर्ड देखने के लिए मास्टर पासवर्ड टाइप करें।"
   },
-  "passwords.about.set": {
-    "message": "मास्टर पासवर्ड होने पर, सेटिंग फ़ोल्डर कॉपी करके दूसरे कंप्यूटर पर यह पासवर्ड टाइप करते ही सेव किए गए पासवर्ड वहां भी खुल जाते हैं। इसे भूल जाने पर सिर्फ़ वे पासवर्ड खोते हैं: उन्हें फिर से टाइप करना होगा।"
-  },
   "passwords.about.unlock": {
-    "message": "सेटिंग किसी दूसरे कंप्यूटर से आई हैं, या यह कंप्यूटर कोई कीरिंग नहीं रखता: मास्टर पासवर्ड यहां सेव किए गए पासवर्ड खोलता है।"
+    "message": "यह प्रोफ़ाइल किसी दूसरे कंप्यूटर से आई है, या यह कंप्यूटर कोई कीरिंग नहीं रखता: मास्टर पासवर्ड यहां इसके सेव किए गए पासवर्ड खोलता है।"
   },
   "passwords.cancel": {
     "message": "रद्द करें"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "इस कंप्यूटर ने कुंजी भुला दी है: अगली बार शुरू होने पर मास्टर पासवर्ड पूछा जाएगा।"
+  },
+  "passwords.done.removed": {
+    "message": "मास्टर पासवर्ड हटा दिया गया है।"
   },
   "passwords.done.set": {
     "message": "मास्टर पासवर्ड सेट हो गया है।"
@@ -2841,7 +2853,7 @@
     "message": "सेव किए गए पासवर्ड खुल गए हैं।"
   },
   "passwords.error.locked": {
-    "message": "सेव किए गए पासवर्ड लॉक हैं: उन्हें मास्टर पासवर्ड से अनलॉक करें (कॉन्फ़िगरेशन › सेटिंग › पासवर्ड)"
+    "message": "सेव किए गए पासवर्ड लॉक हैं: उन्हें मास्टर पासवर्ड से अनलॉक करें (कॉन्फ़िगरेशन › सेटिंग › प्रोफ़ाइल)"
   },
   "passwords.error.no_master": {
     "message": "कोई मास्टर पासवर्ड सेट नहीं है"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "कोई रैंडम संख्या नहीं मिली"
   },
-  "passwords.error.not_opened": {
-    "message": "{what} का पासवर्ड खोला नहीं जा सकता"
-  },
   "passwords.error.not_sealed": {
     "message": "पासवर्ड एन्क्रिप्ट नहीं हो सका"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "मास्टर पासवर्ड का सॉल्ट खराब है"
   },
   "passwords.error.wrong": {
     "message": "मास्टर पासवर्ड गलत है"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "दोबारा"
   },
+  "passwords.field.current": {
+    "message": "मौजूदा पासवर्ड"
+  },
   "passwords.field.master": {
     "message": "मास्टर पासवर्ड"
   },
-  "passwords.locked_note": {
-    "message": "इस कंप्यूटर पर सेव किए गए पासवर्ड लॉक हैं: मास्टर पासवर्ड उन्हें खोलता है।"
+  "passwords.field.new": {
+    "message": "नया पासवर्ड"
+  },
+  "passwords.forgot.ask": {
+    "message": "पासवर्ड भूल गए"
+  },
+  "passwords.forgot.button": {
+    "message": "पासवर्ड भुलाएं"
+  },
+  "passwords.forgot.confirm": {
+    "message": "सेव किए गए पासवर्ड भुला दें? सेटिंग, कनेक्शन और बुकमार्क बने रहेंगे; कनेक्ट करते समय हर पासवर्ड फिर से टाइप करना होगा।"
+  },
+  "passwords.forgot.title": {
+    "message": "सेव किए गए पासवर्ड भुलाएं"
   },
   "passwords.problem.differ": {
     "message": "दोनों एक जैसे नहीं हैं।"
   },
   "passwords.problem.empty": {
     "message": "मास्टर पासवर्ड टाइप करें।"
+  },
+  "passwords.problem.short": {
+    "message": "कम से कम 8 अक्षर।"
+  },
+  "passwords.reset_note": {
+    "message": "सेव किए गए पासवर्ड इस कंप्यूटर पर खोले नहीं जा सके: कनेक्ट करते समय उन्हें फिर से टाइप करें। मास्टर पासवर्ड (सेटिंग › प्रोफ़ाइल) अगली बार ऐसा होने से रोकता है।"
+  },
+  "passwords.title.remove": {
+    "message": "मास्टर पासवर्ड हटाएं"
   },
   "passwords.title.reveal": {
     "message": "पासवर्ड दिखाएं"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "सेव किए गए पासवर्ड अनलॉक करें"
   },
-  "passwords.unlock_button": {
-    "message": "अनलॉक करें…"
-  },
   "passwords.working": {
     "message": "काम हो रहा है…"
+  },
+  "profile.error.inside": {
+    "message": "प्रोफ़ाइल के बाहर का कोई फ़ोल्डर चुनें।"
+  },
+  "profile.error.newer": {
+    "message": "यह प्रोफ़ाइल Spark Commander के नए संस्करण ने बनाई है। इसे खोलने के लिए Spark Commander अपडेट करें।"
   },
   "properties.accessed": {
     "message": "ऐक्सेस किया गया:"
@@ -3099,7 +3132,7 @@
     "message": "पासवर्ड"
   },
   "remote.remember_password": {
-    "message": "इसे याद रखें (सेटिंग › पासवर्ड)"
+    "message": "इसे याद रखें (सेटिंग › प्रोफ़ाइल)"
   },
   "remote.save_back_failed": {
     "message": "इसे वापस सेव नहीं किया जा सका: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "ऑपरेशन"
   },
-  "settings.page.passwords": {
-    "message": "पासवर्ड"
+  "settings.page.profile": {
+    "message": "प्रोफ़ाइल"
   },
   "settings.page.terminal": {
     "message": "टर्मिनल"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "वे इस कंप्यूटर पर लॉक हैं: मास्टर पासवर्ड उन्हें खोलता है।"
   },
-  "settings.passwords.master_set": {
-    "message": "मास्टर पासवर्ड सेट है: सेटिंग फ़ोल्डर कॉपी करने पर, दूसरे कंप्यूटर पर यह पासवर्ड टाइप करते ही वे वहां खुल जाते हैं।"
-  },
-  "settings.passwords.needs_master": {
-    "message": "कोई मास्टर पासवर्ड सेट नहीं है: पासवर्ड तभी सेव होंगे जब एक सेट किया जाएगा।"
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# पासवर्ड सेव है} other {# पासवर्ड सेव हैं}} (सर्वर, शेयर और एन्क्रिप्टेड ड्राइव के), सेटिंग फ़ोल्डर में एन्क्रिप्ट करके; उन्हें खोलने वाली कुंजी इस कंप्यूटर के कीरिंग में है।"
-  },
   "settings.passwords.set_master": {
     "message": "मास्टर पासवर्ड सेट करें…"
   },
   "settings.passwords.unlock": {
     "message": "अनलॉक करें…"
+  },
+  "settings.profile.backed_up": {
+    "message": "प्रोफ़ाइल का बैकअप {folder} में लिया गया"
+  },
+  "settings.profile.backup": {
+    "message": "प्रोफ़ाइल का बैकअप लें…"
+  },
+  "settings.profile.backup_here": {
+    "message": "यहां बैकअप लें"
+  },
+  "settings.profile.backup_into": {
+    "message": "बैकअप का फ़ोल्डर"
+  },
+  "settings.profile.folder": {
+    "message": "प्रोफ़ाइल फ़ोल्डर"
+  },
+  "settings.profile.folder_about": {
+    "message": "सेटिंग, कनेक्शन, बुकमार्क और सेव किए गए पासवर्ड यहीं रखे जाते हैं। नए कंप्यूटर पर जाने के लिए, वहां के प्रोफ़ाइल फ़ोल्डर में बैकअप रीस्टोर करें।"
+  },
+  "settings.profile.forget_here": {
+    "message": "इस कंप्यूटर पर भुलाएं"
+  },
+  "settings.profile.master": {
+    "message": "मास्टर पासवर्ड"
+  },
+  "settings.profile.master_set": {
+    "message": "एक मास्टर पासवर्ड उन्हें लॉक करता है: इस प्रोफ़ाइल को दूसरे कंप्यूटर पर रीस्टोर करने के बाद, उसे वहां एक बार टाइप करना होता है।"
+  },
+  "settings.profile.no_master": {
+    "message": "मास्टर पासवर्ड के बिना, वे सिर्फ़ इसी कंप्यूटर पर खुलते हैं: सिस्टम दोबारा इंस्टॉल करने के बाद, उन्हें फिर से टाइप करना होगा।"
+  },
+  "settings.profile.remove_master": {
+    "message": "मास्टर पासवर्ड हटाएं…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# पासवर्ड सेव है} other {# पासवर्ड सेव हैं}} (सर्वर, शेयर और एन्क्रिप्टेड ड्राइव के), प्रोफ़ाइल में एन्क्रिप्ट करके; उन्हें खोलने वाली कुंजी इस कंप्यूटर के कीरिंग में है।"
   },
   "settings.queue.clear_after": {
     "message": "पूरे हुए ऑपरेशन इतने समय बाद हटाएं"

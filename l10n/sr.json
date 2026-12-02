@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH и SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Шифровање сачуваних лозинки: Argon2 и XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Спакуј"
+  },
+  "button.remove_password": {
+    "message": "Уклони лозинку"
   },
   "button.rename": {
     "message": "Преименуј"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Преименовање „{name}“ у „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Сачуване лозинке се шифрују главном лозинком: изаберите је сада. Овај рачунар је памти, па вас овде више неће питати за њу; на другом рачунару, након што копирате фасциклу подешавања, отвара их чим је унесете. Ако је заборавите, губе се само сачуване лозинке."
+  "passwords.about.master": {
+    "message": "Уз главну лозинку, сачуване лозинке се отварају и на другом рачунару када се тамо унесе, након што се профил копира. Ако је заборавите, губе се само оне: уносе се поново."
+  },
+  "passwords.about.remove": {
+    "message": "Без главне лозинке сачуване лозинке се отварају само на овом рачунару: после нове инсталације система или на другом рачунару уносе се поново."
   },
   "passwords.about.reveal": {
     "message": "Унесите главну лозинку да бисте видели сачувану лозинку."
   },
-  "passwords.about.set": {
-    "message": "Уз главну лозинку, сачуване лозинке се отварају и на другом рачунару када се тамо унесе, након што се копира фасцикла подешавања. Ако је заборавите, губе се само оне: уносе се поново."
-  },
   "passwords.about.unlock": {
-    "message": "Подешавања су стигла са другог рачунара или овај не чува привезак кључева: главна лозинка овде отвара сачуване лозинке."
+    "message": "Овај профил је стигао са другог рачунара или овај не чува привезак кључева: главна лозинка овде отвара његове сачуване лозинке."
   },
   "passwords.cancel": {
     "message": "Откажи"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Овај рачунар је заборавио кључ: главна лозинка ће се тражити при следећем покретању."
+  },
+  "passwords.done.removed": {
+    "message": "Главна лозинка је уклоњена."
   },
   "passwords.done.set": {
     "message": "Главна лозинка је подешена."
@@ -2841,7 +2853,7 @@
     "message": "Сачуване лозинке су откључане."
   },
   "passwords.error.locked": {
-    "message": "сачуване лозинке су закључане: откључајте их главном лозинком (Конфигурација › Подешавања › Лозинке)"
+    "message": "сачуване лозинке су закључане: откључајте их главном лозинком (Конфигурација › Подешавања › Профил)"
   },
   "passwords.error.no_master": {
     "message": "главна лозинка није подешена"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "нема случајних бројева"
   },
-  "passwords.error.not_opened": {
-    "message": "лозинка за {what} не може да се отвори"
-  },
   "passwords.error.not_sealed": {
     "message": "лозинка није могла да се шифрује"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "со главне лозинке је оштећена"
   },
   "passwords.error.wrong": {
     "message": "главна лозинка је погрешна"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Поново"
   },
+  "passwords.field.current": {
+    "message": "Тренутна лозинка"
+  },
   "passwords.field.master": {
     "message": "Главна лозинка"
   },
-  "passwords.locked_note": {
-    "message": "Сачуване лозинке су на овом рачунару закључане: главна лозинка их откључава."
+  "passwords.field.new": {
+    "message": "Нова лозинка"
+  },
+  "passwords.forgot.ask": {
+    "message": "Заборављена лозинка"
+  },
+  "passwords.forgot.button": {
+    "message": "Заборави лозинке"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Заборавити сачуване лозинке? Подешавања, везе и обележивачи остају; свака лозинка се поново уноси при повезивању."
+  },
+  "passwords.forgot.title": {
+    "message": "Заборављање сачуваних лозинки"
   },
   "passwords.problem.differ": {
     "message": "Лозинке се не подударају."
   },
   "passwords.problem.empty": {
     "message": "Унесите главну лозинку."
+  },
+  "passwords.problem.short": {
+    "message": "Најмање 8 знакова."
+  },
+  "passwords.reset_note": {
+    "message": "Сачуване лозинке нису могле да се отворе на овом рачунару: унесите их поново при повезивању. Уз главну лозинку (Подешавања › Профил) то се следећи пут неће десити."
+  },
+  "passwords.title.remove": {
+    "message": "Уклањање главне лозинке"
   },
   "passwords.title.reveal": {
     "message": "Приказ лозинке"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Откључавање сачуваних лозинки"
   },
-  "passwords.unlock_button": {
-    "message": "Откључај…"
-  },
   "passwords.working": {
     "message": "Обрада…"
+  },
+  "profile.error.inside": {
+    "message": "Изаберите фасциклу изван профила."
+  },
+  "profile.error.newer": {
+    "message": "Овај профил је направила новија верзија програма Spark Commander. Ажурирајте Spark Commander да бисте га отворили."
   },
   "properties.accessed": {
     "message": "Приступљено:"
@@ -3099,7 +3132,7 @@
     "message": "Лозинка"
   },
   "remote.remember_password": {
-    "message": "Запамти је (Подешавања › Лозинке)"
+    "message": "Запамти је (Подешавања › Профил)"
   },
   "remote.save_back_failed": {
     "message": "Није могуће вратити је на сервер: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Операције"
   },
-  "settings.page.passwords": {
-    "message": "Лозинке"
+  "settings.page.profile": {
+    "message": "Профил"
   },
   "settings.page.terminal": {
     "message": "Терминал"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "На овом рачунару су закључане: главна лозинка их откључава."
   },
-  "settings.passwords.master_set": {
-    "message": "Главна лозинка је подешена: када се фасцикла подешавања копира, лозинке се отварају на другом рачунару чим се она тамо унесе."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Главна лозинка није постављена: лозинке се чувају тек када се она постави."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Сачувана је # лозинка} few {Сачуване су # лозинке} other {Сачувано је # лозинки}} (за сервере, дељене ресурсе, шифроване дискове), шифровано у фасцикли подешавања; кључ који их отвара налази се у привеску кључева овог рачунара."
-  },
   "settings.passwords.set_master": {
     "message": "Подеси главну лозинку…"
   },
   "settings.passwords.unlock": {
     "message": "Откључај…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Резервна копија профила направљена је у {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Направи резервну копију профила…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Сачувај овде"
+  },
+  "settings.profile.backup_into": {
+    "message": "Фасцикла за резервну копију"
+  },
+  "settings.profile.folder": {
+    "message": "Фасцикла профила"
+  },
+  "settings.profile.folder_about": {
+    "message": "Овде се чувају подешавања, везе, обележивачи и сачуване лозинке. Да бисте прешли на нови рачунар, тамо вратите резервну копију у фасциклу профила."
+  },
+  "settings.profile.forget_here": {
+    "message": "Заборави на овом рачунару"
+  },
+  "settings.profile.master": {
+    "message": "Главна лозинка"
+  },
+  "settings.profile.master_set": {
+    "message": "Закључава их главна лозинка: након враћања овог профила на другом рачунару, тамо се унесе једном."
+  },
+  "settings.profile.no_master": {
+    "message": "Без главне лозинке отварају се само на овом рачунару: после нове инсталације система уносе се поново."
+  },
+  "settings.profile.remove_master": {
+    "message": "Уклони главну лозинку…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Сачувана је # лозинка} few {Сачуване су # лозинке} other {Сачувано је # лозинки}} (за сервере, дељене ресурсе, шифроване дискове), шифровано у профилу; кључ који их отвара налази се у привеску кључева овог рачунара."
   },
   "settings.queue.clear_after": {
     "message": "Уклони завршене операције након"

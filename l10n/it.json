@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH e SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Cifratura delle password salvate: Argon2 e XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Comprimi"
+  },
+  "button.remove_password": {
+    "message": "Rimuovi password"
   },
   "button.rename": {
     "message": "Rinomina"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Rinomina «{name}» in «{to}»"
   },
-  "passwords.about.first": {
-    "message": "Le password salvate sono cifrate con una password principale: scegline una ora. Questo computer la ricorda, quindi qui non ti verrà più chiesta; su un altro computer, dopo aver copiato la cartella delle impostazioni, le apre non appena la digiti. Se la dimentichi, si perdono solo le password salvate."
+  "passwords.about.master": {
+    "message": "Con una password principale, le password salvate si aprono su un altro computer digitandola lì, dopo aver copiato il profilo. Se la dimentichi, si perdono solo quelle: basta digitarle di nuovo."
+  },
+  "passwords.about.remove": {
+    "message": "Senza password principale, le password salvate si aprono solo su questo computer: dopo una reinstallazione del sistema, o su un altro computer, andranno digitate di nuovo."
   },
   "passwords.about.reveal": {
     "message": "Digita la password principale per vedere la password salvata."
   },
-  "passwords.about.set": {
-    "message": "Con una password principale, le password salvate si aprono su un altro computer digitandola lì, dopo aver copiato la cartella delle impostazioni. Se la dimentichi, si perdono solo quelle: basta digitarle di nuovo."
-  },
   "passwords.about.unlock": {
-    "message": "Le impostazioni vengono da un altro computer, o questo non ha un portachiavi: la password principale apre qui le password salvate."
+    "message": "Questo profilo viene da un altro computer, o questo non ha un portachiavi: la password principale apre qui le sue password salvate."
   },
   "passwords.cancel": {
     "message": "Annulla"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Questo computer ha dimenticato la chiave: la password principale verrà chiesta al prossimo avvio."
+  },
+  "passwords.done.removed": {
+    "message": "La password principale è stata rimossa."
   },
   "passwords.done.set": {
     "message": "La password principale è impostata."
@@ -2841,7 +2853,7 @@
     "message": "Le password salvate sono aperte."
   },
   "passwords.error.locked": {
-    "message": "le password salvate sono bloccate: sbloccale con la password principale (Configurazione › Impostazioni › Password)"
+    "message": "le password salvate sono bloccate: sbloccale con la password principale (Configurazione › Impostazioni › Profilo)"
   },
   "passwords.error.no_master": {
     "message": "nessuna password principale impostata"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "nessun numero casuale disponibile"
   },
-  "passwords.error.not_opened": {
-    "message": "impossibile aprire la password per {what}"
-  },
   "passwords.error.not_sealed": {
     "message": "impossibile cifrare la password"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "il salt della password principale è danneggiato"
   },
   "passwords.error.wrong": {
     "message": "la password principale è errata"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Ripeti"
   },
+  "passwords.field.current": {
+    "message": "Password attuale"
+  },
   "passwords.field.master": {
     "message": "Password principale"
   },
-  "passwords.locked_note": {
-    "message": "Le password salvate sono bloccate su questo computer: la password principale le apre."
+  "passwords.field.new": {
+    "message": "Nuova password"
+  },
+  "passwords.forgot.ask": {
+    "message": "L’ho dimenticata"
+  },
+  "passwords.forgot.button": {
+    "message": "Dimentica password"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Dimenticare le password salvate? Impostazioni, connessioni e segnalibri restano; ogni password andrà digitata di nuovo alla connessione."
+  },
+  "passwords.forgot.title": {
+    "message": "Dimentica password salvate"
   },
   "passwords.problem.differ": {
     "message": "Le due password non coincidono."
   },
   "passwords.problem.empty": {
     "message": "Digita la password principale."
+  },
+  "passwords.problem.short": {
+    "message": "Almeno 8 caratteri."
+  },
+  "passwords.reset_note": {
+    "message": "Non è stato possibile aprire le password salvate su questo computer: digitale di nuovo quando ti connetti. Una password principale (Impostazioni › Profilo) lo evita la prossima volta."
+  },
+  "passwords.title.remove": {
+    "message": "Rimuovi password principale"
   },
   "passwords.title.reveal": {
     "message": "Mostra password"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Sblocca password salvate"
   },
-  "passwords.unlock_button": {
-    "message": "Sblocca…"
-  },
   "passwords.working": {
     "message": "In corso…"
+  },
+  "profile.error.inside": {
+    "message": "Scegli una cartella esterna al profilo."
+  },
+  "profile.error.newer": {
+    "message": "Questo profilo è stato creato da una versione più recente di Spark Commander. Aggiorna Spark Commander per aprirlo."
   },
   "properties.accessed": {
     "message": "Ultimo accesso:"
@@ -3099,7 +3132,7 @@
     "message": "Password"
   },
   "remote.remember_password": {
-    "message": "Ricordala (Impostazioni › Password)"
+    "message": "Ricordala (Impostazioni › Profilo)"
   },
   "remote.save_back_failed": {
     "message": "Impossibile salvarlo di nuovo sul server: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operazioni"
   },
-  "settings.page.passwords": {
-    "message": "Password"
+  "settings.page.profile": {
+    "message": "Profilo"
   },
   "settings.page.terminal": {
     "message": "Terminale"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Sono bloccate su questo computer: la password principale le apre."
   },
-  "settings.passwords.master_set": {
-    "message": "È impostata una password principale: copiando la cartella delle impostazioni, si aprono su un altro computer digitandola lì."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nessuna password principale impostata: le password vengono salvate solo dopo averne impostata una."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# password salvata (di server, condivisioni, unità cifrate), conservata cifrata nella cartella delle impostazioni; la chiave che la apre è nel portachiavi di questo computer.} other {# password salvate (di server, condivisioni, unità cifrate), conservate cifrate nella cartella delle impostazioni; la chiave che le apre è nel portachiavi di questo computer.}}"
-  },
   "settings.passwords.set_master": {
     "message": "Imposta password principale…"
   },
   "settings.passwords.unlock": {
     "message": "Sblocca…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Backup del profilo eseguito in {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Esegui backup del profilo…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Salva qui"
+  },
+  "settings.profile.backup_into": {
+    "message": "Cartella per il backup"
+  },
+  "settings.profile.folder": {
+    "message": "Cartella del profilo"
+  },
+  "settings.profile.folder_about": {
+    "message": "Impostazioni, connessioni, segnalibri e password salvate sono conservati qui. Per passare a un nuovo computer, ripristina un backup nella cartella del profilo di quel computer."
+  },
+  "settings.profile.forget_here": {
+    "message": "Dimentica su questo computer"
+  },
+  "settings.profile.master": {
+    "message": "Password principale"
+  },
+  "settings.profile.master_set": {
+    "message": "Una password principale le blocca: dopo aver ripristinato questo profilo su un altro computer, va digitata lì una volta."
+  },
+  "settings.profile.no_master": {
+    "message": "Senza password principale, si aprono solo su questo computer: dopo una reinstallazione del sistema, andranno digitate di nuovo."
+  },
+  "settings.profile.remove_master": {
+    "message": "Rimuovi password principale…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# password salvata (di server, condivisioni, unità cifrate), conservata cifrata nel profilo; la chiave che la apre è nel portachiavi di questo computer.} many {# di password salvate (di server, condivisioni, unità cifrate), conservate cifrate nel profilo; la chiave che le apre è nel portachiavi di questo computer.} other {# password salvate (di server, condivisioni, unità cifrate), conservate cifrate nel profilo; la chiave che le apre è nel portachiavi di questo computer.}}"
   },
   "settings.queue.clear_after": {
     "message": "Rimuovi le operazioni completate dopo"

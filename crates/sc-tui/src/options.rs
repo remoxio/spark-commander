@@ -9,7 +9,7 @@ use sc_core::{l10n, t};
 use crate::dialog::{Chooser, Choice, Field, Form, List};
 use crate::{App, Purpose, skin};
 
-const PAGES: usize = 6;
+const PAGES: usize = 7;
 const START_MODES: [StartMode; 4] = [StartMode::Text, StartMode::Binary, StartMode::Hex, StartMode::Auto];
 const CLOCKS: [Clock; 3] = [Clock::System, Clock::H24, Clock::H12];
 
@@ -20,6 +20,7 @@ fn page_name(page: usize) -> String {
         2 => t!("settings.page.date_time"),
         3 => t!("settings.page.edit_view"),
         4 => t!("settings.page.operations"),
+        crate::profile::PAGE => t!("settings.page.profile"),
         _ => t!("settings.page.terminal"),
     }
 }
@@ -169,6 +170,7 @@ impl App {
     pub(crate) fn chose_settings_page(&mut self, choice: Choice) {
         match choice {
             Choice::Cancel => self.chooser = None,
+            Choice::Pick(crate::profile::PAGE) => self.profile_page(),
             Choice::Pick(page) if page < PAGES => self.form = Some((form(page, &self.settings), Purpose::Settings(page))),
             _ => {}
         }

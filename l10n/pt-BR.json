@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH e SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Criptografia das senhas salvas: Argon2 e XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Compactar"
+  },
+  "button.remove_password": {
+    "message": "Remover senha"
   },
   "button.rename": {
     "message": "Renomear"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Renomear “{name}” para “{to}”"
   },
-  "passwords.about.first": {
-    "message": "As senhas salvas são criptografadas com uma senha mestra: escolha uma agora. Este computador se lembra dela, então ela não será pedida de novo aqui; em outro computador, depois de copiar a pasta de configurações, ela as abre assim que for digitada. Se você esquecê-la, só as senhas salvas se perdem."
+  "passwords.about.master": {
+    "message": "Com uma senha mestra, as senhas salvas abrem em outro computador assim que ela é digitada lá, depois de copiar o perfil. Se você esquecê-la, só elas se perdem: basta digitá-las de novo."
+  },
+  "passwords.about.remove": {
+    "message": "Sem uma senha mestra, as senhas salvas abrem só neste computador: depois de uma nova instalação do sistema, ou em outro computador, é preciso digitá-las de novo."
   },
   "passwords.about.reveal": {
     "message": "Digite a senha mestra para ver a senha salva."
   },
-  "passwords.about.set": {
-    "message": "Com uma senha mestra, as senhas salvas abrem em outro computador assim que ela é digitada lá, depois de copiar a pasta de configurações. Se você esquecê-la, só elas se perdem: basta digitá-las de novo."
-  },
   "passwords.about.unlock": {
-    "message": "As configurações vieram de outro computador, ou este não tem chaveiro: a senha mestra abre as senhas salvas aqui."
+    "message": "Este perfil veio de outro computador, ou este não tem chaveiro: a senha mestra abre as senhas salvas dele aqui."
   },
   "passwords.cancel": {
     "message": "Cancelar"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Este computador esqueceu a chave: a senha mestra será pedida na próxima inicialização."
+  },
+  "passwords.done.removed": {
+    "message": "A senha mestra foi removida."
   },
   "passwords.done.set": {
     "message": "A senha mestra foi definida."
@@ -2841,7 +2853,7 @@
     "message": "As senhas salvas foram desbloqueadas."
   },
   "passwords.error.locked": {
-    "message": "as senhas salvas estão bloqueadas: desbloqueie-as com a senha mestra (Configuração › Configurações › Senhas)"
+    "message": "as senhas salvas estão bloqueadas: desbloqueie-as com a senha mestra (Configuração › Configurações › Perfil)"
   },
   "passwords.error.no_master": {
     "message": "nenhuma senha mestra definida"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "sem números aleatórios"
   },
-  "passwords.error.not_opened": {
-    "message": "a senha de {what} não pode ser aberta"
-  },
   "passwords.error.not_sealed": {
     "message": "não foi possível criptografar a senha"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "o salt da senha mestra está danificado"
   },
   "passwords.error.wrong": {
     "message": "a senha mestra está incorreta"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Repetir"
   },
+  "passwords.field.current": {
+    "message": "Senha atual"
+  },
   "passwords.field.master": {
     "message": "Senha mestra"
   },
-  "passwords.locked_note": {
-    "message": "As senhas salvas estão bloqueadas neste computador: a senha mestra as desbloqueia."
+  "passwords.field.new": {
+    "message": "Nova senha"
+  },
+  "passwords.forgot.ask": {
+    "message": "Esqueci"
+  },
+  "passwords.forgot.button": {
+    "message": "Esquecer senhas"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Esquecer as senhas salvas? Configurações, conexões e favoritos permanecem; cada senha é digitada de novo ao conectar."
+  },
+  "passwords.forgot.title": {
+    "message": "Esquecer senhas salvas"
   },
   "passwords.problem.differ": {
     "message": "As duas não são iguais."
   },
   "passwords.problem.empty": {
     "message": "Digite a senha mestra."
+  },
+  "passwords.problem.short": {
+    "message": "Pelo menos 8 caracteres."
+  },
+  "passwords.reset_note": {
+    "message": "Não foi possível abrir as senhas salvas neste computador: digite-as de novo ao conectar. Uma senha mestra (Configurações › Perfil) evita isso da próxima vez."
+  },
+  "passwords.title.remove": {
+    "message": "Remover senha mestra"
   },
   "passwords.title.reveal": {
     "message": "Mostrar senha"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Desbloquear senhas salvas"
   },
-  "passwords.unlock_button": {
-    "message": "Desbloquear…"
-  },
   "passwords.working": {
     "message": "Processando…"
+  },
+  "profile.error.inside": {
+    "message": "Escolha uma pasta fora do perfil."
+  },
+  "profile.error.newer": {
+    "message": "Este perfil foi criado por uma versão mais recente do Spark Commander. Atualize o Spark Commander para abri-lo."
   },
   "properties.accessed": {
     "message": "Acessado:"
@@ -3099,7 +3132,7 @@
     "message": "Senha"
   },
   "remote.remember_password": {
-    "message": "Lembrar (Configurações › Senhas)"
+    "message": "Lembrar (Configurações › Perfil)"
   },
   "remote.save_back_failed": {
     "message": "Não foi possível salvá-lo de volta: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Operações"
   },
-  "settings.page.passwords": {
-    "message": "Senhas"
+  "settings.page.profile": {
+    "message": "Perfil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "Elas estão bloqueadas neste computador: a senha mestra as desbloqueia."
   },
-  "settings.passwords.master_set": {
-    "message": "Uma senha mestra está definida: copiando a pasta de configurações, elas abrem em outro computador assim que a senha mestra é digitada lá."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Nenhuma senha mestra definida: as senhas só são salvas depois que uma for definida."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {# senha está salva (de servidores, compartilhamentos, unidades criptografadas), criptografada na pasta de configurações; a chave que a abre está no chaveiro deste computador.} other {# senhas estão salvas (de servidores, compartilhamentos, unidades criptografadas), criptografadas na pasta de configurações; a chave que as abre está no chaveiro deste computador.}}"
-  },
   "settings.passwords.set_master": {
     "message": "Definir senha mestra…"
   },
   "settings.passwords.unlock": {
     "message": "Desbloquear…"
+  },
+  "settings.profile.backed_up": {
+    "message": "Backup do perfil feito em {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Fazer backup do perfil…"
+  },
+  "settings.profile.backup_here": {
+    "message": "Fazer backup aqui"
+  },
+  "settings.profile.backup_into": {
+    "message": "Pasta para o backup"
+  },
+  "settings.profile.folder": {
+    "message": "Pasta do perfil"
+  },
+  "settings.profile.folder_about": {
+    "message": "Configurações, conexões, favoritos e senhas salvas ficam aqui. Para mudar para um novo computador, restaure um backup na pasta do perfil de lá."
+  },
+  "settings.profile.forget_here": {
+    "message": "Esquecer neste computador"
+  },
+  "settings.profile.master": {
+    "message": "Senha mestra"
+  },
+  "settings.profile.master_set": {
+    "message": "Uma senha mestra as protege: depois de restaurar este perfil em outro computador, ela é digitada uma vez lá."
+  },
+  "settings.profile.no_master": {
+    "message": "Sem uma senha mestra, elas abrem só neste computador: depois de uma nova instalação do sistema, é preciso digitá-las de novo."
+  },
+  "settings.profile.remove_master": {
+    "message": "Remover senha mestra…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {# senha está salva (de servidores, compartilhamentos, unidades criptografadas), criptografada no perfil; a chave que a abre está no chaveiro deste computador.} many {# senhas estão salvas (de servidores, compartilhamentos, unidades criptografadas), criptografadas no perfil; a chave que as abre está no chaveiro deste computador.} other {# senhas estão salvas (de servidores, compartilhamentos, unidades criptografadas), criptografadas no perfil; a chave que as abre está no chaveiro deste computador.}}"
   },
   "settings.queue.clear_after": {
     "message": "Limpar operações concluídas após"

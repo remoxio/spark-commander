@@ -132,7 +132,7 @@ fn socket() -> Option<PathBuf> {
     let dir = Some(std::env::temp_dir());
     #[cfg(not(target_os = "macos"))]
     let dir = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
-    Some(dir?.join("sparkcommander.sock"))
+    Some(dir?.join(format!("sparkcommander{}.sock", crate::profile::instance_suffix())))
 }
 
 #[cfg(unix)]
@@ -177,7 +177,7 @@ fn pipe() -> String {
     let mut session = 0u32;
     let _ = unsafe { ProcessIdToSessionId(std::process::id(), &mut session) };
     let user = std::env::var("USERNAME").unwrap_or_default();
-    format!(r"\\.\pipe\sparkcommander-{user}-{session}")
+    format!(r"\\.\pipe\sparkcommander-{user}-{session}{}", crate::profile::instance_suffix())
 }
 
 #[cfg(windows)]

@@ -13,6 +13,7 @@ pub mod l10n;
 pub mod listings;
 pub mod menu;
 pub mod ops;
+pub mod profile;
 pub mod remote;
 pub mod search;
 pub mod session;

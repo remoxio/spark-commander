@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH in SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "Šifriranje shranjenih gesel: Argon2 in XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "Zapakiraj"
+  },
+  "button.remove_password": {
+    "message": "Odstrani geslo"
   },
   "button.rename": {
     "message": "Preimenuj"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "Preimenuj „{name}“ v „{to}“"
   },
-  "passwords.about.first": {
-    "message": "Shranjena gesla so šifrirana z glavnim geslom: izberite ga zdaj. Ta računalnik si ga zapomni, zato vas tu ne bo več spraševal zanj; v drugem računalniku, kamor kopirate mapo z nastavitvami, jih odpre, ko ga vnesete. Če ga pozabite, izgubite le shranjena gesla."
+  "passwords.about.master": {
+    "message": "Z glavnim geslom se shranjena gesla odprejo v drugem računalniku, ko tja kopirate profil in tam vnesete glavno geslo. Če ga pozabite, izgubite le shranjena gesla: znova jih vnesete."
+  },
+  "passwords.about.remove": {
+    "message": "Brez glavnega gesla se shranjena gesla odprejo le v tem računalniku: po novi namestitvi sistema ali v drugem računalniku jih znova vnesete."
   },
   "passwords.about.reveal": {
     "message": "Vnesite glavno geslo, da vidite shranjeno geslo."
   },
-  "passwords.about.set": {
-    "message": "Z glavnim geslom se shranjena gesla odprejo v drugem računalniku, ko tja kopirate mapo z nastavitvami in tam vnesete glavno geslo. Če ga pozabite, izgubite le shranjena gesla: znova jih vnesete."
-  },
   "passwords.about.unlock": {
-    "message": "Nastavitve so prišle iz drugega računalnika ali ta nima zbirke ključev: glavno geslo tukaj odpre shranjena gesla."
+    "message": "Ta profil je prišel iz drugega računalnika ali ta nima zbirke ključev: glavno geslo tukaj odpre njegova shranjena gesla."
   },
   "passwords.cancel": {
     "message": "Prekliči"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "Ta računalnik je pozabil ključ: ob naslednjem zagonu bo zahtevano glavno geslo."
+  },
+  "passwords.done.removed": {
+    "message": "Glavno geslo je odstranjeno."
   },
   "passwords.done.set": {
     "message": "Glavno geslo je nastavljeno."
@@ -2841,7 +2853,7 @@
     "message": "Shranjena gesla so odprta."
   },
   "passwords.error.locked": {
-    "message": "shranjena gesla so zaklenjena: odklenite jih z glavnim geslom (Konfiguracija › Nastavitve › Gesla)"
+    "message": "shranjena gesla so zaklenjena: odklenite jih z glavnim geslom (Konfiguracija › Nastavitve › Profil)"
   },
   "passwords.error.no_master": {
     "message": "glavno geslo ni nastavljeno"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "ni naključnih števil"
   },
-  "passwords.error.not_opened": {
-    "message": "gesla za {what} ni mogoče odpreti"
-  },
   "passwords.error.not_sealed": {
     "message": "gesla ni bilo mogoče šifrirati"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "sol glavnega gesla je poškodovana"
   },
   "passwords.error.wrong": {
     "message": "glavno geslo je napačno"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "Ponovno"
   },
+  "passwords.field.current": {
+    "message": "Trenutno geslo"
+  },
   "passwords.field.master": {
     "message": "Glavno geslo"
   },
-  "passwords.locked_note": {
-    "message": "Shranjena gesla so v tem računalniku zaklenjena: odpre jih glavno geslo."
+  "passwords.field.new": {
+    "message": "Novo geslo"
+  },
+  "passwords.forgot.ask": {
+    "message": "Ne spomnim se ga"
+  },
+  "passwords.forgot.button": {
+    "message": "Pozabi gesla"
+  },
+  "passwords.forgot.confirm": {
+    "message": "Želite pozabiti shranjena gesla? Nastavitve, povezave in zaznamki ostanejo; vsako geslo ob povezovanju znova vnesete."
+  },
+  "passwords.forgot.title": {
+    "message": "Pozabi shranjena gesla"
   },
   "passwords.problem.differ": {
     "message": "Gesli se ne ujemata."
   },
   "passwords.problem.empty": {
     "message": "Vnesite glavno geslo."
+  },
+  "passwords.problem.short": {
+    "message": "Vsaj 8 znakov."
+  },
+  "passwords.reset_note": {
+    "message": "Shranjenih gesel v tem računalniku ni bilo mogoče odpreti: ob povezovanju jih vnesite znova. Glavno geslo (Nastavitve › Profil) to naslednjič prepreči."
+  },
+  "passwords.title.remove": {
+    "message": "Odstrani glavno geslo"
   },
   "passwords.title.reveal": {
     "message": "Prikaz gesla"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "Odkleni shranjena gesla"
   },
-  "passwords.unlock_button": {
-    "message": "Odkleni …"
-  },
   "passwords.working": {
     "message": "Obdelava …"
+  },
+  "profile.error.inside": {
+    "message": "Izberite mapo zunaj profila."
+  },
+  "profile.error.newer": {
+    "message": "Ta profil je ustvarila novejša različica programa Spark Commander. Posodobite Spark Commander, da ga odprete."
   },
   "properties.accessed": {
     "message": "Dostopano:"
@@ -3099,7 +3132,7 @@
     "message": "Geslo"
   },
   "remote.remember_password": {
-    "message": "Zapomni si ga (Nastavitve › Gesla)"
+    "message": "Zapomni si ga (Nastavitve › Profil)"
   },
   "remote.save_back_failed": {
     "message": "Ni ga bilo mogoče shraniti nazaj: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "Opravila"
   },
-  "settings.page.passwords": {
-    "message": "Gesla"
+  "settings.page.profile": {
+    "message": "Profil"
   },
   "settings.page.terminal": {
     "message": "Terminal"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "V tem računalniku so zaklenjena: odpre jih glavno geslo."
   },
-  "settings.passwords.master_set": {
-    "message": "Glavno geslo je nastavljeno: ko kopirate mapo z nastavitvami, se gesla odprejo v drugem računalniku, ko tam vnesete glavno geslo."
-  },
-  "settings.passwords.needs_master": {
-    "message": "Glavno geslo ni nastavljeno: gesla se shranijo šele, ko ga nastavite."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, one {Shranjeno je # geslo} two {Shranjeni sta # gesli} few {Shranjena so # gesla} other {Shranjenih je # gesel}} (za strežnike, skupne rabe, šifrirane pogone), šifrirano v mapi z nastavitvami; ključ, ki jih odpre, je v zbirki ključev tega računalnika."
-  },
   "settings.passwords.set_master": {
     "message": "Nastavi glavno geslo …"
   },
   "settings.passwords.unlock": {
     "message": "Odkleni …"
+  },
+  "settings.profile.backed_up": {
+    "message": "Profil je varnostno kopiran v {folder}"
+  },
+  "settings.profile.backup": {
+    "message": "Varnostno kopiraj profil …"
+  },
+  "settings.profile.backup_here": {
+    "message": "Varnostno kopiraj sem"
+  },
+  "settings.profile.backup_into": {
+    "message": "Mapa za varnostno kopijo"
+  },
+  "settings.profile.folder": {
+    "message": "Mapa profila"
+  },
+  "settings.profile.folder_about": {
+    "message": "Tukaj so nastavitve, povezave, zaznamki in shranjena gesla. Za selitev na nov računalnik tam obnovite varnostno kopijo v mapo profila."
+  },
+  "settings.profile.forget_here": {
+    "message": "Pozabi v tem računalniku"
+  },
+  "settings.profile.master": {
+    "message": "Glavno geslo"
+  },
+  "settings.profile.master_set": {
+    "message": "Ščiti jih glavno geslo: ko ta profil obnovite v drugem računalniku, ga tam enkrat vnesete."
+  },
+  "settings.profile.no_master": {
+    "message": "Brez glavnega gesla se odprejo le v tem računalniku: po novi namestitvi sistema jih znova vnesete."
+  },
+  "settings.profile.remove_master": {
+    "message": "Odstrani glavno geslo …"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, one {Shranjeno je # geslo} two {Shranjeni sta # gesli} few {Shranjena so # gesla} other {Shranjenih je # gesel}} (za strežnike, skupne rabe, šifrirane pogone), šifrirano v profilu; ključ, ki jih odpre, je v zbirki ključev tega računalnika."
   },
   "settings.queue.clear_after": {
     "message": "Počisti končana opravila po"

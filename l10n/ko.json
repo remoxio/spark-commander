@@ -50,6 +50,9 @@
   "about.part.russh": {
     "message": "SSH 및 SFTP"
   },
+  "about.part.rustcrypto": {
+    "message": "저장된 암호 암호화: Argon2 및 XChaCha20-Poly1305"
+  },
   "about.part.rustls": {
     "message": "TLS"
   },
@@ -418,6 +421,9 @@
   },
   "button.pack": {
     "message": "압축"
+  },
+  "button.remove_password": {
+    "message": "암호 제거"
   },
   "button.rename": {
     "message": "이름 변경"
@@ -2819,20 +2825,26 @@
   "panel.undo.rename": {
     "message": "‘{name}’을(를) ‘{to}’(으)로 이름 변경"
   },
-  "passwords.about.first": {
-    "message": "저장된 암호는 마스터 암호로 암호화됩니다. 지금 하나를 정하십시오. 이 컴퓨터가 기억하므로 여기서는 다시 묻지 않습니다. 설정 폴더를 복사한 다른 컴퓨터에서는 마스터 암호를 입력하면 열 수 있습니다. 잊어버리면 저장된 암호만 사라집니다."
+  "passwords.about.master": {
+    "message": "마스터 암호를 설정하면 프로필을 다른 컴퓨터로 복사한 뒤 그곳에서 마스터 암호를 입력해 저장된 암호를 열 수 있습니다. 마스터 암호를 잊어버리면 저장된 암호만 사라지므로 다시 입력하면 됩니다."
+  },
+  "passwords.about.remove": {
+    "message": "마스터 암호가 없으면 저장된 암호는 이 컴퓨터에서만 열립니다. 시스템을 새로 설치한 뒤나 다른 컴퓨터에서는 다시 입력해야 합니다."
   },
   "passwords.about.reveal": {
     "message": "저장된 암호를 보려면 마스터 암호를 입력하십시오."
   },
-  "passwords.about.set": {
-    "message": "마스터 암호를 설정하면 설정 폴더를 다른 컴퓨터로 복사한 뒤 그곳에서 마스터 암호를 입력해 저장된 암호를 열 수 있습니다. 마스터 암호를 잊어버리면 저장된 암호만 사라지므로 다시 입력하면 됩니다."
-  },
   "passwords.about.unlock": {
-    "message": "설정을 다른 컴퓨터에서 가져왔거나 이 컴퓨터에 키링이 없습니다. 마스터 암호를 입력하면 여기서 저장된 암호를 열 수 있습니다."
+    "message": "이 프로필을 다른 컴퓨터에서 가져왔거나 이 컴퓨터에 키링이 없습니다. 마스터 암호를 입력하면 여기서 이 프로필의 저장된 암호를 열 수 있습니다."
   },
   "passwords.cancel": {
     "message": "취소"
+  },
+  "passwords.done.forgotten_here": {
+    "message": "이 컴퓨터에서 키를 지웠습니다. 다음 시작 시 마스터 암호를 묻습니다."
+  },
+  "passwords.done.removed": {
+    "message": "마스터 암호가 제거되었습니다."
   },
   "passwords.done.set": {
     "message": "마스터 암호가 설정되었습니다."
@@ -2841,7 +2853,7 @@
     "message": "저장된 암호의 잠금이 해제되었습니다."
   },
   "passwords.error.locked": {
-    "message": "저장된 암호가 잠겨 있음: 마스터 암호로 잠금을 해제하세요(구성 › 설정 › 암호)"
+    "message": "저장된 암호가 잠겨 있음: 마스터 암호로 잠금을 해제하세요(구성 › 설정 › 프로필)"
   },
   "passwords.error.no_master": {
     "message": "마스터 암호가 설정되지 않음"
@@ -2849,14 +2861,8 @@
   "passwords.error.no_random": {
     "message": "난수를 얻을 수 없음"
   },
-  "passwords.error.not_opened": {
-    "message": "{what}의 암호를 열 수 없음"
-  },
   "passwords.error.not_sealed": {
     "message": "암호를 암호화할 수 없음"
-  },
-  "passwords.error.salt_damaged": {
-    "message": "마스터 암호의 솔트가 손상됨"
   },
   "passwords.error.wrong": {
     "message": "마스터 암호가 틀림"
@@ -2864,17 +2870,41 @@
   "passwords.field.again": {
     "message": "다시 입력"
   },
+  "passwords.field.current": {
+    "message": "현재 암호"
+  },
   "passwords.field.master": {
     "message": "마스터 암호"
   },
-  "passwords.locked_note": {
-    "message": "이 컴퓨터에서는 저장된 암호가 잠겨 있습니다. 마스터 암호로 열 수 있습니다."
+  "passwords.field.new": {
+    "message": "새 암호"
+  },
+  "passwords.forgot.ask": {
+    "message": "암호 분실"
+  },
+  "passwords.forgot.button": {
+    "message": "암호 지우기"
+  },
+  "passwords.forgot.confirm": {
+    "message": "저장된 암호를 지우시겠습니까? 설정, 연결, 책갈피는 그대로 남으며, 연결할 때 각 암호를 다시 입력합니다."
+  },
+  "passwords.forgot.title": {
+    "message": "저장된 암호 지우기"
   },
   "passwords.problem.differ": {
     "message": "두 암호가 일치하지 않습니다."
   },
   "passwords.problem.empty": {
     "message": "마스터 암호를 입력하세요."
+  },
+  "passwords.problem.short": {
+    "message": "8자 이상이어야 합니다."
+  },
+  "passwords.reset_note": {
+    "message": "이 컴퓨터에서 저장된 암호를 열 수 없습니다. 연결할 때 다시 입력하십시오. 마스터 암호(설정 › 프로필)를 설정하면 다음에는 이런 일이 없습니다."
+  },
+  "passwords.title.remove": {
+    "message": "마스터 암호 제거"
   },
   "passwords.title.reveal": {
     "message": "암호 표시"
@@ -2885,11 +2915,14 @@
   "passwords.title.unlock": {
     "message": "저장된 암호 잠금 해제"
   },
-  "passwords.unlock_button": {
-    "message": "잠금 해제…"
-  },
   "passwords.working": {
     "message": "처리 중…"
+  },
+  "profile.error.inside": {
+    "message": "프로필 밖에 있는 폴더를 선택하십시오."
+  },
+  "profile.error.newer": {
+    "message": "이 프로필은 더 새로운 버전의 Spark Commander에서 만들어졌습니다. 열려면 Spark Commander를 업데이트하십시오."
   },
   "properties.accessed": {
     "message": "액세스한 날짜:"
@@ -3099,7 +3132,7 @@
     "message": "암호"
   },
   "remote.remember_password": {
-    "message": "암호 기억(설정 › 암호)"
+    "message": "암호 기억(설정 › 프로필)"
   },
   "remote.save_back_failed": {
     "message": "서버에 다시 저장하지 못했습니다: {err}"
@@ -4070,8 +4103,8 @@
   "settings.page.operations": {
     "message": "작업"
   },
-  "settings.page.passwords": {
-    "message": "암호"
+  "settings.page.profile": {
+    "message": "프로필"
   },
   "settings.page.terminal": {
     "message": "터미널"
@@ -4085,20 +4118,47 @@
   "settings.passwords.locked": {
     "message": "이 컴퓨터에서는 잠겨 있습니다. 마스터 암호로 열 수 있습니다."
   },
-  "settings.passwords.master_set": {
-    "message": "마스터 암호가 설정되어 있습니다. 설정 폴더를 복사하면 다른 컴퓨터에서도 마스터 암호를 입력해 열 수 있습니다."
-  },
-  "settings.passwords.needs_master": {
-    "message": "마스터 암호가 설정되지 않았습니다. 마스터 암호를 정한 후에만 암호가 저장됩니다."
-  },
-  "settings.passwords.saved": {
-    "message": "{count, plural, other {암호 #개가 저장되어 있습니다}}(서버, 공유, 암호화된 드라이브). 설정 폴더에 암호화되어 있으며, 이를 여는 키는 이 컴퓨터의 키링에 있습니다."
-  },
   "settings.passwords.set_master": {
     "message": "마스터 암호 설정…"
   },
   "settings.passwords.unlock": {
     "message": "잠금 해제…"
+  },
+  "settings.profile.backed_up": {
+    "message": "프로필을 {folder}에 백업했습니다"
+  },
+  "settings.profile.backup": {
+    "message": "프로필 백업…"
+  },
+  "settings.profile.backup_here": {
+    "message": "여기에 백업"
+  },
+  "settings.profile.backup_into": {
+    "message": "백업할 폴더"
+  },
+  "settings.profile.folder": {
+    "message": "프로필 폴더"
+  },
+  "settings.profile.folder_about": {
+    "message": "설정, 연결, 책갈피, 저장된 암호가 여기에 보관됩니다. 새 컴퓨터로 옮기려면 그 컴퓨터의 프로필 폴더에 백업을 복원하십시오."
+  },
+  "settings.profile.forget_here": {
+    "message": "이 컴퓨터에서 지우기"
+  },
+  "settings.profile.master": {
+    "message": "마스터 암호"
+  },
+  "settings.profile.master_set": {
+    "message": "마스터 암호로 잠겨 있습니다. 이 프로필을 다른 컴퓨터에 복원한 뒤 그곳에서 한 번 입력합니다."
+  },
+  "settings.profile.no_master": {
+    "message": "마스터 암호가 없으면 이 컴퓨터에서만 열립니다. 시스템을 새로 설치한 뒤에는 다시 입력해야 합니다."
+  },
+  "settings.profile.remove_master": {
+    "message": "마스터 암호 제거…"
+  },
+  "settings.profile.saved": {
+    "message": "{count, plural, other {암호 #개가 저장되어 있습니다}}(서버, 공유, 암호화된 드라이브). 프로필에 암호화되어 있으며, 이를 여는 키는 이 컴퓨터의 키링에 있습니다."
   },
   "settings.queue.clear_after": {
     "message": "완료된 작업 자동 지우기:"
