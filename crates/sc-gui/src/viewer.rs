@@ -553,8 +553,10 @@ impl Viewport {
         self.row_height.unwrap_or(ROW)
     }
 
+    /// Rows above the horizontal scrollbar, when there is one: the last one not under it.
     fn visible(&self) -> usize {
-        (self.bounds.size.height / self.row()) as usize
+        let bar = if self.width > self.bounds.size.width { Scrollbar::width() } else { px(0.) };
+        ((self.bounds.size.height - bar) / self.row()).max(0.) as usize
     }
 
     fn max_top(&self) -> usize {
