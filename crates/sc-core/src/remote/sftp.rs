@@ -86,7 +86,10 @@ impl Sftp {
                 String::from_utf8_lossy(&tail).into_owned()
             });
             let started = async {
-                let session = SftpSession::new(tokio::io::join(output, input)).await.map_err(other)?;
+                // One read at a time: rclone's reads out of order each start a new ranged GET (24 MB: 374 GETs, a tenth of the speed).
+                // Closing an upload waits for rclone's last parts, more than the default 10 s on a slow line; rclone times out on its own.
+                let config = russh_sftp::client::Config { max_concurrent_reads: 1, request_timeout_secs: 600, ..Default::default() };
+                let session = SftpSession::new_with_config(tokio::io::join(output, input), config).await.map_err(other)?;
                 let home = session.canonicalize(".").await.map_err(sftp_error)?;
                 Ok::<_, io::Error>((session, home))
             };
