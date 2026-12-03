@@ -11,6 +11,7 @@ use std::io;
 use std::path::Path;
 use std::rc::Rc;
 use std::sync::Arc;
+use std::time::Duration;
 
 use alacritty_terminal::event::{Event as TermEvent, EventListener, WindowSize};
 use alacritty_terminal::event_loop::{EventLoop, EventLoopSender, Msg};
@@ -87,6 +88,10 @@ impl EventListener for Events {
     }
 }
 
+/// A selection dragged past the top or bottom scrolls this often, a line more for each line farther, up to `AUTOSCROLL_MOST`.
+const AUTOSCROLL: Duration = Duration::from_millis(50);
+const AUTOSCROLL_MOST: f32 = 10.;
+
 /// The grid's size in cells.
 #[derive(Clone, Copy, PartialEq)]
 struct Cells {
@@ -134,6 +139,10 @@ pub struct TerminalView {
     wheel_rest: f32,
     /// The cell a move was reported at last: each is reported once.
     last_report: Option<(usize, usize)>,
+    /// A selection dragged with the left button, the pointer's last place, and whether the history scrolls under it.
+    dragging: bool,
+    pointer: Point<Pixels>,
+    autoscrolling: bool,
     /// The pty's descriptor and the shell's process, to tell whether it waits at its prompt.
     #[cfg(unix)]
     pty_fd: i32,
@@ -199,6 +208,9 @@ impl TerminalView {
                 theme: (Hsla::default(), Hsla::default(), true),
                 wheel_rest: 0.,
                 last_report: None,
+                dragging: false,
+                pointer: Point::default(),
+                autoscrolling: false,
                 #[cfg(unix)]
                 pty_fd,
                 #[cfg(unix)]
@@ -428,6 +440,7 @@ impl TerminalView {
             let at = Self::grid_point(&term, column, line);
             term.selection = Some(Selection::new(kind, at, side));
             drop(term);
+            (self.dragging, self.pointer) = (true, event.position);
             cx.notify();
         }
         // X11's way: the middle button pastes what was selected last, anywhere.
@@ -439,36 +452,99 @@ impl TerminalView {
         }
     }
 
-    fn mouse_up(&mut self, event: &MouseUpEvent, _: &mut Window, cx: &mut Context<Self>) {
-        if self.report(mouse::Event::Button(event.button, false), event.position, event.modifiers) {
-            return;
-        }
-        // A selection made is X11's to paste with the middle button.
-        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        if event.button == MouseButton::Left
-            && let Some(text) = self.selected()
-        {
-            cx.write_to_primary(ClipboardItem::new_string(text));
-        }
-        let _ = cx;
+    fn mouse_up(&mut self, event: &MouseUpEvent, _: &mut Window, _: &mut Context<Self>) {
+        self.report(mouse::Event::Button(event.button, false), event.position, event.modifiers);
     }
 
-    fn mouse_move(&mut self, event: &MouseMoveEvent, _: &mut Window, cx: &mut Context<Self>) {
-        let (column, line, side) = self.cell_under(event.position);
+    fn mouse_move(&mut self, event: &MouseMoveEvent, _: &mut Window, _: &mut Context<Self>) {
+        let (column, line, _) = self.cell_under(event.position);
         if self.last_report != Some((column, line)) && self.report(mouse::Event::Move(event.pressed_button), event.position, event.modifiers) {
             self.last_report = Some((column, line));
+        }
+    }
+
+    /// A selection's drag is followed in the whole window, so past the terminal's edge it goes on.
+    fn follow_drag(view: &Entity<Self>, window: &mut Window) {
+        let moved = view.clone();
+        window.on_mouse_event(move |event: &MouseMoveEvent, phase, _, cx| {
+            if phase == DispatchPhase::Bubble {
+                moved.update(cx, |this, cx| this.drag(event, cx));
+            }
+        });
+        let released = view.clone();
+        window.on_mouse_event(move |event: &MouseUpEvent, phase, _, cx| {
+            if phase == DispatchPhase::Bubble && event.button == MouseButton::Left {
+                released.update(cx, |this, cx| this.drag_ended(cx));
+            }
+        });
+    }
+
+    /// The selection to the cell under the pointer; above or below the lines, the history scrolls on while it stays there.
+    fn drag(&mut self, event: &MouseMoveEvent, cx: &mut Context<Self>) {
+        if !self.dragging {
             return;
         }
         if event.pressed_button != Some(MouseButton::Left) {
-            return;
+            return self.drag_ended(cx);
         }
+        self.pointer = event.position;
+        self.select_to_pointer();
+        cx.notify();
+        if self.beyond() != 0 && !self.autoscrolling {
+            self.autoscrolling = true;
+            cx.spawn(async move |this, cx| {
+                while this.update(cx, |this: &mut Self, cx| this.scroll_dragged(cx)).unwrap_or(false) {
+                    cx.background_executor().timer(AUTOSCROLL).await;
+                }
+            })
+            .detach();
+        }
+    }
+
+    /// One step of the history under a selection dragged past the edge; false once back inside or let go.
+    fn scroll_dragged(&mut self, cx: &mut Context<Self>) -> bool {
+        let lines = self.beyond();
+        self.autoscrolling = self.dragging && lines != 0;
+        if self.autoscrolling {
+            self.term.lock().scroll_display(Scroll::Delta(lines));
+            self.select_to_pointer();
+            cx.notify();
+        }
+        self.autoscrolling
+    }
+
+    /// Lines to scroll for the pointer above the grid (up, positive) or below it (down), more the farther.
+    fn beyond(&self) -> i32 {
+        let (top, bottom, y) = (self.origin.y, self.origin.y + self.cell.height * self.cells.lines as f32, self.pointer.y);
+        let lines = |distance: Pixels| (1. + distance / self.cell.height).min(AUTOSCROLL_MOST) as i32;
+        if y < top {
+            lines(top - y)
+        } else if y >= bottom {
+            -lines(y - bottom)
+        } else {
+            0
+        }
+    }
+
+    fn select_to_pointer(&mut self) {
+        let (column, line, side) = self.cell_under(self.pointer);
         let mut term = self.term.lock();
         let at = Self::grid_point(&term, column, line);
         if let Some(selection) = term.selection.as_mut() {
             selection.update(at, side);
-            drop(term);
-            cx.notify();
         }
+    }
+
+    /// Let go, the selection is X11's to paste with the middle button.
+    fn drag_ended(&mut self, cx: &mut Context<Self>) {
+        if !std::mem::take(&mut self.dragging) {
+            return;
+        }
+        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+        if let Some(text) = self.selected() {
+            cx.write_to_primary(ClipboardItem::new_string(text));
+        }
+        let _ = cx;
     }
 
     fn scroll_wheel(&mut self, event: &ScrollWheelEvent, _: &mut Window, cx: &mut Context<Self>) {
@@ -622,8 +698,11 @@ impl Render for TerminalView {
             .on_mouse_move(cx.listener(Self::mouse_move))
             .on_scroll_wheel(cx.listener(Self::scroll_wheel))
             .child(
-                canvas(move |bounds, window, cx| draw::layout(&view, bounds, window, cx), move |_, screen, window, cx| draw::paint(screen, drawn, &focus, window, cx))
-                    .size_full(),
+                canvas(move |bounds, window, cx| draw::layout(&view, bounds, window, cx), move |_, screen, window, cx| {
+                    Self::follow_drag(&drawn, window);
+                    draw::paint(screen, drawn, &focus, window, cx)
+                })
+                .size_full(),
             )
             .child(div().absolute().inset_0().child(Scrollbar::vertical(&self.history)))
             .children(to_bottom)
