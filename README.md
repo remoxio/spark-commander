@@ -21,14 +21,20 @@ GPL.
   operation queue, chosen by a row of icons or by their names one under
   another.
 - Workspaces (sets of tabs to switch between), bookmarks, folder history,
-  synchronized browsing, a quick filter and a Quick View panel.
+  synchronized browsing, quick search and a quick filter as you type, and a
+  Quick View panel.
 
 **Files**
-- Copy and move in the background, queued, with undo and redo; delete to the
-  trash or for good.
-- Multi-Rename Tool, Synchronize Directories, Compare By Content, search
-  (also in its own window), checksums (CRC32, MD5, SHA-1, SHA-256, SHA-512)
-  made and verified, split and combine, attributes, links, occupied space.
+- Copy and move in the background, queued, with undo and redo; a broken copy
+  picks up where it stopped. The sidebar's Operations list shows each one,
+  stopped from its × after asking; delete to the trash or for good.
+- Find Files (also in its own window): by name, text, size, date and
+  attributes, or duplicates by name, size or content, the folders walked on
+  every core; the results sort by any column and go to a panel. On Windows,
+  names can come from the drive's NTFS index.
+- Multi-Rename Tool, Synchronize Directories, Compare By Content, checksums
+  (CRC32, MD5, SHA-1, SHA-256, SHA-512) made and verified, split and combine,
+  attributes, links, occupied space.
 - Archives open like folders: 7z, zip, rar, tar and others, through the 7-Zip
   that comes with the app, which also packs, unpacks and tests them.
 
@@ -48,6 +54,8 @@ GPL.
 **Servers and the terminal**
 - SFTP and FTP/FTPS; SMB and NFS shares through the system's own bridge
   (kio-fuse on KDE, gvfs on GNOME, the system's clients on Windows and macOS).
+  A server's folder seen once shows again at once for the session, and one
+  still reading can be left with Esc.
 - With the rclone add-on, WebDAV, S3-compatible storage, Backblaze B2 and
   OpenStack Swift, alike on every system. Google Drive, OneDrive, Dropbox and
   other services are on the way: each needs the app registered with the
@@ -78,8 +86,9 @@ GPL.
   (Settings › Display, or `scmd -S pastel-gray`); they are Midnight Commander
   skins too (`crates/sc-tui/skins/`), and mc's own load with `scmd -S <name>`
   (`default` is mc's classic blue).
-- It follows the desktop's look: light or dark, the KDE, GNOME, Windows 11 or
-  macOS style of controls, and the sidebar's blur on KDE Plasma and GNOME.
+- It follows the desktop's look: light or dark, the KDE, GNOME, COSMIC,
+  Windows 11 or macOS style of controls, and the sidebar's blur on KDE
+  Plasma and GNOME.
 - Folders and files from other programs open in it (`sparkcommander FOLDER`,
   or a second start, which goes to the running window); on Linux it can be
   the desktop's file manager, answering browsers' "Show in folder".
@@ -92,10 +101,11 @@ GPL.
 |---|---|
 | ![Inside a zip archive, with the terminal open, in the light look](docs/screenshots/linux/kde/main-light.png) | ![The viewer showing Rust code with syntax colouring](docs/screenshots/linux/kde/viewer.png) |
 | Inside a zip archive, with the terminal open | The viewer |
-| ![The Multi-Rename Tool previewing new names for eight photos](docs/screenshots/linux/kde/multi-rename.png) | ![scmd, the terminal version, in Midnight Commander's colours](docs/screenshots/linux/scmd.png) |
+| ![The Multi-Rename Tool previewing new names for eight photos](docs/screenshots/linux/kde/multi-rename.png) | ![scmd, the terminal version, in its Pastel Night skin](docs/screenshots/linux/scmd/main-pastel-night.png) |
 | The Multi-Rename Tool | scmd, in a text terminal |
 
-More, on [Linux, macOS and Windows](docs/screenshots.md).
+More, on [KDE Plasma, GNOME, Xfce, Cinnamon, MATE, Budgie, LXQt, COSMIC and
+macOS, and scmd in both its skins](docs/screenshots.md).
 
 ## Download
 
