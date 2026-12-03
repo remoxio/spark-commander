@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Localizar texto não indica nenhum texto"
   },
-  "search.error.ntfs_admin": {
-    "message": "Ler o índice NTFS de {drive} requer direitos de administrador: execute o Spark Commander como administrador."
-  },
   "search.error.older_number": {
     "message": "Mais antigo que precisa de um número, não de {text}"
   },

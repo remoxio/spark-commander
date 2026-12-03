@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Finn tekst angir ingen tekst"
   },
-  "search.error.ntfs_admin": {
-    "message": "Det kreves administratorrettigheter for å lese NTFS-indeksen på {drive}: kjør Spark Commander som administrator."
-  },
   "search.error.older_number": {
     "message": "Eldre enn krever et tall, ikke {text}"
   },

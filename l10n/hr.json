@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Traži tekst je uključeno, ali tekst nije upisan"
   },
-  "search.error.ntfs_admin": {
-    "message": "Za čitanje NTFS indeksa diska {drive} potrebna su administratorska prava: pokrenite Spark Commander kao administrator."
-  },
   "search.error.older_number": {
     "message": "Za Starije od potreban je broj, a ne {text}"
   },

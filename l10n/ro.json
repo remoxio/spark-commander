@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "„Căutați text” nu conține niciun text"
   },
-  "search.error.ntfs_admin": {
-    "message": "Citirea indexului NTFS de pe {drive} necesită drepturi de administrator: rulați Spark Commander ca administrator."
-  },
   "search.error.older_number": {
     "message": "„Mai vechi de” necesită un număr, nu {text}"
   },

@@ -4959,10 +4959,6 @@
     "description": "Find Files window (Alt+F7): error when Find text is on but its field is empty.",
     "message": "Find text names no text"
   },
-  "search.error.ntfs_admin": {
-    "description": "Find Files: error when 'From the NTFS index (administrator)' is ticked but the app does not run as administrator. {drive} is a drive, as C:. Spark Commander is the app's name; keep it.",
-    "message": "Reading the NTFS index of {drive} needs administrator rights: run Spark Commander as administrator."
-  },
   "search.error.older_number": {
     "description": "Find Files window (Alt+F7), Advanced page: error when the Older than field is no number. {text}: what was typed, e.g. abc.",
     "message": "Older than needs a number, not {text}"

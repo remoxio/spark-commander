@@ -262,6 +262,8 @@ const DOUBLE_CLICK: Duration = Duration::from_millis(400);
 const TICK: Duration = Duration::from_millis(100);
 
 fn main() -> io::Result<()> {
+    #[cfg(windows)]
+    sc_core::system::elevate::hand_volume();
     let mut problems = Vec::new();
     let settings = Settings::load().unwrap_or_else(|err| {
         problems.push(t!("scmd.error.read_settings", err = err));

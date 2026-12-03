@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Etsittävää tekstiä ei annettu"
   },
-  "search.error.ntfs_admin": {
-    "message": "Aseman {drive} NTFS-indeksin lukeminen vaatii järjestelmänvalvojan oikeudet: suorita Spark Commander järjestelmänvalvojana."
-  },
   "search.error.older_number": {
     "message": "”Vanhempi kuin” vaatii luvun, ei {text}"
   },

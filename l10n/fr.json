@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Le texte à rechercher est vide"
   },
-  "search.error.ntfs_admin": {
-    "message": "La lecture de l’index NTFS de {drive} nécessite des droits d’administrateur : exécutez Spark Commander en tant qu’administrateur."
-  },
   "search.error.older_number": {
     "message": "« Plus ancien que » nécessite un nombre, pas {text}"
   },

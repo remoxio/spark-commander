@@ -21,6 +21,9 @@ pub fn run(action: &Action) -> io::Result<()> {
     platform::run(action)
 }
 
+#[cfg(windows)]
+pub use platform::{hand_volume, open_volume};
+
 #[cfg(unix)]
 fn quote(path: &std::path::Path) -> String {
     format!("'{}'", path.to_string_lossy().replace('\'', r"'\''"))
@@ -177,8 +180,15 @@ mod platform {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, crate::t!("elevate.percent_name", path = path.display())));
         }
         // No AutoRun commands, no !NAME! read.
-        let command = format!("/D /V:OFF /c {}", commands(action));
-        let (verb, file, parameters) = (HSTRING::from("runas"), HSTRING::from("cmd.exe"), HSTRING::from(command));
+        match elevated(&HSTRING::from("cmd.exe"), &format!("/D /V:OFF /c {}", commands(action)))? {
+            0 => Ok(()),
+            code => Err(io::Error::other(crate::t!("elevate.failed", code = code))),
+        }
+    }
+
+    /// `file` run as administrator, hidden; its exit code.
+    fn elevated(file: &HSTRING, parameters: &str) -> io::Result<u32> {
+        let (verb, parameters) = (HSTRING::from("runas"), HSTRING::from(parameters));
         let mut info = SHELLEXECUTEINFOW {
             cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
             fMask: SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC,
@@ -201,10 +211,66 @@ mod platform {
             let got = GetExitCodeProcess(info.hProcess, &mut code);
             let _ = CloseHandle(info.hProcess);
             got.map_err(|err| io::Error::other(err.to_string()))?;
-            match code {
-                0 => Ok(()),
-                code => Err(io::Error::other(crate::t!("elevate.failed", code = code))),
-            }
+            Ok(code)
+        }
+    }
+
+    const HAND_VOLUME: &str = "--hand-volume";
+
+    /// `drive` (as `C:`) opened for reading as administrator, by this program run so, and handed over: one prompt a drive while it runs.
+    pub fn open_volume(drive: &str) -> io::Result<std::fs::File> {
+        use std::os::windows::io::FromRawHandle;
+        static OPENED: std::sync::Mutex<Vec<(String, std::fs::File)>> = std::sync::Mutex::new(Vec::new());
+        let mut opened = OPENED.lock().unwrap_or_else(|err| err.into_inner());
+        if let Some((_, volume)) = opened.iter().find(|(name, _)| name == drive) {
+            return volume.try_clone();
+        }
+        let exe = HSTRING::from(std::env::current_exe()?.as_os_str());
+        let code = elevated(&exe, &format!("{HAND_VOLUME} {drive} {}", std::process::id()))?;
+        // A handle's value: a multiple of 4, never an NTSTATUS's high bit as a crash's.
+        if code == 0 || code % 4 != 0 || code >= 0x8000_0000 {
+            return Err(io::Error::other(crate::t!("elevate.failed", code = code)));
+        }
+        // SAFETY: the helper duplicated the handle into this process, ours alone from now.
+        let volume = unsafe { std::fs::File::from_raw_handle(code as usize as _) };
+        opened.push((drive.to_owned(), volume.try_clone()?));
+        Ok(volume)
+    }
+
+    /// The helper's side of `open_volume`, when run so: exits with the handle, as the program asking's, or 1.
+    pub fn hand_volume() {
+        let args: Vec<String> = std::env::args().skip(1).collect();
+        let [flag, drive, pid] = args.as_slice() else { return };
+        if flag != HAND_VOLUME {
+            return;
+        }
+        std::process::exit(handed(drive, pid).unwrap_or(1) as i32);
+    }
+
+    fn handed(drive: &str, pid: &str) -> Option<u32> {
+        use std::os::windows::io::AsRawHandle;
+        use windows::Win32::Foundation::{DUPLICATE_SAME_ACCESS, DuplicateHandle, HANDLE};
+        use windows::Win32::System::Threading::{
+            GetCurrentProcess, OpenProcess, PROCESS_DUP_HANDLE, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW,
+        };
+        let [letter, b':'] = drive.as_bytes() else { return None };
+        if !letter.is_ascii_alphabetic() {
+            return None;
+        }
+        let volume = std::fs::File::open(format!(r"\\.\{drive}")).ok()?;
+        // SAFETY: the handles are checked and closed; the name's buffer has its size.
+        unsafe {
+            let target = OpenProcess(PROCESS_DUP_HANDLE | PROCESS_QUERY_LIMITED_INFORMATION, false, pid.parse().ok()?).ok()?;
+            // Only to this program: the drive's every byte is in the handle.
+            let mut name = [0u16; 32768];
+            let mut len = name.len() as u32;
+            let same = QueryFullProcessImageNameW(target, PROCESS_NAME_WIN32, windows::core::PWSTR(name.as_mut_ptr()), &mut len).is_ok()
+                && std::env::current_exe().ok()? == std::path::PathBuf::from(String::from_utf16_lossy(&name[..len as usize]));
+            let mut handed = HANDLE::default();
+            let done = same
+                && DuplicateHandle(GetCurrentProcess(), HANDLE(volume.as_raw_handle()), target, &mut handed, 0, false, DUPLICATE_SAME_ACCESS).is_ok();
+            let _ = CloseHandle(target);
+            done.then_some(handed.0 as usize as u32)
         }
     }
 }

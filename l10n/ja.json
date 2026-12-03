@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "「テキスト」に検索する文字列が入力されていません"
   },
-  "search.error.ntfs_admin": {
-    "message": "{drive} の NTFS インデックスを読むには管理者権限が必要です。Spark Commander を管理者として実行してください。"
-  },
   "search.error.older_number": {
     "message": "「次の期間より前」には数値を入力してください（{text} は無効です）"
   },

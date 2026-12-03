@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Lauke „Rasti tekstą“ nėra teksto"
   },
-  "search.error.ntfs_admin": {
-    "message": "Norint skaityti {drive} NTFS indeksą, reikia administratoriaus teisių: paleiskite Spark Commander kaip administratorius."
-  },
   "search.error.older_number": {
     "message": "„Senesni nei“: reikia skaičiaus, o ne {text}"
   },

@@ -248,6 +248,8 @@ struct SplitDrag;
 fn main() {
     #[cfg(target_os = "macos")]
     name_the_app();
+    #[cfg(windows)]
+    sc_core::system::elevate::hand_volume();
     use futures::StreamExt as _;
     use sc_core::system::instance::{self, Show};
     let (asking, mut asked) = futures::channel::mpsc::unbounded::<Vec<Show>>();

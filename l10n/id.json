@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Cari teks tidak berisi teks"
   },
-  "search.error.ntfs_admin": {
-    "message": "Membaca indeks NTFS {drive} memerlukan hak administrator: jalankan Spark Commander sebagai administrator."
-  },
   "search.error.older_number": {
     "message": "Lebih lama dari memerlukan angka, bukan {text}"
   },

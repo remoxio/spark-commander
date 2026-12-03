@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Laukā „Atrast tekstu” nav norādīts teksts"
   },
-  "search.error.ntfs_admin": {
-    "message": "Lai nolasītu {drive} NTFS indeksu, nepieciešamas administratora tiesības: palaidiet Spark Commander kā administrators."
-  },
   "search.error.older_number": {
     "message": "Laukam „Vecāki par” nepieciešams skaitlis, nevis {text}"
   },

@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "“टेक्स्ट खोजें” में कोई टेक्स्ट नहीं दिया गया"
   },
-  "search.error.ntfs_admin": {
-    "message": "{drive} का NTFS इंडेक्स पढ़ने के लिए एडमिनिस्ट्रेटर अधिकार चाहिए: Spark Commander को एडमिनिस्ट्रेटर के रूप में चलाएँ।"
-  },
   "search.error.older_number": {
     "message": "“इससे पुरानी” के लिए संख्या चाहिए, {text} नहीं"
   },

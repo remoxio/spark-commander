@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "У полі «Знайти текст» не вказано тексту"
   },
-  "search.error.ntfs_admin": {
-    "message": "Для читання індексу NTFS диска {drive} потрібні права адміністратора: запустіть Spark Commander від імені адміністратора."
-  },
   "search.error.older_number": {
     "message": "«Старші ніж» потребує числа, а не {text}"
   },

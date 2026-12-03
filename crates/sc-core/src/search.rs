@@ -760,10 +760,12 @@ impl<'a> Search<'a> {
         let mut paths = Vec::new();
         for letter in drives {
             let drive = format!("{}:", letter as char);
-            let volume = File::open(format!(r"\\.\{drive}")).map_err(|err| match err.kind() {
-                io::ErrorKind::PermissionDenied => crate::t!("search.error.ntfs_admin", drive = drive),
-                _ => format!("{drive} {err}"),
-            })?;
+            // Not running as administrator: opened by an elevated helper, after the system's prompt.
+            let volume = match File::open(format!(r"\\.\{drive}")) {
+                Err(err) if err.kind() == io::ErrorKind::PermissionDenied => crate::system::elevate::open_volume(&drive),
+                opened => opened,
+            }
+            .map_err(|err| format!("{drive} {err}"))?;
             // Folders by number, to make paths of once all are read; the names that fit, by their folder's number.
             let mut folders: HashMap<u64, (u64, OsString)> = HashMap::new();
             let mut fit: Vec<(u64, OsString)> = Vec::new();

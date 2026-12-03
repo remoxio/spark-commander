@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Tìm văn bản chưa có nội dung"
   },
-  "search.error.ntfs_admin": {
-    "message": "Đọc chỉ mục NTFS của {drive} cần quyền quản trị viên: hãy chạy Spark Commander với tư cách quản trị viên."
-  },
   "search.error.older_number": {
     "message": "Cũ hơn cần một số, không phải {text}"
   },

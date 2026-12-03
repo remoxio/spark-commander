@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Tekst zoeken noemt geen tekst"
   },
-  "search.error.ntfs_admin": {
-    "message": "Voor het lezen van de NTFS-index van {drive} zijn administratorrechten nodig: start Spark Commander als administrator."
-  },
   "search.error.older_number": {
     "message": "Ouder dan heeft een getal nodig, niet {text}"
   },

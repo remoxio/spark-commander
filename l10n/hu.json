@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Nincs megadva a keresendő szöveg"
   },
-  "search.error.ntfs_admin": {
-    "message": "A(z) {drive} NTFS-indexének olvasásához rendszergazdai jog kell: futtasd a Spark Commandert rendszergazdaként."
-  },
   "search.error.older_number": {
     "message": "A „Régebbi, mint” mezőbe számot kell írni, nem ezt: {text}"
   },

@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "Pole „Znajdź tekst” nie zawiera tekstu"
   },
-  "search.error.ntfs_admin": {
-    "message": "Odczyt indeksu NTFS dysku {drive} wymaga uprawnień administratora: uruchom Spark Commander jako administrator."
-  },
   "search.error.older_number": {
     "message": "„Starsze niż” wymaga liczby, a nie {text}"
   },

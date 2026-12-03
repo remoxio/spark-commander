@@ -3719,9 +3719,6 @@
   "search.error.no_text": {
     "message": "“查找文本”中没有指定文本"
   },
-  "search.error.ntfs_admin": {
-    "message": "读取 {drive} 的 NTFS 索引需要管理员权限：请以管理员身份运行 Spark Commander。"
-  },
   "search.error.older_number": {
     "message": "“早于”需要填写数字，而不是 {text}"
   },
