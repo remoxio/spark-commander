@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Einstellungen der Warteschlange"
   },
+  "operations.stop.button": {
+    "message": "Stoppen"
+  },
+  "operations.stop.question": {
+    "message": "„{title}“ stoppen?"
+  },
+  "operations.stop.title": {
+    "message": "Vorgang stoppen"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Erledigte Vorgänge entfernen nach"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: sobald sie fertig sind. Fehlgeschlagene und abgebrochene bleiben, bis sie entfernt werden."
+  "settings.queue.clear_after_note": {
+    "message": "0: sobald sie fertig sind. Abgebrochene verschwinden sofort, fehlgeschlagene bleiben, bis sie entfernt werden."
   },
   "settings.queue.clear_after_unit": {
     "message": "Minuten"

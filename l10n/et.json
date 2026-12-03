@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Toimingute järjekorra seaded"
   },
+  "operations.stop.button": {
+    "message": "Peata"
+  },
+  "operations.stop.question": {
+    "message": "Kas peatada „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Peata toiming"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# ebaõnnestus} other {# ebaõnnestus}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Eemalda lõpetatud toimingud pärast"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: kohe, kui need lõpevad. Ebaõnnestunud ja tühistatud jäävad alles, kuni need eemaldatakse."
+  "settings.queue.clear_after_note": {
+    "message": "0: kohe, kui need lõpevad. Tühistatud kaovad otsekohe, ebaõnnestunud jäävad alles, kuni need eemaldatakse."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutit"

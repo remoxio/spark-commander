@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "A műveleti sor beállításai"
   },
+  "operations.stop.button": {
+    "message": "Leállítás"
+  },
+  "operations.stop.question": {
+    "message": "Leállítod ezt a műveletet: „{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Művelet leállítása"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# sikertelen} other {# sikertelen}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Befejezett műveletek törlése ennyi idő után:"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: azonnal, amint befejeződnek. A sikertelenek és a megszakítottak a törlésükig megmaradnak."
+  "settings.queue.clear_after_note": {
+    "message": "0: azonnal, amint befejeződnek. A megszakítottak rögtön eltűnnek, a sikertelenek a törlésükig megmaradnak."
   },
   "settings.queue.clear_after_unit": {
     "message": "perc"

@@ -442,11 +442,15 @@ impl Queue {
         }
     }
 
-    /// Forgets jobs done over `after` ago; failed and cancelled ones stay to tell what did not happen.
+    /// Forgets cancelled jobs, and done ones over `after` ago; failed ones stay to tell what did not happen.
     pub fn forget_done(&self, after: std::time::Duration) {
         let mut state = self.lock();
         let before = state.jobs.len();
-        state.jobs.retain(|job| job.view.status != Status::Done || job.view.finished.is_none_or(|at| at.elapsed() < after));
+        state.jobs.retain(|job| match job.view.status {
+            Status::Cancelled => false,
+            Status::Done => job.view.finished.is_none_or(|at| at.elapsed() < after),
+            _ => true,
+        });
         if state.jobs.len() != before {
             state.version += 1;
         }
@@ -1061,7 +1065,7 @@ mod tests {
     }
 
     #[test]
-    fn forgets_done_jobs_only() {
+    fn forgets_done_and_cancelled_jobs() {
         let queue = Queue::default();
         let task = |title: &str, ok: bool| Task {
             title: title.into(),
@@ -1069,12 +1073,22 @@ mod tests {
         };
         queue.run_now(task("ok", true));
         let bad = queue.run_now(task("bad", false));
+        let stopped = queue.run_now(Task {
+            title: "stopped".into(),
+            run: Box::new(|report| {
+                while !report.cancelled() {
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
+                Err(io::Error::other("stopped"))
+            }),
+        });
+        queue.cancel(stopped);
         while queue.jobs().iter().any(|job| !job.status.finished()) {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert!(queue.jobs().iter().all(|job| job.started.is_some() && job.finished.is_some()));
         queue.forget_done(std::time::Duration::from_secs(60));
-        assert_eq!(queue.jobs().len(), 2, "not yet");
+        assert_eq!(queue.jobs().len(), 2, "the done one not yet, the cancelled one at once");
         queue.forget_done(std::time::Duration::ZERO);
         assert_eq!(queue.jobs().iter().map(|job| job.id).collect::<Vec<_>>(), [bad], "the failed one stays");
     }

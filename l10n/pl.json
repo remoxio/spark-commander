@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Ustawienia kolejki operacji"
   },
+  "operations.stop.button": {
+    "message": "Zatrzymaj"
+  },
+  "operations.stop.question": {
+    "message": "Zatrzymać „{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Zatrzymaj operację"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# nieudana} few {# nieudane} many {# nieudanych} other {# nieudanej}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Usuwaj ukończone operacje po"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: od razu po zakończeniu. Nieudane i anulowane pozostają do wyczyszczenia."
+  "settings.queue.clear_after_note": {
+    "message": "0: od razu po zakończeniu. Anulowane znikają natychmiast, nieudane pozostają do wyczyszczenia."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutach"

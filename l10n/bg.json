@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Настройки на опашката с операции"
   },
+  "operations.stop.button": {
+    "message": "Спиране"
+  },
+  "operations.stop.question": {
+    "message": "Да се спре ли операцията „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Спиране на операция"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# неуспешна} other {# неуспешни}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Изчистване на завършените операции след"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: веднага щом завършат. Неуспешните и отменените остават, докато не бъдат изчистени."
+  "settings.queue.clear_after_note": {
+    "message": "0: веднага щом завършат. Отменените се премахват веднага, а неуспешните остават, докато не бъдат изчистени."
   },
   "settings.queue.clear_after_unit": {
     "message": "минути"

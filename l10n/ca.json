@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Configuració de la cua d’operacions"
   },
+  "operations.stop.button": {
+    "message": "Atura"
+  },
+  "operations.stop.question": {
+    "message": "Vols aturar «{title}»?"
+  },
+  "operations.stop.title": {
+    "message": "Atura l’operació"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# fallada} other {# fallades}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Neteja les operacions acabades al cap de"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: tan bon punt acaben. Les fallades i les cancel·lades es queden fins que les neteges."
+  "settings.queue.clear_after_note": {
+    "message": "0: tan bon punt acaben. Les cancel·lades se’n van de seguida; les fallades es queden fins que les neteges."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuts"

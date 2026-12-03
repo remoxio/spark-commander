@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Impostazioni della coda operazioni"
   },
+  "operations.stop.button": {
+    "message": "Interrompi"
+  },
+  "operations.stop.question": {
+    "message": "Interrompere «{title}»?"
+  },
+  "operations.stop.title": {
+    "message": "Interrompi operazione"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# non riuscita} other {# non riuscite}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Rimuovi le operazioni completate dopo"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: appena terminano. Quelle non riuscite o annullate restano finché non vengono rimosse."
+  "settings.queue.clear_after_note": {
+    "message": "0: appena terminano. Quelle annullate spariscono subito, quelle non riuscite restano finché non vengono rimosse."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuti"

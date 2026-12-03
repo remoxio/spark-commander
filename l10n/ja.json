@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "操作キューの設定"
   },
+  "operations.stop.button": {
+    "message": "停止"
+  },
+  "operations.stop.question": {
+    "message": "「{title}」を停止しますか？"
+  },
+  "operations.stop.title": {
+    "message": "操作を停止"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {# 件失敗}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "完了した操作を消去するまでの時間"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0：完了と同時に消去します。失敗またはキャンセルされた操作は、消去するまで残ります。"
+  "settings.queue.clear_after_note": {
+    "message": "0：完了と同時に消去します。キャンセルされた操作はすぐに消え、失敗した操作は消去するまで残ります。"
   },
   "settings.queue.clear_after_unit": {
     "message": "分"

@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Opciones de la cola de operaciones"
   },
+  "operations.stop.button": {
+    "message": "Detener"
+  },
+  "operations.stop.question": {
+    "message": "¿Detener «{title}»?"
+  },
+  "operations.stop.title": {
+    "message": "Detener operación"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# fallida} other {# fallidas}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Quitar las operaciones terminadas tras"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: en cuanto terminan. Las fallidas y canceladas se quedan hasta que se quiten."
+  "settings.queue.clear_after_note": {
+    "message": "0: en cuanto terminan. Las canceladas desaparecen al instante; las fallidas se quedan hasta que las quites."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutos"

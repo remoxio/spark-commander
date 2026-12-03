@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Параметри черги операцій"
   },
+  "operations.stop.button": {
+    "message": "Зупинити"
+  },
+  "operations.stop.question": {
+    "message": "Зупинити «{title}»?"
+  },
+  "operations.stop.title": {
+    "message": "Зупинити операцію"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# невдала} few {# невдалі} many {# невдалих} other {# невдалої}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Очищати завершені операції через"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: одразу після завершення. Невдалі та скасовані залишаються, доки їх не очистять."
+  "settings.queue.clear_after_note": {
+    "message": "0: одразу після завершення. Скасовані зникають відразу, невдалі залишаються, доки їх не очистять."
   },
   "settings.queue.clear_after_unit": {
     "message": "хв"

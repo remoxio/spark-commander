@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Indstillinger for handlingskøen"
   },
+  "operations.stop.button": {
+    "message": "Stop"
+  },
+  "operations.stop.question": {
+    "message": "Vil du stoppe »{title}«?"
+  },
+  "operations.stop.title": {
+    "message": "Stop handling"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# mislykkedes} other {# mislykkedes}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Ryd færdige handlinger efter"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: så snart de er færdige. Mislykkede og annullerede bliver, indtil de ryddes."
+  "settings.queue.clear_after_note": {
+    "message": "0: så snart de er færdige. Annullerede forsvinder med det samme, mislykkede bliver, indtil de ryddes."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutter"

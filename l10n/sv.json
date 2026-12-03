@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Inställningar för åtgärdskön"
   },
+  "operations.stop.button": {
+    "message": "Stoppa"
+  },
+  "operations.stop.question": {
+    "message": "Stoppa ”{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Stoppa åtgärd"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# misslyckad} other {# misslyckade}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Rensa klara åtgärder efter"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: så snart de är klara. Misslyckade och avbrutna blir kvar tills de rensas."
+  "settings.queue.clear_after_note": {
+    "message": "0: så snart de är klara. Avbrutna försvinner direkt, misslyckade blir kvar tills de rensas."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuter"

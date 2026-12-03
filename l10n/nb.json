@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Innstillinger for operasjonskøen"
   },
+  "operations.stop.button": {
+    "message": "Stopp"
+  },
+  "operations.stop.question": {
+    "message": "Stoppe «{title}»?"
+  },
+  "operations.stop.title": {
+    "message": "Stopp operasjon"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# mislyktes} other {# mislyktes}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Fjern fullførte operasjoner etter"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: med en gang de er ferdige. Mislykkede og avbrutte blir stående til de fjernes."
+  "settings.queue.clear_after_note": {
+    "message": "0: med en gang de er ferdige. Avbrutte fjernes straks, mislykkede blir stående til de fjernes."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutter"

@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Pengaturan antrean operasi"
   },
+  "operations.stop.button": {
+    "message": "Hentikan"
+  },
+  "operations.stop.question": {
+    "message": "Hentikan “{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Hentikan operasi"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {# gagal}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Bersihkan operasi selesai setelah"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: segera setelah selesai. Yang gagal dan dibatalkan tetap ada sampai dibersihkan."
+  "settings.queue.clear_after_note": {
+    "message": "0: segera setelah selesai. Yang dibatalkan langsung hilang, yang gagal tetap ada sampai dibersihkan."
   },
   "settings.queue.clear_after_unit": {
     "message": "menit"

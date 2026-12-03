@@ -12,6 +12,8 @@ use gpui_kit::component::notification::Notification;
 use gpui_kit::component::progress::Progress as Bar;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, IndexPath, Sizable, StyledExt, WindowExt, h_flex, v_flex};
+use gpui_kit::base::MotionReveal;
+use gpui_kit::base::animation::{ease_in_out_cubic, ease_out_cubic};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sc_core::Panel;
@@ -64,6 +66,66 @@ pub struct Transfers {
     asked: Option<u64>,
     /// The running job, when it started, and its bytes then: for the speed.
     started: Option<(u64, Instant)>,
+    /// Operations' rows, and the queue's version they show.
+    listed: Vec<Row>,
+    listed_version: u64,
+}
+
+/// How long a row of Operations takes to come in or go out.
+const MOTION: Duration = Duration::from_millis(220);
+
+/// A row of Operations: its job as last seen, and since when it came in or began going out.
+struct Row {
+    job: JobView,
+    since: Instant,
+    leaving: bool,
+}
+
+impl Row {
+    /// Its element, growing in or shrinking out by the time since.
+    fn reveal(&self, element: AnyElement) -> AnyElement {
+        let t = (self.since.elapsed().as_secs_f32() / MOTION.as_secs_f32()).min(1.);
+        let shown = match self.leaving {
+            true => 1. - ease_in_out_cubic(t),
+            false => ease_out_cubic(t),
+        };
+        // Measured on its own, the row needs a block around it to keep the list's width.
+        let element = div().opacity(shown).child(element);
+        let element = match t < 1. {
+            // The animation only asks for the frames.
+            true => element.with_animation((if self.leaving { "job-out" } else { "job-in" }, self.job.id), Animation::new(MOTION), |el, _| el).into_any_element(),
+            false => element.into_any_element(),
+        };
+        MotionReveal::new(("job-reveal", self.job.id), shown, element).into_any_element()
+    }
+}
+
+impl Transfers {
+    /// Operations' rows from the queue: running and waiting jobs in queue order, then finished ones newest first; one gone goes out where it was.
+    fn relist(&mut self) -> bool {
+        let version = self.queue.version();
+        if version == self.listed_version && !self.listed.iter().any(|row| row.leaving) {
+            return false;
+        }
+        self.listed_version = version;
+        let jobs = self.queue.jobs();
+        let (unfinished, finished): (Vec<&JobView>, Vec<&JobView>) = jobs.iter().partition(|job| !job.status.finished());
+        let came = |id: u64| self.listed.iter().find(|row| row.job.id == id && !row.leaving).map(|row| row.since);
+        let mut rows: Vec<Row> = unfinished
+            .into_iter()
+            .chain(finished.into_iter().rev())
+            .map(|job| Row { job: job.clone(), since: came(job.id).unwrap_or_else(Instant::now), leaving: false })
+            .collect();
+        for (ix, row) in std::mem::take(&mut self.listed).into_iter().enumerate() {
+            let gone = !jobs.iter().any(|job| job.id == row.job.id);
+            if gone && !(row.leaving && row.since.elapsed() >= MOTION) {
+                let since = if row.leaving { row.since } else { Instant::now() };
+                rows.insert(ix.min(rows.len()), Row { since, leaving: true, ..row });
+            }
+        }
+        self.listed = rows;
+        true
+    }
 }
 
 /// Where files go: a panel's folder, or a folder shown in it.
@@ -400,7 +462,11 @@ impl Commander {
                     .await;
                 let watched = this.update_in(cx, |this, window, cx| {
                     this.queue_changed(window, cx);
-                    // After the finished were taken in; failed and cancelled ones stay until cleared.
+                    // Before they are forgotten: a done or cancelled one shows so, then goes.
+                    if this.transfers.relist() {
+                        cx.notify();
+                    }
+                    // After the finished were taken in; failed ones stay until cleared.
                     let minutes = u64::from(this.settings.queue.clear_after_minutes);
                     this.transfers.queue.forget_done(Duration::from_secs(minutes * 60));
                 });
@@ -911,6 +977,13 @@ fn describe(meta: &Meta) -> String {
     )
 }
 
+/// Asks before a job stops; stopped, it leaves Operations.
+fn ask_stop(queue: &Queue, id: u64, title: &str, window: &mut Window, cx: &mut App) {
+    let queue = queue.clone();
+    let text = sc_core::t!("operations.stop.question", title = title);
+    crate::dialogs::dialog_window::question(sc_core::t!("operations.stop.title"), text, sc_core::t!("operations.stop.button"), false, window, cx, move |_, _| queue.cancel(id));
+}
+
 /// A waiting job dragged in the Operations list, to wait elsewhere.
 #[derive(Clone, Copy)]
 struct JobDrag(u64);
@@ -984,14 +1057,15 @@ impl Commander {
 
     /// Running and waiting jobs in queue order, then finished ones, newest first.
     pub(crate) fn render_operations(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
-        let jobs = self.transfers.queue.jobs();
-        let waiting: Rc<Vec<u64>> = Rc::new(jobs.iter().filter(|job| job.status == Status::Waiting).map(|job| job.id).collect());
-        let (unfinished, finished): (Vec<&JobView>, Vec<&JobView>) = jobs.iter().partition(|job| !job.status.finished());
-        let rows: Vec<AnyElement> = unfinished.into_iter().chain(finished.iter().rev().copied()).map(|job| self.render_job(job, waiting.clone(), cx).into_any_element()).collect();
+        let listed = &self.transfers.listed;
+        let staying = || listed.iter().filter(|row| !row.leaving).map(|row| &row.job);
+        let waiting: Rc<Vec<u64>> = Rc::new(staying().filter(|job| job.status == Status::Waiting).map(|job| job.id).collect());
+        let finished = staying().any(|job| job.status.finished());
+        let rows: Vec<AnyElement> = listed.iter().map(|row| row.reveal(self.render_job(&row.job, waiting.clone(), cx).into_any_element())).collect();
         let theme = cx.theme();
         let queue = self.transfers.queue.clone();
         let list = v_flex().id("operations").flex_1().min_h_0().overflow_y_scroll().px_1().gap_0p5().children(rows);
-        let list = match jobs.is_empty() {
+        let list = match listed.is_empty() {
             true => list.child(div().p_2().text_color(theme.muted_foreground).child(sc_core::t!("operations.empty"))),
             false => list,
         };
@@ -1001,7 +1075,7 @@ impl Commander {
             .icon(Icon::new(gpui_kit::assets::IconName::Settings))
             .tooltip(sc_core::t!("operations.settings_tooltip"))
             .on_click(cx.listener(|this, _, window, cx| this.open_settings_at("Operations", window, cx)));
-        let clear = (!finished.is_empty()).then(|| Button::new("operations-clear").ghost().small().label(sc_core::t!("operations.clear")).on_click(move |_, _, _| queue.clear_finished()));
+        let clear = finished.then(|| Button::new("operations-clear").ghost().small().label(sc_core::t!("operations.clear")).on_click(move |_, _, _| queue.clear_finished()));
         v_flex().size_full().child(list).child(h_flex().px_1().pt_1().child(settings).child(div().flex_1()).children(clear))
     }
 
@@ -1023,8 +1097,8 @@ impl Commander {
         let running = job.status == Status::Running;
         let is_waiting = job.status == Status::Waiting;
         let cancel = (!job.status.finished()).then(|| {
-            let queue = queue.clone();
-            Button::new(("job-cancel", id)).ghost().xsmall().icon(IconName::Close).tooltip(sc_core::t!("operations.job.cancel_tooltip")).on_click(move |_, _, _| queue.cancel(id))
+            let (queue, title) = (queue.clone(), job.title.clone());
+            Button::new(("job-cancel", id)).ghost().xsmall().icon(IconName::Close).tooltip(sc_core::t!("operations.job.cancel_tooltip")).on_click(move |_, window, cx| ask_stop(&queue, id, &title, window, cx))
         });
         let title = job.title.clone();
         let target = theme.drop_target;
@@ -1061,15 +1135,15 @@ impl Commander {
             let queue = queue.clone();
             gpui_kit::component::menu::PopupMenuItem::new(label).on_click(move |_, _, _| queue.reorder(id, by))
         };
-        let (menu_queue, going) = (self.transfers.queue.clone(), !job.status.finished());
+        let (menu_queue, going, menu_title) = (self.transfers.queue.clone(), !job.status.finished(), job.title.clone());
         row.context_menu(move |menu, _, _| {
-            let queue = menu_queue.clone();
+            let (queue, title) = (menu_queue.clone(), menu_title.clone());
             let menu = match is_waiting {
                 true => menu.item(step(-1, sc_core::t!("operations.menu.move_up"))).item(step(1, sc_core::t!("operations.menu.move_down"))).separator(),
                 false => menu,
             };
             match going {
-                true => menu.item(gpui_kit::component::menu::PopupMenuItem::new(sc_core::t!("operations.menu.cancel")).on_click(move |_, _, _| queue.cancel(id))),
+                true => menu.item(gpui_kit::component::menu::PopupMenuItem::new(sc_core::t!("operations.menu.cancel")).on_click(move |_, window, cx| ask_stop(&queue, id, &title, window, cx))),
                 false => menu.item(gpui_kit::component::menu::PopupMenuItem::new(sc_core::t!("operations.menu.clear")).on_click(move |_, _, _| queue.clear_finished())),
             }
         })

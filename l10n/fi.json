@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Tehtäväjonon asetukset"
   },
+  "operations.stop.button": {
+    "message": "Pysäytä"
+  },
+  "operations.stop.question": {
+    "message": "Pysäytetäänkö ”{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Pysäytä tehtävä"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# epäonnistui} other {# epäonnistui}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Tyhjennä valmiit tehtävät, kun on kulunut"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: heti kun ne valmistuvat. Epäonnistuneet ja perutut säilyvät, kunnes ne tyhjennetään."
+  "settings.queue.clear_after_note": {
+    "message": "0: heti kun ne valmistuvat. Perutut poistuvat saman tien, epäonnistuneet säilyvät, kunnes ne tyhjennetään."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuuttia"

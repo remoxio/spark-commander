@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Cài đặt hàng đợi thao tác"
   },
+  "operations.stop.button": {
+    "message": "Dừng"
+  },
+  "operations.stop.question": {
+    "message": "Dừng “{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Dừng thao tác"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {# lỗi}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Xóa thao tác đã xong sau"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: ngay khi xong. Thao tác bị lỗi hoặc bị hủy vẫn được giữ đến khi bạn xóa."
+  "settings.queue.clear_after_note": {
+    "message": "0: ngay khi xong. Thao tác bị hủy được xóa lập tức, thao tác bị lỗi vẫn được giữ đến khi bạn xóa."
   },
   "settings.queue.clear_after_unit": {
     "message": "phút"

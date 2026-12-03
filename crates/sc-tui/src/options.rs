@@ -100,7 +100,7 @@ fn form(page: usize, settings: &Settings) -> Form {
         4 => {
             let queue = &settings.queue;
             form.text(&format!("{} ({})", t!("settings.queue.clear_after"), t!("settings.queue.clear_after_unit")), &queue.clear_after_minutes.to_string(), Vec::new())
-                .note(&t!("settings.queue.clear_after_help"))
+                .note(&t!("settings.queue.clear_after_note"))
                 .text(&format!("{} ({})", t!("settings.queue.download_limit"), t!("settings.queue.download_limit_unit")), &queue.download_limit_kb.to_string(), Vec::new())
                 .note(&t!("settings.queue.download_limit_help"))
         }

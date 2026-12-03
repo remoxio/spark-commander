@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "作業佇列設定"
   },
+  "operations.stop.button": {
+    "message": "停止"
+  },
+  "operations.stop.question": {
+    "message": "停止「{title}」？"
+  },
+  "operations.stop.title": {
+    "message": "停止作業"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {# 個失敗}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "已完成的作業在多久後清除"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0：完成後立即清除。失敗及已取消的作業會保留到手動清除為止。"
+  "settings.queue.clear_after_note": {
+    "message": "0：完成後立即清除。已取消的作業會立即移除，失敗的作業會保留到手動清除為止。"
   },
   "settings.queue.clear_after_unit": {
     "message": "分鐘"

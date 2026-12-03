@@ -3219,6 +3219,18 @@
     "description": "Tooltip of the gear button under the sidebar's Operations list.",
     "message": "Operation queue settings"
   },
+  "operations.stop.button": {
+    "description": "The confirming button of Stop Operation: stops the job. The other button is Cancel (the job goes on), so this must not be the language's word for Cancel. Keep it short.",
+    "message": "Stop"
+  },
+  "operations.stop.question": {
+    "description": "The question of Stop Operation. {title} is the job's title, as 'Copy 3 files to Documents'; keep the placeholder as it is and use the language's own quotation marks around it. A stopped job leaves the Operations list.",
+    "message": "Stop “{title}”?"
+  },
+  "operations.stop.title": {
+    "description": "Title of the question asked when the × button of a running or waiting job in the sidebar's Operations list is clicked, or its context menu's Cancel. Title case where the language uses it. Keep it short.",
+    "message": "Stop Operation"
+  },
   "operations.summary.failed": {
     "description": "The sidebar's Operations header: how many jobs failed (1). Joined to the others with a dot. Keep it short.",
     "message": "{count, plural, one {# failed} other {# failed}}"
@@ -5551,9 +5563,9 @@
     "description": "Settings › Operations: the text before a number field; the unit (minutes) follows the field.",
     "message": "Clear done operations after"
   },
-  "settings.queue.clear_after_help": {
-    "description": "Settings › Operations: a note under Clear done operations after.",
-    "message": "0: as soon as they finish. Failed and cancelled ones stay until cleared."
+  "settings.queue.clear_after_note": {
+    "description": "Settings › Operations: a note under 'Clear done operations after' (a number of minutes). Says that 0 means as soon as they finish, that cancelled operations leave the list at once, and that failed ones stay until the user clears them.",
+    "message": "0: as soon as they finish. Cancelled ones go at once, failed ones stay until cleared."
   },
   "settings.queue.clear_after_unit": {
     "description": "Settings › Operations: the unit after the field of Clear done operations after; keep it short.",

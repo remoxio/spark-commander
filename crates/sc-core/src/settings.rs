@@ -178,7 +178,7 @@ pub struct Settings {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct QueueSettings {
-    /// Minutes a done operation stays listed; 0: none. Failed and cancelled ones stay until cleared.
+    /// Minutes a done operation stays listed; 0: none. Cancelled ones go at once, failed ones stay until cleared.
     pub clear_after_minutes: u32,
     /// Download from Link's speed limit in KB/s; 0: none.
     pub download_limit_kb: u64,

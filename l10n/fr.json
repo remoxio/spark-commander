@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Réglages de la file d’attente"
   },
+  "operations.stop.button": {
+    "message": "Arrêter"
+  },
+  "operations.stop.question": {
+    "message": "Arrêter « {title} » ?"
+  },
+  "operations.stop.title": {
+    "message": "Arrêter l’opération"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# en échec} other {# en échec}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Effacer les opérations terminées après"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0 : dès qu’elles sont terminées. Celles en échec ou annulées restent jusqu’à ce qu’on les efface."
+  "settings.queue.clear_after_note": {
+    "message": "0 : dès qu’elles sont terminées. Celles annulées disparaissent aussitôt, celles en échec restent jusqu’à ce qu’on les efface."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutes"

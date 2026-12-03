@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Nastavitve čakalne vrste opravil"
   },
+  "operations.stop.button": {
+    "message": "Ustavi"
+  },
+  "operations.stop.question": {
+    "message": "Ustavim „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Ustavi opravilo"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# neuspešno} two {# neuspešni} few {# neuspešna} other {# neuspešnih}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Počisti končana opravila po"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: takoj, ko se končajo. Neuspešna in preklicana ostanejo, dokler jih ne počistite."
+  "settings.queue.clear_after_note": {
+    "message": "0: takoj, ko se končajo. Preklicana se odstranijo nemudoma, neuspešna ostanejo, dokler jih ne počistite."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutah"

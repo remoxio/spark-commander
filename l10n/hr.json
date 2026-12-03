@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Postavke reda operacija"
   },
+  "operations.stop.button": {
+    "message": "Zaustavi"
+  },
+  "operations.stop.question": {
+    "message": "Želite li zaustaviti „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Zaustavi operaciju"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# neuspješna} few {# neuspješne} other {# neuspješnih}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Ukloni završene operacije nakon"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: čim završe. Neuspjele i otkazane ostaju dok se ne uklone."
+  "settings.queue.clear_after_note": {
+    "message": "0: čim završe. Otkazane nestaju odmah, neuspjele ostaju dok se ne uklone."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuta"

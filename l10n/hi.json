@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "ऑपरेशन कतार की सेटिंग"
   },
+  "operations.stop.button": {
+    "message": "रोकें"
+  },
+  "operations.stop.question": {
+    "message": "“{title}” रोकें?"
+  },
+  "operations.stop.title": {
+    "message": "ऑपरेशन रोकें"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# विफल} other {# विफल}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "पूरे हुए ऑपरेशन इतने समय बाद हटाएं"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: पूरा होते ही। विफल और रद्द किए गए ऑपरेशन हटाए जाने तक बने रहते हैं।"
+  "settings.queue.clear_after_note": {
+    "message": "0: पूरा होते ही। रद्द किए गए ऑपरेशन तुरंत हट जाते हैं, विफल ऑपरेशन हटाए जाने तक बने रहते हैं।"
   },
   "settings.queue.clear_after_unit": {
     "message": "मिनट"

@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "操作队列设置"
   },
+  "operations.stop.button": {
+    "message": "停止"
+  },
+  "operations.stop.question": {
+    "message": "停止“{title}”？"
+  },
+  "operations.stop.title": {
+    "message": "停止操作"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {# 个失败}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "已完成的操作保留时长"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0：完成后立即清除。失败和已取消的操作会一直保留，直到手动清除。"
+  "settings.queue.clear_after_note": {
+    "message": "0：完成后立即清除。已取消的操作会立即移除，失败的操作会一直保留，直到手动清除。"
   },
   "settings.queue.clear_after_unit": {
     "message": "分钟"

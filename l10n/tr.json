@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "İşlem kuyruğu ayarları"
   },
+  "operations.stop.button": {
+    "message": "Durdur"
+  },
+  "operations.stop.question": {
+    "message": "“{title}” durdurulsun mu?"
+  },
+  "operations.stop.title": {
+    "message": "İşlemi durdur"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# başarısız} other {# başarısız}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Biten işlemleri temizleme süresi:"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: biter bitmez. Başarısız ve iptal edilenler temizlenene kadar kalır."
+  "settings.queue.clear_after_note": {
+    "message": "0: biter bitmez. İptal edilenler hemen kaldırılır, başarısız olanlar temizlenene kadar kalır."
   },
   "settings.queue.clear_after_unit": {
     "message": "dakika"

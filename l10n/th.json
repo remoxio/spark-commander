@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "การตั้งค่าคิวการดำเนินการ"
   },
+  "operations.stop.button": {
+    "message": "หยุด"
+  },
+  "operations.stop.question": {
+    "message": "หยุด “{title}” หรือไม่"
+  },
+  "operations.stop.title": {
+    "message": "หยุดการดำเนินการ"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {ล้มเหลว #}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "ล้างการดำเนินการที่เสร็จแล้วหลังจาก"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: ทันทีที่เสร็จ รายการที่ล้มเหลวและถูกยกเลิกจะคงอยู่จนกว่าจะล้าง"
+  "settings.queue.clear_after_note": {
+    "message": "0: ทันทีที่เสร็จ รายการที่ถูกยกเลิกจะถูกนำออกเลย ส่วนรายการที่ล้มเหลวจะคงอยู่จนกว่าจะล้าง"
   },
   "settings.queue.clear_after_unit": {
     "message": "นาที"

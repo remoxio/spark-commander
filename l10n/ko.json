@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "작업 대기열 설정"
   },
+  "operations.stop.button": {
+    "message": "중지"
+  },
+  "operations.stop.question": {
+    "message": "“{title}” 작업을 중지하시겠습니까?"
+  },
+  "operations.stop.title": {
+    "message": "작업 중지"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, other {#개 실패}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "완료된 작업 자동 지우기:"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: 끝나는 즉시 지웁니다. 실패하거나 취소된 작업은 직접 지울 때까지 남습니다."
+  "settings.queue.clear_after_note": {
+    "message": "0: 끝나는 즉시 지웁니다. 취소된 작업은 바로 사라지고, 실패한 작업은 직접 지울 때까지 남습니다."
   },
   "settings.queue.clear_after_unit": {
     "message": "분 후"

@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Nastavenia radu operácií"
   },
+  "operations.stop.button": {
+    "message": "Zastaviť"
+  },
+  "operations.stop.question": {
+    "message": "Zastaviť „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Zastaviť operáciu"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# zlyhala} few {# zlyhali} other {# zlyhalo}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Vymazať dokončené operácie po"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: hneď po dokončení. Neúspešné a zrušené zostanú, kým ich nevymažete."
+  "settings.queue.clear_after_note": {
+    "message": "0: hneď po dokončení. Zrušené zmiznú okamžite, neúspešné zostanú, kým ich nevymažete."
   },
   "settings.queue.clear_after_unit": {
     "message": "minútach"

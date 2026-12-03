@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Configurações da fila de operações"
   },
+  "operations.stop.button": {
+    "message": "Parar"
+  },
+  "operations.stop.question": {
+    "message": "Parar “{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Parar operação"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# falhou} other {# falharam}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Limpar operações concluídas após"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: assim que terminarem. As que falharam ou foram canceladas ficam até serem limpas."
+  "settings.queue.clear_after_note": {
+    "message": "0: assim que terminarem. As canceladas saem imediatamente, as que falharam ficam até serem limpas."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutos"

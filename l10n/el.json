@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Ρυθμίσεις ουράς λειτουργιών"
   },
+  "operations.stop.button": {
+    "message": "Διακοπή"
+  },
+  "operations.stop.question": {
+    "message": "Διακοπή της λειτουργίας «{title}»;"
+  },
+  "operations.stop.title": {
+    "message": "Διακοπή λειτουργίας"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# απέτυχε} other {# απέτυχαν}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Εκκαθάριση ολοκληρωμένων λειτουργιών μετά από"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: μόλις ολοκληρωθούν. Όσες απέτυχαν ή ακυρώθηκαν παραμένουν μέχρι να εκκαθαριστούν."
+  "settings.queue.clear_after_note": {
+    "message": "0: μόλις ολοκληρωθούν. Όσες ακυρώθηκαν αφαιρούνται αμέσως, όσες απέτυχαν παραμένουν μέχρι να εκκαθαριστούν."
   },
   "settings.queue.clear_after_unit": {
     "message": "λεπτά"

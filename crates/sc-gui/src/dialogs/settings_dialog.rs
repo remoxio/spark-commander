@@ -911,7 +911,7 @@ impl SettingsDialog {
         GroupBox::new().child(
             v_flex()
                 .gap_4()
-                .child(row(t!("settings.queue.clear_after"), &self.clear_after, t!("settings.queue.clear_after_unit"), t!("settings.queue.clear_after_help")))
+                .child(row(t!("settings.queue.clear_after"), &self.clear_after, t!("settings.queue.clear_after_unit"), t!("settings.queue.clear_after_note")))
                 .child(row(t!("settings.queue.download_limit"), &self.download_limit, t!("settings.queue.download_limit_unit"), t!("settings.queue.download_limit_help"))),
         )
     }

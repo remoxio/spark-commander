@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Nastavení fronty operací"
   },
+  "operations.stop.button": {
+    "message": "Zastavit"
+  },
+  "operations.stop.question": {
+    "message": "Zastavit „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Zastavit operaci"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# selhala} few {# selhaly} other {# selhalo}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Vymazat dokončené operace po"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: hned po dokončení. Neúspěšné a zrušené zůstanou, dokud je nevymažete."
+  "settings.queue.clear_after_note": {
+    "message": "0: hned po dokončení. Zrušené zmizí ihned, neúspěšné zůstanou, dokud je nevymažete."
   },
   "settings.queue.clear_after_unit": {
     "message": "minutách"

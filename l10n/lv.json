@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Darbību rindas iestatījumi"
   },
+  "operations.stop.button": {
+    "message": "Apturēt"
+  },
+  "operations.stop.question": {
+    "message": "Apturēt „{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Apturēt darbību"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, zero {# neizdevās} one {# neizdevās} other {# neizdevās}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Notīrīt pabeigtās darbības pēc"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: tiklīdz tās beidzas. Neizdevušās un atceltās paliek, līdz tās notīra."
+  "settings.queue.clear_after_note": {
+    "message": "0: tiklīdz tās beidzas. Atceltās tiek noņemtas uzreiz, neizdevušās paliek, līdz tās notīra."
   },
   "settings.queue.clear_after_unit": {
     "message": "minūtēm"

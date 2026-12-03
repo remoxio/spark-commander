@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Operacijų eilės nustatymai"
   },
+  "operations.stop.button": {
+    "message": "Stabdyti"
+  },
+  "operations.stop.question": {
+    "message": "Stabdyti „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Stabdyti operaciją"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# nepavyko} few {# nepavyko} other {# nepavyko}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Išvalyti atliktas operacijas po"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: iškart, kai baigiamos. Nepavykusios ir atšauktos lieka, kol jas išvalysite."
+  "settings.queue.clear_after_note": {
+    "message": "0: iškart, kai baigiamos. Atšauktos pašalinamos iš karto, nepavykusios lieka, kol jas išvalysite."
   },
   "settings.queue.clear_after_unit": {
     "message": "min."

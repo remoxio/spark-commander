@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Instellingen van de bewerkingswachtrij"
   },
+  "operations.stop.button": {
+    "message": "Stoppen"
+  },
+  "operations.stop.question": {
+    "message": "“{title}” stoppen?"
+  },
+  "operations.stop.title": {
+    "message": "Bewerking stoppen"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# mislukt} other {# mislukt}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Voltooide bewerkingen wissen na"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: zodra ze klaar zijn. Mislukte en geannuleerde blijven staan tot ze worden gewist."
+  "settings.queue.clear_after_note": {
+    "message": "0: zodra ze klaar zijn. Geannuleerde verdwijnen meteen, mislukte blijven staan tot ze worden gewist."
   },
   "settings.queue.clear_after_unit": {
     "message": "minuten"

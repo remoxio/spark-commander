@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Подешавања реда операција"
   },
+  "operations.stop.button": {
+    "message": "Заустави"
+  },
+  "operations.stop.question": {
+    "message": "Зауставити „{title}“?"
+  },
+  "operations.stop.title": {
+    "message": "Заустављање операције"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {# неуспешан} few {# неуспешна} other {# неуспешних}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Уклони завршене операције након"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: чим се заврше. Неуспешне и отказане остају док се не уклоне."
+  "settings.queue.clear_after_note": {
+    "message": "0: чим се заврше. Отказане се уклањају одмах, неуспешне остају док се не уклоне."
   },
   "settings.queue.clear_after_unit": {
     "message": "минута"

@@ -2414,6 +2414,15 @@
   "operations.settings_tooltip": {
     "message": "Setările cozii de operații"
   },
+  "operations.stop.button": {
+    "message": "Opriți"
+  },
+  "operations.stop.question": {
+    "message": "Opriți „{title}”?"
+  },
+  "operations.stop.title": {
+    "message": "Opriți operația"
+  },
   "operations.summary.failed": {
     "message": "{count, plural, one {eșuate: #} few {eșuate: #} other {eșuate: #}}"
   },
@@ -4163,8 +4172,8 @@
   "settings.queue.clear_after": {
     "message": "Eliminați operațiile finalizate după"
   },
-  "settings.queue.clear_after_help": {
-    "message": "0: imediat ce se termină. Cele eșuate și anulate rămân până le eliminați."
+  "settings.queue.clear_after_note": {
+    "message": "0: imediat ce se termină. Cele anulate dispar pe loc, cele eșuate rămân până le eliminați."
   },
   "settings.queue.clear_after_unit": {
     "message": "minute"
