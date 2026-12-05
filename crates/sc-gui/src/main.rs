@@ -294,6 +294,7 @@ fn main() {
         cx.set_app_identity("Remoxio.SparkCommander", "Spark Commander");
         gpui_kit::init(cx);
         cx.set_global(gpui_kit::component::dialog::CancelLabel(|| sc_core::t!("alert.cancel").into()));
+        cx.set_global(gpui_look::frame::AppWindow { app_id: "sparkcommander".into(), icon: window_icon() });
         if sc_core::system::theme::button_order() != sc_core::system::theme::ButtonOrder::MainLast {
             cx.set_global(gpui_kit::component::dialog::MainButtonFirst);
         }
