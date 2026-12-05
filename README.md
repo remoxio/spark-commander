@@ -27,7 +27,11 @@ GPL.
 **Files**
 - Copy and move in the background, queued, with undo and redo; a broken copy
   picks up where it stopped. The sidebar's Operations list shows each one,
-  stopped from its × after asking; delete to the trash or for good.
+  stopped from its × after asking; delete to the trash or for good. Their
+  progress also fills the app's taskbar button on Windows, KDE Plasma and
+  Cinnamon, its icon in Ubuntu's dock (and Dash to Dock, Dash to Panel or
+  Plank on GNOME), and its Dock icon on macOS; GNOME without such a dock,
+  Xfce, MATE, Budgie, LXQt and COSMIC have no place for it.
 - Find Files (also in its own window): by name, text, size, date and
   attributes, or duplicates by name, size or content, the folders walked on
   every core; the results sort by any column and go to a panel. On Windows,

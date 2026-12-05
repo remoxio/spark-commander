@@ -69,6 +69,8 @@ pub struct Transfers {
     /// Operations' rows, and the queue's version they show.
     listed: Vec<Row>,
     listed_version: u64,
+    /// What the taskbar button last showed.
+    taskbar: sc_core::system::taskbar::State,
 }
 
 /// How long a row of Operations takes to come in or go out.
@@ -462,6 +464,7 @@ impl Commander {
                     .await;
                 let watched = this.update_in(cx, |this, window, cx| {
                     this.queue_changed(window, cx);
+                    this.show_on_taskbar(window);
                     // Before they are forgotten: a done or cancelled one shows so, then goes.
                     if this.transfers.relist() {
                         cx.notify();
@@ -999,6 +1002,12 @@ fn done_part(progress: &sc_core::ops::Progress) -> Option<f32> {
     Some(part.clamp(0., 1.))
 }
 
+/// How far the running jobs are together, 0 to 1; none while all count.
+fn running_done(jobs: &[JobView]) -> Option<f32> {
+    let parts: Vec<f32> = jobs.iter().filter(|job| job.status == Status::Running).filter_map(|job| done_part(&job.progress)).collect();
+    (!parts.is_empty()).then(|| parts.iter().sum::<f32>() / parts.len() as f32)
+}
+
 /// `1:05:00`, `4:10`, `12 s`.
 fn duration_text(seconds: u64) -> String {
     match seconds {
@@ -1038,8 +1047,7 @@ impl Commander {
         let jobs = self.transfers.queue.jobs();
         let count = |status: Status| jobs.iter().filter(|job| job.status == status).count();
         let (running, waiting, failed) = (count(Status::Running), count(Status::Waiting), count(Status::Failed));
-        let parts: Vec<f32> = jobs.iter().filter(|job| job.status == Status::Running).filter_map(|job| done_part(&job.progress)).collect();
-        let done = (!parts.is_empty()).then(|| parts.iter().sum::<f32>() / parts.len() as f32);
+        let done = running_done(&jobs);
         let mut text = Vec::new();
         match done {
             Some(done) => text.push(format!("{:.0}%", done * 100.)),
@@ -1053,6 +1061,32 @@ impl Commander {
             text.push(sc_core::t!("operations.summary.failed", count = failed));
         }
         (!text.is_empty()).then(|| (text.join(" · "), done))
+    }
+
+    /// The running jobs' progress on the window's taskbar button, by the percent.
+    fn show_on_taskbar(&mut self, window: &Window) {
+        use sc_core::system::taskbar::{self, State};
+        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+
+        let jobs = self.transfers.queue.jobs();
+        let done = running_done(&jobs).map(|done| (done * 100.).round() / 100.);
+        let mut running = jobs.iter().filter(|job| job.status == Status::Running).peekable();
+        let state = match done {
+            _ if running.peek().is_none() => State::Off,
+            done if running.any(|job| job.question.is_some()) => State::Asking(done.unwrap_or(0.)),
+            Some(done) => State::Running(done),
+            None => State::Counting,
+        };
+        if state == self.transfers.taskbar {
+            return;
+        }
+        self.transfers.taskbar = state;
+        let id = match HasWindowHandle::window_handle(window).map(|handle| handle.as_raw()) {
+            Ok(RawWindowHandle::Win32(handle)) => handle.hwnd.get() as u64,
+            Ok(RawWindowHandle::Xcb(handle)) => u64::from(handle.window.get()),
+            _ => 0,
+        };
+        taskbar::show(id, state);
     }
 
     /// Running and waiting jobs in queue order, then finished ones, newest first.

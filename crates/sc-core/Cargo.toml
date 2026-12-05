@@ -83,12 +83,17 @@ glow = "0.17"
 # The trash by the system's call, which says where it put each, for Undo; the trash crate builds it already.
 # NetFS mounts SMB and NFS shares, as Finder does, by CoreFoundation's types.
 [target.'cfg(target_os = "macos")'.dependencies]
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSError", "NSFileManager", "NSString", "NSURL"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSError", "NSFileManager", "NSGeometry", "NSString", "NSURL"] }
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFArray", "CFBase", "CFDictionary", "CFNumber", "CFString", "CFURL"] }
+# The operations' progress on the Dock's icon; GPUI builds them already.
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "objc2-core-foundation", "NSApplication", "NSControl", "NSDockTile", "NSImage", "NSImageView", "NSProgressIndicator", "NSResponder", "NSView"] }
 
 # The file manager's own properties dialog (FileManager1), and answering as one; the keyring builds it already.
+# The taskbar's progress on Cinnamon, an X11 window property; GPUI builds it already.
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
 zbus = "5"
+x11rb = "0.13"
 
 # Explorer's context menu for files, as Total Commander shows it; GPUI builds it already.
 [target.'cfg(windows)'.dependencies]

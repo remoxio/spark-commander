@@ -18,6 +18,7 @@ pub mod shell_icon;
 pub mod shell_menu;
 pub mod shells;
 pub mod tags;
+pub mod taskbar;
 pub use desktop_look::theme;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub use desktop_look::toolkit_style;
