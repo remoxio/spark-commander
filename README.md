@@ -113,8 +113,10 @@ macOS, and scmd in both its skins](docs/screenshots.md).
 
 ## Download
 
-There is no packaged release yet: build it from source as below. The
-packaging scripts for each system are in [`packaging/`](packaging).
+[The releases](https://github.com/remoxio/spark-commander/releases) have it for
+Linux (x86_64 and ARM64) and macOS (Apple silicon and Intel); Windows' is to
+come. Or build it from source as below; the packaging scripts for each system
+are in [`packaging/`](packaging).
 
 ## Building from source
 
