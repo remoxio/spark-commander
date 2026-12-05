@@ -7770,7 +7770,7 @@ dependencies = [
 
 [[package]]
 name = "sc-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -7824,7 +7824,7 @@ dependencies = [
 
 [[package]]
 name = "sc-gui"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "alacritty_terminal",
  "block2 0.6.2",
@@ -7848,7 +7848,7 @@ dependencies = [
 
 [[package]]
 name = "sc-tui"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "base64 0.22.1",
  "image",
