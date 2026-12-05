@@ -2941,11 +2941,11 @@ impl Render for Commander {
         self.window_active = window.is_window_active();
         self.trim_thumbnails(window);
         let vertical = self.vertical;
-        // Panel keys stay out of the menu bar and rest while a path is typed.
+        // Panel keys stay out of the menu bar and rest while a path or name is typed (Space, numpad -).
         let panels = div()
             .flex()
             .map(|el| if vertical { el.flex_col() } else { el.flex_row() })
-            .when(self.path_edit.is_none(), |el| el.key_context(CONTEXT))
+            .when(self.path_edit.is_none() && self.renaming.is_none(), |el| el.key_context(CONTEXT))
             .track_focus(&self.focus)
             .on_key_down(cx.listener(Self::quick_search))
             .relative()
