@@ -23,4 +23,4 @@ RUN cd /tmp && curl -fsSLO https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-
 # mpv's generators run `python3`, and need 3.9: found first on PATH; apt keeps /usr/bin/python3 (3.8).
 RUN ln -s /usr/bin/python3.9 /usr/local/bin/python3
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH PYTHON=python3.9
-RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.99.0 && chmod -R a+rX /opt/rustup /opt/cargo
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.100.1 && chmod -R a+rX /opt/rustup /opt/cargo

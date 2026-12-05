@@ -4,6 +4,8 @@ description = "Spark Commander's desktop window"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+# GPUI needs it.
+rust-version = "1.100"
 
 [[bin]]
 name = "sparkcommander"
