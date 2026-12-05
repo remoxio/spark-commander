@@ -5,10 +5,10 @@
 # machine builds them all. `./build.sh linux-x86_64` builds one.
 set -eu
 cd "$(dirname "$0")"
-TAG=v1.75.2
+TAG=v1.76.0
 # Ours, raised when main.go changes: the add-on is <TAG>-<OURS>, so installed ones update.
-OURS=2
-COMMIT=be8d6044eacb843b74d335db0c5fbe09222031fe
+OURS=1
+COMMIT=e982ff36668f5130d94b4f70409babb3d964df42
 HERE=$(pwd)
 SRC=$HERE/.build/rclone
 if [ ! -d "$SRC" ]; then

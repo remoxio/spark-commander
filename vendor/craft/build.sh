@@ -28,9 +28,9 @@ case $PLATFORM in
     # From an x86_64 Linux too, with that target's linker (packaging/linux/Dockerfile.arm64).
     linux-aarch64) TARGET=aarch64-unknown-linux-gnu OUTDIR=$TARGET/release ;;
 esac
-TOOLS="wordcraft:v0.18.1:079f478bd85df7bcc567e3bafa7d7219096f9c3c
-gridcraft:v0.19.1:476448d7d9f3a5f8e93fcf7d98b47fd52293fe7f
-deckcraft:v0.18.1:7cc73ab1895ed2e30c8afbcada20c70b9ea0a440"
+TOOLS="wordcraft:v0.20.1:f2e6403b9cf5284ea13101187aa365842a438f8e
+gridcraft:v0.20.0:fc9fd456b70041e7beced6d295085b83349c3ea3
+deckcraft:v0.20.0:99f845c691382f9d6e38d224cd19b617ac49096d"
 mkdir -p "$HERE/$PLATFORM"
 for tool in $TOOLS; do
     name=${tool%%:*}
