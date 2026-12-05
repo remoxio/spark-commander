@@ -11,7 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 # Colours for the editor: every language GPUI Kit highlights.
-gpui-kit = { version = "0.7.3", features = ["tree-sitter-languages"] }
+gpui-kit = { version = "0.12.0", features = ["tree-sitter-languages"] }
 # And XML's, which GPUI Kit lacks: its grammar, for GPUI Kit's tree-sitter.
 tree-sitter = "0.26"
 tree-sitter-xml = "0.7"
@@ -27,6 +27,8 @@ gpui-look.workspace = true
 alacritty_terminal = { version = "0.26", default-features = false }
 # The window's handle: the taskbar's progress, Explorer's menu, macOS's NSView; GPUI builds it already.
 raw-window-handle = "0.6"
+# Find Files' date picker's days; GPUI Kit builds it already.
+jiff = "1"
 
 # The name on macOS's menu bar when run without a bundle, applications' own
 # icons; GPUI builds them already.

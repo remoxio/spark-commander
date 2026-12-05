@@ -193,7 +193,7 @@ impl ToolsDialog {
         if key.key == "escape" && !key.modifiers.modified() {
             return;
         }
-        let key = key.unparse();
+        let key = key.unparse(keys_dialog::OS);
         let shown = keys_dialog::shown(&key);
         let command = self.commander.read_with(cx, |this, _| this.settings.keys.command_of(&key)).ok().flatten();
         let other = self.tools.iter().enumerate().find(|(ix, tool)| Some(*ix) != self.selected && tool.key == key).map(|(_, tool)| tool.name.clone());

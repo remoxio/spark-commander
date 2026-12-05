@@ -21,7 +21,7 @@ pub trait Source: 'static {
     fn lines(&self, rows: Range<usize>, cx: &App) -> Vec<String>;
     /// Scrolls so `first` is the first row in view.
     fn scroll_to(&self, first: f32, cx: &mut App);
-    fn wheel(&self, event: &ScrollWheelEvent, window: &mut Window, cx: &mut App);
+    fn wheel(&self, event: &ScrollEvent, window: &mut Window, cx: &mut App);
 }
 
 pub struct Position {
@@ -170,7 +170,7 @@ impl Render for Minimap {
                 MouseButton::Left,
                 cx.listener(|this, _, _, _| this.grab = None),
             )
-            .on_scroll_wheel(
+            .on_scroll(
                 cx.listener(|this, event, window, cx| this.source.wheel(event, window, cx)),
             )
             .child(

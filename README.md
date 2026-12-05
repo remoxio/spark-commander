@@ -118,7 +118,7 @@ packaging scripts for each system are in [`packaging/`](packaging).
 
 ## Building from source
 
-You need a recent stable [Rust](https://rustup.rs) (edition 2024) and, on
+You need [Rust](https://rustup.rs) 1.100 or newer (GPUI needs it) and, on
 Linux, the development files of the usual desktop libraries. On Debian and
 Ubuntu:
 

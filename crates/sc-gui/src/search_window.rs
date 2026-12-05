@@ -262,7 +262,7 @@ impl FindFiles {
             }
         };
         let day = |state: &Entity<DatePickerState>| match state.read(cx).date_time() {
-            DateTime::Single(Some(time)) => Ok(time.date().format("%Y-%m-%d").to_string()),
+            DateTime::Single(Some(time)) => Ok(time.date().to_string()),
             _ => Err(t!("search.error.between_days")),
         };
         let between = match self.between {
@@ -302,7 +302,7 @@ impl FindFiles {
         }
         self.between = false;
         if let Some((from, to)) = &query.between
-            && let (Some(from), Some(to)) = (search::day(from), search::day(to))
+            && let (Some(from), Some(to)) = (iso_day(from), iso_day(to))
         {
             self.between = true;
             self.from.update(cx, |state, cx| state.set_date(from, window, cx));
@@ -1252,4 +1252,9 @@ impl Drop for FindFiles {
     fn drop(&mut self) {
         self.stop_search();
     }
+}
+
+/// A saved day as the date picker takes it (jiff's), through its ISO text.
+fn iso_day(text: &str) -> Option<jiff::civil::Date> {
+    search::day(text)?.to_string().parse().ok()
 }

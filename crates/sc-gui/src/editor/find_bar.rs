@@ -49,10 +49,10 @@ pub fn bind_keys(cx: &mut App) {
         KeyBinding::new("alt-l", ToggleInSelection, keys),
         KeyBinding::new("alt-p", TogglePreserveCase, keys),
         KeyBinding::new("alt-enter", SelectAllMatches, keys),
-        KeyBinding::new("secondary-shift-1", ReplaceOne, keys),
+        KeyBinding::new(secondary!("shift-1"), ReplaceOne, keys),
         // Shift turns the 1 into an exclamation mark.
-        KeyBinding::new("secondary-!", ReplaceOne, keys),
-        KeyBinding::new("secondary-alt-enter", ReplaceAll, keys),
+        KeyBinding::new(secondary!("!"), ReplaceOne, keys),
+        KeyBinding::new(secondary!("alt-enter"), ReplaceAll, keys),
         KeyBinding::new("up", OlderSearch, keys),
         KeyBinding::new("down", NewerSearch, keys),
     ]);

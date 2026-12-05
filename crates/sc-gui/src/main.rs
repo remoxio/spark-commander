@@ -1,6 +1,13 @@
 // No console window beside the app on Windows.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+/// A built-in key with `secondary-` as the system has it: Cmd on macOS, Ctrl elsewhere.
+macro_rules! secondary {
+    ($key:literal) => {
+        if cfg!(target_os = "macos") { concat!("cmd-", $key) } else { concat!("ctrl-", $key) }
+    };
+}
+
 mod addons;
 mod appearance;
 mod asked;
@@ -365,7 +372,7 @@ fn main() {
         let saved = Session::load().ok().and_then(|session| session.window).and_then(|place| placed(place, cx));
         let display_id = saved.as_ref().and_then(|(_, display)| *display);
         let options = WindowOptions {
-            window_bounds: Some(with_shadow(saved.map_or_else(|| WindowBounds::centered(size(px(1200.), px(800.)), cx), |(bounds, _)| bounds), cx)),
+            window_bounds: Some(with_shadow(saved.map_or_else(|| WindowBounds::centered(None, size(px(1200.), px(800.)), cx), |(bounds, _)| bounds), cx)),
             display_id,
             titlebar: Some(TitlebarOptions {
                 title: Some("Spark Commander".into()),

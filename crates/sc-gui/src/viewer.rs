@@ -155,20 +155,20 @@ pub fn bind_keys(cx: &mut App) {
         KeyBinding::new("n", NextFile, keys),
         KeyBinding::new("p", PreviousFile, keys),
         KeyBinding::new("f2", Reload, keys),
-        KeyBinding::new("secondary-c", CopyText, keys),
-        KeyBinding::new("secondary-shift-c", CopyHex, keys),
-        KeyBinding::new("secondary-a", SelectAll, keys),
+        KeyBinding::new(secondary!("c"), CopyText, keys),
+        KeyBinding::new(secondary!("shift-c"), CopyHex, keys),
+        KeyBinding::new(secondary!("a"), SelectAll, keys),
         KeyBinding::new("f7", Find, keys),
         KeyBinding::new("f5", FindNext, keys),
         KeyBinding::new("shift-f5", FindPrevious, keys),
         // + is Shift and = on most keyboards; the keypad's too.
-        KeyBinding::new("secondary-=", ZoomIn, keys),
-        KeyBinding::new("secondary-+", ZoomIn, keys),
-        KeyBinding::new("secondary-shift-=", ZoomIn, keys),
-        KeyBinding::new("secondary-add", ZoomIn, keys),
-        KeyBinding::new("secondary--", ZoomOut, keys),
-        KeyBinding::new("secondary-subtract", ZoomOut, keys),
-        KeyBinding::new("secondary-0", ZoomReset, keys),
+        KeyBinding::new(secondary!("="), ZoomIn, keys),
+        KeyBinding::new(secondary!("+"), ZoomIn, keys),
+        KeyBinding::new(secondary!("shift-="), ZoomIn, keys),
+        KeyBinding::new(secondary!("add"), ZoomIn, keys),
+        KeyBinding::new(secondary!("-"), ZoomOut, keys),
+        KeyBinding::new(secondary!("subtract"), ZoomOut, keys),
+        KeyBinding::new(secondary!("0"), ZoomReset, keys),
     ]);
 }
 
@@ -478,7 +478,7 @@ impl minimap::Source for MarkdownMap {
         }
     }
 
-    fn wheel(&self, event: &ScrollWheelEvent, _: &mut Window, cx: &mut App) {
+    fn wheel(&self, event: &ScrollEvent, _: &mut Window, cx: &mut App) {
         if let Some(viewer) = self.0.upgrade() {
             viewer.update(cx, |this, cx| {
                 let scroll = &this.markdown_scroll;
@@ -520,7 +520,7 @@ impl minimap::Source for ViewerMap {
         }
     }
 
-    fn wheel(&self, event: &ScrollWheelEvent, window: &mut Window, cx: &mut App) {
+    fn wheel(&self, event: &ScrollEvent, window: &mut Window, cx: &mut App) {
         if let Some(viewer) = self.0.upgrade() {
             viewer.update(cx, |this, cx| this.wheel(event, window, cx));
         }
@@ -1069,7 +1069,7 @@ impl Viewer {
         cx.notify();
     }
 
-    fn wheel(&mut self, event: &ScrollWheelEvent, _: &mut Window, cx: &mut Context<Self>) {
+    fn wheel(&mut self, event: &ScrollEvent, _: &mut Window, cx: &mut Context<Self>) {
         let row = self.view.0.borrow().row();
         let delta = event.delta.pixel_delta(row);
         self.scroll(
@@ -1221,8 +1221,8 @@ impl Viewer {
     fn wheel_zoom(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let viewer = cx.entity().downgrade();
         let listen = move |bounds: Bounds<Pixels>, _: (), window: &mut Window, _: &mut App| {
-            window.on_mouse_event(move |event: &ScrollWheelEvent, phase, _, cx| {
-                if phase != DispatchPhase::Capture || !event.modifiers.secondary() || !bounds.contains(&event.position) {
+            window.on_mouse_event(move |event: &ScrollEvent, phase, _, cx| {
+                if phase != DispatchPhase::Capture || !event.modifiers.secondary(cx) || !bounds.contains(&event.position) {
                     return;
                 }
                 cx.stop_propagation();
@@ -1567,7 +1567,7 @@ impl Viewer {
             .relative()
             .overflow_hidden()
             .cursor_text()
-            .on_scroll_wheel(cx.listener(Self::wheel))
+            .on_scroll(cx.listener(Self::wheel))
             .on_mouse_down(MouseButton::Left, cx.listener(Self::mouse_down))
             .on_action(
                 cx.listener(move |this, _: &Left, _, cx| this.scroll(|v| v.scroll_x(-em * 8.), cx)),

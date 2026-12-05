@@ -76,21 +76,21 @@ const MENUS: [&str; 5] = ["File", "Edit", "Selection", "View", "Language"];
 pub fn bind_keys(cx: &mut App) {
     let keys = Some(CONTEXT);
     cx.bind_keys([
-        KeyBinding::new("secondary-s", Save, keys),
-        KeyBinding::new("secondary-shift-s", SaveAs, keys),
-        KeyBinding::new("secondary-w", Close, keys),
+        KeyBinding::new(secondary!("s"), Save, keys),
+        KeyBinding::new(secondary!("shift-s"), SaveAs, keys),
+        KeyBinding::new(secondary!("w"), Close, keys),
         KeyBinding::new("f3", FindNext, keys),
         KeyBinding::new("shift-f3", FindPrevious, keys),
-        KeyBinding::new("secondary-f3", FindWordAtCaret, keys),
-        KeyBinding::new("secondary-g", GoToLine, keys),
-        KeyBinding::new("secondary-shift-u", UpperCase, keys),
-        KeyBinding::new("secondary-u", LowerCase, keys),
-        KeyBinding::new("secondary-shift-d", DuplicateLines, keys),
-        KeyBinding::new("secondary-shift-k", DeleteLines, keys),
+        KeyBinding::new(secondary!("f3"), FindWordAtCaret, keys),
+        KeyBinding::new(secondary!("g"), GoToLine, keys),
+        KeyBinding::new(secondary!("shift-u"), UpperCase, keys),
+        KeyBinding::new(secondary!("u"), LowerCase, keys),
+        KeyBinding::new(secondary!("shift-d"), DuplicateLines, keys),
+        KeyBinding::new(secondary!("shift-k"), DeleteLines, keys),
         KeyBinding::new("alt-up", MoveLinesUp, keys),
         KeyBinding::new("alt-down", MoveLinesDown, keys),
-        KeyBinding::new("secondary-/", ToggleComment, keys),
-        KeyBinding::new("secondary-shift-l", SelectAllMatches, keys),
+        KeyBinding::new(secondary!("/"), ToggleComment, keys),
+        KeyBinding::new(secondary!("shift-l"), SelectAllMatches, keys),
         KeyBinding::new("alt-z", ToggleWrap, keys),
     ]);
     crate::editor::find_bar::bind_keys(cx);
@@ -206,7 +206,7 @@ impl minimap::Source for EditorMap {
         });
     }
 
-    fn wheel(&self, event: &ScrollWheelEvent, _: &mut Window, cx: &mut App) {
+    fn wheel(&self, event: &ScrollEvent, _: &mut Window, cx: &mut App) {
         self.0.update(cx, |editor, cx| {
             let line_height = editor.line_height().unwrap_or(px(16.));
             let offset = editor.scroll_offset();

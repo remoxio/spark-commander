@@ -677,7 +677,7 @@ impl Shown {
             None => names.join(", "),
         };
         // One stroke: a chord's second key would come to the dialog alone.
-        let stroke = key.split_whitespace().count().eq(&1).then(|| Keystroke::parse(key).ok()).flatten();
+        let stroke = key.split_whitespace().count().eq(&1).then(|| Keystroke::parse_with_os(key, crate::dialogs::keys_dialog::OS).ok()).flatten();
         Shown {
             kind,
             heading: sc_core::t!("transfer.heading", kind = kind_id(kind), count = count),

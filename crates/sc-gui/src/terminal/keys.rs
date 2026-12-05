@@ -115,7 +115,7 @@ mod tests {
     use super::*;
     use gpui_kit::Modifiers;
 
-    fn sent(text: &str, mode: TermMode) -> Option<Vec<u8>> {
+    fn sent(text: &'static str, mode: TermMode) -> Option<Vec<u8>> {
         bytes(&Keystroke::parse(text).unwrap(), mode)
     }
 

@@ -37,10 +37,18 @@ const MODIFIERS: [&str; 9] = [
     "", "shift", "control", "ctrl", "alt", "platform", "cmd", "super", "function",
 ];
 
+/// The system whose key conventions apply (`secondary` is Cmd on macOS).
+pub(crate) const OS: gpui_kit::OperatingSystem = match () {
+    _ if cfg!(target_os = "macos") => gpui_kit::OperatingSystem::Mac,
+    _ if cfg!(windows) => gpui_kit::OperatingSystem::Windows,
+    _ if cfg!(target_os = "freebsd") => gpui_kit::OperatingSystem::FreeBsd,
+    _ => gpui_kit::OperatingSystem::Linux,
+};
+
 /// A key as keyboards label it, Ctrl+Shift+F4; a chord's keys one after another.
 pub(crate) fn shown(key: &str) -> String {
     let strokes = key.split_whitespace().map(|stroke| {
-        Keystroke::parse(stroke).map_or_else(|_| stroke.to_owned(), |key| Kbd::format(&key))
+        Keystroke::parse_with_os(stroke, OS).map_or_else(|_| stroke.to_owned(), |key| Kbd::format(&key))
     });
     strokes.collect::<Vec<_>>().join(" ")
 }
@@ -153,7 +161,7 @@ impl KeysDialog {
             self.note = None;
             return;
         }
-        let key = key.unparse();
+        let key = key.unparse(OS);
         let name = shown(&key);
         if let Some(fixed) = keymap::fixed_for(&key) {
             self.note = Some((sc_core::t!("keys.note.fixed", key = name, command = menu::name(fixed)).into(), true));
@@ -491,7 +499,7 @@ impl Render for KeysDialog {
 
 #[cfg(test)]
 mod tests {
-    use super::{KeySettings, Keystroke, Preset};
+    use super::{KeySettings, Keystroke, OS, Preset};
 
     #[test]
     fn every_preset_key_parses() {
@@ -499,7 +507,7 @@ mod tests {
             let keys = KeySettings { preset, ..Default::default() };
             for (key, _) in keys.bindings() {
                 for stroke in key.split_whitespace() {
-                    assert!(Keystroke::parse(stroke).is_ok(), "{}: {key}", preset.name());
+                    assert!(Keystroke::parse_with_os(stroke, OS).is_ok(), "{}: {key}", preset.name());
                 }
             }
         }

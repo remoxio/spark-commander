@@ -23,7 +23,7 @@ pub(crate) struct StylePreview {
 
 pub(crate) fn open(cx: &mut App) {
     let options = WindowOptions {
-        window_bounds: Some(WindowBounds::centered(size(px(330.), px(330.)), cx)),
+        window_bounds: Some(WindowBounds::centered(None, size(px(330.), px(330.)), cx)),
         app_id: Some("sparkcommander".into()),
         ..Default::default()
     };

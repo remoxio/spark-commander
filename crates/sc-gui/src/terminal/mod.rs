@@ -547,7 +547,7 @@ impl TerminalView {
         let _ = cx;
     }
 
-    fn scroll_wheel(&mut self, event: &ScrollWheelEvent, _: &mut Window, cx: &mut Context<Self>) {
+    fn scroll_wheel(&mut self, event: &ScrollEvent, _: &mut Window, cx: &mut Context<Self>) {
         // A touchpad's pixels add up to whole lines.
         let lines = match event.delta {
             ScrollDelta::Lines(delta) => delta.y as i32,
@@ -696,7 +696,7 @@ impl Render for TerminalView {
             .on_mouse_up(MouseButton::Middle, cx.listener(Self::mouse_up))
             .on_mouse_up(MouseButton::Right, cx.listener(Self::mouse_up))
             .on_mouse_move(cx.listener(Self::mouse_move))
-            .on_scroll_wheel(cx.listener(Self::scroll_wheel))
+            .on_scroll(cx.listener(Self::scroll_wheel))
             .child(
                 canvas(move |bounds, window, cx| draw::layout(&view, bounds, window, cx), move |_, screen, window, cx| {
                     Self::follow_drag(&drawn, window);

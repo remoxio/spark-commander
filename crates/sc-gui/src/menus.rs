@@ -14,7 +14,7 @@ use std::rc::Rc;
 use std::sync::OnceLock;
 
 use gpui_kit::{
-    Action, AnyWindowHandle, App, Context, Entity, KeyDownEvent, DummyKeyboardMapper, Global, KeyBinding,
+    Action, AnyWindowHandle, App, Context, Entity, KeyDownEvent, Global, KeyBinding,
     KeyBindingContextPredicate, Menu, MenuItem, SharedString, Unbind, Window, WindowId,
 };
 #[cfg(target_os = "macos")]
@@ -279,9 +279,9 @@ const IN_APP_MENU: [Command; 4] = [Command::About, Command::Settings, Command::S
 
 /// Binds the commands' keys, unbinding `before`'s first so the new bindings win.
 pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
-    let binding = |key: &str, action: Box<dyn Action>, context: &str| {
+    let binding = |key: &str, action: Box<dyn Action>, context: &str, cx: &App| {
         let context = Some(Rc::new(KeyBindingContextPredicate::parse(context).unwrap()));
-        KeyBinding::load(key, action, context, false, None, &DummyKeyboardMapper).ok()
+        KeyBinding::load(key, action, context, false, None, cx).ok()
     };
     // The terminal keeps its own keys and takes all others; its tab keys go round its tabs.
     let targets = |command: Command, key: &str| {
@@ -305,7 +305,7 @@ pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
     let mut unbind = Vec::new();
     for (key, command) in before.into_iter().flat_map(KeySettings::bindings) {
         for (context, action) in targets(command, &key) {
-            unbind.extend(binding(&key, Box::new(Unbind(action.name().into())), context));
+            unbind.extend(binding(&key, Box::new(Unbind(action.name().into())), context, cx));
         }
     }
     cx.bind_keys(unbind);
@@ -326,7 +326,7 @@ pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
     let mut bindings = Vec::new();
     for (key, command) in bound {
         for (context, action) in targets(command, &key) {
-            bindings.extend(binding(&key, action, context));
+            bindings.extend(binding(&key, action, context, cx));
         }
     }
     cx.bind_keys(bindings);
@@ -515,14 +515,16 @@ pub fn set_tools(tools: &[sc_core::tools::Tool]) {
 
 /// The tools' keys, `before`'s unbound first; bound after the commands', so they win.
 pub fn bind_tools(tools: &[sc_core::tools::Tool], before: &[sc_core::tools::Tool], cx: &mut App) {
-    let binding = |key: &str, action: Box<dyn Action>| {
+    let binding = |key: &str, action: Box<dyn Action>, cx: &App| {
         let context = Some(Rc::new(KeyBindingContextPredicate::parse(crate::CONTEXT).unwrap()));
-        KeyBinding::load(key, action, context, false, None, &DummyKeyboardMapper).ok()
+        KeyBinding::load(key, action, context, false, None, cx).ok()
     };
     let unbind = before.iter().filter(|tool| !tool.key.is_empty());
-    cx.bind_keys(unbind.filter_map(|tool| binding(&tool.key, Box::new(Unbind(RunTool::name_for_type().into())))).collect::<Vec<_>>());
+    let unbind: Vec<_> = unbind.filter_map(|tool| binding(&tool.key, Box::new(Unbind(RunTool::name_for_type().into())), cx)).collect();
+    cx.bind_keys(unbind);
     let keyed = tools.iter().enumerate().filter(|(_, tool)| !tool.key.is_empty());
-    cx.bind_keys(keyed.filter_map(|(ix, tool)| binding(&tool.key, Box::new(RunTool(ix)))).collect::<Vec<_>>());
+    let keyed: Vec<_> = keyed.filter_map(|(ix, tool)| binding(&tool.key, Box::new(RunTool(ix)), cx)).collect();
+    cx.bind_keys(keyed);
 }
 
 /// View > Workspaces' names, and which is open.
