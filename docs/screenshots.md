@@ -182,4 +182,18 @@ colour, the menus in the menu bar.
 
 ## Windows
 
-Screenshots from Windows 11 are still to come.
+On Windows 11 (24H2), with its controls, accent colour and menu bar; Settings
+opens over the window, as Windows 11's dialogs do. Taken in a virtual machine
+without a graphics card, where Windows draws the corners square and the
+see-through sidebar solid.
+
+![A project folder on the left, photos as thumbnails on the right, in the dark look](screenshots/windows/main-dark.png)
+
+| | |
+|---|---|
+| ![Inside a zip archive, with the terminal open, in the light look](screenshots/windows/main-light.png) | ![The viewer showing Rust code with syntax colouring](screenshots/windows/viewer.png) |
+| Inside a zip archive, with the terminal open | The viewer |
+| ![The editor with a style sheet, line numbers and the minimap, in the light look](screenshots/windows/editor.png) | ![The Multi-Rename Tool previewing new names for eight photos](screenshots/windows/multi-rename.png) |
+| The editor | The Multi-Rename Tool |
+| ![Settings on its Add-ons page, each add-on with its website and versions](screenshots/windows/settings.png) | |
+| Settings › Add-ons | |
