@@ -35,7 +35,8 @@ downloads them (`packaging/addons.sh`, in Git Bash, makes them).
 ## Installing
 
 The installer needs no administrator: it puts the app in
-`%LocalAppData%\SparkCommander`, with shortcuts on the desktop and in the Start
+`%LocalAppData%\Remoxio.SparkCommander` (not `SparkCommander`: the app's data is
+in `%LocalAppData%\sparkcommander`, which uninstalling would delete), with shortcuts on the desktop and in the Start
 menu, and Settings > Apps removes it. The app calls Velopack first thing
 (`velopack::VelopackApp` in `main`), which answers the installer's calls.
 
