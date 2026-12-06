@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds "Spark Commander.app" for Apple silicon or Intel (`bundle.sh aarch64`
 # or `bundle.sh x86_64`; this Mac's by default), with 7-Zip and PDFium from
-# vendor/ (fetched first), and a zip and a disk image of it for a release, in
+# vendor/ (fetched first), and a disk image of it for a release, both in
 # target/<arch>-apple-darwin/release. libmpv, rclone and the Craft tools are
 # add-ons, apart from the app (packaging/addons.sh).
 # SIGN_IDENTITY: a "Developer ID Application" certificate to sign with, for
@@ -110,10 +110,6 @@ codesign "$@" "$APP"/Contents/Frameworks/*.dylib "$APP/Contents/MacOS/7zz"
 codesign "$@" "$APP"
 codesign --verify --strict "$APP"
 
-ZIP="$OUT/spark-commander-$VERSION-macos-$ARCH.zip"
-rm -f "$ZIP"
-ditto -c -k --keepParent "$APP" "$ZIP"
-
 # The disk image: the app beside a link to Applications, to drag it onto.
 DMG="$OUT/spark-commander-$VERSION-macos-$ARCH.dmg"
 STAGE="$OUT/dmg"
@@ -125,5 +121,4 @@ hdiutil create -quiet -volname "Spark Commander" -srcfolder "$STAGE" -fs HFS+ -f
 rm -rf "$STAGE"
 [ "$SIGN" = - ] || codesign --sign "$SIGN" --timestamp "$DMG"
 echo "$APP"
-echo "$ZIP"
 echo "$DMG"
