@@ -52,3 +52,5 @@ winresource = "0.1.34"
 # Windows paths miss its include patterns (a build cross-made on Linux lost them).
 [target.'cfg(windows)'.dependencies]
 rust-embed = { version = "8", features = ["debug-embed"] }
+# The installer's (packaging/windows): runs the app at install, update and uninstall.
+velopack = "1.2"

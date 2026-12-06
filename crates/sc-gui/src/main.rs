@@ -255,6 +255,9 @@ struct SplitDrag;
 fn main() {
     #[cfg(target_os = "macos")]
     name_the_app();
+    // Velopack's installer runs the app with its hook's arguments, which end it here.
+    #[cfg(windows)]
+    velopack::VelopackApp::build().run();
     #[cfg(windows)]
     sc_core::system::elevate::hand_volume();
     use futures::StreamExt as _;
