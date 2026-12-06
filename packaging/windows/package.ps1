@@ -1,5 +1,5 @@
 # Builds the Windows release: a folder with the programs, 7-Zip and PDFium from
-# vendor/ (fetched first), and a zip of it, both in target/release. libmpv,
+# vendor/ (fetched first), a zip of it and an installer, in target/release. libmpv,
 # rclone and the Craft tools are add-ons (packaging/addons.sh). -Arch aarch64 cross-builds for ARM64 (needs MSVC's ARM64
 # build tools and clang).
 param([ValidateSet('x86_64', 'aarch64')] [string] $Arch = $(if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'aarch64' } else { 'x86_64' }))
@@ -33,3 +33,16 @@ if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path $dir -DestinationPath $zip
 $dir
 $zip
+
+# The installer, Velopack's (vpk: dotnet tool install -g vpk): for the user alone, in
+# %LocalAppData%\SparkCommander, with shortcuts on the desktop and in the Start menu.
+$vpk = Get-Command vpk -ErrorAction SilentlyContinue
+if (-not $vpk) { 'No installer: vpk is missing (dotnet tool install -g vpk).'; return }
+$rid = if ($Arch -eq 'aarch64') { 'win-arm64' } else { 'win-x64' }
+& $vpk.Source pack --packId SparkCommander --packVersion $version --packDir $dir --mainExe sparkcommander.exe `
+    --icon packaging\windows\sparkcommander.ico --packTitle 'Spark Commander' --packAuthors remoxio `
+    --runtime $rid --channel $rid --outputDir target\velopack
+if ($LASTEXITCODE) { throw 'vpk pack failed' }
+$setup = "$dir-setup.exe"
+Copy-Item "target\velopack\SparkCommander-$rid-Setup.exe" $setup
+$setup

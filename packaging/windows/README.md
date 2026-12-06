@@ -1,8 +1,11 @@
 # The Windows release
 
-`package.ps1` builds the release: a folder and a zip of it, in
-`target/release`, for x86_64, or ARM64 with `-Arch aarch64` (needs MSVC's
-ARM64 build tools and clang):
+`package.ps1` builds the release: a folder, a zip of it and an installer,
+`spark-commander-<version>-windows-<arch>-setup.exe`, in `target/release`, for
+x86_64, or ARM64 with `-Arch aarch64` (needs MSVC's ARM64 build tools and
+clang). The installer is [Velopack](https://velopack.io)'s, made by its `vpk`
+(`dotnet tool install -g vpk`, the version of the `velopack` crate in
+`Cargo.lock`); without it, no installer:
 
 ```bat
 vendor\7zip\fetch.bat && vendor\pdfium\fetch.bat
@@ -31,4 +34,9 @@ downloads them (`packaging/addons.sh`, in Git Bash, makes them).
 
 ## Installing
 
-Unzip it anywhere and run `sparkcommander.exe`; nothing is installed.
+The installer needs no administrator: it puts the app in
+`%LocalAppData%\SparkCommander`, with shortcuts on the desktop and in the Start
+menu, and Settings > Apps removes it. The app calls Velopack first thing
+(`velopack::VelopackApp` in `main`), which answers the installer's calls.
+
+Or unzip the zip anywhere and run `sparkcommander.exe`; nothing is installed.
