@@ -22,7 +22,10 @@ esac
 EXE="" TARGET="" OUTDIR=release
 case $PLATFORM in
     windows-x86_64) EXE=.exe ;;
-    windows-aarch64) EXE=.exe TARGET=aarch64-pc-windows-msvc OUTDIR=$TARGET/release ;;
+    windows-aarch64) EXE=.exe TARGET=aarch64-pc-windows-msvc OUTDIR=$TARGET/release
+        # The developer prompt's linker: Git Bash's /usr/bin/link comes first on its PATH.
+        [ -z "${VCToolsInstallDir:-}" ] ||
+            export CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER="${VCToolsInstallDir}bin/Host${VSCMD_ARG_HOST_ARCH:-x64}/arm64/link.exe" ;;
     macos-x86_64) TARGET=x86_64-apple-darwin OUTDIR=$TARGET/release ;;
     macos-aarch64) TARGET=aarch64-apple-darwin OUTDIR=$TARGET/release ;;
     # From an x86_64 Linux too, with that target's linker (packaging/linux/Dockerfile.arm64).
