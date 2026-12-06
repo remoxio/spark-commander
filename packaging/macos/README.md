@@ -1,9 +1,10 @@
 # The macOS app
 
 `bundle.sh` builds `Spark Commander.app` for Apple silicon or Intel, and a
-zip of it for a GitHub release, both in `target/<arch>-apple-darwin/release`:
-two downloads, `spark-commander-<version>-macos-aarch64.zip` and
-`…-macos-x86_64.zip`. An Apple silicon Mac builds both (Intel's needs
+zip and a disk image of it for a GitHub release, in
+`target/<arch>-apple-darwin/release`: `spark-commander-<version>-macos-aarch64.dmg`
+and `.zip`, and `…-macos-x86_64.dmg` and `.zip`. The disk image shows the app
+beside a link to Applications, to drag it onto. An Apple silicon Mac builds both (Intel's needs
 `rustup target add x86_64-apple-darwin`):
 
 ```sh
@@ -18,12 +19,12 @@ packaging/macos/bundle.sh x86_64
 | `Contents/MacOS/7zz` | `vendor/7zip` |
 | `Contents/Frameworks/libpdfium.dylib` | `vendor/pdfium` |
 | `Contents/Resources/SparkCommander.icns` | the app's icon, beside this file |
+| `Contents/Resources/licenses` | the licenses of all of them |
 
 `cargo run -p sc-gui` runs the app through `run.sh` (cargo's runner in
 `.cargo/config.toml`): from `target/<profile>/Spark Commander.app`, its
 executable a hard link to the one built, so the Dock names it "Spark
 Commander", not "sparkcommander".
-| `Contents/Resources/licenses` | the licenses of all of them |
 
 It needs macOS 13 or later (PDFium's).
 
@@ -48,17 +49,20 @@ Program), it is signed with that and the hardened runtime, ready to notarize:
 
 ```sh
 SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" packaging/macos/bundle.sh
-xcrun notarytool submit target/release/spark-commander-*-macos-*.zip --keychain-profile <profile> --wait
-xcrun stapler staple "target/release/Spark Commander.app"
+xcrun notarytool submit target/aarch64-apple-darwin/release/spark-commander-*-macos-aarch64.dmg --keychain-profile <profile> --wait
+xcrun stapler staple target/aarch64-apple-darwin/release/spark-commander-*-macos-aarch64.dmg
 ```
 
-Stapled, zip the app again for the release.
+Notarizing the disk image notarizes the app in it too, so the zip's copy
+passes Gatekeeper online; staple the app as well and zip it again for that
+copy to pass offline.
 
 ## Installing an app signed ad hoc
 
 For a release's notes:
 
-> Unzip and drag **Spark Commander** to Applications. macOS stops apps that
+> Open the disk image (or unzip the zip) and drag **Spark Commander** to
+> Applications. macOS stops apps that
 > Apple has not checked: open it once, then go to **System Settings >
 > Privacy & Security** and click **Open Anyway**. Or, in Terminal:
 >
