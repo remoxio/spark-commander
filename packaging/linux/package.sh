@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds the Linux release for this computer's processor: a folder with the
 # programs, 7-Zip, PDFium and rclone from vendor/ (fetched or built first),
-# the menu entry and icons, and a tar.gz of it, both in target/release.
+# the menu entry and icons, and a tar.gz, a .deb and an .rpm of it, in
+# target/release.
 # BIN: a folder with sparkcommander and scmd (and the style helpers) already built
 # (for another distribution, in its container); unset, they are built here.
 set -eu
@@ -56,3 +57,4 @@ cp -R packaging/linux/hicolor "$DIR/share/icons/"
 tar -czf "$DIR.tar.gz" -C target/release "$(basename "$DIR")"
 echo "$DIR"
 echo "$DIR.tar.gz"
+packaging/linux/deb-rpm.sh "$DIR"

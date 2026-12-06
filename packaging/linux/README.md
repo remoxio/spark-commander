@@ -1,7 +1,10 @@
 # The Linux release
 
 `package.sh` builds the release for the computer's processor (x86_64 or
-aarch64): a folder and a tar.gz of it, in `target/release`:
+aarch64): a folder, and a tar.gz, a .deb and an .rpm of it, in `target/release`.
+The packages put the folder in `/opt/spark-commander`, link its programs from
+`/usr/bin` and the menu entry and icons into `/usr/share`; `deb-rpm.sh` makes
+them, with `dpkg-deb` and `rpmbuild` (either missing, its package is skipped):
 
 ```sh
 vendor/7zip/fetch.sh && vendor/pdfium/fetch.sh && vendor/rclone/build.sh linux-$(uname -m)
@@ -65,7 +68,14 @@ app draws those controls itself.
 
 ## Installing
 
-Also over a running copy, which keeps running until closed:
+The .deb on Debian and Ubuntu, the .rpm on Fedora, RHEL and openSUSE:
+
+```sh
+sudo apt install ./spark-commander_*_amd64.deb
+sudo dnf install ./spark-commander-*.x86_64.rpm
+```
+
+Or the tar.gz, also over a running copy, which keeps running until closed:
 
 ```sh
 sudo cp -rT --remove-destination spark-commander-*-linux-*/ /opt/spark-commander
