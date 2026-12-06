@@ -184,8 +184,9 @@ fn subfolders(path: &Path, hidden: bool) -> Vec<Node> {
     let mut nodes: Vec<Node> = dir
         .flatten()
         .filter(|entry| entry.path().is_dir())
+        // Hidden as the panels hide them: dot names, and Windows' hidden attribute (AppData and its junctions).
+        .filter(|entry| hidden || !crate::attributes(&entry.file_name(), entry.metadata().ok().as_ref()).0)
         .map(|entry| Node::new(entry.path(), entry.file_name().to_string_lossy().into_owned()))
-        .filter(|node| hidden || !node.name.starts_with('.'))
         .collect();
     nodes.sort_by_cached_key(|node| node.name.to_lowercase());
     nodes
