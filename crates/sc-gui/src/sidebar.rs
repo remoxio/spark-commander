@@ -68,6 +68,37 @@ pub(crate) struct Sidebar {
     device_folders: HashMap<String, Vec<(PathBuf, String)>>,
     /// When each phone was last connected again, its files having stopped answering.
     reconnected: HashMap<String, std::time::Instant>,
+    /// Its section's key opens it with the keys here, as scmd's; Escape gives them back to the panels.
+    pub(crate) focus: FocusHandle,
+    /// The row the keys are on.
+    cursor: Option<Spot>,
+    /// It had the keys at the last render: the cursor shows.
+    keyed: bool,
+    /// The Places, Connections and Operations lists' scrolling, to keep the cursor in sight.
+    pub(crate) list_scroll: ScrollHandle,
+    /// The cursor moved: scrolled into sight where it is next painted.
+    reveal: Rc<Cell<bool>>,
+}
+
+/// A row the keys go to.
+#[derive(Clone, PartialEq)]
+pub(crate) enum Spot {
+    Tree(PathBuf),
+    Bookmark(PathBuf),
+    /// By its place among the volumes.
+    Volume(usize),
+    Device(String),
+    DeviceFolder(String, PathBuf),
+    /// A folder of the Connections list.
+    Folder(String),
+    SshConfig,
+    Server(Picked, Address),
+    Job(u64),
+}
+
+/// The keys the sidebar takes for itself; the commands' others go on to the panels.
+pub(crate) fn own_key(key: &str) -> bool {
+    ["up", "down", "left", "right", "pageup", "pagedown", "home", "end", "enter", "escape", "tab"].contains(&key)
 }
 
 /// Where a mounted device's files are: KDE Connect mounts it at `$XDG_RUNTIME_DIR/<id>`.
@@ -113,7 +144,7 @@ pub(crate) struct SidebarDrag;
 
 /// What is chosen in the Connections list.
 #[derive(Clone, PartialEq)]
-enum Picked {
+pub(crate) enum Picked {
     Saved(usize),
     Folder(String),
     /// A host of `~/.ssh/config`, by its place there.
@@ -129,7 +160,7 @@ struct ServerDrag(usize);
 struct ServerFolderDrag(String);
 
 impl Sidebar {
-    pub(crate) fn new(tab: Option<SidebarTab>, width: f32, hidden: bool, opacity: u8, blur: bool) -> Self {
+    pub(crate) fn new(tab: Option<SidebarTab>, width: f32, hidden: bool, opacity: u8, blur: bool, focus: FocusHandle) -> Self {
         Sidebar {
             tab,
             last: tab.unwrap_or(SidebarTab::Tree),
@@ -151,6 +182,11 @@ impl Sidebar {
             volumes: Vec::new(),
             device_folders: HashMap::new(),
             reconnected: HashMap::new(),
+            focus,
+            cursor: None,
+            keyed: false,
+            list_scroll: ScrollHandle::new(),
+            reveal: Rc::new(Cell::new(false)),
         }
     }
 
@@ -241,9 +277,293 @@ impl Commander {
             })
             .detach();
         }
+        if self.sidebar.tab.is_none() && self.sidebar.focus.is_focused(window) {
+            window.focus(&self.focus, cx);
+        }
         self.set_backdrop(window, cx);
         self.reload_menus(cx);
         cx.notify();
+    }
+
+    /// A section's command (Ctrl+Shift+F5…F8): shown, the keys in it, on the active panel's place where it is listed.
+    pub(crate) fn focus_section(&mut self, tab: SidebarTab, window: &mut Window, cx: &mut Context<Self>) {
+        self.show_section(tab, window, cx);
+        if tab == SidebarTab::Tree {
+            self.follow_active();
+        }
+        let spots = self.spots(tab);
+        let panel = self.panels[self.active].tabs.current();
+        let here = panel.remote().is_none().then(|| panel.folder().to_owned());
+        let here = match tab {
+            SidebarTab::Tree => self.sidebar.followed.clone().map(Spot::Tree),
+            SidebarTab::Places => here.map(Spot::Bookmark),
+            SidebarTab::Connections => spots.iter().find(|spot| self.picked(spot).is_some_and(|picked| self.sidebar.selected.as_ref() == Some(&picked))).cloned(),
+            SidebarTab::Operations => None,
+        };
+        let kept = self.sidebar.cursor.clone();
+        let at = [here, kept].into_iter().flatten().find(|spot| spots.contains(spot)).or_else(|| spots.first().cloned());
+        if let Some(spot) = at {
+            self.set_sidebar_cursor(spot, cx);
+        }
+        window.focus(&self.sidebar.focus, cx);
+        cx.notify();
+    }
+
+    /// The open section's rows the keys go to, in order.
+    fn spots(&self, tab: SidebarTab) -> Vec<Spot> {
+        match tab {
+            SidebarTab::Tree => self.sidebar.tree.rows().iter().map(|row| Spot::Tree(row.path.to_owned())).collect(),
+            SidebarTab::Places => {
+                let mut spots: Vec<Spot> = self.settings.bookmarks.iter().cloned().map(Spot::Bookmark).collect();
+                let [drives, cloud, phones, network] = self.volume_groups();
+                spots.extend(drives.iter().chain(&cloud).chain(&phones).map(|(ix, _)| Spot::Volume(*ix)));
+                for device in &self.sidebar.devices {
+                    if device.browsable {
+                        spots.push(Spot::Device(device.id.clone()));
+                    }
+                    let folders = self.sidebar.device_folders.get(&device.id).into_iter().flatten();
+                    spots.extend(folders.map(|(path, _)| Spot::DeviceFolder(device.id.clone(), path.clone())));
+                }
+                spots.extend(network.iter().map(|(ix, _)| Spot::Volume(*ix)));
+                spots
+            }
+            SidebarTab::Connections => {
+                let mut spots = Vec::new();
+                for (group, servers) in sidebar::servers(&self.sidebar.connections, &self.sidebar.hosts) {
+                    match &group {
+                        Group::Top => {}
+                        Group::Folder(name) => spots.push(Spot::Folder(name.clone())),
+                        Group::SshConfig => spots.push(Spot::SshConfig),
+                    }
+                    if self.sidebar.closed.contains(&group) {
+                        continue;
+                    }
+                    for (at, server) in servers.into_iter().enumerate() {
+                        spots.push(Spot::Server(server.saved.map_or(Picked::Host(at), Picked::Saved), server.address));
+                    }
+                }
+                spots
+            }
+            SidebarTab::Operations => self.listed_jobs().into_iter().map(|(id, ..)| Spot::Job(id)).collect(),
+        }
+    }
+
+    /// What a Connections row chooses.
+    fn picked(&self, spot: &Spot) -> Option<Picked> {
+        match spot {
+            Spot::Folder(name) => Some(Picked::Folder(name.clone())),
+            Spot::Server(picked, _) => Some(picked.clone()),
+            _ => None,
+        }
+    }
+
+    /// The keys' cursor to `spot`, brought into sight; in Connections it is also the row chosen.
+    fn set_sidebar_cursor(&mut self, spot: Spot, cx: &mut Context<Self>) {
+        if let Some(picked) = self.picked(&spot) {
+            self.sidebar.selected = Some(picked);
+        }
+        if let Spot::Tree(path) = &spot
+            && let Some(ix) = self.sidebar.tree.rows().iter().position(|row| row.path == path)
+        {
+            self.sidebar.tree_scroll.scroll_to_item(ix, ScrollStrategy::Nearest);
+        }
+        self.sidebar.reveal.set(true);
+        self.sidebar.cursor = Some(spot);
+        cx.notify();
+    }
+
+    /// Up, Down, Page Up/Down (a list's height), Home and End.
+    fn step_sidebar(&mut self, by: isize, cx: &mut Context<Self>) {
+        let Some(tab) = self.sidebar.tab else { return };
+        let spots = self.spots(tab);
+        let at = self.sidebar.cursor.as_ref().and_then(|cursor| spots.iter().position(|spot| spot == cursor));
+        let to = match at {
+            Some(at) => (at as isize).saturating_add(by).clamp(0, spots.len() as isize - 1) as usize,
+            None => 0,
+        };
+        if let Some(spot) = spots.get(to) {
+            self.set_sidebar_cursor(spot.clone(), cx);
+        }
+    }
+
+    /// Rows a page holds, about.
+    fn sidebar_page(&self, window: &Window) -> isize {
+        ((window.viewport_size().height - px(160.)) / ROW).max(1.) as isize
+    }
+
+    /// Right opens the folder at the cursor, Left shuts it, or goes to the one it is in.
+    fn fold_sidebar(&mut self, open: bool, cx: &mut Context<Self>) {
+        let Some(tab) = self.sidebar.tab else { return };
+        match self.sidebar.cursor.clone() {
+            Some(Spot::Tree(path)) => {
+                let rows = self.sidebar.tree.rows();
+                let Some(ix) = rows.iter().position(|row| row.path == path) else { return };
+                let row = rows[ix];
+                let parent = rows[..ix].iter().rposition(|up| up.depth < row.depth).map(|up| rows[up].path.to_owned());
+                match (open, row.expanded) {
+                    (true, false) if !row.leaf => self.sidebar.tree.toggle(&path),
+                    (false, true) => self.sidebar.tree.toggle(&path),
+                    (false, false) => {
+                        if let Some(parent) = parent {
+                            self.set_sidebar_cursor(Spot::Tree(parent), cx);
+                        }
+                        return;
+                    }
+                    _ => return,
+                }
+            }
+            Some(Spot::Folder(name)) => self.show_group(Group::Folder(name), open),
+            Some(Spot::SshConfig) => self.show_group(Group::SshConfig, open),
+            Some(spot @ Spot::Server(..)) if !open => {
+                // The servers of the top come first: one after a folder is in it.
+                let spots = self.spots(tab);
+                let at = spots.iter().position(|other| *other == spot).unwrap_or(0);
+                if let Some(heading) = spots[..at].iter().rfind(|other| matches!(other, Spot::Folder(_) | Spot::SshConfig)) {
+                    self.set_sidebar_cursor(heading.clone(), cx);
+                }
+                return;
+            }
+            _ => return,
+        }
+        cx.notify();
+    }
+
+    /// The Connections list's `group` open or shut.
+    fn show_group(&mut self, group: Group, open: bool) {
+        self.sidebar.closed.retain(|shut| *shut != group);
+        if !open {
+            self.sidebar.closed.push(group);
+        }
+    }
+
+    /// Enter: the row's place in the active panel, which takes the keys again; a folder of servers opens or shuts.
+    fn open_sidebar_cursor(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(spot) = self.sidebar.cursor.clone() else { return };
+        match spot {
+            Spot::Tree(path) | Spot::Bookmark(path) => self.open_folder(path, window, cx),
+            Spot::Volume(ix) => {
+                let Some(volume) = self.sidebar.volumes.get(ix).cloned() else { return };
+                self.open_volume(volume, window, cx)
+            }
+            Spot::Device(ref id) | Spot::DeviceFolder(ref id, _) => {
+                let Some(device) = self.sidebar.devices.iter().find(|device| device.id == *id).cloned() else { return };
+                let folder = match spot {
+                    Spot::DeviceFolder(_, path) => Some(path),
+                    _ => None,
+                };
+                self.open_device(&device, folder, window, cx)
+            }
+            Spot::Folder(_) | Spot::SshConfig => {
+                let group = match spot {
+                    Spot::Folder(name) => Group::Folder(name),
+                    _ => Group::SshConfig,
+                };
+                self.show_group(group.clone(), self.sidebar.closed.contains(&group));
+                return cx.notify();
+            }
+            Spot::Server(_, address) => self.connect(self.active, address, window, cx),
+            Spot::Job(_) => return,
+        }
+        window.focus(&self.focus, cx);
+    }
+
+    /// A command's key while the sidebar has the keys: Connections' and Operations' own, the others the panels'.
+    fn sidebar_command(&mut self, command: Command, window: &mut Window, cx: &mut Context<Self>) {
+        let picked = self.sidebar.selected.clone();
+        match (self.sidebar.tab, command) {
+            (Some(SidebarTab::Connections), Command::Edit) => match picked {
+                Some(Picked::Saved(ix)) => self.edit_server(Some(ix), false, window, cx),
+                Some(Picked::Folder(name)) => self.name_server_folder(Some(name), window, cx),
+                _ => {}
+            },
+            // As scmd's F7: a connection, in the folder chosen.
+            (Some(SidebarTab::Connections), Command::NewFolder) => self.edit_server(None, false, window, cx),
+            (Some(SidebarTab::Connections), Command::Delete | Command::DeletePermanently) => match picked {
+                Some(Picked::Saved(ix)) => self.ask_delete_server(ix, window, cx),
+                Some(Picked::Folder(name)) => self.delete_server_folder(name, window, cx),
+                _ => {}
+            },
+            (Some(SidebarTab::Operations), Command::Delete | Command::DeletePermanently) => {
+                if let Some(Spot::Job(id)) = self.sidebar.cursor {
+                    self.stop_listed(id, window, cx);
+                }
+            }
+            // Never the panels' files from here.
+            (_, Command::Delete | Command::DeletePermanently) => {}
+            // Panels take the keys again; outside this update: their listeners update the commander too.
+            _ => {
+                let focus = self.focus.clone();
+                window.defer(cx, move |window, cx| {
+                    window.focus(&focus, cx);
+                    focus.dispatch_action(&crate::Run(command), window, cx);
+                });
+            }
+        }
+    }
+
+    /// Delete's key on a saved connection: asked first, as scmd's; a key is easier hit than the toolbar's button.
+    fn ask_delete_server(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(name) = self.sidebar.connections.saved.get(ix).map(|connection| connection.name.clone()) else { return };
+        let (this, text) = (cx.entity().downgrade(), t!("scmd.connections.delete_confirm", name = name));
+        crate::dialogs::dialog_window::question(t!("connections.delete"), text, t!("connections.delete"), false, window, cx, move |window, cx| {
+            let _ = this.update(cx, |this, cx| this.delete_server(ix, window, cx));
+        });
+    }
+
+    /// The sidebar takes keys: its own, and the commands', which it passes on to the panels but its own.
+    fn takes_keys(&self, sidebar: Div, cx: &mut Context<Self>) -> Div {
+        let leave = |this: &mut Self, window: &mut Window, cx: &mut Context<Self>| {
+            window.focus(&this.focus, cx);
+            cx.notify();
+        };
+        sidebar
+            .track_focus(&self.sidebar.focus)
+            .key_context("Sidebar")
+            // A click works its row as before and leaves the keys where they were.
+            .on_mouse_down(MouseButton::Left, |_, window, _| window.prevent_default())
+            .on_action(cx.listener(|this, _: &crate::Up, _, cx| this.step_sidebar(-1, cx)))
+            .on_action(cx.listener(|this, _: &crate::Down, _, cx| this.step_sidebar(1, cx)))
+            .on_action(cx.listener(|this, _: &crate::PageUp, window, cx| this.step_sidebar(-this.sidebar_page(window), cx)))
+            .on_action(cx.listener(|this, _: &crate::PageDown, window, cx| this.step_sidebar(this.sidebar_page(window), cx)))
+            .on_action(cx.listener(|this, _: &crate::Home, _, cx| this.step_sidebar(isize::MIN, cx)))
+            .on_action(cx.listener(|this, _: &crate::End, _, cx| this.step_sidebar(isize::MAX, cx)))
+            .on_action(cx.listener(|this, _: &crate::Left, _, cx| this.fold_sidebar(false, cx)))
+            .on_action(cx.listener(|this, _: &crate::Right, _, cx| this.fold_sidebar(true, cx)))
+            .on_action(cx.listener(|this, _: &crate::Open, window, cx| this.open_sidebar_cursor(window, cx)))
+            .on_action(cx.listener(move |this, _: &crate::FocusPanels, window, cx| leave(this, window, cx)))
+            .on_action(cx.listener(move |this, _: &crate::SwitchPanel, window, cx| leave(this, window, cx)))
+            .on_action(cx.listener(|this, crate::Run(command): &crate::Run, window, cx| this.sidebar_command(*command, window, cx)))
+    }
+
+    /// `row` with the keys' cursor while the sidebar has them, kept in sight (`list`: in the Places, Connections or Operations list).
+    pub(crate) fn sidebar_cursor<E: ParentElement + Styled>(&self, row: E, spot: Spot, list: bool, cx: &App) -> E {
+        if !self.sidebar.keyed || self.sidebar.cursor.as_ref() != Some(&spot) {
+            return row;
+        }
+        let theme = cx.theme();
+        let ring = div().absolute().inset_0().rounded(theme.radius).border_1().border_color(theme.ring);
+        let (handle, reveal) = (self.sidebar.list_scroll.clone(), self.sidebar.reveal.clone());
+        // Painted where it is: scrolled up or down into the list's sight when it moved.
+        let keep = canvas(
+            move |at, window, _| {
+                if !list || !reveal.replace(false) {
+                    return;
+                }
+                let (sight, mut offset) = (handle.bounds(), handle.offset());
+                if at.top() < sight.top() {
+                    offset.y += sight.top() - at.top();
+                } else if at.bottom() > sight.bottom() {
+                    offset.y -= at.bottom() - sight.bottom();
+                } else {
+                    return;
+                }
+                handle.set_offset(offset);
+                // A refresh while drawing is ignored: drawn again next frame.
+                window.request_animation_frame();
+            },
+            |_, _, _, _| {},
+        );
+        row.relative().child(ring.child(keep.size_full()))
     }
 
     /// The sidebar's and terminal's opacity and blur: from the settings, or tried in their dialog.
@@ -443,10 +763,12 @@ impl Commander {
         if tab == SidebarTab::Tree {
             self.follow_active();
         }
+        self.sidebar.keyed = self.sidebar.focus.is_focused(window);
         let background = self.colors.window.opacity(self.sidebar.tint.unwrap_or(1.));
         let horizontal = self.settings.sidebar_layout == SidebarLayout::Horizontal;
         if let Some(mac) = crate::appearance::mac_tabs(cx) {
             let sidebar = self.render_mac_sidebar(tab, background, horizontal, mac, cx);
+            let sidebar = self.takes_keys(sidebar, cx);
             return Some(self.slide_sidebar(sidebar));
         }
         let sections = match horizontal {
@@ -522,6 +844,7 @@ impl Commander {
                     .cursor(CursorStyle::ResizeLeftRight)
                     .on_drag(SidebarDrag, |_, _, _, cx| cx.new(|_| EmptyView)),
             );
+        let sidebar = self.takes_keys(sidebar, cx);
         Some(self.slide_sidebar(sidebar))
     }
 
@@ -778,7 +1101,7 @@ impl Commander {
         };
         let icon = img(crate::material_icon(icon, !light)).size(px(16.)).flex_none();
         let path = row.path.to_owned();
-        let toggled = path.clone();
+        let (toggled, spot) = (path.clone(), Spot::Tree(path.clone()));
         let chevron = match row.expanded {
             true => IconName::ChevronDown,
             false => IconName::ChevronRight,
@@ -815,7 +1138,9 @@ impl Commander {
             )
             .child(icon)
             .child(div().flex_1().min_w_0().truncate().child(row.name.to_owned()))
+            .map(|el| self.sidebar_cursor(el, spot, false, cx))
             .on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {
+                this.sidebar.cursor = Some(Spot::Tree(path.clone()));
                 match event.click_count() {
                     2 => this.sidebar.tree.toggle(&path),
                     _ => this.open_folder(path.clone(), window, cx),
@@ -963,6 +1288,7 @@ impl Commander {
             .child(icon.small().text_color(muted))
             .child(name)
             .when(!detail.is_empty(), |el| el.child(div().flex_1().min_w_0().truncate().text_xs().text_color(muted).child(detail)))
+            .map(|el| self.sidebar_cursor(el, Spot::Volume(ix), true, cx))
             .on_click(cx.listener(move |this, _, window, cx| this.open_volume(opened.clone(), window, cx)))
             .context_menu(move |menu, _, _| {
                 let act = |label: String, unmount: bool| {
@@ -1117,20 +1443,14 @@ impl Commander {
     fn render_places(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let panel = self.panels[self.active].tabs.current();
         let here = panel.remote().is_none().then(|| panel.folder().to_owned());
-        let mut list = v_flex().id("places").flex_1().min_h_0().overflow_y_scroll().px_1();
+        let mut list = v_flex().id("places").flex_1().min_h_0().overflow_y_scroll().track_scroll(&self.sidebar.list_scroll).px_1();
         list = list.child(self.render_bookmarks(here.as_deref(), cx));
         // The deepest volume the active panel is in.
         let inside: Option<PathBuf> = here.as_ref().and_then(|here| {
             let mounted = self.sidebar.volumes.iter().filter_map(|volume| volume.path.as_ref());
             mounted.filter(|path| here.starts_with(path)).max_by_key(|path| path.components().count()).cloned()
         });
-        let of = |kinds: &[VolumeKind]| -> Vec<(usize, Volume)> {
-            let volumes = self.sidebar.volumes.iter().cloned().enumerate();
-            volumes.filter(|(_, volume)| kinds.contains(&volume.kind)).collect()
-        };
-        let drives = of(&[VolumeKind::System, VolumeKind::Drive, VolumeKind::Removable]);
-        let (phones, network) = (of(&[VolumeKind::Phone]), of(&[VolumeKind::Network]));
-        let cloud = of(&[VolumeKind::Cloud]);
+        let [drives, cloud, phones, network] = self.volume_groups();
         if !drives.is_empty() {
             list = list.child(section(t!("sidebar.group.drives"), cx));
         }
@@ -1180,7 +1500,8 @@ impl Commander {
                     })
                     .child(Icon::new(icon).small().text_color(theme.muted_foreground))
                     .child(div().flex_none().max_w(relative(0.7)).truncate().child(device.name.clone()))
-                    .child(div().flex_1().min_w_0().truncate().text_xs().text_color(theme.muted_foreground).child(detail)),
+                    .child(div().flex_1().min_w_0().truncate().text_xs().text_color(theme.muted_foreground).child(detail))
+                    .map(|el| self.sidebar_cursor(el, Spot::Device(device.id.clone()), true, cx)),
             );
             let Some(folders) = self.sidebar.device_folders.get(&device.id) else {
                 continue;
@@ -1208,6 +1529,7 @@ impl Commander {
                         .when(!selected, |el| el.hover(|style| style.bg(theme.foreground.opacity(0.06))))
                         .child(img(crate::material_icon(icon, theme.mode.is_dark())).size(px(16.)).flex_none())
                         .child(div().flex_1().min_w_0().truncate().child(name.clone()))
+                        .map(|el| self.sidebar_cursor(el, Spot::DeviceFolder(device.id.clone(), path.clone()), true, cx))
                         .on_click(cx.listener(move |this, _, window, cx| {
                             this.open_device(&opened, Some(path.clone()), window, cx)
                         })),
@@ -1221,6 +1543,15 @@ impl Commander {
             list = list.child(self.render_volume(*ix, volume, inside.as_deref(), cx));
         }
         v_flex().size_full().child(list)
+    }
+
+    /// Places' volumes as listed: drives, cloud, phones, network; each with its place among all.
+    fn volume_groups(&self) -> [Vec<(usize, Volume)>; 4] {
+        let of = |kinds: &[VolumeKind]| -> Vec<(usize, Volume)> {
+            let volumes = self.sidebar.volumes.iter().cloned().enumerate();
+            volumes.filter(|(_, volume)| kinds.contains(&volume.kind)).collect()
+        };
+        [of(&[VolumeKind::System, VolumeKind::Drive, VolumeKind::Removable]), of(&[VolumeKind::Cloud]), of(&[VolumeKind::Phone]), of(&[VolumeKind::Network])]
     }
 
     /// Places > Bookmarks, shown also when empty: where folders are dropped.
@@ -1277,6 +1608,7 @@ impl Commander {
                     .child(img(crate::material_icon(icon, theme.mode.is_dark())).size(px(16.)).flex_none())
                     .child(div().flex_none().max_w(relative(0.6)).truncate().child(name))
                     .child(div().flex_1().min_w_0().truncate().text_xs().text_color(secondary(selected, cx)).children(parent))
+                    .map(|el| self.sidebar_cursor(el, Spot::Bookmark(path.clone()), true, cx))
                     .on_click(cx.listener(move |this, _, window, cx| this.open_folder(opened.clone(), window, cx)))
                     .context_menu(move |menu, _, _| {
                         let act = |label: String, run: fn(&mut Commander, usize, &mut Window, &mut Context<Commander>)| {
@@ -1544,6 +1876,7 @@ impl Commander {
             .flex_1()
             .min_h_0()
             .overflow_y_scroll()
+            .track_scroll(&self.sidebar.list_scroll)
             .px_1()
             .on_drop(cx.listener(|this, ServerDrag(ix): &ServerDrag, window, cx| this.move_server(*ix, None, None, window, cx)))
             .on_drop(cx.listener(|this, ServerFolderDrag(name): &ServerFolderDrag, window, cx| this.move_server_folder(name.clone(), None, window, cx)));
@@ -1613,8 +1946,10 @@ impl Commander {
             .child(Icon::new(if open { IconName::FolderOpen } else { IconName::FolderClosed }).xsmall().text_color(muted))
             .child(div().flex_1().min_w_0().truncate().font_semibold().child(name.clone()))
             .child(div().text_xs().text_color(muted).child(count.to_string()))
+            .map(|el| self.sidebar_cursor(el, Spot::Folder(name.clone()), true, cx))
             .on_click(cx.listener(move |this, event: &ClickEvent, _, cx| {
                 this.sidebar.selected = Some(Picked::Folder(name.clone()));
+                this.sidebar.cursor = Some(Spot::Folder(name.clone()));
                 if event.click_count() == 2 {
                     toggle(this, cx);
                 }
@@ -1662,6 +1997,7 @@ impl Commander {
             .child(Icon::new(Lucide::Lock).xsmall().text_color(theme.muted_foreground))
             .child(div().flex_1().font_semibold().child("~/.ssh/config"))
             .child(div().text_xs().text_color(theme.muted_foreground).child(count.to_string()))
+            .map(|el| self.sidebar_cursor(el, Spot::SshConfig, true, cx))
             // Nothing goes into it.
             .on_drop(|_: &ServerDrag, _, _| {})
             .on_drop(|_: &ServerFolderDrag, _, _| {})
@@ -1702,10 +2038,12 @@ impl Commander {
             .child(Icon::new(Lucide::Server).xsmall().text_color(muted))
             .child(div().flex_none().max_w(relative(0.6)).truncate().child(server.name.clone()))
             .child(div().flex_1().min_w_0().truncate().text_xs().text_color(muted).child(server.detail))
+            .map(|el| self.sidebar_cursor(el, Spot::Server(picked.clone(), address.clone()), true, cx))
             .on_click(cx.listener({
                 let address = address.clone();
                 move |this, event: &ClickEvent, window, cx| {
                     this.sidebar.selected = Some(picked.clone());
+                    this.sidebar.cursor = Some(Spot::Server(picked.clone(), address.clone()));
                     if event.click_count() == 2 {
                         this.connect(this.active, address.clone(), window, cx);
                     }

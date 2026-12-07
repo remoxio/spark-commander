@@ -332,6 +332,21 @@ fn main() {
             KeyBinding::new("escape", CancelPathEdit, Some("PathEdit > Input")),
             KeyBinding::new("escape", CancelRename, Some("RenameInPlace > Input")),
         ]);
+        // The sidebar's own keys (sidebar::own_key), while it has them.
+        let side = Some("Sidebar");
+        cx.bind_keys([
+            KeyBinding::new("up", Up, side),
+            KeyBinding::new("down", Down, side),
+            KeyBinding::new("left", Left, side),
+            KeyBinding::new("right", Right, side),
+            KeyBinding::new("pageup", PageUp, side),
+            KeyBinding::new("pagedown", PageDown, side),
+            KeyBinding::new("home", Home, side),
+            KeyBinding::new("end", End, side),
+            KeyBinding::new("enter", Open, side),
+            KeyBinding::new("escape", FocusPanels, side),
+            KeyBinding::new("tab", SwitchPanel, side),
+        ]);
         menus::init(cx);
         // Settings and Shortcuts open over the main window; other lent commands go to its panels.
         cx.on_action(|Run(command): &Run, cx| {
@@ -751,7 +766,7 @@ impl Commander {
         menus::bind_tools(&settings.tools, &[], cx);
         let opacity = settings.sidebar_opacity.0;
         let blur = settings.sidebar_blur.0;
-        let sidebar = sidebar::Sidebar::new(session.sidebar, session.sidebar_width, settings.show_hidden, opacity, blur);
+        let sidebar = sidebar::Sidebar::new(session.sidebar, session.sidebar_width, settings.show_hidden, opacity, blur, cx.focus_handle());
         let terminal_look = (sc_core::system::theme::backdrop_tint(settings.terminal_opacity.0), settings.terminal_blur.0);
         menus::set_last_filter(&settings.last_filter);
         let synced = session.sync_browsing;
@@ -3070,8 +3085,8 @@ impl Render for Commander {
                         this.vertical = !this.vertical;
                         cx.notify()
                     }
-                    Command::SidebarTree => this.show_section(SidebarTab::Tree, window, cx),
-                    Command::SidebarPlaces => this.show_section(SidebarTab::Places, window, cx),
+                    Command::SidebarTree => this.focus_section(SidebarTab::Tree, window, cx),
+                    Command::SidebarPlaces => this.focus_section(SidebarTab::Places, window, cx),
                     Command::GoBack => this.go_history(-1, window, cx),
                     Command::GoForward => this.go_history(1, window, cx),
                     Command::GoHome => this.go_home(window, cx),
@@ -3088,8 +3103,8 @@ impl Render for Commander {
                         let tab = this.sidebar.tab.unwrap_or(this.sidebar.last);
                         this.toggle_sidebar(tab, window, cx)
                     }
-                    Command::SidebarConnections => this.show_section(SidebarTab::Connections, window, cx),
-                    Command::OperationQueue | Command::SidebarOperations => this.show_section(SidebarTab::Operations, window, cx),
+                    Command::SidebarConnections => this.focus_section(SidebarTab::Connections, window, cx),
+                    Command::OperationQueue | Command::SidebarOperations => this.focus_section(SidebarTab::Operations, window, cx),
                     Command::SelectAll => this.mark(|panel| panel.mark_all(true), cx),
                     Command::UnselectAll => this.mark(|panel| panel.mark_all(false), cx),
                     Command::InvertSelection => this.mark(Panel::invert_marks, cx),

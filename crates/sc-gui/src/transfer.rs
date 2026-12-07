@@ -1089,6 +1089,19 @@ impl Commander {
         taskbar::show(id, state);
     }
 
+    /// The Operations section's jobs as listed: id, title, and whether it still runs or waits.
+    pub(crate) fn listed_jobs(&self) -> Vec<(u64, String, bool)> {
+        let staying = self.transfers.listed.iter().filter(|row| !row.leaving);
+        staying.map(|row| (row.job.id, row.job.title.clone(), !row.job.status.finished())).collect()
+    }
+
+    /// Delete on a job in the Operations section: asked, as its ✕.
+    pub(crate) fn stop_listed(&self, id: u64, window: &mut Window, cx: &mut App) {
+        if let Some((_, title, true)) = self.listed_jobs().into_iter().find(|job| job.0 == id) {
+            ask_stop(&self.transfers.queue, id, &title, window, cx);
+        }
+    }
+
     /// Running and waiting jobs in queue order, then finished ones, newest first.
     pub(crate) fn render_operations(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let listed = &self.transfers.listed;
@@ -1098,7 +1111,7 @@ impl Commander {
         let rows: Vec<AnyElement> = listed.iter().map(|row| row.reveal(self.render_job(&row.job, waiting.clone(), cx).into_any_element())).collect();
         let theme = cx.theme();
         let queue = self.transfers.queue.clone();
-        let list = v_flex().id("operations").flex_1().min_h_0().overflow_y_scroll().px_1().gap_0p5().children(rows);
+        let list = v_flex().id("operations").flex_1().min_h_0().overflow_y_scroll().track_scroll(&self.sidebar.list_scroll).px_1().gap_0p5().children(rows);
         let list = match listed.is_empty() {
             true => list.child(div().p_2().text_color(theme.muted_foreground).child(sc_core::t!("operations.empty"))),
             false => list,
@@ -1151,7 +1164,8 @@ impl Commander {
                     .children(cancel),
             )
             .when(running, |el| el.child(Bar::new(("job-bar", id)).value(percent.unwrap_or(0.))))
-            .child(div().text_xs().text_color(color).whitespace_normal().child(detail));
+            .child(div().text_xs().text_color(color).whitespace_normal().child(detail))
+            .map(|el| self.sidebar_cursor(el, crate::sidebar::Spot::Job(id), true, cx));
         // Waiting ones go where they are dropped, or a place up or down.
         let dropped = self.transfers.queue.clone();
         let row = row.when(is_waiting, move |row| {

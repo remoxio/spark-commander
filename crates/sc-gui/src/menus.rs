@@ -290,7 +290,10 @@ pub fn bind(keys: &KeySettings, before: Option<&KeySettings>, cx: &mut App) {
             Some(ix) => Box::new(OpenWorkspace(ix)),
             None => Box::new(Run(command)),
         };
+        // The sidebar passes them on to the panels, but its own keys.
+        let sidebar = (!crate::sidebar::own_key(key)).then(|| ("Sidebar", own.boxed_clone()));
         let mut targets: Vec<(&str, Box<dyn Action>)> = vec![(crate::CONTEXT, own)];
+        targets.extend(sidebar);
         let terminal: Option<Box<dyn Action>> = match command {
             _ if crate::terminal::own_key(key) => None,
             Command::TerminalPanel | Command::NewTerminal => Some(Box::new(Run(command))),
