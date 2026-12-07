@@ -104,18 +104,19 @@ impl Age {
         }
     }
 
-    /// `n` of these before `now`.
+    /// `n` of these before `now`; further back than 1970 is 1970, older than any file.
     fn before(self, n: u32, now: chrono::DateTime<Local>) -> SystemTime {
-        let minutes = |m: i64| now - chrono::Duration::minutes(m);
+        let minutes = |m: i64| chrono::Duration::try_minutes(m).and_then(|ago| now.checked_sub_signed(ago));
+        let months = |m: u32| now.checked_sub_months(chrono::Months::new(m));
         let time = match self {
             Age::Minutes => minutes(n as i64),
             Age::Hours => minutes(n as i64 * 60),
             Age::Days => minutes(n as i64 * 60 * 24),
             Age::Weeks => minutes(n as i64 * 60 * 24 * 7),
-            Age::Months => now.checked_sub_months(chrono::Months::new(n)).unwrap_or(now),
-            Age::Years => now.checked_sub_months(chrono::Months::new(n.saturating_mul(12))).unwrap_or(now),
+            Age::Months => months(n),
+            Age::Years => months(n.saturating_mul(12)),
         };
-        time.into()
+        time.filter(|time| time.timestamp() >= 0).map_or(SystemTime::UNIX_EPOCH, SystemTime::from)
     }
 }
 
@@ -240,6 +241,11 @@ pub fn run(query: &Query, places: &[PathBuf], stop: &AtomicBool, event: &mut dyn
     if places.is_empty() {
         return Err(crate::t!("search.error.no_place"));
     }
+    // A place inside another is searched with it, not twice.
+    let mut places = places.to_vec();
+    places.sort();
+    places.dedup_by(|inner, outer| inner.starts_with(outer));
+    let places = &places[..];
     // Duplicates are compared once all are found.
     let mut found = Vec::new();
     let mut out = |reported: Event| match (reported, query.duplicates) {
@@ -389,7 +395,7 @@ impl<'a> Search<'a> {
         // Globs on the name let plocate use its index; a regular expression reads it all.
         #[cfg(not(windows))]
         let locate_args = match query.regex {
-            true => vec!["--regex".into(), wanted.trim().to_owned()],
+            true => vec!["-b".into(), "--regex".into(), wanted.trim().to_owned()],
             false if masks.is_empty() => vec!["-b".into(), "*".into()],
             false => ["-b".to_owned()].into_iter().chain(masks).collect(),
         };
@@ -525,7 +531,7 @@ impl<'a> Search<'a> {
             size: if meta.is_dir() { 0 } else { meta.len() },
             modified: meta.modified().ok(),
             mode,
-            online: crate::online_only(&meta),
+            online: crate::online_only(&meta) || !(meta.is_file() || meta.is_dir()),
         })
     }
 
@@ -851,7 +857,7 @@ struct Stat {
     size: u64,
     modified: Option<SystemTime>,
     mode: Option<u32>,
-    /// A cloud file only online: its text is not read, which would download it.
+    /// Not read: a cloud file only online, which reading would download, or a pipe or device, which never ends.
     online: bool,
 }
 
@@ -882,6 +888,7 @@ fn list_bulk(dir: &Path, buf: &mut [u8]) -> io::Result<Vec<Listed>> {
     // Not in libc: <sys/attr.h> and <sys/vnode.h>.
     const ATTR_CMN_ERROR: u32 = 0x2000_0000;
     const SF_DATALESS: u32 = 0x4000_0000;
+    const VREG: u32 = 1;
     const VDIR: u32 = 2;
     const VLNK: u32 = 5;
     let folder = File::open(dir)?;
@@ -963,7 +970,7 @@ fn list_bulk(dir: &Path, buf: &mut [u8]) -> io::Result<Vec<Listed>> {
                 continue;
             };
             let (is_dir, is_link) = (kind == VDIR, kind == VLNK);
-            let stat = Stat { is_dir, is_link, size, modified, mode, online: !is_dir && flags & SF_DATALESS != 0 };
+            let stat = Stat { is_dir, is_link, size, modified, mode, online: !is_dir && (kind != VREG || flags & SF_DATALESS != 0) };
             // A link's details are its target's, read as elsewhere.
             listed.push(Listed { path: dir.join(name), is_dir, is_link, stat: (!is_link).then_some(stat) });
         }
@@ -1083,8 +1090,9 @@ impl TextSearch {
         // Lines before the buffer: byte ones, and UTF-16 ones.
         let mut passed = (0, 0);
         loop {
+            // Not read to the end: neither containing nor not.
             if stop.load(Ordering::Relaxed) {
-                return Ok(None);
+                return Err(io::ErrorKind::Interrupted.into());
             }
             let read = (&mut file).take(CHUNK).read_to_end(&mut buffer)?;
             let big = *big_endian.get_or_insert_with(|| buffer.starts_with(&[0xfe, 0xff]));
@@ -1096,7 +1104,7 @@ impl TextSearch {
                 None if lines && buffer.len() < LONGEST => continue,
                 _ => buffer.len(),
             };
-            if let Some(found) = self.in_bytes(&buffer[..cut], big, passed) {
+            if let Some(found) = self.in_bytes(&buffer[..cut], big, passed, last) {
                 return Ok(Some(found));
             }
             if last {
@@ -1117,14 +1125,14 @@ impl TextSearch {
         }
     }
 
-    /// Where in `bytes` it is: the line, numbered on from those `passed`.
-    fn in_bytes(&self, bytes: &[u8], big_endian: bool, passed: (u64, u64)) -> Option<Place> {
+    /// Where in `bytes` it is: the line, numbered on from those `passed`; but for the `last`, a match touching their end waits for the next chunk.
+    fn in_bytes(&self, bytes: &[u8], big_endian: bool, passed: (u64, u64), last: bool) -> Option<Place> {
         if let Some(hex) = &self.hex {
             return memchr::memmem::find(bytes, hex).map(|_| None);
         }
         let on = |(number, line): (u64, String), passed: u64| Some(Some((number + passed, line)));
         if self.utf8
-            && let Some(found) = self.bytes.as_ref().and_then(|regex| regex.find(bytes))
+            && let Some(found) = self.bytes.as_ref().and_then(|regex| regex.find_iter(bytes).find(|found| last || found.end() < bytes.len()))
         {
             let start = memchr::memrchr(b'\n', &bytes[..found.start()]).map_or(0, |at| at + 1);
             let end = memchr::memchr(b'\n', &bytes[found.start()..]).map_or(bytes.len(), |at| found.start() + at);
@@ -1134,7 +1142,7 @@ impl TextSearch {
             let line = String::from_utf8_lossy(shown).trim_matches(|c: char| c == char::REPLACEMENT_CHARACTER || c.is_whitespace()).to_owned();
             return on((number, line), passed.0);
         }
-        let text = |decoded: &str| self.text.as_ref()?.find(decoded).map(|found| line_at(decoded, found.start()));
+        let text = |decoded: &str| self.text.as_ref()?.find_iter(decoded).find(|found| last || found.end() < decoded.len()).map(|found| line_at(decoded, found.start()));
         if self.utf16
             && let Some(line) = text(&utf16(bytes, big_endian))
         {
@@ -1247,7 +1255,8 @@ fn decode_entities(text: &str) -> String {
 /// The files alike in what `how` names, a set after another; sets of one go.
 fn duplicates(found: Vec<Found>, how: Duplicates, stop: &AtomicBool) -> Vec<Found> {
     // shortcut: files in archives are not compared; take them out first if asked for.
-    let files = found.into_iter().filter(|hit| !hit.is_dir && hit.member.is_none());
+    // A link is not a copy of its target.
+    let files = found.into_iter().filter(|hit| !hit.is_dir && hit.member.is_none() && !hit.path.is_symlink());
     let mut sets: HashMap<(Option<std::ffi::OsString>, Option<u64>), Vec<Found>> = HashMap::new();
     for hit in files {
         let name = how.name.then(|| hit.path.file_name().unwrap_or_default().to_owned());
@@ -1308,7 +1317,7 @@ fn split_by(sets: Vec<Vec<Found>>, stop: &AtomicBool, digest: impl Fn(&Path) -> 
 
 /// The MD5 of a file's first `limit` bytes; an online-only file is not downloaded for it.
 fn md5_of(path: &Path, limit: u64) -> io::Result<[u8; 16]> {
-    if fs::metadata(path).is_ok_and(|meta| crate::online_only(&meta)) {
+    if fs::metadata(path).is_ok_and(|meta| crate::online_only(&meta) || !meta.is_file()) {
         return Err(io::ErrorKind::Unsupported.into());
     }
     let mut hasher = md5::Md5::new();
@@ -1461,6 +1470,13 @@ mod tests {
         assert_eq!(lines(only("long.txt", Text { regex: true, ..text("end$") })), [Some((2, "the end".to_owned()))]);
         assert_eq!(lines(only("wide.txt", Text { utf16: true, utf8: false, ..text("ungarn") })), [Some((1, "Grüße aus Ungarn".to_owned()))]);
         assert_eq!(lines(only("a.txt", Text { hex: true, ..text("44 69 66") })), [None]);
+        // The end of input is the file's, not a chunk's.
+        fs::write(root.join("long.txt"), "x".repeat(CHUNK as usize - 4) + "end\nmore\n").unwrap();
+        assert_eq!(names(&query(Text { regex: true, ..text(r"end\n\z") })), Vec::<String>::new());
+        // Stopped, a file not read to its end is not one without the text.
+        let stop = AtomicBool::new(true);
+        let search = Search::new(&query(Text { not_containing: true, ..text("hello") }), &stop).unwrap();
+        assert_eq!(search.text.as_ref().unwrap().in_file(&root.join("a.txt"), &stop), None);
         let wide: Vec<u8> = [0xfe, 0xff].into_iter().chain(("y".repeat(CHUNK as usize) + "far away").encode_utf16().flat_map(u16::to_be_bytes)).collect();
         fs::write(root.join("long.txt"), wide).unwrap();
         assert_eq!(names(&query(Text { utf16: true, utf8: false, ..text("far away") })), ["long.txt"]);
@@ -1516,6 +1532,27 @@ mod tests {
         }
         let content = Duplicates { name: false, size: true, content: true };
         assert_eq!(names(&Query { names: "big*".into(), ..query(content) }), ["0:big1.bin", "0:sub/big2.bin"]);
+        // A link is not a copy of its target; a place inside another is not searched twice.
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(root.join("big1.bin"), root.join("big4.bin")).unwrap();
+        assert_eq!(names(&Query { names: "big*".into(), ..query(content) }), ["0:big1.bin", "0:sub/big2.bin"]);
+        let mut found = 0;
+        let both = [root.join("sub"), root.clone(), root.join("sub")];
+        run(&Query { names: "big2.bin".into(), ..Query::default() }, &both, &AtomicBool::new(false), &mut |event| found += matches!(event, Event::Found(_)) as usize).unwrap();
+        assert_eq!(found, 1);
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    /// A pipe or device is never read: it would not end.
+    #[cfg(unix)]
+    #[test]
+    fn leaves_pipes_unread() {
+        let root = tree();
+        assert!(std::process::Command::new("mkfifo").arg(root.join("pipe")).status().unwrap().success());
+        let query = Query { names: "pipe".into(), places: root.display().to_string(), text: Some(Text { text: "x".into(), not_containing: true, ..Text::default() }), ..Query::default() };
+        let (done, wait) = std::sync::mpsc::channel();
+        std::thread::spawn(move || done.send(names(&query)));
+        assert_eq!(wait.recv_timeout(std::time::Duration::from_secs(5)).expect("the pipe was opened"), Vec::<String>::new());
         fs::remove_dir_all(root).unwrap();
     }
 

@@ -371,13 +371,14 @@ impl FindFiles {
             });
             reported.lock().unwrap().done = Some(result);
         });
+        let mine = stop.clone();
         self.stop = Some(stop);
         self.status = t!("search.status.searching");
         // The results show as they come, ten times a second.
         cx.spawn(async move |this, cx| {
             loop {
                 cx.background_executor().timer(Duration::from_millis(100)).await;
-                let done = this.update(cx, |this, cx| this.take(&progress, cx));
+                let done = this.update(cx, |this, cx| this.take(&progress, &mine, cx));
                 if done.unwrap_or(true) {
                     break;
                 }
@@ -388,7 +389,11 @@ impl FindFiles {
     }
 
     /// True once the search is over.
-    fn take(&mut self, progress: &Mutex<Progress>, cx: &mut Context<Self>) -> bool {
+    fn take(&mut self, progress: &Mutex<Progress>, mine: &Arc<AtomicBool>, cx: &mut Context<Self>) -> bool {
+        // A search started again over it: this one's hits are not the list's.
+        if !self.stop.as_ref().is_some_and(|stop| Arc::ptr_eq(stop, mine)) {
+            return true;
+        }
         let mut progress = progress.lock().unwrap();
         self.results.append(&mut progress.found);
         if self.cursor.is_none() && !self.results.is_empty() {

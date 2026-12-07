@@ -160,7 +160,8 @@ impl App {
                     }
                     Event::Found(_) => {}
                 }
-                if !batch.is_empty() && sent.elapsed() >= EVERY {
+                // Each batch sorts the whole list again: rarer as it grows.
+                if !batch.is_empty() && sent.elapsed() >= EVERY * (1 + found as u32 / 100_000) {
                     let found = std::mem::take(&mut batch);
                     let _ = sender.send(Box::new(move |app: &mut App| app.found_more(found)));
                     sent = Instant::now();
