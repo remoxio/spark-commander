@@ -24,8 +24,8 @@ const THUMBS_KEPT: usize = 3000;
 #[derive(Default)]
 pub(crate) struct Thumbnails(HashMap<PathBuf, Option<Arc<RenderImage>>>, usize);
 
-/// Each holds its full picture in memory while drawn: the rest wait.
-const STILLS_AT_ONCE: usize = 2;
+/// Each holds its full picture in memory while made, on the threads folders are listed on: the rest wait.
+const MADE_AT_ONCE: usize = 4;
 
 impl Side {
     /// The rows a Brief column has, as the panel is high.
@@ -240,21 +240,21 @@ impl Commander {
         }
         let still = (sc_core::viewer::media::is_still(path) || sc_core::viewer::media::is_video(path)) && sc_core::viewer::media::available();
         let readable = image::ImageFormat::from_path(path).is_ok_and(|format| format.reading_enabled()) || is_pdf(path);
-        if !readable && !still || still && self.thumbnails.1 >= STILLS_AT_ONCE {
+        if !readable && !still || self.thumbnails.1 >= MADE_AT_ONCE {
             return None;
         }
-        self.thumbnails.1 += usize::from(still);
+        self.thumbnails.1 += 1;
         self.thumbnails.0.insert(path.to_owned(), None);
         let (path, read) = (path.to_owned(), path.to_owned());
         let making = cx.background_executor().spawn(async move { make_thumbnail(&read) });
         cx.spawn(async move |this, cx| {
             let made = making.await;
             let _ = this.update(cx, |this, cx| {
-                this.thumbnails.1 -= usize::from(still);
+                this.thumbnails.1 -= 1;
                 if made.is_some() {
                     this.thumbnails.0.insert(path, made);
                 }
-                // Also for the stills waiting.
+                // Also for those waiting.
                 cx.notify();
             });
         })
@@ -269,6 +269,7 @@ impl Commander {
                 let _ = window.drop_image(image);
             }
         }
+        self.app_icons.trim(THUMBS_KEPT, window);
     }
 }
 

@@ -35,6 +35,20 @@ impl From<Made> for ImageSource {
 #[derive(Default)]
 pub(crate) struct AppIcons(RefCell<HashMap<Key, Option<ImageSource>>>);
 
+impl AppIcons {
+    /// Past `kept`, they go, their textures too; made again as they show.
+    pub(crate) fn trim(&self, kept: usize, window: &mut Window) {
+        let mut icons = self.0.borrow_mut();
+        if icons.len() > kept {
+            for icon in icons.drain().filter_map(|(_, made)| made) {
+                if let ImageSource::Render(image) = icon {
+                    let _ = window.drop_image(image);
+                }
+            }
+        }
+    }
+}
+
 impl Commander {
     /// `entry`'s icon in panel `ix`, `size` high.
     pub(crate) fn entry_icon(&self, ix: usize, entry: &Entry, size: Pixels, cx: &mut Context<Self>) -> AnyElement {
