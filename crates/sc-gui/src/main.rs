@@ -1329,6 +1329,7 @@ impl Commander {
             many => ("other", String::new(), many.len()),
         };
         let server = panel.remote().map(|remote| remote.url());
+        let asked = panel.choice();
         let (title, text) = match to_trash {
             // An archive has no trash.
             _ if let Some(archive) = &archive => (sc_core::t!("main.delete.title"), sc_core::t!("main.delete.from_archive", kind = kind, name = name, count = count, archive = archive)),
@@ -1339,12 +1340,16 @@ impl Commander {
         };
         let commander = cx.entity().downgrade();
         crate::dialogs::dialog_window::question(title.clone(), text, title, true, window, cx, move |window, cx| {
-            let _ = commander.update(cx, |this, cx| this.delete(side, to_trash, window, cx));
+            let _ = commander.update(cx, |this, cx| this.delete(side, to_trash, asked.clone(), window, cx));
         });
     }
 
-    fn delete(&mut self, side: usize, to_trash: bool, window: &mut Window, cx: &mut Context<Self>) {
+    /// What was `asked` about, if the panel still shows it: a folder that finished reading meanwhile is not.
+    fn delete(&mut self, side: usize, to_trash: bool, asked: (String, Vec<std::ffi::OsString>), window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[side].tabs.current_mut();
+        if panel.choice() != asked {
+            return;
+        }
         if panel.remote().is_some() || panel.in_archive() {
             return self.navigate_on(side, true, move |panel| panel.delete(false), window, cx);
         }

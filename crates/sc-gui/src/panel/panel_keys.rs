@@ -17,6 +17,8 @@ pub(crate) struct Renaming {
     side: usize,
     /// The entry's, which finds its row however the list changes meanwhile.
     name: OsString,
+    /// The panel's place then: renamed only there.
+    at: String,
     input: Entity<InputState>,
     _events: Subscription,
 }
@@ -187,7 +189,8 @@ impl Commander {
             input.focus(window, cx);
             input.set_selected_range(0..stem, cx);
         });
-        self.renaming = Some(Renaming { side, name, input, _events: events });
+        let at = self.panels[side].tabs.current().location();
+        self.renaming = Some(Renaming { side, name, at, input, _events: events });
         cx.notify();
     }
 
@@ -204,6 +207,9 @@ impl Commander {
         }
         let (side, name) = (renaming.side, renaming.name);
         let panel = self.panels[side].tabs.current_mut();
+        if panel.location() != renaming.at {
+            return;
+        }
         if panel.remote().is_some() || panel.in_archive() {
             let renamed = move |panel: &mut Panel| panel.rename_entry(&name, &to);
             return self.navigate_on(side, true, renamed, window, cx);

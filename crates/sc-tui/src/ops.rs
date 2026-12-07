@@ -45,9 +45,10 @@ pub enum Asked {
     /// A job's question, its answers in the buttons' order.
     Job(u64, Vec<Answer>),
     NewFolder(usize),
-    /// The side, and to the trash.
-    Delete(usize, bool),
-    Rename(usize, OsString),
+    /// The side, to the trash, and what was asked about (Panel::choice).
+    Delete(usize, bool, (String, Vec<OsString>)),
+    /// The side, its place then, and the name.
+    Rename(usize, String, OsString),
     NewTextFile(usize),
     Admin(Action),
     /// F10 while operations run.
@@ -290,8 +291,10 @@ impl App {
             }
             Asked::PackInto { kind, batch, archive, dir, title } => self.pack_into(kind, batch, archive, dir, title),
             Asked::NewFolder(side) => self.make_folder(side, form.value(0).trim().to_owned()),
-            Asked::Delete(side, to_trash) => self.delete(side, to_trash),
-            Asked::Rename(side, name) => self.rename_to(side, name, form.value(0).trim().to_owned()),
+            // Only where it was asked: a folder that finished reading meanwhile is not.
+            Asked::Delete(side, to_trash, asked) if self.sides[side].tabs.current().choice() == asked => self.delete(side, to_trash),
+            Asked::Rename(side, at, name) if self.sides[side].tabs.current().location() == at => self.rename_to(side, name, form.value(0).trim().to_owned()),
+            Asked::Delete(..) | Asked::Rename(..) => {}
             Asked::NewTextFile(side) => self.make_text_file(side, form.value(0).trim().to_owned()),
             Asked::Admin(action) => self.as_admin(action),
             Asked::Quit => {
@@ -534,7 +537,7 @@ impl App {
             false => (t!("main.delete.title_permanently"), t!("main.delete.permanently", kind = kind, name = name, count = count)),
         };
         let form = Form::new(title.clone()).note(&text).buttons(vec![title, t!("alert.cancel")]);
-        self.form = Some((form, Purpose::Ops(Asked::Delete(side, to_trash))));
+        self.form = Some((form, Purpose::Ops(Asked::Delete(side, to_trash, self.panel().choice()))));
     }
 
     fn delete(&mut self, side: usize, to_trash: bool) {
@@ -604,7 +607,7 @@ impl App {
         // A search result's path keeps its folder.
         let shown = Path::new(&name).file_name().unwrap_or(&name).to_string_lossy().into_owned();
         let form = Form::new(t!("context_menu.rename_dialog.title")).text(&t!("context_menu.rename_dialog.label"), &shown, Vec::new());
-        self.form = Some((form, Purpose::Ops(Asked::Rename(side, name))));
+        self.form = Some((form, Purpose::Ops(Asked::Rename(side, self.panel().location(), name))));
     }
 
     fn rename_to(&mut self, side: usize, name: OsString, to: String) {
@@ -875,6 +878,16 @@ pub(crate) mod tests {
         app.key(key(KeyCode::Enter));
         settle(&mut app);
         assert!(!root.join("a/renamed").exists(), "Shift+F8, for good");
+        // The cursor moved while asked, as a folder that finished reading moves it: nothing goes.
+        app.key(key(KeyCode::F(7)));
+        type_text(&mut app, "kept");
+        app.key(key(KeyCode::Enter));
+        cursor_on(&mut app, "x.txt");
+        app.key(KeyEvent::new(KeyCode::F(8), KeyModifiers::SHIFT));
+        cursor_on(&mut app, "kept");
+        app.key(key(KeyCode::Enter));
+        settle(&mut app);
+        assert!(root.join("a/kept").is_dir() && root.join("a/x.txt").exists(), "only what was asked about");
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

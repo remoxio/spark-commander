@@ -1036,6 +1036,11 @@ impl Panel {
         }
     }
 
+    /// Where `chosen` is and its names, kept with a question: answered, acted on only if still so.
+    pub fn choice(&self) -> (String, Vec<OsString>) {
+        (self.location(), self.chosen().iter().map(|entry| entry.name.clone()).collect())
+    }
+
     /// What an operation works on: the marked entries, else the one at the cursor.
     pub fn chosen(&self) -> Vec<&Entry> {
         let marked: Vec<&Entry> = self.entries.iter().filter(|e| self.is_marked(e)).collect();
