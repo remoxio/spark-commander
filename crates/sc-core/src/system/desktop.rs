@@ -11,8 +11,9 @@ use std::process::{Command, Stdio};
 use std::sync::{Mutex, OnceLock};
 
 use crate::associations::wildcard_match;
-use crate::system::clipboard::file_uri;
-use crate::system::instance::{Show, from_uri};
+use crate::system::clipboard::{file_uri, from_uri};
+use crate::system::instance::Show;
+use crate::system::shells::quote;
 pub use desktop_look::desktop::icon;
 use desktop_look::desktop::{config_dirs, data_dirs, desktops, kde_setting};
 
@@ -400,11 +401,6 @@ fn codes(text: &str, mut value: impl FnMut(char) -> Option<String>) -> String {
         }
     }
     out
-}
-
-/// The shell's single quotes: the one escaping the apps use for a POSIX shell.
-pub fn quote(text: &str) -> String {
-    format!("'{}'", text.replace('\'', r"'\''"))
 }
 
 /// An Exec line's arguments by the spec's quoting; `None` when it needs the shell.

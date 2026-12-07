@@ -26,7 +26,7 @@ pub use platform::{hand_volume, open_volume};
 
 #[cfg(unix)]
 fn quote(path: &std::path::Path) -> String {
-    super::desktop::quote(&path.to_string_lossy())
+    super::shells::quote(&path.to_string_lossy())
 }
 
 /// The shell's lines for `action`, stopping at the first that fails.

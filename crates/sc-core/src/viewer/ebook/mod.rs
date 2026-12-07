@@ -126,7 +126,7 @@ impl Zip {
 fn resolve(base: &str, href: &str) -> String {
     let href = href.split('#').next().unwrap_or_default();
     let mut parts: Vec<String> = Vec::new();
-    for part in format!("{base}{}", percent_decode(href)).split('/') {
+    for part in format!("{base}{}", String::from_utf8_lossy(&crate::system::clipboard::percent_decode(href))).split('/') {
         match part {
             "" | "." => {}
             ".." => drop(parts.pop()),
@@ -134,26 +134,6 @@ fn resolve(base: &str, href: &str) -> String {
         }
     }
     parts.join("/")
-}
-
-fn percent_decode(text: &str) -> String {
-    let bytes = text.as_bytes();
-    let mut out = Vec::with_capacity(bytes.len());
-    let mut at = 0;
-    while at < bytes.len() {
-        let hex = bytes.get(at + 1..at + 3).and_then(|h| u8::from_str_radix(std::str::from_utf8(h).ok()?, 16).ok());
-        match (bytes[at], hex) {
-            (b'%', Some(byte)) => {
-                out.push(byte);
-                at += 3;
-            }
-            (byte, _) => {
-                out.push(byte);
-                at += 1;
-            }
-        }
-    }
-    String::from_utf8_lossy(&out).into_owned()
 }
 
 /// The folder of a path inside the book, with its `/`; empty at the top.

@@ -11,6 +11,11 @@ pub struct Shell {
     pub args: Vec<String>,
 }
 
+/// The shell's single quotes: the one escaping the apps use for a POSIX shell.
+pub fn quote(text: &str) -> String {
+    format!("'{}'", text.replace('\'', r"'\''"))
+}
+
 /// The terminal's default shell: the user's `$SHELL`, Windows PowerShell on Windows.
 pub fn default_name() -> String {
     match cfg!(windows) {

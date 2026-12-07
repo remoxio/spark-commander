@@ -210,7 +210,7 @@ impl Commander {
             return;
         }
         // Ctrl+U clears the line; a leading space keeps it out of the history.
-        let line = format!("\x15 cd -- {}\r", sc_core::system::desktop::quote(&folder.to_string_lossy()));
+        let line = format!("\x15 cd -- {}\r", sc_core::system::shells::quote(&folder.to_string_lossy()));
         tab.view.update(cx, |view, _| view.send(&line));
         tab.dir = Some(folder);
     }

@@ -1,6 +1,5 @@
 //! Files on the clipboard as text: our paths, and others' `file://` addresses or paths.
 
-use std::ffi::OsString;
 use std::path::PathBuf;
 
 /// The files' text: their paths, a line each.
@@ -273,37 +272,48 @@ pub fn file_uri(path: &std::path::Path) -> String {
 pub fn paths_in(text: &str) -> Option<Vec<PathBuf>> {
     let lines = text.lines().map(str::trim).filter(|line| !line.is_empty());
     let paths = lines.map(|line| {
-        let path = match line.strip_prefix("file://") {
-            Some(rest) => PathBuf::from(decode(rest.strip_prefix("localhost").unwrap_or(rest))?),
-            None => PathBuf::from(line),
+        let path = match line.starts_with("file://") {
+            true => from_uri(line)?,
+            false => PathBuf::from(line),
         };
         (path.is_absolute() && path.exists()).then_some(path)
     });
     paths.collect::<Option<Vec<_>>>().filter(|paths| !paths.is_empty())
 }
 
-/// `%20` and the like, as addresses have them.
-fn decode(text: &str) -> Option<OsString> {
+/// A `file://` address's path, on this computer (`localhost` or no host); else none.
+pub fn from_uri(uri: &str) -> Option<PathBuf> {
+    let rest = uri.strip_prefix("file://")?;
+    let rest = rest.strip_prefix("localhost").unwrap_or(rest);
+    #[cfg(windows)]
+    let rest = rest.strip_prefix('/').filter(|rest| rest.as_bytes().get(1) == Some(&b':')).unwrap_or(rest);
+    let decoded = percent_decode(rest);
+    #[cfg(unix)]
+    let path = PathBuf::from(<std::ffi::OsString as std::os::unix::ffi::OsStringExt>::from_vec(decoded));
+    #[cfg(not(unix))]
+    let path = PathBuf::from(String::from_utf8(decoded).ok()?);
+    path.is_absolute().then_some(path)
+}
+
+/// `%20` and the like decoded, as addresses have them; a stray `%` stays.
+pub(crate) fn percent_decode(text: &str) -> Vec<u8> {
     let bytes = text.as_bytes();
-    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut out = Vec::with_capacity(bytes.len());
     let mut at = 0;
     while at < bytes.len() {
-        match bytes[at] {
-            b'%' => {
-                let hex = std::str::from_utf8(bytes.get(at + 1..at + 3)?).ok()?;
-                decoded.push(u8::from_str_radix(hex, 16).ok()?);
+        let hex = bytes.get(at + 1..at + 3).and_then(|h| u8::from_str_radix(std::str::from_utf8(h).ok()?, 16).ok());
+        match (bytes[at], hex) {
+            (b'%', Some(byte)) => {
+                out.push(byte);
                 at += 3;
             }
-            byte => {
-                decoded.push(byte);
+            (byte, _) => {
+                out.push(byte);
                 at += 1;
             }
         }
     }
-    #[cfg(unix)]
-    return Some(std::os::unix::ffi::OsStringExt::from_vec(decoded));
-    #[cfg(not(unix))]
-    return String::from_utf8(decoded).ok().map(OsString::from);
+    out
 }
 
 #[cfg(test)]
@@ -363,5 +373,18 @@ mod tests {
         assert_eq!(paths_in("/no/such/file"), None);
         assert_eq!(paths_in(""), None);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn reads_file_addresses() {
+        #[cfg(unix)]
+        {
+            assert_eq!(from_uri("file:///home/a%20b%25"), Some(PathBuf::from("/home/a b%")));
+            assert_eq!(from_uri("file://localhost/tmp/100%"), Some(PathBuf::from("/tmp/100%")));
+        }
+        #[cfg(windows)]
+        assert_eq!(from_uri("file:///C:/a%20b"), Some(PathBuf::from("C:/a b")));
+        assert_eq!(from_uri("file://server/share"), None);
+        assert_eq!(from_uri("/home/a"), None);
     }
 }

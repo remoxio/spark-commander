@@ -82,7 +82,7 @@ impl Subshell {
 
     /// Typed at its prompt, as mc does; the space keeps it out of the history.
     pub fn cd(&mut self, dir: &Path) {
-        let quoted = sc_core::system::desktop::quote(&String::from_utf8_lossy(dir.as_os_str().as_bytes()));
+        let quoted = sc_core::system::shells::quote(&String::from_utf8_lossy(dir.as_os_str().as_bytes()));
         let _ = writeln!(self.pty, " cd {quoted}");
     }
 

@@ -20,7 +20,7 @@ impl Show {
     /// A command line's path or file:// URI: a folder opens, a file shows in its folder.
     pub fn from_argument(arg: &OsStr) -> Option<Show> {
         let path = match arg.to_str().filter(|text| text.starts_with("file://")) {
-            Some(uri) => from_uri(uri)?,
+            Some(uri) => crate::system::clipboard::from_uri(uri)?,
             None => std::path::absolute(arg).ok()?,
         };
         match path.is_dir() {
@@ -36,11 +36,6 @@ impl Show {
             Show::Properties(path) => (b'P', path),
         }
     }
-}
-
-/// A file:// URI's path.
-pub fn from_uri(uri: &str) -> Option<PathBuf> {
-    url::Url::parse(uri).ok()?.to_file_path().ok()
 }
 
 /// Hands `shown` to this user's running app (false: end); else later handovers go to `take`.
