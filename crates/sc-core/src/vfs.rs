@@ -221,7 +221,6 @@ pub fn remove_all(fs: &dyn Fs, path: &Path) -> io::Result<()> {
     fs.remove(path, meta.is_dir && !meta.is_link)
 }
 
-/// Creates `path` and the folders above it that are missing.
 /// `from`'s link made at `to`, beside it first: `clear` takes what is there only once one can be made.
 pub fn link_over(fs: &dyn Fs, from: &Path, to: &Path, clear: impl FnOnce(&Path) -> io::Result<()>) -> io::Result<()> {
     let name = to.file_name().unwrap_or_default().to_string_lossy();
@@ -234,6 +233,7 @@ pub fn link_over(fs: &dyn Fs, from: &Path, to: &Path, clear: impl FnOnce(&Path) 
     placed
 }
 
+/// Creates `path` and the folders above it that are missing.
 pub fn create_all(fs: &dyn Fs, path: &Path) -> io::Result<()> {
     if fs.metadata(path).is_ok_and(|meta| meta.is_dir) {
         return Ok(());

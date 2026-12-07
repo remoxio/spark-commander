@@ -59,8 +59,6 @@ ureq = { version = "3", default-features = false, features = ["rustls"] }
 imagesize = "0.14"
 # Runs the SSH connections, and rclone's for online storage; GPUI builds it already.
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "process"] }
-# F8 moves to the trash, as each platform keeps one.
-trash = "5.3.0"
 suppaftp = { version = "12", default-features = false, features = ["rustls-ring"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 ring = "0.17"
@@ -69,6 +67,10 @@ desktop-look.workspace = true
 
 # mpv draws frames with OpenGL, with no window: by EGL on Linux, by CGL (the
 # system's) on macOS, by WGL on Windows; on Linux wgpu builds both already.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+# F8 moves to the trash, as each platform keeps one; macOS through its file manager API.
+trash = "5.3.0"
+
 [target.'cfg(target_os = "linux")'.dependencies]
 khronos-egl = { version = "6", features = ["dynamic"] }
 

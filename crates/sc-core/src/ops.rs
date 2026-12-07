@@ -879,26 +879,9 @@ impl Run<'_> {
         Ok(match choice {
             Overwrite::All => Some(target.to_owned()),
             Overwrite::Older => (existing.modified < source.modified).then(|| target.to_owned()),
-            Overwrite::Rename => Some(self.free_name(target)),
+            Overwrite::Rename => Some(free_name(target, |path| self.op.to.metadata(path).is_ok())),
             Overwrite::Skip | Overwrite::Ask => None,
         })
-    }
-
-    /// `a (2).txt`, `a (3).txt`, … the first the target has not.
-    fn free_name(&self, target: &Path) -> PathBuf {
-        let stem = target.file_stem().unwrap_or_default().to_string_lossy();
-        let extension = target
-            .extension()
-            .map(|e| format!(".{}", e.to_string_lossy()));
-        (2..)
-            .map(|n| {
-                target.with_file_name(format!(
-                    "{stem} ({n}){}",
-                    extension.as_deref().unwrap_or("")
-                ))
-            })
-            .find(|path| self.op.to.metadata(path).is_err())
-            .expect("some number is free")
     }
 
     /// Written to a part file, renamed when whole, so failures keep the target; a broken one resumes.
@@ -1038,6 +1021,13 @@ fn place(fs: &dyn Fs, from: &Path, target: &Path) -> io::Result<bool> {
         }
     }
     vfs::replace(fs, from, target).map(|()| false)
+}
+
+/// `a (2).txt`, `a (3).txt`, … the first not `taken`.
+fn free_name(target: &Path, taken: impl Fn(&Path) -> bool) -> PathBuf {
+    let stem = target.file_stem().unwrap_or_default().to_string_lossy();
+    let extension = target.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
+    (2..).map(|n| target.with_file_name(format!("{stem} ({n}){extension}"))).find(|path| !taken(path)).expect("some number is free")
 }
 
 #[cfg(test)]

@@ -90,13 +90,6 @@ fn unescape(text: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// `a (2).txt`, `a (3).txt`, … the first not taken.
-fn free_name(target: &Path) -> PathBuf {
-    let stem = target.file_stem().unwrap_or_default().to_string_lossy();
-    let extension = target.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
-    (2..).map(|n| target.with_file_name(format!("{stem} ({n}){extension}"))).find(|path| !path.exists()).expect("some number is free")
-}
-
 /// The part file beside `target`, named by the link too, so only this link resumes it.
 fn part_of(link: &str, target: &Path) -> PathBuf {
     // FNV-1a, as copies' parts: the same name in every build.
@@ -121,7 +114,7 @@ pub fn download(link: String, dir: PathBuf, name: Option<String>, ask: Ask) -> T
             let name = name.or(source.name.clone()).or_else(|| link_name(&link)).unwrap_or_else(|| "download".to_owned());
             let mut target = dir.join(&name);
             if !named && target.exists() {
-                target = free_name(&target);
+                target = super::free_name(&target, Path::exists);
             }
             fetch(&link, source, &target, Pace::download(), report)?;
             mark(&target, &shown);
