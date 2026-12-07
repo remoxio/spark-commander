@@ -97,7 +97,6 @@ impl Render for BookmarksDialog {
             return div();
         };
         let settings = &commander.read(cx).settings;
-        let home = std::env::home_dir();
         let rows: Vec<_> = settings.bookmarks.iter().map(|path| (settings.bookmark_name(path), path.clone())).collect();
         let selected = self.selected.filter(|&ix| ix < rows.len());
         let theme = cx.theme();
@@ -138,7 +137,7 @@ impl Render for BookmarksDialog {
                     .when(selected != Some(ix), |el| el.hover(|style| style.bg(theme.list_hover)))
                     .child(img(crate::material_icon(icon, dark)).size(px(16.)).flex_none())
                     .child(div().flex_none().max_w(relative(0.4)).truncate().child(name.clone()))
-                    .child(div().flex_1().min_w_0().truncate().text_xs().text_color(if selected == Some(ix) { theme.foreground.opacity(0.7) } else { muted }).child(crate::sidebar::tilde(path, home.as_deref())))
+                    .child(div().flex_1().min_w_0().truncate().text_xs().text_color(if selected == Some(ix) { theme.foreground.opacity(0.7) } else { muted }).child(sc_core::tilde(path)))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.selected = Some(ix);
                         cx.notify();

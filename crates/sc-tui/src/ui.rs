@@ -462,14 +462,7 @@ pub fn clip(text: &str, width: usize) -> String {
 
 /// The home folder as `~`, as shells show it.
 pub fn tilde(path: &str) -> String {
-    let home = std::env::home_dir().unwrap_or_default();
-    match std::path::Path::new(path).strip_prefix(&home) {
-        Ok(rest) if !home.as_os_str().is_empty() && rest.as_os_str().is_empty() => "~".into(),
-        Ok(rest) if !home.as_os_str().is_empty() => {
-            format!("~{}{}", std::path::MAIN_SEPARATOR, rest.display())
-        }
-        _ => path.into(),
-    }
+    sc_core::tilde(std::path::Path::new(path))
 }
 
 /// The end of `text` in `width` columns, `…` first when cut.

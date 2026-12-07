@@ -1847,6 +1847,16 @@ fn followed(from: &Path, to: &Path, here: &Path) -> Option<(PathBuf, Option<OsSt
     Some((top.to_owned(), left.map(OsString::from)))
 }
 
+/// `path` with `~` for the home folder, as shells show it; by whole names: /home/alex is not under /home/al.
+pub fn tilde(path: &Path) -> String {
+    let home = std::env::home_dir().filter(|home| !home.as_os_str().is_empty());
+    match home.and_then(|home| path.strip_prefix(home).ok().map(Path::to_owned)) {
+        Some(rest) if rest.as_os_str().is_empty() => "~".to_owned(),
+        Some(rest) => format!("~{}{}", std::path::MAIN_SEPARATOR, rest.display()),
+        None => path.display().to_string(),
+    }
+}
+
 /// Save Selection To File: a name a line.
 pub fn save_selection(path: &Path, names: &[OsString]) -> io::Result<()> {
     let lines: Vec<String> = names

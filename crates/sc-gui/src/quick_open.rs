@@ -13,7 +13,6 @@ use sc_core::remote::Address;
 
 use crate::Commander;
 use crate::menus::{GoToHistory, OpenWorkspace, Run, RunTool, place_label};
-use crate::sidebar::tilde;
 
 /// What a row stands for.
 enum Pick {
@@ -114,11 +113,9 @@ impl Commander {
             }
         };
         let row = |label: String, icon: Lucide| CommandItem::new().label(label).icon(Icon::new(icon));
-        let home = std::env::home_dir();
-        let home = home.as_deref();
 
         let bookmarks = self.settings.bookmarks.iter().map(|path| {
-            let label = format!("{}   {}", self.settings.bookmark_name(path), tilde(path, home));
+            let label = format!("{}   {}", self.settings.bookmark_name(path), sc_core::tilde(path));
             (row(label, Lucide::Bookmark), Pick::Folder(path.clone()))
         });
         add(sc_core::t!("quick_open.group.bookmarks").into(), bookmarks.collect());
@@ -137,7 +134,7 @@ impl Commander {
 
         let drives = self.sidebar.volumes.iter().map(|volume| {
             let label = match &volume.path {
-                Some(path) => format!("{}   {}", volume.name, tilde(path, home)),
+                Some(path) => format!("{}   {}", volume.name, sc_core::tilde(path)),
                 None => volume.name.clone(),
             };
             (row(label, Lucide::HardDrive), Pick::Volume(volume.clone()))

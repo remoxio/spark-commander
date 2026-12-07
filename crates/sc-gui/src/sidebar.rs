@@ -1595,7 +1595,7 @@ impl Commander {
             let folder = path.file_name().map_or_else(|| path.display().to_string(), |name| name.to_string_lossy().into_owned());
             let name = self.settings.bookmark_name(path);
             // Home's would be /home: nothing to tell.
-            let parent = path.parent().filter(|_| home.as_deref() != Some(path.as_path())).map(|parent| tilde(parent, home.as_deref()));
+            let parent = path.parent().filter(|_| home.as_deref() != Some(path.as_path())).map(sc_core::tilde);
             let selected = here == Some(path.as_path());
             let icon = icons::material().icon(&folder, true, !theme.mode.is_dark());
             let (opened, commander) = (path.clone(), cx.entity().downgrade());
@@ -1751,9 +1751,8 @@ impl Commander {
     pub(crate) fn show_bookmarks(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
         let here = panel.remote().is_none().then(|| panel.folder().to_owned());
-        let home = std::env::home_dir();
         let bookmarks: Vec<(String, PathBuf)> = self.settings.bookmarks.iter().map(|path| {
-            (format!("{}   {}", self.settings.bookmark_name(path), tilde(path, home.as_deref())), path.clone())
+            (format!("{}   {}", self.settings.bookmark_name(path), sc_core::tilde(path)), path.clone())
         }).collect();
         let (focus, commander) = (self.focus.clone(), cx.entity().downgrade());
         let list = PopupMenu::build(window, cx, move |mut menu, _, _| {
@@ -1782,12 +1781,11 @@ impl Commander {
         let paths = self.sidebar.volumes.iter().filter_map(|volume| volume.path.clone());
         // The deepest it is under: /home before /.
         let on = paths.filter(|path| here.as_ref().is_some_and(|here| here.starts_with(path))).max_by_key(|path| path.components().count());
-        let home = std::env::home_dir();
         let local = self.sidebar.volumes.iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable | VolumeKind::Network));
         let drives: Vec<(Volume, String)> = local.map(|volume| {
             let label = match &volume.path {
                 // Windows' names have the letter already.
-                Some(path) if !(cfg!(windows) && path.parent().is_none()) => format!("{}   {}", volume.name, tilde(path, home.as_deref())),
+                Some(path) if !(cfg!(windows) && path.parent().is_none()) => format!("{}   {}", volume.name, sc_core::tilde(path)),
                 _ => volume.name.clone(),
             };
             (volume.clone(), label)
@@ -2090,15 +2088,6 @@ fn sidebar_title(name: String, window: &mut Window, cx: &mut App) -> AnyElement 
         })
         .on_mouse_down(MouseButton::Right, |event, window, _| window.show_window_menu(event.position))
         .into_any_element()
-}
-
-/// `path` with `~` for the home folder.
-pub(crate) fn tilde(path: &Path, home: Option<&Path>) -> String {
-    match home.and_then(|home| path.strip_prefix(home).ok()) {
-        Some(inside) if inside.as_os_str().is_empty() => "~".to_owned(),
-        Some(inside) => format!("~/{}", inside.display()),
-        None => path.display().to_string(),
-    }
 }
 
 /// Secondary text and icons: white on macOS's accent selection, as AppKit's; else muted.
