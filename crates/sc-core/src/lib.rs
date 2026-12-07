@@ -427,7 +427,19 @@ impl Panel {
             FileFilter::Selected(_) => FileFilter::Selected(self.marked.clone()),
             filter => filter,
         };
-        self.reload()
+        self.refilter()
+    }
+
+    /// Shown again by the filters of now: a server folder from its kept listing, not asked again at each letter typed.
+    fn refilter(&mut self) -> io::Result<()> {
+        let Some(remote) = self.remote.clone().filter(|_| self.archive.is_none() && self.found.is_none()) else {
+            return self.reload();
+        };
+        let select = self.entries.get(self.cursor).map(|e| e.name.clone());
+        let (entries, listed) = listings::entries(&remote, &self.path, false)?;
+        self.listed = listed;
+        self.show(entries, select);
+        Ok(())
     }
 
     /// Where `state` was, or the nearest folder above it that still exists.
@@ -1723,14 +1735,18 @@ impl Tabs {
         }
     }
 
-    /// Every tab, closed ones too, lists again by `filter`.
+    /// Every tab, closed ones too, by `filter`.
     pub fn set_filter(&mut self, filter: Filter) {
-        for panel in self.panels.iter_mut().chain(self.closed.iter_mut().filter_map(Closed::panel)) {
+        // Closed ones are read again when reopened.
+        for panel in self.closed.iter_mut().filter_map(Closed::panel) {
+            panel.filter = filter;
+        }
+        for panel in &mut self.panels {
             panel.filter = filter;
             // A search's or Branch View's list shows hidden files either way: its files are not checked again.
             if !panel.is_found() {
                 // shortcut: a tab whose folder is gone keeps its old list until it moves.
-                let _ = panel.reload();
+                let _ = panel.refilter();
             }
         }
     }
@@ -2562,6 +2578,9 @@ mod tests {
         assert!(!shows(&panel, "new.txt") && panel.listed_text().is_some(), "as kept");
         panel.reload().unwrap();
         assert!(shows(&panel, "new.txt") && panel.listed_text().is_none(), "Reread lists afresh");
+        fs::write(root.join("later.txt"), "").unwrap();
+        panel.set_file_filter(FileFilter::default()).unwrap();
+        assert!(shows(&panel, "new.txt") && !shows(&panel, "later.txt"), "a filter shows the kept listing");
         fs::write(root.join("sub/other.txt"), "").unwrap();
         listings::forget(Some(&url));
         panel.go_to_folder(root.join("sub")).unwrap();
