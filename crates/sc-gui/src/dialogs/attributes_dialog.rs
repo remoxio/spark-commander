@@ -50,7 +50,7 @@ impl Commander {
             .collect();
         let fs = panel.fs();
         let queue = self.transfers.queue.clone();
-        let time_text = sc_core::local_time(time, "%Y-%m-%d %H:%M:%S");
+        let time_text = sc_core::dates::local(time, "%Y-%m-%d %H:%M:%S");
         let build = move |_, window: &mut Window, cx: &mut App| {
         let time = cx.new(|cx| InputState::new(window, cx).default_value(time_text));
         let octal = cx.new(|cx| InputState::new(window, cx));
@@ -249,7 +249,7 @@ impl Render for AttributesDialog {
                             .label(sc_core::t!("attributes.now"))
                             .on_click(cx.listener(|this, _, window, cx| {
                                 let now =
-                                    sc_core::local_time(SystemTime::now(), "%Y-%m-%d %H:%M:%S");
+                                    sc_core::dates::local(SystemTime::now(), "%Y-%m-%d %H:%M:%S");
                                 this.time
                                     .update(cx, |input, cx| input.set_value(now, window, cx));
                                 this.time_on = true;

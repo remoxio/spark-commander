@@ -273,13 +273,6 @@ pub fn human_size(bytes: u64) -> String {
     }
 }
 
-/// `time` in the local zone, as `format` says.
-pub fn local_time(time: SystemTime, format: &str) -> String {
-    chrono::DateTime::<chrono::Local>::from(time)
-        .format(format)
-        .to_string()
-}
-
 /// Where a typed path leads: the panel's own file system, or this computer from a server's.
 #[derive(Debug, PartialEq)]
 pub enum Typed {

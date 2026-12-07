@@ -1020,8 +1020,7 @@ fn running_done(jobs: &[JobView]) -> Option<f32> {
 fn duration_text(seconds: u64) -> String {
     match seconds {
         0..60 => sc_core::t!("operations.duration.seconds", seconds = seconds),
-        60..3600 => format!("{}:{:02}", seconds / 60, seconds % 60),
-        _ => format!("{}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60),
+        _ => sc_core::viewer::media::clock(seconds as f64),
     }
 }
 

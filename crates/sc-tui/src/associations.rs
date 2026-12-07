@@ -45,7 +45,7 @@ impl App {
         if executable {
             let line = match cfg!(windows) {
                 true => format!("\"{name}\""),
-                false => format!("./'{}'", name.replace('\'', "'\\''")),
+                false => format!("./{}", sc_core::system::desktop::quote(&name)),
             };
             return self.foreground = Some(Foreground::Shell(line, folder));
         }

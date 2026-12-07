@@ -207,7 +207,7 @@ fn pack_one(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(missing)?;
+        .map_err(archive::missing)?;
         let tarred = tar.stdout.take().expect("piped");
         let inner = archive.file_stem().unwrap_or_default().to_string_lossy();
         let mut packing = seven_zip(
@@ -224,7 +224,7 @@ fn pack_one(
         .stdin(tarred)
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|err| stop(&mut tar, missing(err)))?;
+        .map_err(|err| stop(&mut tar, archive::missing(err)))?;
         let errors = drain(&mut packing);
         let progress = tar.stderr.take().expect("piped");
         let watched = watch(
@@ -324,7 +324,7 @@ fn run_unpack(unpack: &Unpack, report: &mut Report) -> io::Result<String> {
                 .stdout(Stdio::piped())
                 .stderr(Stdio::piped())
                 .spawn()
-                .map_err(missing)?;
+                .map_err(archive::missing)?;
             let tarred = unpacking.stdout.take().expect("piped");
             args.extend(["-si", "-ttar"]);
             args.retain(|arg| *arg != "-bsp1");
@@ -333,7 +333,7 @@ fn run_unpack(unpack: &Unpack, report: &mut Report) -> io::Result<String> {
                 .stdin(tarred)
                 .stderr(Stdio::piped())
                 .spawn()
-                .map_err(|err| stop(&mut unpacking, missing(err)))?;
+                .map_err(|err| stop(&mut unpacking, archive::missing(err)))?;
             let errors = drain(&mut taking);
             let progress = unpacking.stderr.take().expect("piped");
             let watched = watch(
@@ -477,7 +477,7 @@ fn run(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(missing)?;
+        .map_err(archive::missing)?;
     if let (Some(answer), Some(mut stdin)) = (answer, child.stdin.take()) {
         // A 7-Zip that does not ask closes its end; that is fine.
         let _ = stdin.write_all(answer.as_bytes());
@@ -605,10 +605,6 @@ pub(crate) fn last_percent(bytes: &[u8]) -> Option<u64> {
         })
         .next_back()
         .map(|percent| percent.min(100))
-}
-
-fn missing(err: io::Error) -> io::Error {
-    archive::missing(err)
 }
 
 #[cfg(test)]

@@ -81,7 +81,8 @@ pub fn system_date(time: SystemTime) -> String {
     local(time, &system().0)
 }
 
-fn local(time: SystemTime, format: &str) -> String {
+/// `time` in the local zone, as `format` says.
+pub fn local(time: SystemTime, format: &str) -> String {
     let time = chrono::DateTime::<chrono::Local>::from(time);
     render(&time.naive_local(), format)
 }

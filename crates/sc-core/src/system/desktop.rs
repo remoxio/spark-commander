@@ -402,8 +402,8 @@ fn codes(text: &str, mut value: impl FnMut(char) -> Option<String>) -> String {
     out
 }
 
-/// The shell's single quotes.
-fn quote(text: &str) -> String {
+/// The shell's single quotes: the one escaping the apps use for a POSIX shell.
+pub fn quote(text: &str) -> String {
     format!("'{}'", text.replace('\'', r"'\''"))
 }
 

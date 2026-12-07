@@ -178,20 +178,23 @@ fn change_case(text: &str, case: Case) -> String {
                 None => String::new(),
             }
         }
-        Case::Words => {
-            let mut start = true;
-            text.chars()
-                .flat_map(|c| {
-                    let out: Vec<char> = match start {
-                        true => c.to_uppercase().collect(),
-                        false => c.to_lowercase().collect(),
-                    };
-                    start = !c.is_alphanumeric() && c != '\'';
-                    out
-                })
-                .collect()
-        }
+        Case::Words => title_case(text),
     }
+}
+
+/// Each word's first letter capital, the rest small; an apostrophe is within a word.
+pub fn title_case(text: &str) -> String {
+    let mut start = true;
+    text.chars()
+        .flat_map(|c| {
+            let out: Vec<char> = match start {
+                true => c.to_uppercase().collect(),
+                false => c.to_lowercase().collect(),
+            };
+            start = !c.is_alphanumeric() && c != '\'';
+            out
+        })
+        .collect()
 }
 
 /// A mask filled for one entry; `[[` is a `[`, anything unknown stays as written.
@@ -200,7 +203,7 @@ fn expand(mask: &str, source: &Source, counter: &str, parent: &str, grandparent:
     let time = |format: &str| {
         source
             .modified
-            .map(|time| crate::local_time(time, format))
+            .map(|time| crate::dates::local(time, format))
             .unwrap_or_default()
     };
     let mut out = String::new();

@@ -181,7 +181,7 @@ mod tests {
         assert_eq!(change.mode(0o644), 0o740);
         let time = parse_time("2026-11-10 14:04").unwrap();
         assert_eq!(
-            crate::local_time(time, "%Y-%m-%d %H:%M:%S"),
+            crate::dates::local(time, "%Y-%m-%d %H:%M:%S"),
             "2026-11-10 14:04:00"
         );
         assert!(parse_time("yesterday").is_none());

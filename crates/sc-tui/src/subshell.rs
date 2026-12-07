@@ -82,8 +82,8 @@ impl Subshell {
 
     /// Typed at its prompt, as mc does; the space keeps it out of the history.
     pub fn cd(&mut self, dir: &Path) {
-        let quoted = String::from_utf8_lossy(dir.as_os_str().as_bytes()).replace('\'', r"'\''");
-        let _ = writeln!(self.pty, " cd '{quoted}'");
+        let quoted = sc_core::system::desktop::quote(&String::from_utf8_lossy(dir.as_os_str().as_bytes()));
+        let _ = writeln!(self.pty, " cd {quoted}");
     }
 
     /// Whether it waits at its prompt, nothing running in front of it.

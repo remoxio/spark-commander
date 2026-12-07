@@ -339,19 +339,7 @@ pub fn change_case(text: &str, selection: Range<usize>, case: TextCase) -> Optio
     let changed = match case {
         TextCase::Upper => part.to_uppercase(),
         TextCase::Lower => part.to_lowercase(),
-        TextCase::Title => {
-            let mut start = true;
-            part.chars()
-                .flat_map(|c| {
-                    let out: Vec<char> = match start {
-                        true => c.to_uppercase().collect(),
-                        false => c.to_lowercase().collect(),
-                    };
-                    start = !c.is_alphanumeric() && c != '\'';
-                    out
-                })
-                .collect()
-        }
+        TextCase::Title => crate::ops::rename::title_case(part),
     };
     let selection = match selection.is_empty() {
         true => selection,

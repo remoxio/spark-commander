@@ -49,8 +49,6 @@ pub enum Command {
     CompareDirectories,
     MarkNewerHideSame,
     // Commands
-    /// Gone (Places' bookmarks and the Folders tree do it); kept so old settings files load.
-    CdTree,
     Search,
     SearchInSeparateProcess,
     /// A name's first letters typed move the cursor to it.
@@ -96,8 +94,6 @@ pub enum Command {
     BranchView,
     /// Branch View of the marked folders only.
     BranchViewSelected,
-    /// Gone (Desktop is a first bookmark); kept so old settings files load.
-    OpenDesktopFolder,
     /// What was done to files, and how each ended (`activity`).
     ActivityLog,
     SwapPanels,
@@ -569,15 +565,6 @@ pub fn known_toolbar<'de, D: serde::Deserializer<'de>>(list: D) -> Result<Vec<To
     Ok(known.collect())
 }
 
-/// A list of commands; the ones this version does not know left out.
-pub fn known<'de, D: serde::Deserializer<'de>>(list: D) -> Result<Vec<Command>, D::Error> {
-    let names = Vec::<String>::deserialize(list)?;
-    let known = names.iter().filter_map(|name| {
-        Command::deserialize(serde::de::value::StrDeserializer::<serde::de::value::Error>::new(name)).ok()
-    });
-    Ok(known.collect())
-}
-
 /// Commands on no menu or button.
 pub const OTHER: &[Item] = &[
     cmd("Disconnect from the server", Disconnect),
@@ -761,6 +748,7 @@ pub fn toolbar_choices() -> Vec<(String, Vec<Option<ToolbarItem>>)> {
 }
 
 /// The menus' words as `l10n/en.json` holds them: key, English, and a note for translators.
+#[cfg(test)]
 pub fn english_entries() -> Vec<(String, String, String)> {
     let mut entries: Vec<(String, String, String)> = Vec::new();
     let mut add = |key: String, message: &str, note: String| {
@@ -923,14 +911,6 @@ mod tests {
             assert!(items.first().is_some_and(Option::is_some) && items.last().is_some_and(Option::is_some), "{group}");
             assert!(!items.windows(2).any(|pair| pair[0].is_none() && pair[1].is_none()), "{group}");
         }
-    }
-
-    #[test]
-    fn unknown_commands_are_left_out() {
-        #[derive(Deserialize)]
-        struct Bar(#[serde(deserialize_with = "known")] Vec<Command>);
-        let bar: Bar = serde_json::from_str(r#"["Search", "Gone", "Pack"]"#).unwrap();
-        assert_eq!(bar.0, [Search, Pack]);
     }
 
     /// The menus' English in `l10n/en.json` is the menus' own.

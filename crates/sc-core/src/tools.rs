@@ -78,7 +78,7 @@ fn quote(text: &str) -> String {
     match (plain, cfg!(windows)) {
         (true, _) => text.to_owned(),
         (false, true) => format!("\"{text}\""),
-        (false, false) => format!("'{}'", text.replace('\'', r"'\''")),
+        (false, false) => crate::system::desktop::quote(text),
     }
 }
 
