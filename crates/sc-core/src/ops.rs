@@ -722,8 +722,8 @@ impl Run<'_> {
             return Ok(());
         };
         let folder = meta.is_dir && !meta.is_link;
-        let into_itself = match folder && to.id() == "local" {
-            // On this computer through links too: a folder's alias is the folder.
+        let into_itself = match to.id() == "local" {
+            // On this computer through links too: a file reached by its folder's alias is the file.
             true => resolved(target).starts_with(resolved(source)),
             false => target == source || folder && target.starts_with(source),
         };
@@ -747,7 +747,7 @@ impl Run<'_> {
         // Only its case differs, on macOS and Windows itself: not gone over. A case-sensitive folder lists both, another file.
         let itself = self.op.same_fs()
             && source.parent() == target.parent()
-            && source.file_name().zip(target.file_name()).is_some_and(|(a, b)| a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy()))
+            && source.file_name().zip(target.file_name()).is_some_and(|(a, b)| a.to_string_lossy().to_lowercase() == b.to_string_lossy().to_lowercase())
             && target.parent().zip(target.file_name()).is_some_and(|(dir, name)| to.list(dir).is_ok_and(|names| !names.iter().any(|n| n == name)));
         // Across this computer's disks a rename cannot go: copied then, nothing put in the trash for it.
         let renamed = self.op.kind == Kind::Move
@@ -1319,6 +1319,15 @@ mod tests {
             });
             assert_eq!(job.status, Status::Done);
             assert!(!dir.join("a/b/a").exists());
+            // A file moved into its own folder's alias stays, not trashed for itself.
+            fs::write(dir.join("a/f"), "keep").unwrap();
+            let op = operation(Kind::Move, &[dir.join("a/f")], Target::Into(dir.join("alias")), Overwrite::All);
+            let job = run(op, |question| match question {
+                Question::Failed { error, .. } if error.contains("into itself") => Answer::Skip,
+                other => panic!("{other:?}"),
+            });
+            assert_eq!(job.status, Status::Done);
+            assert_eq!(fs::read_to_string(dir.join("a/f")).unwrap(), "keep");
         }
         fs::remove_dir_all(&dir).unwrap();
     }
