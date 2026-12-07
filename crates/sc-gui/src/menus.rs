@@ -500,9 +500,10 @@ pub fn history_ways(command: Command) -> Vec<(usize, String)> {
 /// A history place for menus: its name first, since long paths are cut at the end; home as ~.
 pub fn place_label(place: &str) -> String {
     let name = std::path::Path::new(place).file_name().map_or_else(|| place.to_owned(), |name| name.to_string_lossy().into_owned());
-    let home = std::env::home_dir().map(|home| home.display().to_string());
-    let path = match home.as_deref().and_then(|home| place.strip_prefix(home)) {
-        Some(rest) => format!("~{rest}"),
+    // By whole names: a home of /home/al is not /home/alex's start.
+    let path = match std::env::home_dir().and_then(|home| std::path::Path::new(place).strip_prefix(home).ok().map(std::path::Path::to_owned)) {
+        Some(rest) if rest.as_os_str().is_empty() => "~".to_owned(),
+        Some(rest) => format!("~{}{}", std::path::MAIN_SEPARATOR, rest.display()),
         None => place.to_owned(),
     };
     format!("{name}   {path}")
