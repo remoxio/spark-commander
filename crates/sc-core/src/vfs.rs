@@ -157,20 +157,12 @@ pub fn replace(fs: &dyn Fs, part: &Path, target: &Path) -> io::Result<()> {
     Ok(())
 }
 
-/// A part to resume (shorter, newer, same tail) and the source reader at its end.
+/// A part to resume (shorter, same tail; a changed source has another part name) and the source reader at its end.
 type Resumed = (Box<dyn Read + Send>, Box<dyn Write + Send>, u64);
 
 fn resumable(from: &dyn Fs, source: &Path, to: &dyn Fs, part: &Path, meta: &Meta) -> Option<Resumed> {
-    let written = to.metadata(part).ok()?;
-    let done = written.size;
+    let done = to.metadata(part).ok()?.size;
     if done == 0 || done >= meta.size {
-        return None;
-    }
-    // Source changed since: start over. Whole seconds, as servers keep them.
-    let seconds = |time: SystemTime| time.duration_since(SystemTime::UNIX_EPOCH).map_or(0, |since| since.as_secs());
-    if let (Some(changed), Some(written)) = (meta.modified, written.modified)
-        && seconds(changed) > seconds(written)
-    {
         return None;
     }
     let overlap = done.min(OVERLAP);
@@ -440,22 +432,20 @@ pub(crate) mod tests {
         copy_file(&Local, &source, &Local, &target, &meta, &mut |_, _| Ok(())).unwrap();
         assert_eq!(fs::read(&target).unwrap(), data);
 
-        // The source changed since the part was written, though its end matches: from the beginning.
+        // The source changed since the part was written, though its end matches: its part is another, from the beginning.
         assert!(copy_file(&Local, &source, &Local, &target, &meta, &mut fail(io::ErrorKind::ConnectionReset)).is_err());
-        fs::remove_file(&part).unwrap();
         let mut changed = data.clone();
         changed[0] = 255;
         fs::write(&source, &changed).unwrap();
         let later = SystemTime::now() + std::time::Duration::from_secs(5);
         File::options().write(true).open(&source).unwrap().set_modified(later).unwrap();
         let meta = Local.metadata(&source).unwrap();
-        let part = part_of(&Local, &source, &meta, &target);
-        fs::copy(dir.join("copy.bin"), &part).unwrap();
-        fs::OpenOptions::new().write(true).open(&part).unwrap().set_len(BUFFER as u64).unwrap();
         let mut heard = Vec::new();
         copy_file(&Local, &source, &Local, &target, &meta, &mut |_, resumed| Ok(heard.push(resumed))).unwrap();
         assert!(!heard[0]);
         assert_eq!(fs::read(&target).unwrap(), changed);
+        fs::remove_file(&part).unwrap();
+        let part = part_of(&Local, &source, &meta, &target);
 
         // A copy that cannot take the target's place leaves the target as it was.
         fs::write(&target, "old").unwrap();
