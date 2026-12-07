@@ -322,25 +322,20 @@ impl App {
                 let name = archive.file_name().unwrap_or_default().to_string_lossy().into_owned();
                 let queue = queue.clone();
                 move |taken: Vec<PathBuf>| {
-                    queue.push_task(Task {
+                    let step = sc_core::archive::moved_out(archive, inside, taken);
+                    move || queue.push_task(Task {
                         title: t!("transfer.remove_moved", name = name),
-                        run: Box::new(move |_| {
-                            // Moved whole is gone from where it was taken out to; the rest is still there.
-                            let gone: Vec<PathBuf> = inside.into_iter().zip(taken).filter(|(_, out)| std::fs::symlink_metadata(out).is_err()).map(|(inside, _)| inside).collect();
-                            if !gone.is_empty() {
-                                sc_core::archive::delete(&archive, &gone)?;
-                            }
-                            Ok(String::new())
-                        }),
-                    });
+                        run: Box::new(move |_| step().map(|()| String::new())),
+                    })
                 }
             }),
             _ => None,
         };
         let push = move |sources: Vec<PathBuf>| {
-            queue.push_each(Operation { kind, from, sources: sources.clone(), to, target, overwrite });
+            let leave = leave.map(|leave| leave(sources.clone()));
+            queue.push_each(Operation { kind, from, sources, to, target, overwrite });
             if let Some(leave) = leave {
-                leave(sources);
+                leave();
             }
         };
         match batch.archived {

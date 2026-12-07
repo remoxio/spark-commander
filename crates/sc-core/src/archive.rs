@@ -160,6 +160,20 @@ fn stage_one(source: &Path, at: &Path) -> io::Result<()> {
     Ok(())
 }
 
+/// A move out of `archive`: its items `inside`, taken out to `taken`, deleted from it by the step returned once
+/// gone from there. Looked at before the move: a name 7-Zip could not write (Windows' `a:b`) was never out, so it stays.
+pub fn moved_out(archive: PathBuf, inside: Vec<PathBuf>, taken: Vec<PathBuf>) -> impl FnOnce() -> io::Result<()> + Send + 'static {
+    let made: Vec<(PathBuf, PathBuf)> = inside.into_iter().zip(taken).filter(|(_, out)| std::fs::symlink_metadata(out).is_ok()).collect();
+    move || {
+        // Moved whole is gone; skipped, failed or half-moved stays.
+        let gone: Vec<PathBuf> = made.into_iter().filter(|(_, out)| std::fs::symlink_metadata(out).is_err()).map(|(inside, _)| inside).collect();
+        match gone.is_empty() {
+            true => Ok(()),
+            false => delete(&archive, &gone),
+        }
+    }
+}
+
 /// The items at `paths` inside `archive` out of it, folders with all in them.
 pub fn delete(archive: &Path, paths: &[PathBuf]) -> io::Result<()> {
     let names: Vec<&OsStr> = paths.iter().map(|path| path.as_os_str()).collect();
@@ -739,6 +753,17 @@ pub(crate) mod tests {
         assert_eq!(names(panel.entries()), ["..", "made", "sub", "renamed.txt"]);
         open(&mut panel, "sub");
         assert_eq!(names(panel.entries()), ["..", "b.txt"], "a folder's own items stay");
+        // Moved out: what was taken out and is gone since leaves it; what never came out stays.
+        fs::create_dir_all(root.join("out")).unwrap();
+        fs::write(root.join("out/renamed.txt"), "x").unwrap();
+        let (inside, taken) = (vec![PathBuf::from("src/renamed.txt"), PathBuf::from("src/sub")], vec![root.join("out/renamed.txt"), root.join("out/sub")]);
+        let step = moved_out(root.join("t.zip"), inside, taken);
+        fs::remove_file(root.join("out/renamed.txt")).unwrap();
+        step().unwrap();
+        let mut panel = Panel::new(&root, crate::Filter::default()).unwrap();
+        open(&mut panel, "t.zip");
+        open(&mut panel, "src");
+        assert_eq!(names(panel.entries()), ["..", "made", "sub"]);
         let mut panel = Panel::new(&root, crate::Filter::default()).unwrap();
         open(&mut panel, "t.tar.gz");
         assert_eq!(panel.archive_place().unwrap_err().kind(), io::ErrorKind::Unsupported);
