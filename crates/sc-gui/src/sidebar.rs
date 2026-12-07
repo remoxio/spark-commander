@@ -503,10 +503,10 @@ impl Commander {
 
     /// Delete's key on a saved connection: asked first, as scmd's; a key is easier hit than the toolbar's button.
     fn ask_delete_server(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(name) = self.sidebar.connections.saved.get(ix).map(|connection| connection.name.clone()) else { return };
-        let (this, text) = (cx.entity().downgrade(), t!("scmd.connections.delete_confirm", name = name));
+        let Some(shown) = self.sidebar.connections.saved.get(ix).cloned() else { return };
+        let (this, text) = (cx.entity().downgrade(), t!("scmd.connections.delete_confirm", name = shown.name));
         crate::dialogs::dialog_window::question(t!("connections.delete"), text, t!("connections.delete"), false, window, cx, move |window, cx| {
-            let _ = this.update(cx, |this, cx| this.delete_server(ix, window, cx));
+            let _ = this.update(cx, |this, cx| this.drop_server(&shown, window, cx));
         });
     }
 
@@ -639,21 +639,13 @@ impl Commander {
         if duplicate {
             connection.name = t!("connections.duplicate_name", name = connection.name);
         }
-        let replace = ix.filter(|_| !duplicate);
+        let was = ix.filter(|_| !duplicate).and_then(|ix| saved.get(ix).cloned());
         let this = cx.entity().downgrade();
         connections_dialog::open_edit(connection, window, cx, move |connection, window, cx| {
             let _ = this.update(cx, |this, cx| {
                 let mut at = None;
-                let change = |all: &mut Connections| match replace.filter(|&ix| ix < all.saved.len()) {
-                    Some(ix) => all.saved[ix] = connection,
-                    None => {
-                        // Last in its folder.
-                        all.saved.push(connection);
-                        at = all.move_connection(all.saved.len() - 1, all.saved.last().and_then(|last| last.folder.clone()), None);
-                    }
-                };
-                this.change_servers(change, window, cx);
-                if let Some(at) = at.or(replace) {
+                this.change_servers(|all| at = all.put(was.as_ref(), connection), window, cx);
+                if let Some(at) = at {
                     this.sidebar.selected = Some(Picked::Saved(at));
                 }
             });
@@ -670,14 +662,15 @@ impl Commander {
     }
 
     fn delete_server(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
-        let delete = |all: &mut Connections| {
-            if ix < all.saved.len() {
-                let gone = all.saved.remove(ix);
-                connections::forget_password(&all.saved, &gone);
-            }
-        };
+        if let Some(shown) = self.sidebar.connections.saved.get(ix).cloned() {
+            self.drop_server(&shown, window, cx);
+        }
+    }
+
+    /// `shown` deleted by what it is, with its password: another program may have changed the list since.
+    fn drop_server(&mut self, shown: &Connection, window: &mut Window, cx: &mut Context<Self>) {
         self.sidebar.selected = None;
-        self.change_servers(delete, window, cx);
+        self.change_servers(|all| all.take(shown).into_iter().for_each(|gone| connections::forget_password(&all.saved, &gone)), window, cx);
     }
 
     /// A new folder of connections (none), or `old` renamed.
@@ -704,7 +697,9 @@ impl Commander {
 
     /// A folder of connections gone, its connections too: asked first when it has any.
     fn delete_server_folder(&mut self, name: String, window: &mut Window, cx: &mut Context<Self>) {
-        let inside = self.sidebar.connections.saved.iter().filter(|connection| connection.folder.as_deref() == Some(name.as_str())).count();
+        // Counted in the file as it is: scmd may have put one in since.
+        let all = Connections::load().unwrap_or_default();
+        let inside = all.saved.iter().filter(|connection| connection.folder.as_deref() == Some(name.as_str())).count();
         let text = t!("connections.folder.delete_confirm", name = name, count = inside);
         let delete = move |this: &mut Self, window: &mut Window, cx: &mut Context<Self>| {
             this.sidebar.selected = None;

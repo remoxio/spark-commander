@@ -39,9 +39,10 @@ impl Row {
 
 /// Asked about saved connections.
 pub enum Asked {
-    /// New (none) or saved one `ix`, its protocol and folder kept.
-    Edit(Option<usize>, Connection),
-    Delete(usize),
+    /// New (none) or a saved one as shown, and it as typed: its protocol and folder kept.
+    Edit(Option<Connection>, Connection),
+    /// As shown.
+    Delete(Connection),
 }
 
 /// A section open on a side.
@@ -249,16 +250,16 @@ impl App {
     }
 
     /// A click opens its row.
-    /// The saved connection at the cursor, by its place among the saved.
-    fn picked_connection(&self) -> Option<(usize, Connection)> {
+    /// The saved connection at the cursor, found by its name and address: the window may have changed the list since.
+    fn picked_connection(&self) -> Option<Connection> {
         let sidebar = self.sidebar.as_ref()?;
-        let Some(Row::Server(.., Some(ix))) = sidebar.rows.get(sidebar.at) else { return None };
-        Some((*ix, Connections::load().ok()?.saved.get(*ix)?.clone()))
+        let Some(Row::Server(address, name, _, Some(_))) = sidebar.rows.get(sidebar.at) else { return None };
+        Connections::load().ok()?.saved.into_iter().find(|connection| connection.name == *name && connection.address() == *address)
     }
 
     /// F7: its protocol first, as each names its fields its own way; in the folder at the cursor.
     fn new_connection(&mut self) {
-        let folder = self.picked_connection().and_then(|(_, connection)| connection.folder);
+        let folder = self.picked_connection().and_then(|connection| connection.folder);
         let items = Scheme::ALL.iter().map(|scheme| scheme.label().to_owned()).collect();
         let title = t!("connections.new").trim_end_matches(['.', '…']).to_owned();
         self.chooser = Some(Chooser { title, items, at: 0, checked: None, keys: t!("scmd.list.keys"), list: List::Protocols(folder) });
@@ -280,13 +281,13 @@ impl App {
     /// F4: the saved connection at the cursor; ~/.ssh/config's hosts are edited there.
     fn edit_connection(&mut self) {
         match self.picked_connection() {
-            Some((ix, connection)) => self.connection_form(Some(ix), connection),
+            Some(connection) => self.connection_form(Some(connection.clone()), connection),
             None => self.say(t!("connections.ssh_config.read_only"), false),
         }
     }
 
     /// Its fields as its protocol names them; the password is asked when connecting.
-    fn connection_form(&mut self, ix: Option<usize>, connection: Connection) {
+    fn connection_form(&mut self, was: Option<Connection>, connection: Connection) {
         let names = match connection.scheme {
             Scheme::S3 => ["name", "endpoint", "port", "access_key", "bucket"],
             Scheme::B2 => ["name", "server", "port", "key_id", "bucket"],
@@ -301,20 +302,20 @@ impl App {
         if connection.scheme == Scheme::S3 {
             form = form.text(&t!("connections.field.region"), connection.region.as_deref().unwrap_or(""), Vec::new());
         }
-        self.form = Some((form, Purpose::Connection(Asked::Edit(ix, connection))));
+        self.form = Some((form, Purpose::Connection(Asked::Edit(was, connection))));
     }
 
     /// F8: the saved connection at the cursor, once asked.
     fn ask_delete_connection(&mut self) {
-        let Some((ix, connection)) = self.picked_connection() else { return };
+        let Some(connection) = self.picked_connection() else { return };
         let delete = t!("connections.delete");
         let form = Form::new(delete.clone()).note(&t!("scmd.connections.delete_confirm", name = connection.name)).buttons(vec![delete, t!("alert.cancel")]);
-        self.form = Some((form, Purpose::Connection(Asked::Delete(ix))));
+        self.form = Some((form, Purpose::Connection(Asked::Delete(connection))));
     }
 
     pub(crate) fn connection_answered(&mut self, asked: Asked, form: &Form, ok: bool) {
         let changed = match asked {
-            Asked::Edit(ix, mut connection) if ok => {
+            Asked::Edit(was, mut connection) if ok => {
                 let value = |at: usize| form.value(at).trim().to_owned();
                 let some = |text: String| (!text.is_empty()).then_some(text);
                 let port = value(2);
@@ -330,25 +331,17 @@ impl App {
                 // Asked again with what was typed.
                 let wrong = if connection.host.is_empty() { Some(t!("connections.error.no_server")) } else { port.clone().err() };
                 if let Some(wrong) = wrong {
-                    self.connection_form(ix, connection);
+                    self.connection_form(was, connection);
                     return self.say(wrong, true);
                 }
                 connection.port = port.ok().flatten();
                 Connections::load().and_then(|mut all| {
-                    match ix.filter(|&ix| ix < all.saved.len()) {
-                        Some(ix) => all.saved[ix] = connection,
-                        None => {
-                            let folder = connection.folder.clone();
-                            all.saved.push(connection);
-                            all.move_connection(all.saved.len() - 1, folder, None);
-                        }
-                    }
+                    all.put(was.as_ref(), connection);
                     all.save()
                 })
             }
-            Asked::Delete(ix) if ok && form.button() == 0 => Connections::load().and_then(|mut all| {
-                if ix < all.saved.len() {
-                    let gone = all.saved.remove(ix);
+            Asked::Delete(shown) if ok && form.button() == 0 => Connections::load().and_then(|mut all| {
+                if let Some(gone) = all.take(&shown) {
                     connections::forget_password(&all.saved, &gone);
                 }
                 all.save()
@@ -531,7 +524,7 @@ mod tests {
         app.key(key(KeyCode::Enter));
         assert_eq!(saved()[ix].name, "nas2", "changed in its place");
         app.key(key(KeyCode::F(8)));
-        assert!(matches!(app.form, Some((_, Purpose::Connection(Asked::Delete(at)))) if at == ix), "asked first");
+        assert!(matches!(&app.form, Some((_, Purpose::Connection(Asked::Delete(gone)))) if gone.name == "nas2"), "asked first");
         app.key(key(KeyCode::Esc));
         assert!(saved().iter().any(|connection| connection.name == "nas2"), "kept when not confirmed");
         // The sections' own keys pass: Ctrl+Shift+F5 is Places'.

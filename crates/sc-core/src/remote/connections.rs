@@ -74,6 +74,23 @@ impl Connections {
         settings::write_json("connections.json", self)
     }
 
+    /// `was` as shown, which another program may have changed since, made `now`; none or gone meanwhile, `now` last in its folder. Its place.
+    pub fn put(&mut self, was: Option<&Connection>, now: Connection) -> Option<usize> {
+        if let Some(at) = was.and_then(|was| self.saved.iter().position(|kept| kept == was)) {
+            self.saved[at] = now;
+            return Some(at);
+        }
+        let folder = now.folder.clone();
+        self.saved.push(now);
+        self.move_connection(self.saved.len() - 1, folder, None)
+    }
+
+    /// `gone` as shown, out of the saved if still there: by what it is, not its place, which another program may have changed.
+    pub fn take(&mut self, gone: &Connection) -> Option<Connection> {
+        let at = self.saved.iter().position(|kept| kept == gone)?;
+        Some(self.saved.remove(at))
+    }
+
     /// Moves saved connection `from` into `folder` before `before`, else last; its new place.
     pub fn move_connection(&mut self, from: usize, folder: Option<String>, before: Option<usize>) -> Option<usize> {
         if self.saved.get(from)?.folder == folder && before == Some(from) {
@@ -256,5 +273,12 @@ mod tests {
         assert_eq!(names(&all), ["aOffice", "c", "d", "bOffice"]);
         assert_eq!(all.remove_folder("Office").len(), 2);
         assert_eq!((names(&all), all.folders.clone()), (vec!["c".to_owned(), "d".to_owned()], vec!["Home".to_owned()]));
+        // Changed by what was shown: "c" deleted elsewhere meanwhile.
+        let shown = all.clone();
+        all.saved.remove(0);
+        assert_eq!(all.take(&shown.saved[0]), None);
+        assert_eq!(all.put(Some(&shown.saved[1]), named("e", None)), Some(0));
+        assert_eq!(all.put(Some(&shown.saved[0]), named("f", None)), Some(1), "gone: added");
+        assert_eq!(names(&all), ["e", "f"]);
     }
 }
