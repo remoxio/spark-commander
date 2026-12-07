@@ -56,6 +56,8 @@ pub(crate) struct Sidebar {
     tree_scroll: UniformListScrollHandle,
     /// The active panel's folder, where the tree last went.
     followed: Option<PathBuf>,
+    /// Folders changed while the tree was not shown: read again when it shows, hidden ones as this says.
+    stale: Option<bool>,
     pub(crate) connections: Connections,
     pub(crate) hosts: Vec<String>,
     /// The Connections list's groups shut.
@@ -174,6 +176,7 @@ impl Sidebar {
             tree: FolderTree::new(hidden),
             tree_scroll: UniformListScrollHandle::new(),
             followed: None,
+            stale: None,
             connections: Connections::load().unwrap_or_default(),
             hosts: connections::ssh_hosts(),
             closed: Vec::new(),
@@ -213,7 +216,10 @@ impl Sidebar {
 
     /// Reads the open folders again; `hidden` shows dot folders.
     pub(crate) fn refresh(&mut self, hidden: bool) {
-        self.tree.refresh(hidden);
+        match self.tab {
+            Some(SidebarTab::Tree) => self.tree.refresh(hidden),
+            _ => self.stale = Some(hidden),
+        }
     }
 
     pub(crate) fn reload_servers(&mut self) {
@@ -756,6 +762,9 @@ impl Commander {
     pub(crate) fn render_sidebar(&mut self, window: &mut Window, cx: &mut Context<Self>) -> Option<AnyElement> {
         let tab = self.sidebar.tab.or(self.sidebar.closing)?;
         if tab == SidebarTab::Tree {
+            if let Some(hidden) = self.sidebar.stale.take() {
+                self.sidebar.tree.refresh(hidden);
+            }
             self.follow_active();
         }
         self.sidebar.keyed = self.sidebar.focus.is_focused(window);
