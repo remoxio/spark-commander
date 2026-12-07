@@ -156,7 +156,8 @@ mod platform {
                 .collect(),
             // Truncated and written, not replaced: the file keeps its ACL.
             Action::Write { from, to } => {
-                let single = |path: &std::path::Path| path.display().to_string().replace('\'', "''");
+                // PowerShell's quoted text ends at ‘ ’ ‚ ‛ as at ': each doubled.
+                let single = |path: &std::path::Path| path.display().to_string().chars().flat_map(|c| std::iter::repeat_n(c, if "'‘’‚‛".contains(c) { 2 } else { 1 })).collect::<String>();
                 let bytes = format!("[IO.File]::WriteAllBytes('{}', [IO.File]::ReadAllBytes('{}'))", single(to), single(from));
                 vec![format!("powershell -NoProfile -NonInteractive -Command \"{bytes}\"")]
             }
