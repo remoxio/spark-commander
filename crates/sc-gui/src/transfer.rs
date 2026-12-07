@@ -103,6 +103,11 @@ impl Row {
 }
 
 impl Transfers {
+    /// Jobs still running or waiting, which quitting stops.
+    pub(crate) fn running(&self) -> bool {
+        !self.queue.jobs().iter().all(|job| job.status.finished())
+    }
+
     /// Operations' rows from the queue: running and waiting jobs in queue order, then finished ones newest first; one gone goes out where it was.
     fn relist(&mut self) -> bool {
         let version = self.queue.version();

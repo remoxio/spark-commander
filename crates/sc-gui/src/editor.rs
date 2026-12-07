@@ -140,7 +140,7 @@ fn language_label(label: &'static str, name: &str) -> String {
     }
 }
 
-struct TextEditor {
+pub(crate) struct TextEditor {
     path: PathBuf,
     upload: Option<Upload>,
     editor: Entity<EditorState>,
@@ -671,7 +671,12 @@ impl TextEditor {
         false
     }
 
-    fn close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    /// Quitting would lose something: changes not saved, or not yet on their server.
+    pub(crate) fn unfinished(&self) -> bool {
+        self.edited || self.unsent || self.sending.is_some()
+    }
+
+    pub(crate) fn close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.may_close(window, cx) {
             window.remove_window();
         }

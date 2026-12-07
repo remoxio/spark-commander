@@ -568,9 +568,22 @@ pub(crate) fn quit(cx: &mut App) {
     };
     // The window it came from may be being updated.
     cx.defer(move |cx| {
+        // An editor's changes are asked about first, as closing it does; then quitting is tried again.
+        if let Some((handle, editor)) = unsaved_editor(cx) {
+            let _ = handle.update(cx, |_, window, cx| {
+                window.activate_window();
+                editor.update(cx, |editor, cx| editor.close(window, cx));
+            });
+            return;
+        }
         let asked = main.update(cx, |_, window, cx| {
-            let ask = commander.read_with(cx, |this, _| this.settings.confirm_exit.0).unwrap_or(false);
-            if ask {
+            let (ask, running) = commander.read_with(cx, |this, _| (this.settings.confirm_exit.0, this.transfers.running())).unwrap_or_default();
+            if running {
+                // As scmd's F10: operations still running stop.
+                window.activate_window();
+                let exit = sc_core::menu::button_label(Command::Quit);
+                dialogs::dialog_window::question(exit.clone(), sc_core::t!("scmd.quit.running"), exit, true, window, cx, |_, cx| cx.quit());
+            } else if ask {
                 window.activate_window();
                 let exit = sc_core::menu::button_label(Command::Quit);
                 let (question, never) = (sc_core::t!("exit.question"), Some(sc_core::t!("exit.dont_ask")));
@@ -586,12 +599,21 @@ pub(crate) fn quit(cx: &mut App) {
                     cx.quit();
                 });
             }
-            ask
+            ask || running
         });
         if !matches!(asked, Ok(true)) {
             cx.quit();
         }
     });
+}
+
+/// An editor window whose changes quitting would lose.
+fn unsaved_editor(cx: &mut App) -> Option<(AnyWindowHandle, Entity<editor::TextEditor>)> {
+    cx.windows().into_iter().find_map(|handle| {
+        let root = handle.downcast::<gpui_kit::base::Root>()?;
+        let editor = root.read(cx).ok()?.view().clone().downcast::<editor::TextEditor>().ok()?;
+        editor.read(cx).unfinished().then_some((handle, editor))
+    })
 }
 
 /// The setting, for windows that render while the main window updates.
@@ -796,7 +818,7 @@ impl Commander {
             let ask = this.update(cx, |this, cx| {
                 this.track_place(window, cx);
                 // macOS: closing the window is not quitting.
-                let ask = this.settings.confirm_exit.0 && !cfg!(target_os = "macos");
+                let ask = (this.settings.confirm_exit.0 || this.transfers.running() || unsaved_editor(cx).is_some()) && !cfg!(target_os = "macos");
                 if !ask {
                     this.save_session();
                     this.transfers.queue.stop_all();
