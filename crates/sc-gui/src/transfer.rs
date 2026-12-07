@@ -528,9 +528,12 @@ impl Commander {
             };
             window.push_notification(note, cx);
         }
-        let newly = !newly.is_empty();
-        if newly {
+        // Read again once the queue is through, not after each item of a batch; a folder the user is opening is left to land.
+        if !newly.is_empty() && jobs.iter().all(|job| job.status.finished()) {
             for ix in 0..self.panels.len() {
+                if self.panels[ix].pending.is_some() {
+                    continue;
+                }
                 // shortcut: a panel whose folder is gone keeps its list until it moves.
                 let remote = self.panels[ix].tabs.current().remote().is_some();
                 self.navigate_on(ix, remote, Panel::reload, window, cx);

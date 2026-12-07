@@ -406,9 +406,12 @@ impl App {
             let error = notes.iter().any(|(_, failed)| *failed);
             self.say(notes.into_iter().map(|(text, _)| text).collect::<Vec<_>>().join("\n"), error);
         }
-        if !newly.is_empty() {
+        // Read again once the queue is through, not after each item of a batch; a folder the user is opening is left to land.
+        if !newly.is_empty() && jobs.iter().all(|job| job.status.finished()) {
             for ix in 0..2 {
-                self.navigate_on(ix, Panel::reload);
+                if self.sides[ix].pending.is_none() {
+                    self.navigate_on(ix, Panel::reload);
+                }
             }
         }
         self.transfers.seen = finished;
