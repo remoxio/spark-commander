@@ -414,7 +414,12 @@ pub(crate) fn read_json<T: Default + DeserializeOwned>(file: &str) -> io::Result
         return Ok(T::default());
     };
     match fs::read_to_string(dir.join(file)) {
-        Ok(text) => Ok(serde_json::from_str(&text)?),
+        // Kept aside, not saved over with the defaults the app goes on with.
+        Ok(text) => serde_json::from_str(&text).map_err(|err| {
+            let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs();
+            let _ = fs::rename(dir.join(file), dir.join(format!("{file}.damaged-{stamp}")));
+            err.into()
+        }),
         Err(err) if err.kind() == io::ErrorKind::NotFound => Ok(T::default()),
         Err(err) => Err(err),
     }
