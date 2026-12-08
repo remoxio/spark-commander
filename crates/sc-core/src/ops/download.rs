@@ -90,13 +90,29 @@ fn unescape(text: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// The part file beside `target`, named by the link too, so only this link resumes it.
-fn part_of(link: &str, target: &Path) -> PathBuf {
+/// The part file beside `target`, named by the link and the file's version, so only the same file resumes it.
+fn part_of(link: &str, version: &str, target: &Path) -> PathBuf {
     // FNV-1a, as copies' parts: the same name in every build.
-    let hash = link.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x100_0000_01b3));
+    let bytes = link.bytes().chain([0]).chain(version.bytes());
+    let hash = bytes.fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x100_0000_01b3));
     let mut name = target.file_name().unwrap_or_default().to_os_string();
     name.push(format!(".{:08x}{}", hash as u32, vfs::PART));
     target.with_file_name(name)
+}
+
+/// Parts of `target` but `ours`: of another version or link, never resumed now.
+fn drop_other_parts(target: &Path, ours: &Path) {
+    let (Some(dir), Some(name)) = (target.parent(), target.file_name()) else { return };
+    let name = name.to_string_lossy();
+    let is_part = |file: &str| {
+        let hash = file.strip_prefix(&*name).and_then(|rest| rest.strip_prefix('.')).and_then(|rest| rest.strip_suffix(vfs::PART));
+        hash.is_some_and(|hash| hash.len() == 8 && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
+    };
+    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        if is_part(&entry.file_name().to_string_lossy()) && entry.path() != ours {
+            let _ = std::fs::remove_file(entry.path());
+        }
+    }
 }
 
 /// Downloads `link` into `dir`: `name` may replace a file (agreed), the server's name never.
@@ -136,8 +152,10 @@ struct Source {
     from: u64,
     /// What the server names the file.
     name: Option<String>,
-    /// Asks for the body from `offset` on, if the server can and the file is not newer than the part written then; else none.
-    resume: Box<dyn FnOnce(u64, Option<SystemTime>) -> io::Result<Option<Body>> + Send>,
+    /// Which file it is (ETag or time, with the size): a part is resumed only for the same; none, never.
+    version: Option<String>,
+    /// Asks for the body from `offset` on, if the server can and the file is still that version; else none.
+    resume: Box<dyn FnOnce(u64) -> io::Result<Option<Body>> + Send>,
 }
 
 fn open(link: &str, ask: Ask) -> io::Result<Source> {
@@ -163,22 +181,19 @@ fn open_web(link: &str) -> io::Result<Source> {
     let ranges = header("accept-ranges").is_some_and(|value| value.eq_ignore_ascii_case("bytes"));
     let size = response.body().content_length();
     let link = link.to_owned();
-    // What the part must still be of: the strong ETag, else the time.
-    let last_modified = header("last-modified");
-    let changed = last_modified.as_deref().and_then(|text| chrono::DateTime::parse_from_rfc2822(text).ok()).map(SystemTime::from);
-    let version = header("etag").filter(|tag| !tag.starts_with("W/")).or(last_modified);
-    let resume = move |offset: u64, written: Option<SystemTime>| -> io::Result<Option<Body>> {
-        // No time told, or a newer file than the part: no telling the part is of it.
-        let (Some(version), true) = (version, ranges && changed.zip(written).is_some_and(|(changed, written)| changed <= written)) else {
-            return Ok(None);
-        };
-        let response = agent().get(&link).header("Range", format!("bytes={offset}-")).header("If-Range", version).call().map_err(failed)?;
+    // What tells the file: the strong ETag, else the time; none, or no ranges, no resuming.
+    let validator = header("etag").filter(|tag| !tag.starts_with("W/")).or_else(|| header("last-modified")).filter(|_| ranges);
+    let version = validator.as_ref().map(|validator| format!("{validator}/{size:?}"));
+    let resume = move |offset: u64| -> io::Result<Option<Body>> {
+        let Some(validator) = validator else { return Ok(None) };
+        // If-Range: changed since this attempt's first answer, the server sends it all.
+        let response = agent().get(&link).header("Range", format!("bytes={offset}-")).header("If-Range", validator).call().map_err(failed)?;
         let range = response.headers().get("content-range").and_then(|value| value.to_str().ok()).map(str::to_owned);
         // All again, or another stretch, or of another size, is not taken for the rest of the part.
         let rest = response.status().as_u16() == 206 && range.is_some_and(|range| goes_on(&range, offset, size));
         Ok(rest.then(|| (Box::new(response.into_body().into_reader()) as Box<dyn Read + Send>, offset)))
     };
-    Ok(Source { reader: Box::new(response.into_body().into_reader()), size, from: 0, name, resume: Box::new(resume) })
+    Ok(Source { reader: Box::new(response.into_body().into_reader()), size, from: 0, name, version, resume: Box::new(resume) })
 }
 
 /// FTP(S) login: the link's password, the keyring's, else asked; anonymous without a user.
@@ -204,18 +219,16 @@ fn open_server(link: &str, ask: Ask) -> io::Result<Source> {
     }
     let reader = server.open(&path)?;
     let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).and_then(|name| safe_name(&name));
-    let changed = meta.modified;
-    let resume = move |offset: u64, written: Option<SystemTime>| -> io::Result<Option<Body>> {
-        if changed.zip(written).is_none_or(|(changed, written)| changed > written) {
-            return Ok(None);
-        }
+    let time = meta.modified.and_then(|time| time.duration_since(SystemTime::UNIX_EPOCH).ok());
+    let version = time.map(|time| format!("{}/{}", meta.size, time.as_nanos()));
+    let resume = move |offset: u64| -> io::Result<Option<Body>> {
         match server.open_at(&path, offset) {
             Ok(reader) => Ok(Some((reader, offset))),
             Err(err) if err.kind() == io::ErrorKind::Unsupported => Ok(None),
             Err(err) => Err(err),
         }
     };
-    Ok(Source { reader, size: Some(meta.size), from: 0, name, resume: Box::new(resume) })
+    Ok(Source { reader, size: Some(meta.size), from: 0, name, version, resume: Box::new(resume) })
 }
 
 /// Whether a Content-Range ("bytes 100-199/200") starts at `offset` and has the whole `size`.
@@ -229,14 +242,18 @@ fn goes_on(range: &str, offset: u64, size: Option<u64>) -> bool {
 
 /// The body into `target`'s part, resumed; renamed when whole, kept on failure, gone on cancel.
 fn fetch(link: &str, source: Source, target: &Path, mut pace: Pace, report: &mut Report) -> io::Result<()> {
-    let part = part_of(link, target);
-    let Source { mut reader, size, mut from, resume, .. } = source;
-    let (had, written) = std::fs::metadata(&part).map_or((0, None), |meta| (meta.len(), meta.modified().ok()));
+    let Source { mut reader, size, mut from, version, resume, .. } = source;
+    let part = part_of(link, version.as_deref().unwrap_or_default(), target);
+    let had = std::fs::metadata(&part).map_or(0, |meta| meta.len());
     if had > 0
+        && version.is_some()
         && size.is_none_or(|size| had < size)
-        && let Some((rest, offset)) = resume(had, written)?
+        && let Some((rest, offset)) = resume(had)?
     {
         (reader, from) = (rest, offset);
+    }
+    if from == 0 {
+        drop_other_parts(target, &part);
     }
     let mut file = match from {
         0 => File::create(&part)?,
@@ -315,9 +332,9 @@ fn mark(target: &Path, link: &str) {
 mod tests {
     use super::*;
 
-    /// The file changed on the server since its part was written: downloaded again, not glued on.
+    /// The file changed on the server since its part was written, though dated before it (`cp -p`): downloaded again, not glued on.
     #[test]
-    fn a_newer_file_starts_over() {
+    fn a_changed_file_starts_over() {
         crate::l10n::set_language(Some("en"));
         use std::net::TcpListener;
         let (old, new): (Vec<u8>, Vec<u8>) = ((0..200_000u32).map(|n| n as u8).collect(), (0..200_000u32).map(|n| (n / 3) as u8).collect());
@@ -330,7 +347,7 @@ mod tests {
                 let mut request = [0; 2048];
                 let read = stream.read(&mut request).unwrap();
                 let ranged = String::from_utf8_lossy(&request[..read]).to_ascii_lowercase().contains("range: bytes=100000-");
-                let (body, time) = if turn == 0 { (&served.0, "Wed, 01 Jan 2025 10:00:00 GMT") } else { (&served.1, "Fri, 01 Jan 2100 10:00:00 GMT") };
+                let (body, time) = if turn == 0 { (&served.0, "Wed, 01 Jan 2025 10:00:00 GMT") } else { (&served.1, "Mon, 01 Jan 2024 10:00:00 GMT") };
                 // Asked for the rest, it gives the new file's: a valid part of another file.
                 let (status, from) = if ranged { ("206 Partial Content", 100_000) } else { ("200 OK", 0) };
                 let head = format!("HTTP/1.1 {status}\r\nContent-Length: {}\r\nAccept-Ranges: bytes\r\nLast-Modified: {time}\r\nContent-Range: bytes {from}-199999/200000\r\nContent-Disposition: attachment; filename=\"v.bin\"\r\nConnection: close\r\n\r\n", body.len() - from);
@@ -353,6 +370,7 @@ mod tests {
         let again = run();
         assert_eq!((again.status, again.progress.resumed), (crate::ops::Status::Done, 0), "{:?}", again.note);
         assert!(std::fs::read(dir.join("v.bin")).unwrap() == new, "the new file whole");
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "the old part is gone");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
