@@ -33,7 +33,7 @@ type Key = Zeroizing<[u8; 32]>;
 
 /// This computer's keyring, or the tests' own.
 pub trait KeyStore: Send + Sync {
-    /// None: no such entry, or no keyring at all; an error: one that did not answer.
+    /// None: no such entry; an error: no keyring reached (scmd over SSH), or one that did not answer.
     fn get(&self, user: &str) -> Result<Option<String>, String>;
     fn set(&self, user: &str, value: &str) -> Result<(), String>;
     fn delete(&self, user: &str);
@@ -45,7 +45,7 @@ impl KeyStore for SystemKeys {
     fn get(&self, user: &str) -> Result<Option<String>, String> {
         match Entry::new(SERVICE, user).and_then(|entry| entry.get_password()) {
             Ok(text) => Ok(Some(text)),
-            Err(Error::NoEntry | Error::NoDefaultStore) => Ok(None),
+            Err(Error::NoEntry) => Ok(None),
             Err(err) => Err(err.to_string()),
         }
     }
