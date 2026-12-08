@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ya no están en la papelera"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: ha cambiado desde que se copió, así que se conserva"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: lo que se sobrescribió, recuperado de la papelera"
   },

@@ -162,9 +162,21 @@ pub fn run(undo: Undo, queue: &Queue, redo: bool, ask: Ask) -> io::Result<bool> 
         false => crate::t!("ops.undo.title", what = what),
     };
     let done = match step {
-        // One gone already (a try before failed after it) is left out.
-        Step::Copied { fs: fs @ Place::Server { .. }, made, .. } => {
-            let undone = fs.open(&ask).and_then(|fs| made.iter().filter(|path| fs.metadata(path).is_ok()).try_for_each(|path| vfs::remove_all(&*fs, path)));
+        // One gone already (a try before failed after it) is left out. Removed for good there, so what changed since stays.
+        Step::Copied { fs: fs @ Place::Server { .. }, made, at, .. } => {
+            let since = at.checked_sub(vfs::CLOCK_SLACK).unwrap_or(at);
+            let undone = fs.open(&ask).and_then(|fs| {
+                let mut kept = Vec::new();
+                for path in made.iter().filter(|path| fs.metadata(path).is_ok()) {
+                    if vfs::remove_unchanged(&*fs, path, since)? {
+                        kept.push(crate::t!("ops.undo.kept_changed", path = path.display()));
+                    }
+                }
+                match kept.is_empty() {
+                    true => Ok(()),
+                    false => Err(io::Error::other(kept.join("\n"))),
+                }
+            });
             crate::activity::note(title, &undone);
             undone
         }
@@ -507,6 +519,33 @@ mod tests {
         assert_eq!((made.clone(), *at), (vec![PathBuf::from("a"), PathBuf::from("b")], early));
         let trashed = Step::Trashed { paths: Vec::new(), at: late, displaced: Vec::new() };
         assert!(step.join(trashed).is_some());
+    }
+
+    #[test]
+    fn undoing_a_copy_to_a_server_keeps_what_changed_there_since() {
+        crate::l10n::set_language(Some("en"));
+        let dir = std::env::temp_dir().join(format!("sc-undo-server-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("up/sub")).unwrap();
+        let old = SystemTime::now() - std::time::Duration::from_secs(1000);
+        for file in ["up/copied.txt", "up/sub/copied.txt", "alone.txt"] {
+            std::fs::write(dir.join(file), "c").unwrap();
+            std::fs::File::options().write(true).open(dir.join(file)).unwrap().set_modified(old).unwrap();
+        }
+        // Since the copy: a file written in sub (the server's clock a minute slow).
+        let at = SystemTime::now() - std::time::Duration::from_secs(30);
+        std::fs::write(dir.join("up/sub/later.txt"), "l").unwrap();
+        std::fs::File::options().write(true).open(dir.join("up/sub/later.txt")).unwrap().set_modified(at - std::time::Duration::from_secs(60)).unwrap();
+        for folder in ["up/sub", "up"] {
+            std::fs::File::open(dir.join(folder)).unwrap().set_modified(old).unwrap();
+        }
+        let server: Arc<dyn Fs> = Arc::new(crate::vfs::tests::NoLinks);
+        let step = Step::Copied { fs: Place::of(&server), made: vec![dir.join("up"), dir.join("alone.txt")], replaced: Vec::new(), at };
+        let err = run(Undo { title: "Copy".into(), step, batch: None }, &Queue::default(), false, no_ask()).unwrap_err();
+        assert!(err.to_string().contains("up") && !err.to_string().contains("alone"), "{err}");
+        assert!(dir.join("up/sub/later.txt").exists(), "the later file stays, its folders too");
+        assert!(!dir.join("up/copied.txt").exists() && !dir.join("up/sub/copied.txt").exists() && !dir.join("alone.txt").exists());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

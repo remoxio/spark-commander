@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "de finns inte längre i papperskorgen"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: ändrad sedan kopieringen och därför kvar"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: det som skrevs över, tillbaka från papperskorgen"
   },

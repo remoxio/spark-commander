@@ -370,23 +370,21 @@ fn delete(root: &Root, item: &Item) -> io::Result<()> {
     match root.fs.id() == "local" {
         true => crate::ops::undo::to_trash(&path),
         // For good there: a folder whose own time was the same may have had files added deeper.
-        false if changed_since(&*root.fs, &path, item.compared)? => Err(io::Error::other(crate::t!("sync.error.changed"))),
+        false if changed_since(root, &path, item.compared - vfs::CLOCK_SLACK)? => Err(io::Error::other(crate::t!("sync.error.changed"))),
         false => vfs::remove_all(&*root.fs, &path),
     }
 }
 
-/// Whether `path`, or anything in it, has a time from `at`'s second on: a folder gets one when what is in it changes.
-fn changed_since(fs: &dyn Fs, path: &Path, at: SystemTime) -> io::Result<bool> {
-    let seconds = |time: SystemTime| time.duration_since(SystemTime::UNIX_EPOCH).map_or(0, |since| since.as_secs());
-    let meta = fs.metadata(path)?;
-    if meta.modified.is_some_and(|modified| seconds(modified) >= seconds(at)) {
-        return Ok(true);
-    }
-    if !meta.is_dir || meta.is_link {
-        return Ok(false);
-    }
-    for name in fs.list(path)? {
-        if changed_since(fs, &path.join(name), at)? {
+/// Whether `path`, or anything in it, has a time from `since` on: a folder gets one when what is in it changes.
+fn changed_since(root: &Root, path: &Path, since: SystemTime) -> io::Result<bool> {
+    let meta = root.fs.metadata(path)?;
+    Ok(meta.modified.is_some_and(|time| time >= since) || (meta.is_dir && !meta.is_link && changed_inside(root, path, since)?))
+}
+
+/// One listing a folder, its times; a folder in it asked on its own, as a link to one lists as one.
+fn changed_inside(root: &Root, dir: &Path, since: SystemTime) -> io::Result<bool> {
+    for entry in root.entries(dir)?.into_iter().filter(|entry| entry.name != crate::PARENT) {
+        if entry.modified.is_some_and(|time| time >= since) || (entry.is_dir && changed_since(root, &dir.join(&entry.name), since)?) {
             return Ok(true);
         }
     }
@@ -469,8 +467,8 @@ mod tests {
         let _ = fs::remove_dir_all(&base);
         let (a, b) = (base.join("a"), base.join("b"));
         fs::create_dir_all(&a).unwrap();
-        touch(&b.join("only/sub/existing"), "e", 100);
-        let old = SystemTime::now() - Duration::from_secs(100);
+        touch(&b.join("only/sub/existing"), "e", 1000);
+        let old = SystemTime::now() - Duration::from_secs(1000);
         for dir in [b.join("only/sub"), b.join("only")] {
             fs::File::open(dir).unwrap().set_modified(old).unwrap();
         }
@@ -484,7 +482,9 @@ mod tests {
             }
         };
         let planned = compare(&left, &right, mirror, "", &AtomicBool::new(false), &mut |_| {}).unwrap();
-        touch(&b.join("only/sub/new-after-comparison"), "n", 0);
+        // A server's clock a minute slow: the new file and its folder dated before the comparison.
+        touch(&b.join("only/sub/new-after-comparison"), "n", 60);
+        fs::File::open(b.join("only/sub")).unwrap().set_modified(SystemTime::now() - Duration::from_secs(60)).unwrap();
         run(planned);
         assert!(b.join("only/sub/new-after-comparison").exists(), "kept, the folder too");
         fs::remove_file(b.join("only/sub/new-after-comparison")).unwrap();

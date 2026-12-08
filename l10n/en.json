@@ -3355,6 +3355,10 @@
     "description": "Error when undoing a move to the trash finds none of the files in the trash any more.",
     "message": "they are no longer in the trash"
   },
+  "ops.undo.kept_changed": {
+    "description": "Undo of a copy to a server: an item changed there after the copy (or with something new in it) is not deleted, as deleting on a server is for good. {path} is its path on the server, e.g. /srv/www/upload.",
+    "message": "{path}: changed since it was copied, so it was kept"
+  },
   "ops.undo.restore_title": {
     "description": "Title of the queue job that, after an undone move, brings back from the trash the files the move had replaced. {title} is the Undo or Redo title (\"Undo: Move 3 items to /tmp\").",
     "message": "{title}: what it went over, back from the trash"

@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "berkas tersebut sudah tidak ada di Tong Sampah"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: berubah sejak disalin, jadi tetap disimpan"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: berkas yang ditimpanya, dipulihkan dari Tong Sampah"
   },

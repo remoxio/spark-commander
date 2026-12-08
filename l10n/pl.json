@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "nie ma ich już w koszu"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: zmieniono po skopiowaniu, więc pozostawiono"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: przywracanie z kosza tego, co zostało zastąpione"
   },

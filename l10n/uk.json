@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "їх уже немає в смітнику"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: змінено після копіювання, тому залишено"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: повернення замінених файлів зі смітника"
   },

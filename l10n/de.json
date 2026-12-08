@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "sie sind nicht mehr im Papierkorb"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: seit dem Kopieren geändert, daher behalten"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: Überschriebenes aus dem Papierkorb zurückholen"
   },

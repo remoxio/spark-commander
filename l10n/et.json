@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "neid pole enam prügikastis"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: muutunud pärast kopeerimist, seega alles jäetud"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: ülekirjutatu tagasi prügikastist"
   },

@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "niso več v košu"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: spremenjeno po kopiranju, zato ohranjeno"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: vrnitev prepisanega iz koša"
   },

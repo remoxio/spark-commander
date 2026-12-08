@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ils ne sont plus dans la corbeille"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path} : modifié depuis la copie, donc conservé"
+  },
   "ops.undo.restore_title": {
     "message": "{title} : ce qu’il avait remplacé, récupéré de la corbeille"
   },

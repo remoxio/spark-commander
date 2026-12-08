@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "non sono più nel cestino"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: modificato dopo la copia, quindi mantenuto"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: ciò che aveva sovrascritto, ripristinato dal cestino"
   },

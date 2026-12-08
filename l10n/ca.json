@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ja no són a la paperera"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: ha canviat des que es va copiar, per això es conserva"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: el que s’havia substituït torna de la paperera"
   },

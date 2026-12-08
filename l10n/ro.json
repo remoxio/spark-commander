@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "nu mai sunt în coșul de gunoi"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: modificat de la copiere, așa că a fost păstrat"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: ce a fost suprascris, readus din coșul de gunoi"
   },

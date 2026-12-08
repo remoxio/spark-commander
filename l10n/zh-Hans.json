@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "它们已不在回收站中"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}：复制后已发生更改，因此已保留"
+  },
   "ops.undo.restore_title": {
     "message": "{title}：从回收站恢复被覆盖的文件"
   },

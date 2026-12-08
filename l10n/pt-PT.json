@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "já não estão na Reciclagem"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: alterado desde a cópia, por isso foi mantido"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: o que foi substituído, de volta da Reciclagem"
   },

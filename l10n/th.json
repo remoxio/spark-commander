@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ไฟล์ไม่อยู่ในถังขยะแล้ว"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: มีการเปลี่ยนแปลงหลังการคัดลอก จึงเก็บไว้"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: นำไฟล์ที่ถูกเขียนทับกลับมาจากถังขยะ"
   },

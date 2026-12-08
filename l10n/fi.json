@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ne eivät ole enää roskakorissa"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: muuttunut kopioinnin jälkeen, joten se säilytettiin"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: korvatut tiedostot takaisin roskakorista"
   },

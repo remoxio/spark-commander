@@ -5,7 +5,7 @@ use std::fs::{self, File};
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::SystemTime;
+use std::time::{Duration, SystemTime};
 
 use crate::Entry;
 
@@ -200,6 +200,30 @@ pub fn fetch_until(fs: &dyn Fs, path: &Path, stop: &AtomicBool) -> io::Result<Pa
 pub fn upload(local: &Path, fs: &dyn Fs, path: &Path) -> io::Result<()> {
     let meta = Local.metadata(local)?;
     copy_file(&Local, local, fs, path, &meta, &mut |_, _| Ok(()))
+}
+
+/// A server's time this much before a moment of this computer's counts as after it: its clock runs off, FTP's LIST tells minutes.
+// shortcut: a clock off by more, or LIST times in another zone, still hides a change; a listing kept from then would not.
+pub const CLOCK_SLACK: Duration = Duration::from_secs(120);
+
+/// As `remove_all`, but what has a time from `since` on stays, with the folders over it; true: some stayed.
+/// A folder's own new time stays it whole: a file put in it may keep its old one.
+pub fn remove_unchanged(fs: &dyn Fs, path: &Path, since: SystemTime) -> io::Result<bool> {
+    let meta = fs.metadata(path)?;
+    if meta.modified.is_some_and(|time| time >= since) {
+        return Ok(true);
+    }
+    let folder = meta.is_dir && !meta.is_link;
+    let mut kept = false;
+    if folder {
+        for name in fs.list(path)? {
+            kept |= remove_unchanged(fs, &path.join(name), since)?;
+        }
+    }
+    if !kept {
+        fs.remove(path, folder)?;
+    }
+    Ok(kept)
 }
 
 /// Removes a folder and all in it, or a file.

@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "artık çöp kutusunda değiller"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: kopyalandıktan sonra değişti, bu yüzden korundu"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: üzerine yazılanları çöp kutusundan geri getir"
   },

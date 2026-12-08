@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "više nisu u smeću"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: promijenjeno nakon kopiranja, stoga zadržano"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: vraćanje zamijenjenog iz smeća"
   },

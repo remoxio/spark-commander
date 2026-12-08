@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "de er ikke lenger i papirkurven"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: endret siden kopieringen, så det ble beholdt"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: det som ble overskrevet, tilbake fra papirkurven"
   },

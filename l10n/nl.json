@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ze staan niet meer in de prullenbak"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: gewijzigd sinds het kopiëren, dus bewaard"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: wat werd overschreven, terug uit de prullenbak"
   },

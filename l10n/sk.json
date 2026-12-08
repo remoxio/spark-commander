@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "už nie sú v koši"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: od skopírovania sa zmenilo, preto ponechané"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: obnovenie prepísaných súborov z koša"
   },

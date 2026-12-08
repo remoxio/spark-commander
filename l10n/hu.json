@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "már nincsenek a Kukában"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: a másolás óta megváltozott, ezért megmaradt"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: a felülírt fájlok visszahozása a Kukából"
   },

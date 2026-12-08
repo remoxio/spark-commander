@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "這些檔案已不在資源回收筒中"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}：複製後已有變更，因此已保留"
+  },
   "ops.undo.restore_title": {
     "message": "{title}：從資源回收筒還原被覆蓋的項目"
   },

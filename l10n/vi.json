@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "các tệp không còn trong Thùng rác"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: đã thay đổi kể từ lúc sao chép nên được giữ lại"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: khôi phục từ Thùng rác những gì đã bị ghi đè"
   },

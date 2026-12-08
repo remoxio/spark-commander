@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "ファイルはもうごみ箱にありません"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}：コピー後に変更されたため、残しました"
+  },
   "ops.undo.restore_title": {
     "message": "{title}：上書きされたファイルをごみ箱から復元"
   },

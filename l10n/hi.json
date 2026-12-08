@@ -2516,6 +2516,9 @@
   "ops.undo.not_in_trash": {
     "message": "वे अब ट्रैश में नहीं हैं"
   },
+  "ops.undo.kept_changed": {
+    "message": "{path}: कॉपी करने के बाद बदल गया, इसलिए रखा गया"
+  },
   "ops.undo.restore_title": {
     "message": "{title}: जिन पर ऊपर से लिखा गया था, वे ट्रैश से वापस"
   },
