@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Résultats de recherche"
   },
+  "tag_editor.open": {
+    "message": "Éditeur de tags"
+  },
+  "tag_editor.as_binary": {
+    "message": "En binaire"
+  },
+  "tag_editor.cancel": {
+    "message": "Annuler"
+  },
+  "tag_editor.ask_audio": {
+    "message": "« {name} » est un morceau. Modifier ses tags dans l’Éditeur de tags, ou ouvrir le fichier lui-même en binaire ?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "« {name} » est une image. Modifier ses données EXIF dans l’Éditeur de tags, ou ouvrir le fichier lui-même en binaire ?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Éditeur de tags : {name}"
+  },
+  "tag_editor.save": {
+    "message": "Enregistrer"
+  },
+  "tag_editor.saved": {
+    "message": "{name} : tags enregistrés"
+  },
+  "tag_editor.title": {
+    "message": "Titre"
+  },
+  "tag_editor.artist": {
+    "message": "Artiste"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artiste de l’album"
+  },
+  "tag_editor.year": {
+    "message": "Année"
+  },
+  "tag_editor.track": {
+    "message": "Piste"
+  },
+  "tag_editor.disc": {
+    "message": "Disque"
+  },
+  "tag_editor.of": {
+    "message": "sur"
+  },
+  "tag_editor.genre": {
+    "message": "Genre"
+  },
+  "tag_editor.composer": {
+    "message": "Compositeur"
+  },
+  "tag_editor.comment": {
+    "message": "Commentaire"
+  },
+  "tag_editor.cover": {
+    "message": "Pochette"
+  },
+  "tag_editor.replace": {
+    "message": "Remplacer…"
+  },
+  "tag_editor.remove": {
+    "message": "Supprimer"
+  },
+  "tag_editor.no_cover": {
+    "message": "Aucune pochette"
+  },
+  "tag_editor.cover_is": {
+    "message": "Pochette : {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Supprimer la pochette"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nouvelle pochette depuis un fichier :"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Ce fichier n’est pas une image qu’un morceau peut contenir : utilisez un fichier JPEG, PNG, GIF, BMP ou TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field} : « {value} » n’est pas un nombre."
+  },
+  "tag_editor.unsupported": {
+    "message": "Les tags de ce type de fichier ne peuvent pas être modifiés."
+  },
+  "tag_editor.date_taken": {
+    "message": "Date de prise de vue"
+  },
+  "tag_editor.description": {
+    "message": "Description"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Fabricant de l’appareil photo"
+  },
+  "tag_editor.model": {
+    "message": "Modèle de l’appareil photo"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientation"
+  },
+  "tag_editor.location": {
+    "message": "Lieu"
+  },
+  "tag_editor.remove_location": {
+    "message": "Supprimer le lieu"
+  },
+  "tag_editor.other_tags": {
+    "message": "Autres tags"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Aucun autre tag"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Videz une valeur pour supprimer son tag."
+  },
+  "tag_editor.keep": {
+    "message": "Conserver {tag} (données brutes)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Ajouter un tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nom du tag ou nombre hexadécimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valeur"
+  },
+  "tag_editor.add": {
+    "message": "Ajouter"
+  },
+  "tag_editor.remove_all": {
+    "message": "Supprimer toutes les données EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "« {name} » n’est pas un tag EXIF qu’on peut saisir."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag} : « {value} » ne convient pas à ce tag."
+  },
   "terminal.busy": {
     "message": "Un programme s’exécute dans le terminal : lancez la commande une fois qu’il est terminé."
   },

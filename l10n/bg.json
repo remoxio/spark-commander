@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Резултати от търсене"
   },
+  "tag_editor.open": {
+    "message": "Редактор на тагове"
+  },
+  "tag_editor.as_binary": {
+    "message": "Като двоичен"
+  },
+  "tag_editor.cancel": {
+    "message": "Отказ"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ е песен. Да се редактират ли таговете ѝ в Редактора на тагове, или да се отвори самият файл като двоичен?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ е изображение. Да се редактират ли EXIF данните му в Редактора на тагове, или да се отвори самият файл като двоичен?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Редактор на тагове: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Запазване"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: таговете са запазени"
+  },
+  "tag_editor.title": {
+    "message": "Заглавие"
+  },
+  "tag_editor.artist": {
+    "message": "Изпълнител"
+  },
+  "tag_editor.album": {
+    "message": "Албум"
+  },
+  "tag_editor.album_artist": {
+    "message": "Изпълнител на албума"
+  },
+  "tag_editor.year": {
+    "message": "Година"
+  },
+  "tag_editor.track": {
+    "message": "Песен"
+  },
+  "tag_editor.disc": {
+    "message": "Диск"
+  },
+  "tag_editor.of": {
+    "message": "от"
+  },
+  "tag_editor.genre": {
+    "message": "Жанр"
+  },
+  "tag_editor.composer": {
+    "message": "Композитор"
+  },
+  "tag_editor.comment": {
+    "message": "Коментар"
+  },
+  "tag_editor.cover": {
+    "message": "Обложка"
+  },
+  "tag_editor.replace": {
+    "message": "Замяна…"
+  },
+  "tag_editor.remove": {
+    "message": "Премахване"
+  },
+  "tag_editor.no_cover": {
+    "message": "Няма обложка"
+  },
+  "tag_editor.cover_is": {
+    "message": "Обложка: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Премахване на обложката"
+  },
+  "tag_editor.new_cover": {
+    "message": "Нова обложка от файл:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Този файл не е изображение, което песента може да съдържа: използвайте файл JPEG, PNG, GIF, BMP или TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ не е число."
+  },
+  "tag_editor.unsupported": {
+    "message": "Таговете на този вид файл не могат да се редактират."
+  },
+  "tag_editor.date_taken": {
+    "message": "Дата на заснемане"
+  },
+  "tag_editor.description": {
+    "message": "Описание"
+  },
+  "tag_editor.copyright": {
+    "message": "Авторски права"
+  },
+  "tag_editor.make": {
+    "message": "Производител на фотоапарата"
+  },
+  "tag_editor.model": {
+    "message": "Модел на фотоапарата"
+  },
+  "tag_editor.orientation": {
+    "message": "Ориентация"
+  },
+  "tag_editor.location": {
+    "message": "Местоположение"
+  },
+  "tag_editor.remove_location": {
+    "message": "Премахване на местоположението"
+  },
+  "tag_editor.other_tags": {
+    "message": "Други тагове"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Няма други тагове"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Изчистете стойност, за да премахнете тага ѝ."
+  },
+  "tag_editor.keep": {
+    "message": "Запазване на {tag} (сурови данни)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Добавяне на таг"
+  },
+  "tag_editor.tag_name": {
+    "message": "Име на таг или шестнадесетично число 0x"
+  },
+  "tag_editor.value": {
+    "message": "Стойност"
+  },
+  "tag_editor.add": {
+    "message": "Добавяне"
+  },
+  "tag_editor.remove_all": {
+    "message": "Премахване на всички EXIF данни"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ не е EXIF таг, който може да се въведе."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ не е подходяща стойност за този таг."
+  },
   "terminal.busy": {
     "message": "В терминала работи програма: изпълнете командата, след като тя приключи."
   },

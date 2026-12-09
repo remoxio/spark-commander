@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Arama sonuçları"
   },
+  "tag_editor.open": {
+    "message": "Etiket Düzenleyici"
+  },
+  "tag_editor.as_binary": {
+    "message": "İkili olarak"
+  },
+  "tag_editor.cancel": {
+    "message": "İptal"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” bir şarkı. Etiketleri Etiket Düzenleyici’de düzenlensin mi, yoksa dosyanın kendisi ikili olarak mı açılsın?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” bir resim. EXIF verileri Etiket Düzenleyici’de düzenlensin mi, yoksa dosyanın kendisi ikili olarak mı açılsın?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Etiket Düzenleyici: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Kaydet"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: etiketler kaydedildi"
+  },
+  "tag_editor.title": {
+    "message": "Başlık"
+  },
+  "tag_editor.artist": {
+    "message": "Sanatçı"
+  },
+  "tag_editor.album": {
+    "message": "Albüm"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albüm sanatçısı"
+  },
+  "tag_editor.year": {
+    "message": "Yıl"
+  },
+  "tag_editor.track": {
+    "message": "Parça"
+  },
+  "tag_editor.disc": {
+    "message": "Disk"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "Tür"
+  },
+  "tag_editor.composer": {
+    "message": "Besteci"
+  },
+  "tag_editor.comment": {
+    "message": "Yorum"
+  },
+  "tag_editor.cover": {
+    "message": "Kapak"
+  },
+  "tag_editor.replace": {
+    "message": "Değiştir…"
+  },
+  "tag_editor.remove": {
+    "message": "Kaldır"
+  },
+  "tag_editor.no_cover": {
+    "message": "Kapak yok"
+  },
+  "tag_editor.cover_is": {
+    "message": "Kapak: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Kapağı kaldır"
+  },
+  "tag_editor.new_cover": {
+    "message": "Dosyadan yeni kapak:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Bu dosya bir şarkıya eklenebilecek bir resim değil: JPEG, PNG, GIF, BMP veya TIFF dosyası kullanın."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” bir sayı değil."
+  },
+  "tag_editor.unsupported": {
+    "message": "Bu tür dosyaların etiketleri düzenlenemez."
+  },
+  "tag_editor.date_taken": {
+    "message": "Çekim tarihi"
+  },
+  "tag_editor.description": {
+    "message": "Açıklama"
+  },
+  "tag_editor.copyright": {
+    "message": "Telif hakkı"
+  },
+  "tag_editor.make": {
+    "message": "Kamera üreticisi"
+  },
+  "tag_editor.model": {
+    "message": "Kamera modeli"
+  },
+  "tag_editor.orientation": {
+    "message": "Yön"
+  },
+  "tag_editor.location": {
+    "message": "Konum"
+  },
+  "tag_editor.remove_location": {
+    "message": "Konumu kaldır"
+  },
+  "tag_editor.other_tags": {
+    "message": "Diğer etiketler"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Başka etiket yok"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Bir etiketi kaldırmak için değerini silin."
+  },
+  "tag_editor.keep": {
+    "message": "{tag} korunsun (ham veri)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Etiket ekle"
+  },
+  "tag_editor.tag_name": {
+    "message": "Etiket adı veya 0x onaltılık sayı"
+  },
+  "tag_editor.value": {
+    "message": "Değer"
+  },
+  "tag_editor.add": {
+    "message": "Ekle"
+  },
+  "tag_editor.remove_all": {
+    "message": "Tüm EXIF verilerini kaldır"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” yazılabilen bir EXIF etiketi değil."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” bu etikete uymuyor."
+  },
   "terminal.busy": {
     "message": "Terminalde bir program çalışıyor: komutu program bitince çalıştırın."
   },

@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "खोज के नतीजे"
   },
+  "tag_editor.open": {
+    "message": "टैग एडिटर"
+  },
+  "tag_editor.as_binary": {
+    "message": "बाइनरी के रूप में"
+  },
+  "tag_editor.cancel": {
+    "message": "रद्द करें"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” एक गाना है। टैग एडिटर में इसके टैग एडिट करें, या फ़ाइल को ही बाइनरी के रूप में खोलें?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” एक तस्वीर है। टैग एडिटर में इसका EXIF डेटा एडिट करें, या फ़ाइल को ही बाइनरी के रूप में खोलें?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "टैग एडिटर: {name}"
+  },
+  "tag_editor.save": {
+    "message": "सेव करें"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: टैग सेव हो गए"
+  },
+  "tag_editor.title": {
+    "message": "शीर्षक"
+  },
+  "tag_editor.artist": {
+    "message": "कलाकार"
+  },
+  "tag_editor.album": {
+    "message": "एल्बम"
+  },
+  "tag_editor.album_artist": {
+    "message": "एल्बम कलाकार"
+  },
+  "tag_editor.year": {
+    "message": "साल"
+  },
+  "tag_editor.track": {
+    "message": "ट्रैक"
+  },
+  "tag_editor.disc": {
+    "message": "डिस्क"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "शैली"
+  },
+  "tag_editor.composer": {
+    "message": "संगीतकार"
+  },
+  "tag_editor.comment": {
+    "message": "टिप्पणी"
+  },
+  "tag_editor.cover": {
+    "message": "कवर"
+  },
+  "tag_editor.replace": {
+    "message": "बदलें…"
+  },
+  "tag_editor.remove": {
+    "message": "हटाएं"
+  },
+  "tag_editor.no_cover": {
+    "message": "कोई कवर नहीं"
+  },
+  "tag_editor.cover_is": {
+    "message": "कवर: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "कवर हटाएं"
+  },
+  "tag_editor.new_cover": {
+    "message": "फ़ाइल से नया कवर:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "वह फ़ाइल ऐसी तस्वीर नहीं है जो गाने में रखी जा सके: JPEG, PNG, GIF, BMP या TIFF फ़ाइल इस्तेमाल करें।"
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” कोई संख्या नहीं है।"
+  },
+  "tag_editor.unsupported": {
+    "message": "इस तरह की फ़ाइल के टैग एडिट नहीं किए जा सकते।"
+  },
+  "tag_editor.date_taken": {
+    "message": "खींचने की तारीख"
+  },
+  "tag_editor.description": {
+    "message": "विवरण"
+  },
+  "tag_editor.copyright": {
+    "message": "कॉपीराइट"
+  },
+  "tag_editor.make": {
+    "message": "कैमरा निर्माता"
+  },
+  "tag_editor.model": {
+    "message": "कैमरा मॉडल"
+  },
+  "tag_editor.orientation": {
+    "message": "ओरिएंटेशन"
+  },
+  "tag_editor.location": {
+    "message": "जगह"
+  },
+  "tag_editor.remove_location": {
+    "message": "जगह हटाएं"
+  },
+  "tag_editor.other_tags": {
+    "message": "अन्य टैग"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "कोई अन्य टैग नहीं"
+  },
+  "tag_editor.clear_removes": {
+    "message": "किसी टैग को हटाने के लिए उसकी वैल्यू खाली करें।"
+  },
+  "tag_editor.keep": {
+    "message": "{tag} रखें (रॉ डेटा)"
+  },
+  "tag_editor.add_tag": {
+    "message": "टैग जोड़ें"
+  },
+  "tag_editor.tag_name": {
+    "message": "टैग का नाम या 0x हेक्स नंबर"
+  },
+  "tag_editor.value": {
+    "message": "वैल्यू"
+  },
+  "tag_editor.add": {
+    "message": "जोड़ें"
+  },
+  "tag_editor.remove_all": {
+    "message": "सारा EXIF डेटा हटाएं"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” ऐसा EXIF टैग नहीं है जिसे टाइप किया जा सके।"
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” इस टैग के लिए सही नहीं है।"
+  },
   "terminal.busy": {
     "message": "टर्मिनल में एक प्रोग्राम चल रहा है: उसके खत्म होने के बाद कमांड चलाएं।"
   },

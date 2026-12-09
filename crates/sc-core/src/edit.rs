@@ -1,7 +1,9 @@
 //! The editor's files: binary or non-UTF-8 only on request, as editing could change them.
 
 pub mod buffer;
+pub mod exif;
 pub mod syntax;
+pub mod tags;
 pub mod text_edit;
 pub mod text_find;
 
@@ -54,17 +56,21 @@ pub fn as_text_anyway(bytes: &[u8]) -> String {
 
 /// Written beside and renamed over it, permissions kept; a link's target is saved.
 pub fn save_text(path: &Path, text: &str) -> io::Result<()> {
-    let target = match fs::canonicalize(path) {
-        Err(err) if err.kind() == io::ErrorKind::NotFound => return fs::write(path, text),
-        found => found?,
-    };
+    match fs::metadata(path) {
+        Err(err) if err.kind() == io::ErrorKind::NotFound => fs::write(path, text),
+        _ => save_by(path, |temp| {
+            let mut file = fs::OpenOptions::new().write(true).create_new(true).open(temp)?;
+            io::Write::write_all(&mut file, text.as_bytes())
+        }),
+    }
+}
+
+/// `write` makes the new file at a path beside it, then renamed over it: a failure leaves it as it was.
+pub fn save_by(path: &Path, write: impl FnOnce(&Path) -> io::Result<()>) -> io::Result<()> {
+    let target = fs::canonicalize(path)?;
     let permissions = fs::metadata(&target)?.permissions();
     let temp = target.with_file_name(save_name(&target));
-    let written = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&temp)
-        .and_then(|mut file| io::Write::write_all(&mut file, text.as_bytes()))
+    let written = write(&temp)
         .and_then(|()| fs::set_permissions(&temp, permissions))
         .and_then(|()| fs::rename(&temp, &target));
     if written.is_err() {
@@ -73,13 +79,12 @@ pub fn save_text(path: &Path, text: &str) -> io::Result<()> {
     written
 }
 
-/// A save's own temporary name, beside another editor's saving the same file.
+/// A save's own temporary name, beside another editor's saving the same file; its extension kept.
 fn save_name(path: &Path) -> std::ffi::OsString {
     static SAVES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let save = SAVES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let mut name = std::ffi::OsString::from(".");
+    let mut name = std::ffi::OsString::from(format!(".sc-save-{}-{save}.", std::process::id()));
     name.push(path.file_name().unwrap_or_default());
-    name.push(format!(".{}-{save}.sc-save", std::process::id()));
     name
 }
 

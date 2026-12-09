@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Rezultati iskanja"
   },
+  "tag_editor.open": {
+    "message": "Urejevalnik oznak"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binarno"
+  },
+  "tag_editor.cancel": {
+    "message": "Prekliči"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ je skladba. Želite urediti njene oznake v Urejevalniku oznak ali datoteko odpreti binarno?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ je slika. Želite urediti njene podatke EXIF v Urejevalniku oznak ali datoteko odpreti binarno?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Urejevalnik oznak: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Shrani"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: oznake shranjene"
+  },
+  "tag_editor.title": {
+    "message": "Naslov"
+  },
+  "tag_editor.artist": {
+    "message": "Izvajalec"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Izvajalec albuma"
+  },
+  "tag_editor.year": {
+    "message": "Leto"
+  },
+  "tag_editor.track": {
+    "message": "Skladba"
+  },
+  "tag_editor.disc": {
+    "message": "Plošča"
+  },
+  "tag_editor.of": {
+    "message": "od"
+  },
+  "tag_editor.genre": {
+    "message": "Zvrst"
+  },
+  "tag_editor.composer": {
+    "message": "Skladatelj"
+  },
+  "tag_editor.comment": {
+    "message": "Komentar"
+  },
+  "tag_editor.cover": {
+    "message": "Naslovnica"
+  },
+  "tag_editor.replace": {
+    "message": "Zamenjaj …"
+  },
+  "tag_editor.remove": {
+    "message": "Odstrani"
+  },
+  "tag_editor.no_cover": {
+    "message": "Ni naslovnice"
+  },
+  "tag_editor.cover_is": {
+    "message": "Naslovnica: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Odstrani naslovnico"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nova naslovnica iz datoteke:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Ta datoteka ni slika, ki jo lahko vsebuje skladba: uporabite datoteko JPEG, PNG, GIF, BMP ali TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ ni število."
+  },
+  "tag_editor.unsupported": {
+    "message": "Oznak te vrste datoteke ni mogoče urejati."
+  },
+  "tag_editor.date_taken": {
+    "message": "Datum posnetka"
+  },
+  "tag_editor.description": {
+    "message": "Opis"
+  },
+  "tag_editor.copyright": {
+    "message": "Avtorske pravice"
+  },
+  "tag_editor.make": {
+    "message": "Proizvajalec fotoaparata"
+  },
+  "tag_editor.model": {
+    "message": "Model fotoaparata"
+  },
+  "tag_editor.orientation": {
+    "message": "Usmerjenost"
+  },
+  "tag_editor.location": {
+    "message": "Lokacija"
+  },
+  "tag_editor.remove_location": {
+    "message": "Odstrani lokacijo"
+  },
+  "tag_editor.other_tags": {
+    "message": "Druge oznake"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Ni drugih oznak"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Izpraznite vrednost, da odstranite njeno oznako."
+  },
+  "tag_editor.keep": {
+    "message": "Ohrani {tag} (neobdelani podatki)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Dodaj oznako"
+  },
+  "tag_editor.tag_name": {
+    "message": "Ime oznake ali šestnajstiško število 0x"
+  },
+  "tag_editor.value": {
+    "message": "Vrednost"
+  },
+  "tag_editor.add": {
+    "message": "Dodaj"
+  },
+  "tag_editor.remove_all": {
+    "message": "Odstrani vse podatke EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ ni oznaka EXIF, ki jo je mogoče vnesti."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ ne ustreza tej oznaki."
+  },
   "terminal.busy": {
     "message": "V terminalu se izvaja program: ukaz zaženite, ko se konča."
   },

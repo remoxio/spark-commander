@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Resultados de búsqueda"
   },
+  "tag_editor.open": {
+    "message": "Editor de etiquetas"
+  },
+  "tag_editor.as_binary": {
+    "message": "Como binario"
+  },
+  "tag_editor.cancel": {
+    "message": "Cancelar"
+  },
+  "tag_editor.ask_audio": {
+    "message": "«{name}» es una canción. ¿Editar sus etiquetas en el Editor de etiquetas o abrir el propio archivo como binario?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "«{name}» es una imagen. ¿Editar sus datos EXIF en el Editor de etiquetas o abrir el propio archivo como binario?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor de etiquetas: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Guardar"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: etiquetas guardadas"
+  },
+  "tag_editor.title": {
+    "message": "Título"
+  },
+  "tag_editor.artist": {
+    "message": "Artista"
+  },
+  "tag_editor.album": {
+    "message": "Álbum"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artista del álbum"
+  },
+  "tag_editor.year": {
+    "message": "Año"
+  },
+  "tag_editor.track": {
+    "message": "Pista"
+  },
+  "tag_editor.disc": {
+    "message": "Disco"
+  },
+  "tag_editor.of": {
+    "message": "de"
+  },
+  "tag_editor.genre": {
+    "message": "Género"
+  },
+  "tag_editor.composer": {
+    "message": "Compositor"
+  },
+  "tag_editor.comment": {
+    "message": "Comentario"
+  },
+  "tag_editor.cover": {
+    "message": "Portada"
+  },
+  "tag_editor.replace": {
+    "message": "Reemplazar…"
+  },
+  "tag_editor.remove": {
+    "message": "Quitar"
+  },
+  "tag_editor.no_cover": {
+    "message": "Sin portada"
+  },
+  "tag_editor.cover_is": {
+    "message": "Portada: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Quitar la portada"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nueva portada desde un archivo:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Ese archivo no es una imagen que pueda contener una canción: usa un archivo JPEG, PNG, GIF, BMP o TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: «{value}» no es un número."
+  },
+  "tag_editor.unsupported": {
+    "message": "Las etiquetas de este tipo de archivo no se pueden editar."
+  },
+  "tag_editor.date_taken": {
+    "message": "Fecha de captura"
+  },
+  "tag_editor.description": {
+    "message": "Descripción"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Fabricante de la cámara"
+  },
+  "tag_editor.model": {
+    "message": "Modelo de la cámara"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientación"
+  },
+  "tag_editor.location": {
+    "message": "Ubicación"
+  },
+  "tag_editor.remove_location": {
+    "message": "Quitar ubicación"
+  },
+  "tag_editor.other_tags": {
+    "message": "Otras etiquetas"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "No hay otras etiquetas"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Vacía un valor para quitar su etiqueta."
+  },
+  "tag_editor.keep": {
+    "message": "Conservar {tag} (datos sin procesar)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Añadir etiqueta"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nombre de la etiqueta o número hexadecimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valor"
+  },
+  "tag_editor.add": {
+    "message": "Añadir"
+  },
+  "tag_editor.remove_all": {
+    "message": "Quitar todos los datos EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "«{name}» no es una etiqueta EXIF que se pueda escribir."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: «{value}» no es válido para esta etiqueta."
+  },
   "terminal.busy": {
     "message": "Hay un programa en ejecución en el terminal: ejecuta el comando cuando termine."
   },

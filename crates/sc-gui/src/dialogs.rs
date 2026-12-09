@@ -16,6 +16,7 @@ pub mod passwords_dialog;
 pub mod properties_dialog;
 pub mod rename_dialog;
 pub mod settings_dialog;
+pub mod tag_editor;
 pub mod tools_dialog;
 
 use gpui_kit::component::button::{Button, ButtonCustomVariant, ButtonVariant, ButtonVariants as _};

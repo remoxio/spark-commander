@@ -6155,6 +6155,198 @@
     "description": "A folder tab's title while it lists the files a search found. Keep it short.",
     "message": "Search results"
   },
+  "tag_editor.open": {
+    "message": "Tag Editor",
+    "description": "Button of F4's question on a song or a picture: opens the Tag Editor, which edits a song's tags (title, artist, cover…) or a picture's EXIF data. Also the dialog's name. Keep it short."
+  },
+  "tag_editor.as_binary": {
+    "message": "As Binary",
+    "description": "Button of F4's question on a song or a picture: opens the file itself in the text editor, as binary data. Keep it short."
+  },
+  "tag_editor.cancel": {
+    "message": "Cancel",
+    "description": "Button of F4's question and of the Tag Editor: closes it, nothing changed."
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” is a song. Edit its tags in the Tag Editor, or open the file itself as binary?",
+    "description": "F4's question on a song. {name} is its file name, e.g. \"track01.mp3\". The buttons under it: Tag Editor, As Binary, Cancel."
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” is a picture. Edit its EXIF data in the Tag Editor, or open the file itself as binary?",
+    "description": "F4's question on a picture. {name} is its file name, e.g. \"IMG_0042.jpg\". The buttons under it: Tag Editor, As Binary, Cancel."
+  },
+  "tag_editor.dialog_title": {
+    "message": "Tag Editor: {name}",
+    "description": "Title of the Tag Editor dialog. {name} is the song's or picture's file name."
+  },
+  "tag_editor.save": {
+    "message": "Save",
+    "description": "Button of the Tag Editor: writes the tags into the file. Keep it short."
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tags saved",
+    "description": "scmd's message once the Tag Editor wrote the tags. {name} is the file's name or path."
+  },
+  "tag_editor.title": {
+    "message": "Title",
+    "description": "Tag Editor, a song's field: its title (the song's name)."
+  },
+  "tag_editor.artist": {
+    "message": "Artist",
+    "description": "Tag Editor field: a song's performing artist; on a picture, its author (EXIF Artist, the photographer)."
+  },
+  "tag_editor.album": {
+    "message": "Album",
+    "description": "Tag Editor, a song's field: the album it is on."
+  },
+  "tag_editor.album_artist": {
+    "message": "Album artist",
+    "description": "Tag Editor, a song's field: the artist of the whole album (as music players name it)."
+  },
+  "tag_editor.year": {
+    "message": "Year",
+    "description": "Tag Editor, a song's field: its year or recording date."
+  },
+  "tag_editor.track": {
+    "message": "Track",
+    "description": "Tag Editor, a song's field: its track number. In the window: \"Track [3] of [12]\"; in scmd one field holding \"3/12\"."
+  },
+  "tag_editor.disc": {
+    "message": "Disc",
+    "description": "Tag Editor, a song's field: its disc number in a set. In the window: \"Disc [1] of [2]\"; in scmd one field holding \"1/2\"."
+  },
+  "tag_editor.of": {
+    "message": "of",
+    "description": "Tag Editor: the word between a number and its total, as in \"Track [3] of [12]\" and \"Disc [1] of [2]\". Keep it very short."
+  },
+  "tag_editor.genre": {
+    "message": "Genre",
+    "description": "Tag Editor, a song's field: its music genre."
+  },
+  "tag_editor.composer": {
+    "message": "Composer",
+    "description": "Tag Editor, a song's field: who wrote the music."
+  },
+  "tag_editor.comment": {
+    "message": "Comment",
+    "description": "Tag Editor, a song's field: a free comment."
+  },
+  "tag_editor.cover": {
+    "message": "Cover",
+    "description": "Tag Editor: heading over a song's cover picture (album art)."
+  },
+  "tag_editor.replace": {
+    "message": "Replace…",
+    "description": "Tag Editor, button under the cover: picks a picture file to be the new cover. Keep it short."
+  },
+  "tag_editor.remove": {
+    "message": "Remove",
+    "description": "Tag Editor, button under the cover: takes the cover out of the song. Keep it short."
+  },
+  "tag_editor.no_cover": {
+    "message": "No cover",
+    "description": "Tag Editor: shown where a song's cover would be, when it has none."
+  },
+  "tag_editor.cover_is": {
+    "message": "Cover: {kind}, {size}",
+    "description": "scmd's Tag Editor: the song's cover. {kind} is its picture type as a MIME type (\"image/jpeg\"), {size} its size (\"52 KB\")."
+  },
+  "tag_editor.remove_cover": {
+    "message": "Remove the cover",
+    "description": "scmd's Tag Editor, a checkbox: takes the cover out of the song when saved."
+  },
+  "tag_editor.new_cover": {
+    "message": "New cover from a file:",
+    "description": "scmd's Tag Editor, a field: the path of a picture file to be the song's new cover."
+  },
+  "tag_editor.not_a_picture": {
+    "message": "That file is not a picture a song can hold: use a JPEG, PNG, GIF, BMP or TIFF file.",
+    "description": "Tag Editor error: the file chosen as a song's cover is not a picture of these kinds."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” is not a number.",
+    "description": "Tag Editor error: a track or disc number field holds something else. {field} is the field's label (\"Track\"), {value} what was typed."
+  },
+  "tag_editor.unsupported": {
+    "message": "The tags of this kind of file cannot be edited.",
+    "description": "Tag Editor error: the song's file is of a kind whose tags it cannot write."
+  },
+  "tag_editor.date_taken": {
+    "message": "Date taken",
+    "description": "Tag Editor, a picture's EXIF field: when the photo was taken."
+  },
+  "tag_editor.description": {
+    "message": "Description",
+    "description": "Tag Editor, a picture's EXIF field: its description (EXIF ImageDescription)."
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright",
+    "description": "Tag Editor, a picture's EXIF field: its copyright notice."
+  },
+  "tag_editor.make": {
+    "message": "Camera maker",
+    "description": "Tag Editor, a picture's EXIF field: the camera's manufacturer (EXIF Make)."
+  },
+  "tag_editor.model": {
+    "message": "Camera model",
+    "description": "Tag Editor, a picture's EXIF field: the camera's model (EXIF Model)."
+  },
+  "tag_editor.orientation": {
+    "message": "Orientation",
+    "description": "Tag Editor, a picture's EXIF field: how the picture is turned (EXIF Orientation)."
+  },
+  "tag_editor.location": {
+    "message": "Location",
+    "description": "Tag Editor: where the picture was taken, from its GPS tags, shown as \"47.49799° N, 19.04020° E\"."
+  },
+  "tag_editor.remove_location": {
+    "message": "Remove Location",
+    "description": "Tag Editor, button (in scmd a checkbox): takes the picture's GPS tags out, so it no longer tells where it was taken."
+  },
+  "tag_editor.other_tags": {
+    "message": "Other tags",
+    "description": "Tag Editor: heading over the list of a picture's other EXIF tags."
+  },
+  "tag_editor.no_other_tags": {
+    "message": "No other tags",
+    "description": "Tag Editor: shown in the list of other EXIF tags when the picture has none."
+  },
+  "tag_editor.clear_removes": {
+    "message": "Clear a value to remove its tag.",
+    "description": "scmd's Tag Editor: a note over a picture's EXIF tags."
+  },
+  "tag_editor.keep": {
+    "message": "Keep {tag} (raw data)",
+    "description": "scmd's Tag Editor, a checkbox: keeps an EXIF tag holding raw data that cannot be typed. {tag} is its name, e.g. \"MakerNote\"."
+  },
+  "tag_editor.add_tag": {
+    "message": "Add tag",
+    "description": "Tag Editor: label of the field where an EXIF tag's name is typed or picked from a list, to add it to the picture."
+  },
+  "tag_editor.tag_name": {
+    "message": "Tag name or 0x hex number",
+    "description": "Tag Editor: grey hint in the Add tag field: an EXIF tag's name (e.g. \"ExposureTime\") or its number in hex (\"0x829a\")."
+  },
+  "tag_editor.value": {
+    "message": "Value",
+    "description": "Tag Editor: the value of the EXIF tag being added (a grey hint in the window, a field's label in scmd)."
+  },
+  "tag_editor.add": {
+    "message": "Add",
+    "description": "Tag Editor, button: adds the EXIF tag typed, with its value. Keep it short."
+  },
+  "tag_editor.remove_all": {
+    "message": "Remove All EXIF Data",
+    "description": "Tag Editor, button (in scmd a checkbox): takes all of the picture's EXIF data out when saved."
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” is not an EXIF tag that can be typed.",
+    "description": "Tag Editor error: the name typed in Add tag is not a known EXIF tag, or one holding raw data. {name} is what was typed."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” does not fit this tag.",
+    "description": "Tag Editor error: an EXIF tag's value is not of its kind (a number, a fraction, a date like 2024:05:31 14:20:00). {tag} is the tag's name, {value} what was typed."
+  },
   "terminal.busy": {
     "description": "Warning notification when a command typed in the command line cannot be sent to the built-in terminal because a program is still running in it.",
     "message": "A program is running in the terminal: run the command once it ends."

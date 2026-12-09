@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Rezultatele căutării"
   },
+  "tag_editor.open": {
+    "message": "Editor de etichete"
+  },
+  "tag_editor.as_binary": {
+    "message": "Ca binar"
+  },
+  "tag_editor.cancel": {
+    "message": "Anulați"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}” este o melodie. Îi editați etichetele în Editorul de etichete sau deschideți chiar fișierul ca binar?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}” este o imagine. Îi editați datele EXIF în Editorul de etichete sau deschideți chiar fișierul ca binar?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor de etichete: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Salvați"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: etichete salvate"
+  },
+  "tag_editor.title": {
+    "message": "Titlu"
+  },
+  "tag_editor.artist": {
+    "message": "Artist"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artist album"
+  },
+  "tag_editor.year": {
+    "message": "An"
+  },
+  "tag_editor.track": {
+    "message": "Pistă"
+  },
+  "tag_editor.disc": {
+    "message": "Disc"
+  },
+  "tag_editor.of": {
+    "message": "din"
+  },
+  "tag_editor.genre": {
+    "message": "Gen"
+  },
+  "tag_editor.composer": {
+    "message": "Compozitor"
+  },
+  "tag_editor.comment": {
+    "message": "Comentariu"
+  },
+  "tag_editor.cover": {
+    "message": "Copertă"
+  },
+  "tag_editor.replace": {
+    "message": "Înlocuiți…"
+  },
+  "tag_editor.remove": {
+    "message": "Eliminați"
+  },
+  "tag_editor.no_cover": {
+    "message": "Fără copertă"
+  },
+  "tag_editor.cover_is": {
+    "message": "Copertă: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Eliminați coperta"
+  },
+  "tag_editor.new_cover": {
+    "message": "Copertă nouă dintr-un fișier:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Acest fișier nu este o imagine pe care o poate conține o melodie: folosiți un fișier JPEG, PNG, GIF, BMP sau TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}” nu este un număr."
+  },
+  "tag_editor.unsupported": {
+    "message": "Etichetele acestui tip de fișier nu pot fi editate."
+  },
+  "tag_editor.date_taken": {
+    "message": "Data fotografierii"
+  },
+  "tag_editor.description": {
+    "message": "Descriere"
+  },
+  "tag_editor.copyright": {
+    "message": "Drepturi de autor"
+  },
+  "tag_editor.make": {
+    "message": "Producător cameră"
+  },
+  "tag_editor.model": {
+    "message": "Model cameră"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientare"
+  },
+  "tag_editor.location": {
+    "message": "Locație"
+  },
+  "tag_editor.remove_location": {
+    "message": "Eliminați locația"
+  },
+  "tag_editor.other_tags": {
+    "message": "Alte etichete"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Nicio altă etichetă"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Goliți o valoare pentru a-i elimina eticheta."
+  },
+  "tag_editor.keep": {
+    "message": "Păstrați {tag} (date brute)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Adăugare etichetă"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nume etichetă sau număr hexazecimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valoare"
+  },
+  "tag_editor.add": {
+    "message": "Adăugați"
+  },
+  "tag_editor.remove_all": {
+    "message": "Eliminați toate datele EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}” nu este o etichetă EXIF care poate fi tastată."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}” nu se potrivește acestei etichete."
+  },
   "terminal.busy": {
     "message": "Un program rulează în terminal: rulați comanda după ce se termină."
   },

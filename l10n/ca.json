@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Resultats de la cerca"
   },
+  "tag_editor.open": {
+    "message": "Editor d’etiquetes"
+  },
+  "tag_editor.as_binary": {
+    "message": "Com a binari"
+  },
+  "tag_editor.cancel": {
+    "message": "Cancel·la"
+  },
+  "tag_editor.ask_audio": {
+    "message": "«{name}» és una cançó. Vols editar-ne les etiquetes a l’Editor d’etiquetes o obrir el fitxer en si com a binari?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "«{name}» és una imatge. Vols editar-ne les dades EXIF a l’Editor d’etiquetes o obrir el fitxer en si com a binari?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor d’etiquetes: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Desa"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: s’han desat les etiquetes"
+  },
+  "tag_editor.title": {
+    "message": "Títol"
+  },
+  "tag_editor.artist": {
+    "message": "Artista"
+  },
+  "tag_editor.album": {
+    "message": "Àlbum"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artista de l’àlbum"
+  },
+  "tag_editor.year": {
+    "message": "Any"
+  },
+  "tag_editor.track": {
+    "message": "Pista"
+  },
+  "tag_editor.disc": {
+    "message": "Disc"
+  },
+  "tag_editor.of": {
+    "message": "de"
+  },
+  "tag_editor.genre": {
+    "message": "Gènere"
+  },
+  "tag_editor.composer": {
+    "message": "Compositor"
+  },
+  "tag_editor.comment": {
+    "message": "Comentari"
+  },
+  "tag_editor.cover": {
+    "message": "Caràtula"
+  },
+  "tag_editor.replace": {
+    "message": "Substitueix…"
+  },
+  "tag_editor.remove": {
+    "message": "Elimina"
+  },
+  "tag_editor.no_cover": {
+    "message": "Sense caràtula"
+  },
+  "tag_editor.cover_is": {
+    "message": "Caràtula: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Elimina la caràtula"
+  },
+  "tag_editor.new_cover": {
+    "message": "Caràtula nova des d’un fitxer:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Aquest fitxer no és una imatge que pugui contenir una cançó: fes servir un fitxer JPEG, PNG, GIF, BMP o TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: «{value}» no és un número."
+  },
+  "tag_editor.unsupported": {
+    "message": "Les etiquetes d’aquest tipus de fitxer no es poden editar."
+  },
+  "tag_editor.date_taken": {
+    "message": "Data de captura"
+  },
+  "tag_editor.description": {
+    "message": "Descripció"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Fabricant de la càmera"
+  },
+  "tag_editor.model": {
+    "message": "Model de la càmera"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientació"
+  },
+  "tag_editor.location": {
+    "message": "Ubicació"
+  },
+  "tag_editor.remove_location": {
+    "message": "Elimina la ubicació"
+  },
+  "tag_editor.other_tags": {
+    "message": "Altres etiquetes"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "No hi ha cap altra etiqueta"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Buida un valor per eliminar-ne l’etiqueta."
+  },
+  "tag_editor.keep": {
+    "message": "Conserva {tag} (dades en brut)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Afegeix una etiqueta"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nom de l’etiqueta o número hexadecimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valor"
+  },
+  "tag_editor.add": {
+    "message": "Afegeix"
+  },
+  "tag_editor.remove_all": {
+    "message": "Elimina totes les dades EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "«{name}» no és una etiqueta EXIF que es pugui escriure."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: «{value}» no és vàlid per a aquesta etiqueta."
+  },
   "terminal.busy": {
     "message": "Hi ha un programa en execució al terminal: executa l’ordre quan acabi."
   },

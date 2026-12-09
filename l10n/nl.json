@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Zoekresultaten"
   },
+  "tag_editor.open": {
+    "message": "Tag-editor"
+  },
+  "tag_editor.as_binary": {
+    "message": "Als binair"
+  },
+  "tag_editor.cancel": {
+    "message": "Annuleren"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” is een muzieknummer. De tags bewerken in de Tag-editor, of het bestand zelf openen als binair?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” is een afbeelding. De EXIF-gegevens bewerken in de Tag-editor, of het bestand zelf openen als binair?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Tag-editor: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Opslaan"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tags opgeslagen"
+  },
+  "tag_editor.title": {
+    "message": "Titel"
+  },
+  "tag_editor.artist": {
+    "message": "Artiest"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumartiest"
+  },
+  "tag_editor.year": {
+    "message": "Jaar"
+  },
+  "tag_editor.track": {
+    "message": "Nummer"
+  },
+  "tag_editor.disc": {
+    "message": "Schijf"
+  },
+  "tag_editor.of": {
+    "message": "van"
+  },
+  "tag_editor.genre": {
+    "message": "Genre"
+  },
+  "tag_editor.composer": {
+    "message": "Componist"
+  },
+  "tag_editor.comment": {
+    "message": "Opmerking"
+  },
+  "tag_editor.cover": {
+    "message": "Hoes"
+  },
+  "tag_editor.replace": {
+    "message": "Vervangen…"
+  },
+  "tag_editor.remove": {
+    "message": "Verwijderen"
+  },
+  "tag_editor.no_cover": {
+    "message": "Geen hoes"
+  },
+  "tag_editor.cover_is": {
+    "message": "Hoes: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Hoes verwijderen"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nieuwe hoes uit een bestand:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Dat bestand is geen afbeelding die een muzieknummer kan bevatten: gebruik een JPEG-, PNG-, GIF-, BMP- of TIFF-bestand."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” is geen getal."
+  },
+  "tag_editor.unsupported": {
+    "message": "De tags van dit soort bestand kunnen niet worden bewerkt."
+  },
+  "tag_editor.date_taken": {
+    "message": "Genomen op"
+  },
+  "tag_editor.description": {
+    "message": "Beschrijving"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Cameramerk"
+  },
+  "tag_editor.model": {
+    "message": "Cameramodel"
+  },
+  "tag_editor.orientation": {
+    "message": "Oriëntatie"
+  },
+  "tag_editor.location": {
+    "message": "Locatie"
+  },
+  "tag_editor.remove_location": {
+    "message": "Locatie verwijderen"
+  },
+  "tag_editor.other_tags": {
+    "message": "Andere tags"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Geen andere tags"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Maak een waarde leeg om de tag te verwijderen."
+  },
+  "tag_editor.keep": {
+    "message": "{tag} behouden (ruwe gegevens)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Tag toevoegen"
+  },
+  "tag_editor.tag_name": {
+    "message": "Tagnaam of hexadecimaal 0x-getal"
+  },
+  "tag_editor.value": {
+    "message": "Waarde"
+  },
+  "tag_editor.add": {
+    "message": "Toevoegen"
+  },
+  "tag_editor.remove_all": {
+    "message": "Alle EXIF-gegevens verwijderen"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” is geen EXIF-tag die kan worden ingetypt."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” past niet bij deze tag."
+  },
   "terminal.busy": {
     "message": "Er draait een programma in de terminal: voer de opdracht uit zodra het klaar is."
   },

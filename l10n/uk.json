@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Результати пошуку"
   },
+  "tag_editor.open": {
+    "message": "Редактор тегів"
+  },
+  "tag_editor.as_binary": {
+    "message": "Як двійковий"
+  },
+  "tag_editor.cancel": {
+    "message": "Скасувати"
+  },
+  "tag_editor.ask_audio": {
+    "message": "«{name}» — це пісня. Редагувати її теги в редакторі тегів чи відкрити сам файл як двійковий?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "«{name}» — це зображення. Редагувати його дані EXIF у редакторі тегів чи відкрити сам файл як двійковий?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Редактор тегів: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Зберегти"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: теги збережено"
+  },
+  "tag_editor.title": {
+    "message": "Назва"
+  },
+  "tag_editor.artist": {
+    "message": "Виконавець"
+  },
+  "tag_editor.album": {
+    "message": "Альбом"
+  },
+  "tag_editor.album_artist": {
+    "message": "Виконавець альбому"
+  },
+  "tag_editor.year": {
+    "message": "Рік"
+  },
+  "tag_editor.track": {
+    "message": "Доріжка"
+  },
+  "tag_editor.disc": {
+    "message": "Диск"
+  },
+  "tag_editor.of": {
+    "message": "з"
+  },
+  "tag_editor.genre": {
+    "message": "Жанр"
+  },
+  "tag_editor.composer": {
+    "message": "Композитор"
+  },
+  "tag_editor.comment": {
+    "message": "Коментар"
+  },
+  "tag_editor.cover": {
+    "message": "Обкладинка"
+  },
+  "tag_editor.replace": {
+    "message": "Замінити…"
+  },
+  "tag_editor.remove": {
+    "message": "Вилучити"
+  },
+  "tag_editor.no_cover": {
+    "message": "Немає обкладинки"
+  },
+  "tag_editor.cover_is": {
+    "message": "Обкладинка: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Вилучити обкладинку"
+  },
+  "tag_editor.new_cover": {
+    "message": "Нова обкладинка з файлу:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Цей файл не є зображенням, яке може містити пісня: виберіть файл JPEG, PNG, GIF, BMP або TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: «{value}» — не число."
+  },
+  "tag_editor.unsupported": {
+    "message": "Теги файлів цього типу не можна редагувати."
+  },
+  "tag_editor.date_taken": {
+    "message": "Дата зйомки"
+  },
+  "tag_editor.description": {
+    "message": "Опис"
+  },
+  "tag_editor.copyright": {
+    "message": "Авторські права"
+  },
+  "tag_editor.make": {
+    "message": "Виробник камери"
+  },
+  "tag_editor.model": {
+    "message": "Модель камери"
+  },
+  "tag_editor.orientation": {
+    "message": "Орієнтація"
+  },
+  "tag_editor.location": {
+    "message": "Розташування"
+  },
+  "tag_editor.remove_location": {
+    "message": "Вилучити розташування"
+  },
+  "tag_editor.other_tags": {
+    "message": "Інші теги"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Інших тегів немає"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Очистьте значення, щоб вилучити його тег."
+  },
+  "tag_editor.keep": {
+    "message": "Залишити {tag} (сирі дані)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Додати тег"
+  },
+  "tag_editor.tag_name": {
+    "message": "Назва тегу або шістнадцяткове число 0x"
+  },
+  "tag_editor.value": {
+    "message": "Значення"
+  },
+  "tag_editor.add": {
+    "message": "Додати"
+  },
+  "tag_editor.remove_all": {
+    "message": "Вилучити всі дані EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "«{name}» — це не тег EXIF, який можна ввести."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: «{value}» не підходить для цього тегу."
+  },
   "terminal.busy": {
     "message": "У терміналі виконується програма: запустіть команду, коли вона завершиться."
   },

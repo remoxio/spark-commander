@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Resultados da pesquisa"
   },
+  "tag_editor.open": {
+    "message": "Editor de tags"
+  },
+  "tag_editor.as_binary": {
+    "message": "Como binário"
+  },
+  "tag_editor.cancel": {
+    "message": "Cancelar"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” é uma música. Editar as tags dela no Editor de tags ou abrir o próprio arquivo como binário?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” é uma imagem. Editar os dados EXIF dela no Editor de tags ou abrir o próprio arquivo como binário?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor de tags: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Salvar"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tags salvas"
+  },
+  "tag_editor.title": {
+    "message": "Título"
+  },
+  "tag_editor.artist": {
+    "message": "Artista"
+  },
+  "tag_editor.album": {
+    "message": "Álbum"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artista do álbum"
+  },
+  "tag_editor.year": {
+    "message": "Ano"
+  },
+  "tag_editor.track": {
+    "message": "Faixa"
+  },
+  "tag_editor.disc": {
+    "message": "Disco"
+  },
+  "tag_editor.of": {
+    "message": "de"
+  },
+  "tag_editor.genre": {
+    "message": "Gênero"
+  },
+  "tag_editor.composer": {
+    "message": "Compositor"
+  },
+  "tag_editor.comment": {
+    "message": "Comentário"
+  },
+  "tag_editor.cover": {
+    "message": "Capa"
+  },
+  "tag_editor.replace": {
+    "message": "Substituir…"
+  },
+  "tag_editor.remove": {
+    "message": "Remover"
+  },
+  "tag_editor.no_cover": {
+    "message": "Sem capa"
+  },
+  "tag_editor.cover_is": {
+    "message": "Capa: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Remover a capa"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nova capa de um arquivo:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Esse arquivo não é uma imagem que uma música possa conter: use um arquivo JPEG, PNG, GIF, BMP ou TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” não é um número."
+  },
+  "tag_editor.unsupported": {
+    "message": "Não é possível editar as tags deste tipo de arquivo."
+  },
+  "tag_editor.date_taken": {
+    "message": "Data de captura"
+  },
+  "tag_editor.description": {
+    "message": "Descrição"
+  },
+  "tag_editor.copyright": {
+    "message": "Direitos autorais"
+  },
+  "tag_editor.make": {
+    "message": "Fabricante da câmera"
+  },
+  "tag_editor.model": {
+    "message": "Modelo da câmera"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientação"
+  },
+  "tag_editor.location": {
+    "message": "Localização"
+  },
+  "tag_editor.remove_location": {
+    "message": "Remover localização"
+  },
+  "tag_editor.other_tags": {
+    "message": "Outras tags"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Nenhuma outra tag"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Limpe um valor para remover a tag dele."
+  },
+  "tag_editor.keep": {
+    "message": "Manter {tag} (dados brutos)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Adicionar tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nome da tag ou número hexadecimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valor"
+  },
+  "tag_editor.add": {
+    "message": "Adicionar"
+  },
+  "tag_editor.remove_all": {
+    "message": "Remover todos os dados EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” não é uma tag EXIF que possa ser digitada."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” não é válido para esta tag."
+  },
   "terminal.busy": {
     "message": "Um programa está em execução no terminal: execute o comando quando ele terminar."
   },

@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Paieškos rezultatai"
   },
+  "tag_editor.open": {
+    "message": "Žymų redaktorius"
+  },
+  "tag_editor.as_binary": {
+    "message": "Kaip dvejetainį"
+  },
+  "tag_editor.cancel": {
+    "message": "Atšaukti"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ yra daina. Redaguoti jos žymas Žymų redaktoriuje ar atverti patį failą kaip dvejetainį?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ yra paveikslėlis. Redaguoti jo EXIF duomenis Žymų redaktoriuje ar atverti patį failą kaip dvejetainį?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Žymų redaktorius: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Įrašyti"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: žymos įrašytos"
+  },
+  "tag_editor.title": {
+    "message": "Pavadinimas"
+  },
+  "tag_editor.artist": {
+    "message": "Atlikėjas"
+  },
+  "tag_editor.album": {
+    "message": "Albumas"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumo atlikėjas"
+  },
+  "tag_editor.year": {
+    "message": "Metai"
+  },
+  "tag_editor.track": {
+    "message": "Takelis"
+  },
+  "tag_editor.disc": {
+    "message": "Diskas"
+  },
+  "tag_editor.of": {
+    "message": "iš"
+  },
+  "tag_editor.genre": {
+    "message": "Žanras"
+  },
+  "tag_editor.composer": {
+    "message": "Kompozitorius"
+  },
+  "tag_editor.comment": {
+    "message": "Komentaras"
+  },
+  "tag_editor.cover": {
+    "message": "Viršelis"
+  },
+  "tag_editor.replace": {
+    "message": "Pakeisti…"
+  },
+  "tag_editor.remove": {
+    "message": "Šalinti"
+  },
+  "tag_editor.no_cover": {
+    "message": "Viršelio nėra"
+  },
+  "tag_editor.cover_is": {
+    "message": "Viršelis: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Šalinti viršelį"
+  },
+  "tag_editor.new_cover": {
+    "message": "Naujas viršelis iš failo:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Šis failas nėra paveikslėlis, kurį gali turėti daina: naudokite JPEG, PNG, GIF, BMP arba TIFF failą."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ nėra skaičius."
+  },
+  "tag_editor.unsupported": {
+    "message": "Šios rūšies failų žymų redaguoti negalima."
+  },
+  "tag_editor.date_taken": {
+    "message": "Fotografavimo data"
+  },
+  "tag_editor.description": {
+    "message": "Aprašas"
+  },
+  "tag_editor.copyright": {
+    "message": "Autorių teisės"
+  },
+  "tag_editor.make": {
+    "message": "Fotoaparato gamintojas"
+  },
+  "tag_editor.model": {
+    "message": "Fotoaparato modelis"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientacija"
+  },
+  "tag_editor.location": {
+    "message": "Vieta"
+  },
+  "tag_editor.remove_location": {
+    "message": "Šalinti vietą"
+  },
+  "tag_editor.other_tags": {
+    "message": "Kitos žymos"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Kitų žymų nėra"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Išvalykite reikšmę, kad pašalintumėte jos žymą."
+  },
+  "tag_editor.keep": {
+    "message": "Palikti {tag} (neapdoroti duomenys)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Pridėti žymą"
+  },
+  "tag_editor.tag_name": {
+    "message": "Žymos pavadinimas arba 0x šešioliktainis numeris"
+  },
+  "tag_editor.value": {
+    "message": "Reikšmė"
+  },
+  "tag_editor.add": {
+    "message": "Pridėti"
+  },
+  "tag_editor.remove_all": {
+    "message": "Šalinti visus EXIF duomenis"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ nėra EXIF žyma, kurią galima įvesti."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ netinka šiai žymai."
+  },
   "terminal.busy": {
     "message": "Terminale vykdoma programa: paleiskite komandą, kai ji baigsis."
   },

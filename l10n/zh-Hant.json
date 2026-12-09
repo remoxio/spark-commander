@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "搜尋結果"
   },
+  "tag_editor.open": {
+    "message": "標籤編輯器"
+  },
+  "tag_editor.as_binary": {
+    "message": "以二進位開啟"
+  },
+  "tag_editor.cancel": {
+    "message": "取消"
+  },
+  "tag_editor.ask_audio": {
+    "message": "「{name}」是一首歌曲。要在標籤編輯器中編輯其標籤，還是以二進位方式開啟檔案本身？"
+  },
+  "tag_editor.ask_picture": {
+    "message": "「{name}」是一張圖片。要在標籤編輯器中編輯其 EXIF 資料，還是以二進位方式開啟檔案本身？"
+  },
+  "tag_editor.dialog_title": {
+    "message": "標籤編輯器：{name}"
+  },
+  "tag_editor.save": {
+    "message": "儲存"
+  },
+  "tag_editor.saved": {
+    "message": "{name}：標籤已儲存"
+  },
+  "tag_editor.title": {
+    "message": "標題"
+  },
+  "tag_editor.artist": {
+    "message": "演出者"
+  },
+  "tag_editor.album": {
+    "message": "專輯"
+  },
+  "tag_editor.album_artist": {
+    "message": "專輯演出者"
+  },
+  "tag_editor.year": {
+    "message": "年份"
+  },
+  "tag_editor.track": {
+    "message": "曲目"
+  },
+  "tag_editor.disc": {
+    "message": "光碟"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "類型"
+  },
+  "tag_editor.composer": {
+    "message": "作曲者"
+  },
+  "tag_editor.comment": {
+    "message": "註解"
+  },
+  "tag_editor.cover": {
+    "message": "封面"
+  },
+  "tag_editor.replace": {
+    "message": "取代…"
+  },
+  "tag_editor.remove": {
+    "message": "移除"
+  },
+  "tag_editor.no_cover": {
+    "message": "無封面"
+  },
+  "tag_editor.cover_is": {
+    "message": "封面：{kind}，{size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "移除封面"
+  },
+  "tag_editor.new_cover": {
+    "message": "從檔案設定新封面："
+  },
+  "tag_editor.not_a_picture": {
+    "message": "這個檔案不是歌曲可包含的圖片：請使用 JPEG、PNG、GIF、BMP 或 TIFF 檔案。"
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}：「{value}」不是數字。"
+  },
+  "tag_editor.unsupported": {
+    "message": "無法編輯這類檔案的標籤。"
+  },
+  "tag_editor.date_taken": {
+    "message": "拍攝日期"
+  },
+  "tag_editor.description": {
+    "message": "描述"
+  },
+  "tag_editor.copyright": {
+    "message": "版權"
+  },
+  "tag_editor.make": {
+    "message": "相機製造商"
+  },
+  "tag_editor.model": {
+    "message": "相機型號"
+  },
+  "tag_editor.orientation": {
+    "message": "方向"
+  },
+  "tag_editor.location": {
+    "message": "位置"
+  },
+  "tag_editor.remove_location": {
+    "message": "移除位置"
+  },
+  "tag_editor.other_tags": {
+    "message": "其他標籤"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "沒有其他標籤"
+  },
+  "tag_editor.clear_removes": {
+    "message": "清除某個值即可移除其標籤。"
+  },
+  "tag_editor.keep": {
+    "message": "保留 {tag}（原始資料）"
+  },
+  "tag_editor.add_tag": {
+    "message": "新增標籤"
+  },
+  "tag_editor.tag_name": {
+    "message": "標籤名稱或 0x 十六進位編號"
+  },
+  "tag_editor.value": {
+    "message": "值"
+  },
+  "tag_editor.add": {
+    "message": "新增"
+  },
+  "tag_editor.remove_all": {
+    "message": "移除所有 EXIF 資料"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "「{name}」不是可以輸入的 EXIF 標籤。"
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}：「{value}」不符合此標籤的格式。"
+  },
   "terminal.busy": {
     "message": "終端機中有程式正在執行：請在它結束後再執行命令。"
   },

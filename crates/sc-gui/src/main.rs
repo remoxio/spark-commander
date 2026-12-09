@@ -1189,6 +1189,23 @@ impl Commander {
     /// F3, F4: a server's or archive's file copied out first; what the editors save goes back.
     fn open_file(&mut self, how: remote::Open, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.panels[self.active].tabs.current();
+        let taggable = panel.current_entry().filter(|entry| !entry.is_dir && entry.size > 0).map(|entry| entry.display_name());
+        let taggable = taggable.filter(|name| {
+            let own = sc_core::associations::find(&self.settings.associations, name).is_some_and(|own| !own.edit.trim().is_empty());
+            how == remote::Open::Edit && !own && dialogs::tag_editor::offered(name)
+        });
+        let Some(name) = taggable else {
+            return self.open_file_as(how, false, window, cx);
+        };
+        let commander = cx.entity().downgrade();
+        dialogs::tag_editor::ask(&name, window, cx, move |tags, window, cx| {
+            let _ = commander.update(cx, |this, cx| this.open_file_as(how, tags, window, cx));
+        });
+    }
+
+    /// `tags`: in the Tag Editor rather than the editor.
+    fn open_file_as(&mut self, how: remote::Open, tags: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let panel = self.panels[self.active].tabs.current();
         let Some(origin) = panel.origin() else {
             return;
         };
@@ -1241,6 +1258,7 @@ impl Commander {
                     addons::offer(addon, &shown, commander.clone(), window, cx, go_on);
                     Ok(())
                 }
+                (_, upload) if tags => dialogs::tag_editor::open(file, upload, window, cx),
                 (remote::Open::Edit | remote::Open::External, upload) => {
                     editor::open(file, settings.editor.clone(), upload, bounds, cx)
                 }

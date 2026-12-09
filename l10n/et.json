@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Otsingutulemused"
   },
+  "tag_editor.open": {
+    "message": "Siltide redaktor"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binaarselt"
+  },
+  "tag_editor.cancel": {
+    "message": "Tühista"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ on lugu. Kas muuta selle silte Siltide redaktoris või avada fail ise binaarselt?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ on pilt. Kas muuta selle EXIF-andmeid Siltide redaktoris või avada fail ise binaarselt?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Siltide redaktor: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Salvesta"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: sildid salvestatud"
+  },
+  "tag_editor.title": {
+    "message": "Pealkiri"
+  },
+  "tag_editor.artist": {
+    "message": "Esitaja"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumi esitaja"
+  },
+  "tag_editor.year": {
+    "message": "Aasta"
+  },
+  "tag_editor.track": {
+    "message": "Lugu"
+  },
+  "tag_editor.disc": {
+    "message": "Plaat"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "Žanr"
+  },
+  "tag_editor.composer": {
+    "message": "Helilooja"
+  },
+  "tag_editor.comment": {
+    "message": "Kommentaar"
+  },
+  "tag_editor.cover": {
+    "message": "Kaanepilt"
+  },
+  "tag_editor.replace": {
+    "message": "Asenda…"
+  },
+  "tag_editor.remove": {
+    "message": "Eemalda"
+  },
+  "tag_editor.no_cover": {
+    "message": "Kaanepilt puudub"
+  },
+  "tag_editor.cover_is": {
+    "message": "Kaanepilt: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Eemalda kaanepilt"
+  },
+  "tag_editor.new_cover": {
+    "message": "Uus kaanepilt failist:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "See fail pole pilt, mida lugu saab sisaldada: kasuta JPEG-, PNG-, GIF-, BMP- või TIFF-faili."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ pole arv."
+  },
+  "tag_editor.unsupported": {
+    "message": "Seda tüüpi faili silte ei saa muuta."
+  },
+  "tag_editor.date_taken": {
+    "message": "Pildistamise kuupäev"
+  },
+  "tag_editor.description": {
+    "message": "Kirjeldus"
+  },
+  "tag_editor.copyright": {
+    "message": "Autoriõigus"
+  },
+  "tag_editor.make": {
+    "message": "Kaamera tootja"
+  },
+  "tag_editor.model": {
+    "message": "Kaamera mudel"
+  },
+  "tag_editor.orientation": {
+    "message": "Suund"
+  },
+  "tag_editor.location": {
+    "message": "Asukoht"
+  },
+  "tag_editor.remove_location": {
+    "message": "Eemalda asukoht"
+  },
+  "tag_editor.other_tags": {
+    "message": "Muud sildid"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Muid silte pole"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Tühjenda väärtus, et selle silt eemaldada."
+  },
+  "tag_editor.keep": {
+    "message": "Säilita {tag} (toorandmed)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Lisa silt"
+  },
+  "tag_editor.tag_name": {
+    "message": "Sildi nimi või kuueteistkümnendarv 0x"
+  },
+  "tag_editor.value": {
+    "message": "Väärtus"
+  },
+  "tag_editor.add": {
+    "message": "Lisa"
+  },
+  "tag_editor.remove_all": {
+    "message": "Eemalda kõik EXIF-andmed"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ pole EXIF-silt, mida saab sisestada."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ ei sobi sellele sildile."
+  },
   "terminal.busy": {
     "message": "Terminalis töötab programm: käivita käsk, kui see lõpeb."
   },

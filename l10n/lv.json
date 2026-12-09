@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Meklēšanas rezultāti"
   },
+  "tag_editor.open": {
+    "message": "Tagu redaktors"
+  },
+  "tag_editor.as_binary": {
+    "message": "Kā bināru"
+  },
+  "tag_editor.cancel": {
+    "message": "Atcelt"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}” ir dziesma. Rediģēt tās tagus Tagu redaktorā vai atvērt pašu failu kā bināru?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}” ir attēls. Rediģēt tā EXIF datus Tagu redaktorā vai atvērt pašu failu kā bināru?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Tagu redaktors: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Saglabāt"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tagi saglabāti"
+  },
+  "tag_editor.title": {
+    "message": "Nosaukums"
+  },
+  "tag_editor.artist": {
+    "message": "Izpildītājs"
+  },
+  "tag_editor.album": {
+    "message": "Albums"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albuma izpildītājs"
+  },
+  "tag_editor.year": {
+    "message": "Gads"
+  },
+  "tag_editor.track": {
+    "message": "Celiņš"
+  },
+  "tag_editor.disc": {
+    "message": "Disks"
+  },
+  "tag_editor.of": {
+    "message": "no"
+  },
+  "tag_editor.genre": {
+    "message": "Žanrs"
+  },
+  "tag_editor.composer": {
+    "message": "Komponists"
+  },
+  "tag_editor.comment": {
+    "message": "Komentārs"
+  },
+  "tag_editor.cover": {
+    "message": "Vāks"
+  },
+  "tag_editor.replace": {
+    "message": "Aizstāt…"
+  },
+  "tag_editor.remove": {
+    "message": "Noņemt"
+  },
+  "tag_editor.no_cover": {
+    "message": "Nav vāka"
+  },
+  "tag_editor.cover_is": {
+    "message": "Vāks: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Noņemt vāku"
+  },
+  "tag_editor.new_cover": {
+    "message": "Jauns vāks no faila:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Šis fails nav attēls, ko var ietvert dziesma: izmantojiet JPEG, PNG, GIF, BMP vai TIFF failu."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}” nav skaitlis."
+  },
+  "tag_editor.unsupported": {
+    "message": "Šāda veida failu tagus nevar rediģēt."
+  },
+  "tag_editor.date_taken": {
+    "message": "Uzņemšanas datums"
+  },
+  "tag_editor.description": {
+    "message": "Apraksts"
+  },
+  "tag_editor.copyright": {
+    "message": "Autortiesības"
+  },
+  "tag_editor.make": {
+    "message": "Kameras ražotājs"
+  },
+  "tag_editor.model": {
+    "message": "Kameras modelis"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientācija"
+  },
+  "tag_editor.location": {
+    "message": "Atrašanās vieta"
+  },
+  "tag_editor.remove_location": {
+    "message": "Noņemt atrašanās vietu"
+  },
+  "tag_editor.other_tags": {
+    "message": "Citi tagi"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Nav citu tagu"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Notīriet vērtību, lai noņemtu tās tagu."
+  },
+  "tag_editor.keep": {
+    "message": "Paturēt {tag} (neapstrādāti dati)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Pievienot tagu"
+  },
+  "tag_editor.tag_name": {
+    "message": "Taga nosaukums vai 0x heksadecimāls skaitlis"
+  },
+  "tag_editor.value": {
+    "message": "Vērtība"
+  },
+  "tag_editor.add": {
+    "message": "Pievienot"
+  },
+  "tag_editor.remove_all": {
+    "message": "Noņemt visus EXIF datus"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}” nav EXIF tags, ko var ievadīt."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}” neder šim tagam."
+  },
   "terminal.busy": {
     "message": "Terminālī darbojas programma: palaidiet komandu, kad tā beigsies."
   },

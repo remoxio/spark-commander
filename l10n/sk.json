@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Výsledky hľadania"
   },
+  "tag_editor.open": {
+    "message": "Editor značiek"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binárne"
+  },
+  "tag_editor.cancel": {
+    "message": "Zrušiť"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ je skladba. Upraviť jej značky v Editore značiek, alebo otvoriť samotný súbor binárne?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ je obrázok. Upraviť jeho údaje EXIF v Editore značiek, alebo otvoriť samotný súbor binárne?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor značiek: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Uložiť"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: značky uložené"
+  },
+  "tag_editor.title": {
+    "message": "Názov"
+  },
+  "tag_editor.artist": {
+    "message": "Interpret"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Interpret albumu"
+  },
+  "tag_editor.year": {
+    "message": "Rok"
+  },
+  "tag_editor.track": {
+    "message": "Skladba"
+  },
+  "tag_editor.disc": {
+    "message": "Disk"
+  },
+  "tag_editor.of": {
+    "message": "z"
+  },
+  "tag_editor.genre": {
+    "message": "Žáner"
+  },
+  "tag_editor.composer": {
+    "message": "Skladateľ"
+  },
+  "tag_editor.comment": {
+    "message": "Komentár"
+  },
+  "tag_editor.cover": {
+    "message": "Obal"
+  },
+  "tag_editor.replace": {
+    "message": "Nahradiť…"
+  },
+  "tag_editor.remove": {
+    "message": "Odstrániť"
+  },
+  "tag_editor.no_cover": {
+    "message": "Bez obalu"
+  },
+  "tag_editor.cover_is": {
+    "message": "Obal: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Odstrániť obal"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nový obal zo súboru:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Tento súbor nie je obrázok, ktorý môže skladba obsahovať: použite súbor JPEG, PNG, GIF, BMP alebo TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ nie je číslo."
+  },
+  "tag_editor.unsupported": {
+    "message": "Značky tohto druhu súboru sa nedajú upraviť."
+  },
+  "tag_editor.date_taken": {
+    "message": "Dátum snímania"
+  },
+  "tag_editor.description": {
+    "message": "Popis"
+  },
+  "tag_editor.copyright": {
+    "message": "Autorské práva"
+  },
+  "tag_editor.make": {
+    "message": "Výrobca fotoaparátu"
+  },
+  "tag_editor.model": {
+    "message": "Model fotoaparátu"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientácia"
+  },
+  "tag_editor.location": {
+    "message": "Poloha"
+  },
+  "tag_editor.remove_location": {
+    "message": "Odstrániť polohu"
+  },
+  "tag_editor.other_tags": {
+    "message": "Ďalšie značky"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Žiadne ďalšie značky"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Vymazaním hodnoty odstránite jej značku."
+  },
+  "tag_editor.keep": {
+    "message": "Ponechať {tag} (nespracované údaje)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Pridať značku"
+  },
+  "tag_editor.tag_name": {
+    "message": "Názov značky alebo hexadecimálne číslo 0x"
+  },
+  "tag_editor.value": {
+    "message": "Hodnota"
+  },
+  "tag_editor.add": {
+    "message": "Pridať"
+  },
+  "tag_editor.remove_all": {
+    "message": "Odstrániť všetky údaje EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ nie je značka EXIF, ktorú možno zadať."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ nezodpovedá tejto značke."
+  },
   "terminal.busy": {
     "message": "V termináli beží program: príkaz spustite, keď skončí."
   },

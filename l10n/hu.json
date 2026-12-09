@@ -4616,6 +4616,150 @@
   "tabs.search_results": {
     "message": "Keresési eredmények"
   },
+  "tag_editor.open": {
+    "message": "Címkeszerkesztő"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binárisként"
+  },
+  "tag_editor.cancel": {
+    "message": "Mégse"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}” egy dal. A címkéit szerkeszted a Címkeszerkesztőben, vagy magát a fájlt nyitod meg binárisként?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}” egy kép. Az EXIF-adatait szerkeszted a Címkeszerkesztőben, vagy magát a fájlt nyitod meg binárisként?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Címkeszerkesztő: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Mentés"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: címkék mentve"
+  },
+  "tag_editor.title": {
+    "message": "Cím"
+  },
+  "tag_editor.artist": {
+    "message": "Előadó"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Album előadója"
+  },
+  "tag_editor.year": {
+    "message": "Év"
+  },
+  "tag_editor.track": {
+    "message": "Sáv"
+  },
+  "tag_editor.disc": {
+    "message": "Lemez"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "Műfaj"
+  },
+  "tag_editor.composer": {
+    "message": "Zeneszerző"
+  },
+  "tag_editor.comment": {
+    "message": "Megjegyzés"
+  },
+  "tag_editor.cover": {
+    "message": "Borító"
+  },
+  "tag_editor.replace": {
+    "message": "Csere…"
+  },
+  "tag_editor.remove": {
+    "message": "Eltávolítás"
+  },
+  "tag_editor.no_cover": {
+    "message": "Nincs borító"
+  },
+  "tag_editor.cover_is": {
+    "message": "Borító: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Borító eltávolítása"
+  },
+  "tag_editor.new_cover": {
+    "message": "Új borító fájlból:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Ez a fájl nem olyan kép, amelyet egy dal tartalmazhat: használj JPEG, PNG, GIF, BMP vagy TIFF fájlt."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}” nem szám."
+  },
+  "tag_editor.unsupported": {
+    "message": "Az ilyen típusú fájlok címkéi nem szerkeszthetők."
+  },
+  "tag_editor.date_taken": {
+    "message": "Felvétel dátuma"
+  },
+  "tag_editor.description": {
+    "message": "Leírás"
+  },
+  "tag_editor.copyright": {
+    "message": "Szerzői jog"
+  },
+  "tag_editor.make": {
+    "message": "Fényképezőgép gyártója"
+  },
+  "tag_editor.model": {
+    "message": "Fényképezőgép típusa"
+  },
+  "tag_editor.orientation": {
+    "message": "Tájolás"
+  },
+  "tag_editor.location": {
+    "message": "Helyszín"
+  },
+  "tag_editor.remove_location": {
+    "message": "Helyszín eltávolítása"
+  },
+  "tag_editor.other_tags": {
+    "message": "Egyéb címkék"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Nincsenek egyéb címkék"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Ha kiüríted egy címke értékét, a címke törlődik."
+  },
+  "tag_editor.keep": {
+    "message": "{tag} megtartása (nyers adat)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Címke hozzáadása"
+  },
+  "tag_editor.tag_name": {
+    "message": "Címke neve vagy 0x hexadecimális szám"
+  },
+  "tag_editor.value": {
+    "message": "Érték"
+  },
+  "tag_editor.add": {
+    "message": "Hozzáadás"
+  },
+  "tag_editor.remove_all": {
+    "message": "Minden EXIF-adat eltávolítása"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}” nem olyan EXIF-címke, amely beírható."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}” nem illik ehhez a címkéhez."
+  },
   "terminal.busy": {
     "message": "Egy program fut a terminálban: a parancsot akkor futtasd, ha befejeződött."
   },

@@ -26,6 +26,8 @@ use crate::menu::{Entry, Menus, Picked};
 use crate::skin::skin;
 use crate::{App, Purpose, ui};
 
+mod tags;
+
 #[derive(Clone, Copy, PartialEq)]
 pub enum Act {
     Save,
@@ -84,6 +86,8 @@ pub enum Asked {
     /// Save, don't save, or stay.
     Close,
     Reload,
+    /// A song or a picture: F4's question, then its Tag Editor.
+    Tags(Box<tags::Opened>),
 }
 
 /// Letters Alt has a command on: redo, go to line, line numbers, word wrap.
@@ -712,8 +716,15 @@ fn titled(label: String) -> String {
 }
 
 impl App {
-    /// The editor on `path`; a server's copy goes back once it closes.
+    /// The editor on `path`, a song or a picture asking first for the Tag Editor; a server's copy goes back once it closes.
     pub fn open_editor(&mut self, path: Option<PathBuf>, title: Option<String>, upload: Option<Upload>) {
+        match path {
+            Some(path) if tags::offered(&path) => self.ask_tags(path, title, upload),
+            path => self.open_text_editor(path, title, upload),
+        }
+    }
+
+    fn open_text_editor(&mut self, path: Option<PathBuf>, title: Option<String>, upload: Option<Upload>) {
         let name = title.clone().or_else(|| path.as_ref().map(|path| path.display().to_string())).unwrap_or_default();
         match Editor::open(path.clone(), title, self.settings.editor.clone()) {
             Ok(mut editor) => {
@@ -1056,6 +1067,7 @@ impl App {
                 }
             }
             Asked::Unfit => self.editor_closed(),
+            Asked::Tags(opened) => self.tags_answered(*opened, form),
             Asked::Find | Asked::Replace => {
                 let replace = matches!(asked, Asked::Replace);
                 let checks = if replace { 2 } else { 1 };

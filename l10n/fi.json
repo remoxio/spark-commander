@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Hakutulokset"
   },
+  "tag_editor.open": {
+    "message": "Tunnisteeditori"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binäärinä"
+  },
+  "tag_editor.cancel": {
+    "message": "Peruuta"
+  },
+  "tag_editor.ask_audio": {
+    "message": "”{name}” on kappale. Muokataanko sen tunnisteita Tunnisteeditorissa vai avataanko itse tiedosto binäärinä?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "”{name}” on kuva. Muokataanko sen EXIF-tietoja Tunnisteeditorissa vai avataanko itse tiedosto binäärinä?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Tunnisteeditori: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Tallenna"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tunnisteet tallennettu"
+  },
+  "tag_editor.title": {
+    "message": "Nimi"
+  },
+  "tag_editor.artist": {
+    "message": "Esittäjä"
+  },
+  "tag_editor.album": {
+    "message": "Albumi"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumin esittäjä"
+  },
+  "tag_editor.year": {
+    "message": "Vuosi"
+  },
+  "tag_editor.track": {
+    "message": "Kappale"
+  },
+  "tag_editor.disc": {
+    "message": "Levy"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "Tyylilaji"
+  },
+  "tag_editor.composer": {
+    "message": "Säveltäjä"
+  },
+  "tag_editor.comment": {
+    "message": "Kommentti"
+  },
+  "tag_editor.cover": {
+    "message": "Kansikuva"
+  },
+  "tag_editor.replace": {
+    "message": "Korvaa…"
+  },
+  "tag_editor.remove": {
+    "message": "Poista"
+  },
+  "tag_editor.no_cover": {
+    "message": "Ei kansikuvaa"
+  },
+  "tag_editor.cover_is": {
+    "message": "Kansikuva: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Poista kansikuva"
+  },
+  "tag_editor.new_cover": {
+    "message": "Uusi kansikuva tiedostosta:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Tiedosto ei ole kuva, jonka kappale voi sisältää: käytä JPEG-, PNG-, GIF-, BMP- tai TIFF-tiedostoa."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: ”{value}” ei ole luku."
+  },
+  "tag_editor.unsupported": {
+    "message": "Tämäntyyppisen tiedoston tunnisteita ei voi muokata."
+  },
+  "tag_editor.date_taken": {
+    "message": "Kuvauspäivä"
+  },
+  "tag_editor.description": {
+    "message": "Kuvaus"
+  },
+  "tag_editor.copyright": {
+    "message": "Tekijänoikeudet"
+  },
+  "tag_editor.make": {
+    "message": "Kameran valmistaja"
+  },
+  "tag_editor.model": {
+    "message": "Kameran malli"
+  },
+  "tag_editor.orientation": {
+    "message": "Suunta"
+  },
+  "tag_editor.location": {
+    "message": "Sijainti"
+  },
+  "tag_editor.remove_location": {
+    "message": "Poista sijainti"
+  },
+  "tag_editor.other_tags": {
+    "message": "Muut tunnisteet"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Ei muita tunnisteita"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Tyhjennä arvo poistaaksesi sen tunnisteen."
+  },
+  "tag_editor.keep": {
+    "message": "Säilytä {tag} (raakadata)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Lisää tunniste"
+  },
+  "tag_editor.tag_name": {
+    "message": "Tunnisteen nimi tai heksaluku 0x"
+  },
+  "tag_editor.value": {
+    "message": "Arvo"
+  },
+  "tag_editor.add": {
+    "message": "Lisää"
+  },
+  "tag_editor.remove_all": {
+    "message": "Poista kaikki EXIF-tiedot"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "”{name}” ei ole EXIF-tunniste, jonka voi kirjoittaa."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: ”{value}” ei sovi tähän tunnisteeseen."
+  },
   "terminal.busy": {
     "message": "Päätteessä on käynnissä ohjelma: suorita komento, kun se päättyy."
   },

@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Wyniki wyszukiwania"
   },
+  "tag_editor.open": {
+    "message": "Edytor tagów"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binarnie"
+  },
+  "tag_editor.cancel": {
+    "message": "Anuluj"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}” to utwór. Edytować jego tagi w Edytorze tagów czy otworzyć sam plik binarnie?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}” to obraz. Edytować jego dane EXIF w Edytorze tagów czy otworzyć sam plik binarnie?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Edytor tagów: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Zapisz"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: zapisano tagi"
+  },
+  "tag_editor.title": {
+    "message": "Tytuł"
+  },
+  "tag_editor.artist": {
+    "message": "Wykonawca"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Wykonawca albumu"
+  },
+  "tag_editor.year": {
+    "message": "Rok"
+  },
+  "tag_editor.track": {
+    "message": "Utwór"
+  },
+  "tag_editor.disc": {
+    "message": "Płyta"
+  },
+  "tag_editor.of": {
+    "message": "z"
+  },
+  "tag_editor.genre": {
+    "message": "Gatunek"
+  },
+  "tag_editor.composer": {
+    "message": "Kompozytor"
+  },
+  "tag_editor.comment": {
+    "message": "Komentarz"
+  },
+  "tag_editor.cover": {
+    "message": "Okładka"
+  },
+  "tag_editor.replace": {
+    "message": "Zamień…"
+  },
+  "tag_editor.remove": {
+    "message": "Usuń"
+  },
+  "tag_editor.no_cover": {
+    "message": "Brak okładki"
+  },
+  "tag_editor.cover_is": {
+    "message": "Okładka: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Usuń okładkę"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nowa okładka z pliku:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Ten plik nie jest obrazem, który można osadzić w utworze: użyj pliku JPEG, PNG, GIF, BMP lub TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}” to nie liczba."
+  },
+  "tag_editor.unsupported": {
+    "message": "Tagów tego rodzaju pliku nie można edytować."
+  },
+  "tag_editor.date_taken": {
+    "message": "Data wykonania"
+  },
+  "tag_editor.description": {
+    "message": "Opis"
+  },
+  "tag_editor.copyright": {
+    "message": "Prawa autorskie"
+  },
+  "tag_editor.make": {
+    "message": "Producent aparatu"
+  },
+  "tag_editor.model": {
+    "message": "Model aparatu"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientacja"
+  },
+  "tag_editor.location": {
+    "message": "Lokalizacja"
+  },
+  "tag_editor.remove_location": {
+    "message": "Usuń lokalizację"
+  },
+  "tag_editor.other_tags": {
+    "message": "Inne tagi"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Brak innych tagów"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Wyczyść wartość, aby usunąć jej tag."
+  },
+  "tag_editor.keep": {
+    "message": "Zachowaj {tag} (surowe dane)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Dodaj tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nazwa tagu lub liczba szesnastkowa 0x"
+  },
+  "tag_editor.value": {
+    "message": "Wartość"
+  },
+  "tag_editor.add": {
+    "message": "Dodaj"
+  },
+  "tag_editor.remove_all": {
+    "message": "Usuń wszystkie dane EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}” nie jest tagiem EXIF, który można wpisać."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}” nie pasuje do tego tagu."
+  },
   "terminal.busy": {
     "message": "W terminalu działa program: uruchom polecenie, gdy się zakończy."
   },

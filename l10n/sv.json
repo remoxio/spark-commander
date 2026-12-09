@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Sökresultat"
   },
+  "tag_editor.open": {
+    "message": "Taggredigerare"
+  },
+  "tag_editor.as_binary": {
+    "message": "Binärt"
+  },
+  "tag_editor.cancel": {
+    "message": "Avbryt"
+  },
+  "tag_editor.ask_audio": {
+    "message": "”{name}” är en låt. Vill du redigera dess taggar i Taggredigeraren eller öppna själva filen binärt?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "”{name}” är en bild. Vill du redigera dess EXIF-data i Taggredigeraren eller öppna själva filen binärt?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Taggredigerare: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Spara"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: taggarna har sparats"
+  },
+  "tag_editor.title": {
+    "message": "Titel"
+  },
+  "tag_editor.artist": {
+    "message": "Artist"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumartist"
+  },
+  "tag_editor.year": {
+    "message": "År"
+  },
+  "tag_editor.track": {
+    "message": "Spår"
+  },
+  "tag_editor.disc": {
+    "message": "Skiva"
+  },
+  "tag_editor.of": {
+    "message": "av"
+  },
+  "tag_editor.genre": {
+    "message": "Genre"
+  },
+  "tag_editor.composer": {
+    "message": "Kompositör"
+  },
+  "tag_editor.comment": {
+    "message": "Kommentar"
+  },
+  "tag_editor.cover": {
+    "message": "Omslag"
+  },
+  "tag_editor.replace": {
+    "message": "Ersätt…"
+  },
+  "tag_editor.remove": {
+    "message": "Ta bort"
+  },
+  "tag_editor.no_cover": {
+    "message": "Inget omslag"
+  },
+  "tag_editor.cover_is": {
+    "message": "Omslag: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Ta bort omslaget"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nytt omslag från en fil:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Filen är ingen bild som en låt kan innehålla: använd en JPEG-, PNG-, GIF-, BMP- eller TIFF-fil."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: ”{value}” är inget tal."
+  },
+  "tag_editor.unsupported": {
+    "message": "Taggarna i den här typen av fil kan inte redigeras."
+  },
+  "tag_editor.date_taken": {
+    "message": "Fotodatum"
+  },
+  "tag_editor.description": {
+    "message": "Beskrivning"
+  },
+  "tag_editor.copyright": {
+    "message": "Upphovsrätt"
+  },
+  "tag_editor.make": {
+    "message": "Kameratillverkare"
+  },
+  "tag_editor.model": {
+    "message": "Kameramodell"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientering"
+  },
+  "tag_editor.location": {
+    "message": "Plats"
+  },
+  "tag_editor.remove_location": {
+    "message": "Ta bort plats"
+  },
+  "tag_editor.other_tags": {
+    "message": "Andra taggar"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Inga andra taggar"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Töm ett värde för att ta bort dess tagg."
+  },
+  "tag_editor.keep": {
+    "message": "Behåll {tag} (rådata)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Lägg till tagg"
+  },
+  "tag_editor.tag_name": {
+    "message": "Taggnamn eller hextal med 0x"
+  },
+  "tag_editor.value": {
+    "message": "Värde"
+  },
+  "tag_editor.add": {
+    "message": "Lägg till"
+  },
+  "tag_editor.remove_all": {
+    "message": "Ta bort all EXIF-data"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "”{name}” är ingen EXIF-tagg som kan skrivas in."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: ”{value}” passar inte den här taggen."
+  },
   "terminal.busy": {
     "message": "Ett program körs i terminalen: kör kommandot när det är klart."
   },

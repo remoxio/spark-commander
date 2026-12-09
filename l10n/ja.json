@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "検索結果"
   },
+  "tag_editor.open": {
+    "message": "タグエディター"
+  },
+  "tag_editor.as_binary": {
+    "message": "バイナリとして"
+  },
+  "tag_editor.cancel": {
+    "message": "キャンセル"
+  },
+  "tag_editor.ask_audio": {
+    "message": "「{name}」は曲です。タグエディターでタグを編集しますか？それともファイル自体をバイナリとして開きますか？"
+  },
+  "tag_editor.ask_picture": {
+    "message": "「{name}」は画像です。タグエディターで EXIF データを編集しますか？それともファイル自体をバイナリとして開きますか？"
+  },
+  "tag_editor.dialog_title": {
+    "message": "タグエディター：{name}"
+  },
+  "tag_editor.save": {
+    "message": "保存"
+  },
+  "tag_editor.saved": {
+    "message": "{name}：タグを保存しました"
+  },
+  "tag_editor.title": {
+    "message": "タイトル"
+  },
+  "tag_editor.artist": {
+    "message": "アーティスト"
+  },
+  "tag_editor.album": {
+    "message": "アルバム"
+  },
+  "tag_editor.album_artist": {
+    "message": "アルバムアーティスト"
+  },
+  "tag_editor.year": {
+    "message": "年"
+  },
+  "tag_editor.track": {
+    "message": "トラック"
+  },
+  "tag_editor.disc": {
+    "message": "ディスク"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "ジャンル"
+  },
+  "tag_editor.composer": {
+    "message": "作曲者"
+  },
+  "tag_editor.comment": {
+    "message": "コメント"
+  },
+  "tag_editor.cover": {
+    "message": "カバーアート"
+  },
+  "tag_editor.replace": {
+    "message": "置き換え…"
+  },
+  "tag_editor.remove": {
+    "message": "削除"
+  },
+  "tag_editor.no_cover": {
+    "message": "カバーアートなし"
+  },
+  "tag_editor.cover_is": {
+    "message": "カバーアート：{kind}、{size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "カバーアートを削除"
+  },
+  "tag_editor.new_cover": {
+    "message": "ファイルから新しいカバーアート："
+  },
+  "tag_editor.not_a_picture": {
+    "message": "このファイルは曲に埋め込める画像ではありません。JPEG、PNG、GIF、BMP、TIFF のいずれかのファイルを使ってください。"
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}：「{value}」は数値ではありません。"
+  },
+  "tag_editor.unsupported": {
+    "message": "この種類のファイルのタグは編集できません。"
+  },
+  "tag_editor.date_taken": {
+    "message": "撮影日時"
+  },
+  "tag_editor.description": {
+    "message": "説明"
+  },
+  "tag_editor.copyright": {
+    "message": "著作権"
+  },
+  "tag_editor.make": {
+    "message": "カメラの製造元"
+  },
+  "tag_editor.model": {
+    "message": "カメラのモデル"
+  },
+  "tag_editor.orientation": {
+    "message": "向き"
+  },
+  "tag_editor.location": {
+    "message": "位置情報"
+  },
+  "tag_editor.remove_location": {
+    "message": "位置情報を削除"
+  },
+  "tag_editor.other_tags": {
+    "message": "その他のタグ"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "その他のタグはありません"
+  },
+  "tag_editor.clear_removes": {
+    "message": "値を空にすると、そのタグは削除されます。"
+  },
+  "tag_editor.keep": {
+    "message": "{tag} を保持（生データ）"
+  },
+  "tag_editor.add_tag": {
+    "message": "タグを追加"
+  },
+  "tag_editor.tag_name": {
+    "message": "タグ名または 0x で始まる 16 進数"
+  },
+  "tag_editor.value": {
+    "message": "値"
+  },
+  "tag_editor.add": {
+    "message": "追加"
+  },
+  "tag_editor.remove_all": {
+    "message": "EXIF データをすべて削除"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "「{name}」は入力できる EXIF タグではありません。"
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}：「{value}」はこのタグの値として使えません。"
+  },
   "terminal.busy": {
     "message": "ターミナルでプログラムが実行中です。終了してからコマンドを実行してください。"
   },

@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Kết quả tìm kiếm"
   },
+  "tag_editor.open": {
+    "message": "Trình sửa thẻ"
+  },
+  "tag_editor.as_binary": {
+    "message": "Dạng nhị phân"
+  },
+  "tag_editor.cancel": {
+    "message": "Hủy"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” là một bài hát. Sửa thẻ của bài hát trong Trình sửa thẻ, hay mở chính tệp dưới dạng nhị phân?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” là một hình ảnh. Sửa dữ liệu EXIF của ảnh trong Trình sửa thẻ, hay mở chính tệp dưới dạng nhị phân?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Trình sửa thẻ: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Lưu"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: đã lưu thẻ"
+  },
+  "tag_editor.title": {
+    "message": "Tiêu đề"
+  },
+  "tag_editor.artist": {
+    "message": "Nghệ sĩ"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Nghệ sĩ album"
+  },
+  "tag_editor.year": {
+    "message": "Năm"
+  },
+  "tag_editor.track": {
+    "message": "Bài số"
+  },
+  "tag_editor.disc": {
+    "message": "Đĩa số"
+  },
+  "tag_editor.of": {
+    "message": "trên"
+  },
+  "tag_editor.genre": {
+    "message": "Thể loại"
+  },
+  "tag_editor.composer": {
+    "message": "Nhà soạn nhạc"
+  },
+  "tag_editor.comment": {
+    "message": "Ghi chú"
+  },
+  "tag_editor.cover": {
+    "message": "Ảnh bìa"
+  },
+  "tag_editor.replace": {
+    "message": "Thay thế…"
+  },
+  "tag_editor.remove": {
+    "message": "Xóa"
+  },
+  "tag_editor.no_cover": {
+    "message": "Không có ảnh bìa"
+  },
+  "tag_editor.cover_is": {
+    "message": "Ảnh bìa: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Xóa ảnh bìa"
+  },
+  "tag_editor.new_cover": {
+    "message": "Ảnh bìa mới từ tệp:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Tệp đó không phải là ảnh mà bài hát có thể chứa: hãy dùng tệp JPEG, PNG, GIF, BMP hoặc TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” không phải là số."
+  },
+  "tag_editor.unsupported": {
+    "message": "Không thể sửa thẻ của loại tệp này."
+  },
+  "tag_editor.date_taken": {
+    "message": "Ngày chụp"
+  },
+  "tag_editor.description": {
+    "message": "Mô tả"
+  },
+  "tag_editor.copyright": {
+    "message": "Bản quyền"
+  },
+  "tag_editor.make": {
+    "message": "Hãng máy ảnh"
+  },
+  "tag_editor.model": {
+    "message": "Kiểu máy ảnh"
+  },
+  "tag_editor.orientation": {
+    "message": "Hướng"
+  },
+  "tag_editor.location": {
+    "message": "Vị trí"
+  },
+  "tag_editor.remove_location": {
+    "message": "Xóa vị trí"
+  },
+  "tag_editor.other_tags": {
+    "message": "Thẻ khác"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Không có thẻ khác"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Để trống một giá trị để xóa thẻ đó."
+  },
+  "tag_editor.keep": {
+    "message": "Giữ {tag} (dữ liệu thô)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Thêm thẻ"
+  },
+  "tag_editor.tag_name": {
+    "message": "Tên thẻ hoặc số hex 0x"
+  },
+  "tag_editor.value": {
+    "message": "Giá trị"
+  },
+  "tag_editor.add": {
+    "message": "Thêm"
+  },
+  "tag_editor.remove_all": {
+    "message": "Xóa toàn bộ dữ liệu EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” không phải là thẻ EXIF có thể nhập được."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” không phù hợp với thẻ này."
+  },
   "terminal.busy": {
     "message": "Một chương trình đang chạy trong terminal: hãy chạy lệnh khi chương trình kết thúc."
   },

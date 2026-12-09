@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "搜索结果"
   },
+  "tag_editor.open": {
+    "message": "标签编辑器"
+  },
+  "tag_editor.as_binary": {
+    "message": "以二进制打开"
+  },
+  "tag_editor.cancel": {
+    "message": "取消"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}”是一首歌曲。要在标签编辑器中编辑其标签，还是以二进制方式打开文件本身？"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}”是一张图片。要在标签编辑器中编辑其 EXIF 数据，还是以二进制方式打开文件本身？"
+  },
+  "tag_editor.dialog_title": {
+    "message": "标签编辑器：{name}"
+  },
+  "tag_editor.save": {
+    "message": "保存"
+  },
+  "tag_editor.saved": {
+    "message": "{name}：标签已保存"
+  },
+  "tag_editor.title": {
+    "message": "标题"
+  },
+  "tag_editor.artist": {
+    "message": "艺术家"
+  },
+  "tag_editor.album": {
+    "message": "专辑"
+  },
+  "tag_editor.album_artist": {
+    "message": "专辑艺术家"
+  },
+  "tag_editor.year": {
+    "message": "年份"
+  },
+  "tag_editor.track": {
+    "message": "曲目"
+  },
+  "tag_editor.disc": {
+    "message": "碟片"
+  },
+  "tag_editor.of": {
+    "message": "/"
+  },
+  "tag_editor.genre": {
+    "message": "流派"
+  },
+  "tag_editor.composer": {
+    "message": "作曲者"
+  },
+  "tag_editor.comment": {
+    "message": "注释"
+  },
+  "tag_editor.cover": {
+    "message": "封面"
+  },
+  "tag_editor.replace": {
+    "message": "替换…"
+  },
+  "tag_editor.remove": {
+    "message": "移除"
+  },
+  "tag_editor.no_cover": {
+    "message": "无封面"
+  },
+  "tag_editor.cover_is": {
+    "message": "封面：{kind}，{size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "移除封面"
+  },
+  "tag_editor.new_cover": {
+    "message": "从文件设置新封面："
+  },
+  "tag_editor.not_a_picture": {
+    "message": "该文件不是歌曲可以包含的图片：请使用 JPEG、PNG、GIF、BMP 或 TIFF 文件。"
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}：“{value}”不是数字。"
+  },
+  "tag_editor.unsupported": {
+    "message": "无法编辑此类文件的标签。"
+  },
+  "tag_editor.date_taken": {
+    "message": "拍摄日期"
+  },
+  "tag_editor.description": {
+    "message": "描述"
+  },
+  "tag_editor.copyright": {
+    "message": "版权"
+  },
+  "tag_editor.make": {
+    "message": "相机制造商"
+  },
+  "tag_editor.model": {
+    "message": "相机型号"
+  },
+  "tag_editor.orientation": {
+    "message": "方向"
+  },
+  "tag_editor.location": {
+    "message": "位置"
+  },
+  "tag_editor.remove_location": {
+    "message": "移除位置"
+  },
+  "tag_editor.other_tags": {
+    "message": "其他标签"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "没有其他标签"
+  },
+  "tag_editor.clear_removes": {
+    "message": "清空某个值即可移除其标签。"
+  },
+  "tag_editor.keep": {
+    "message": "保留 {tag}（原始数据）"
+  },
+  "tag_editor.add_tag": {
+    "message": "添加标签"
+  },
+  "tag_editor.tag_name": {
+    "message": "标签名称或 0x 十六进制编号"
+  },
+  "tag_editor.value": {
+    "message": "值"
+  },
+  "tag_editor.add": {
+    "message": "添加"
+  },
+  "tag_editor.remove_all": {
+    "message": "移除所有 EXIF 数据"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}”不是可以输入的 EXIF 标签。"
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}：“{value}”不符合此标签的格式。"
+  },
   "terminal.busy": {
     "message": "终端中有程序正在运行：请在其结束后再运行命令。"
   },

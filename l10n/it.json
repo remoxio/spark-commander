@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Risultati della ricerca"
   },
+  "tag_editor.open": {
+    "message": "Editor dei tag"
+  },
+  "tag_editor.as_binary": {
+    "message": "Come binario"
+  },
+  "tag_editor.cancel": {
+    "message": "Annulla"
+  },
+  "tag_editor.ask_audio": {
+    "message": "«{name}» è un brano. Modificarne i tag nell’Editor dei tag o aprire il file stesso come binario?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "«{name}» è un’immagine. Modificarne i dati EXIF nell’Editor dei tag o aprire il file stesso come binario?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor dei tag: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Salva"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tag salvati"
+  },
+  "tag_editor.title": {
+    "message": "Titolo"
+  },
+  "tag_editor.artist": {
+    "message": "Artista"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artista album"
+  },
+  "tag_editor.year": {
+    "message": "Anno"
+  },
+  "tag_editor.track": {
+    "message": "Traccia"
+  },
+  "tag_editor.disc": {
+    "message": "Disco"
+  },
+  "tag_editor.of": {
+    "message": "di"
+  },
+  "tag_editor.genre": {
+    "message": "Genere"
+  },
+  "tag_editor.composer": {
+    "message": "Compositore"
+  },
+  "tag_editor.comment": {
+    "message": "Commento"
+  },
+  "tag_editor.cover": {
+    "message": "Copertina"
+  },
+  "tag_editor.replace": {
+    "message": "Sostituisci…"
+  },
+  "tag_editor.remove": {
+    "message": "Rimuovi"
+  },
+  "tag_editor.no_cover": {
+    "message": "Nessuna copertina"
+  },
+  "tag_editor.cover_is": {
+    "message": "Copertina: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Rimuovi la copertina"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nuova copertina da un file:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Quel file non è un’immagine che un brano può contenere: usa un file JPEG, PNG, GIF, BMP o TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: «{value}» non è un numero."
+  },
+  "tag_editor.unsupported": {
+    "message": "Non è possibile modificare i tag di questo tipo di file."
+  },
+  "tag_editor.date_taken": {
+    "message": "Data acquisizione"
+  },
+  "tag_editor.description": {
+    "message": "Descrizione"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Produttore fotocamera"
+  },
+  "tag_editor.model": {
+    "message": "Modello fotocamera"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientamento"
+  },
+  "tag_editor.location": {
+    "message": "Posizione"
+  },
+  "tag_editor.remove_location": {
+    "message": "Rimuovi posizione"
+  },
+  "tag_editor.other_tags": {
+    "message": "Altri tag"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Nessun altro tag"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Svuota un valore per rimuoverne il tag."
+  },
+  "tag_editor.keep": {
+    "message": "Mantieni {tag} (dati grezzi)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Aggiungi tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nome del tag o numero esadecimale 0x"
+  },
+  "tag_editor.value": {
+    "message": "Valore"
+  },
+  "tag_editor.add": {
+    "message": "Aggiungi"
+  },
+  "tag_editor.remove_all": {
+    "message": "Rimuovi tutti i dati EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "«{name}» non è un tag EXIF che si possa digitare."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: «{value}» non è adatto a questo tag."
+  },
   "terminal.busy": {
     "message": "Un programma è in esecuzione nel terminale: esegui il comando quando termina."
   },

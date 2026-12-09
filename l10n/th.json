@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "ผลการค้นหา"
   },
+  "tag_editor.open": {
+    "message": "ตัวแก้ไขแท็ก"
+  },
+  "tag_editor.as_binary": {
+    "message": "แบบไบนารี"
+  },
+  "tag_editor.cancel": {
+    "message": "ยกเลิก"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” เป็นเพลง ต้องการแก้ไขแท็กในตัวแก้ไขแท็ก หรือเปิดตัวไฟล์เองแบบไบนารี"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” เป็นรูปภาพ ต้องการแก้ไขข้อมูล EXIF ในตัวแก้ไขแท็ก หรือเปิดตัวไฟล์เองแบบไบนารี"
+  },
+  "tag_editor.dialog_title": {
+    "message": "ตัวแก้ไขแท็ก: {name}"
+  },
+  "tag_editor.save": {
+    "message": "บันทึก"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: บันทึกแท็กแล้ว"
+  },
+  "tag_editor.title": {
+    "message": "ชื่อเพลง"
+  },
+  "tag_editor.artist": {
+    "message": "ศิลปิน"
+  },
+  "tag_editor.album": {
+    "message": "อัลบั้ม"
+  },
+  "tag_editor.album_artist": {
+    "message": "ศิลปินอัลบั้ม"
+  },
+  "tag_editor.year": {
+    "message": "ปี"
+  },
+  "tag_editor.track": {
+    "message": "แทร็ก"
+  },
+  "tag_editor.disc": {
+    "message": "ดิสก์"
+  },
+  "tag_editor.of": {
+    "message": "จาก"
+  },
+  "tag_editor.genre": {
+    "message": "แนวเพลง"
+  },
+  "tag_editor.composer": {
+    "message": "ผู้แต่งเพลง"
+  },
+  "tag_editor.comment": {
+    "message": "ความคิดเห็น"
+  },
+  "tag_editor.cover": {
+    "message": "ภาพปก"
+  },
+  "tag_editor.replace": {
+    "message": "แทนที่…"
+  },
+  "tag_editor.remove": {
+    "message": "เอาออก"
+  },
+  "tag_editor.no_cover": {
+    "message": "ไม่มีภาพปก"
+  },
+  "tag_editor.cover_is": {
+    "message": "ภาพปก: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "เอาภาพปกออก"
+  },
+  "tag_editor.new_cover": {
+    "message": "ภาพปกใหม่จากไฟล์:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "ไฟล์นั้นไม่ใช่รูปภาพที่ใส่ในเพลงได้: ใช้ไฟล์ JPEG, PNG, GIF, BMP หรือ TIFF"
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” ไม่ใช่ตัวเลข"
+  },
+  "tag_editor.unsupported": {
+    "message": "แก้ไขแท็กของไฟล์ชนิดนี้ไม่ได้"
+  },
+  "tag_editor.date_taken": {
+    "message": "วันที่ถ่าย"
+  },
+  "tag_editor.description": {
+    "message": "คำอธิบาย"
+  },
+  "tag_editor.copyright": {
+    "message": "ลิขสิทธิ์"
+  },
+  "tag_editor.make": {
+    "message": "ผู้ผลิตกล้อง"
+  },
+  "tag_editor.model": {
+    "message": "รุ่นกล้อง"
+  },
+  "tag_editor.orientation": {
+    "message": "การวางแนว"
+  },
+  "tag_editor.location": {
+    "message": "ตำแหน่งที่ตั้ง"
+  },
+  "tag_editor.remove_location": {
+    "message": "เอาตำแหน่งที่ตั้งออก"
+  },
+  "tag_editor.other_tags": {
+    "message": "แท็กอื่นๆ"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "ไม่มีแท็กอื่น"
+  },
+  "tag_editor.clear_removes": {
+    "message": "ล้างค่าเพื่อเอาแท็กนั้นออก"
+  },
+  "tag_editor.keep": {
+    "message": "เก็บ {tag} ไว้ (ข้อมูลดิบ)"
+  },
+  "tag_editor.add_tag": {
+    "message": "เพิ่มแท็ก"
+  },
+  "tag_editor.tag_name": {
+    "message": "ชื่อแท็กหรือเลขฐานสิบหก 0x"
+  },
+  "tag_editor.value": {
+    "message": "ค่า"
+  },
+  "tag_editor.add": {
+    "message": "เพิ่ม"
+  },
+  "tag_editor.remove_all": {
+    "message": "เอาข้อมูล EXIF ออกทั้งหมด"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” ไม่ใช่แท็ก EXIF ที่พิมพ์ค่าได้"
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” ไม่ตรงกับรูปแบบของแท็กนี้"
+  },
   "terminal.busy": {
     "message": "มีโปรแกรมทำงานอยู่ในเทอร์มินัล: เรียกใช้คำสั่งเมื่อโปรแกรมนั้นจบแล้ว"
   },

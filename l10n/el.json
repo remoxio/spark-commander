@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Αποτελέσματα αναζήτησης"
   },
+  "tag_editor.open": {
+    "message": "Επεξεργαστής ετικετών"
+  },
+  "tag_editor.as_binary": {
+    "message": "Ως δυαδικό"
+  },
+  "tag_editor.cancel": {
+    "message": "Ακύρωση"
+  },
+  "tag_editor.ask_audio": {
+    "message": "Το «{name}» είναι τραγούδι. Να γίνει επεξεργασία των ετικετών του στον Επεξεργαστή ετικετών ή να ανοίξει το ίδιο το αρχείο ως δυαδικό;"
+  },
+  "tag_editor.ask_picture": {
+    "message": "Το «{name}» είναι εικόνα. Να γίνει επεξεργασία των δεδομένων EXIF της στον Επεξεργαστή ετικετών ή να ανοίξει το ίδιο το αρχείο ως δυαδικό;"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Επεξεργαστής ετικετών: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Αποθήκευση"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: οι ετικέτες αποθηκεύτηκαν"
+  },
+  "tag_editor.title": {
+    "message": "Τίτλος"
+  },
+  "tag_editor.artist": {
+    "message": "Καλλιτέχνης"
+  },
+  "tag_editor.album": {
+    "message": "Άλμπουμ"
+  },
+  "tag_editor.album_artist": {
+    "message": "Καλλιτέχνης άλμπουμ"
+  },
+  "tag_editor.year": {
+    "message": "Έτος"
+  },
+  "tag_editor.track": {
+    "message": "Κομμάτι"
+  },
+  "tag_editor.disc": {
+    "message": "Δίσκος"
+  },
+  "tag_editor.of": {
+    "message": "από"
+  },
+  "tag_editor.genre": {
+    "message": "Είδος"
+  },
+  "tag_editor.composer": {
+    "message": "Συνθέτης"
+  },
+  "tag_editor.comment": {
+    "message": "Σχόλιο"
+  },
+  "tag_editor.cover": {
+    "message": "Εξώφυλλο"
+  },
+  "tag_editor.replace": {
+    "message": "Αντικατάσταση…"
+  },
+  "tag_editor.remove": {
+    "message": "Αφαίρεση"
+  },
+  "tag_editor.no_cover": {
+    "message": "Χωρίς εξώφυλλο"
+  },
+  "tag_editor.cover_is": {
+    "message": "Εξώφυλλο: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Αφαίρεση εξωφύλλου"
+  },
+  "tag_editor.new_cover": {
+    "message": "Νέο εξώφυλλο από αρχείο:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Αυτό το αρχείο δεν είναι εικόνα που μπορεί να περιέχει ένα τραγούδι: χρησιμοποιήστε αρχείο JPEG, PNG, GIF, BMP ή TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: το «{value}» δεν είναι αριθμός."
+  },
+  "tag_editor.unsupported": {
+    "message": "Δεν είναι δυνατή η επεξεργασία των ετικετών αυτού του τύπου αρχείου."
+  },
+  "tag_editor.date_taken": {
+    "message": "Ημερομηνία λήψης"
+  },
+  "tag_editor.description": {
+    "message": "Περιγραφή"
+  },
+  "tag_editor.copyright": {
+    "message": "Πνευματικά δικαιώματα"
+  },
+  "tag_editor.make": {
+    "message": "Κατασκευαστής κάμερας"
+  },
+  "tag_editor.model": {
+    "message": "Μοντέλο κάμερας"
+  },
+  "tag_editor.orientation": {
+    "message": "Προσανατολισμός"
+  },
+  "tag_editor.location": {
+    "message": "Τοποθεσία"
+  },
+  "tag_editor.remove_location": {
+    "message": "Αφαίρεση τοποθεσίας"
+  },
+  "tag_editor.other_tags": {
+    "message": "Άλλες ετικέτες"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Δεν υπάρχουν άλλες ετικέτες"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Αδειάστε μια τιμή για να αφαιρέσετε την ετικέτα της."
+  },
+  "tag_editor.keep": {
+    "message": "Διατήρηση του {tag} (ακατέργαστα δεδομένα)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Προσθήκη ετικέτας"
+  },
+  "tag_editor.tag_name": {
+    "message": "Όνομα ετικέτας ή δεκαεξαδικός αριθμός 0x"
+  },
+  "tag_editor.value": {
+    "message": "Τιμή"
+  },
+  "tag_editor.add": {
+    "message": "Προσθήκη"
+  },
+  "tag_editor.remove_all": {
+    "message": "Αφαίρεση όλων των δεδομένων EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "Το «{name}» δεν είναι ετικέτα EXIF που μπορεί να πληκτρολογηθεί."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: το «{value}» δεν ταιριάζει σε αυτήν την ετικέτα."
+  },
   "terminal.busy": {
     "message": "Ένα πρόγραμμα εκτελείται στο τερματικό: εκτελέστε την εντολή όταν τελειώσει."
   },

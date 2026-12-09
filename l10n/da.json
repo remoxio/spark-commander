@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Søgeresultater"
   },
+  "tag_editor.open": {
+    "message": "Tag-editor"
+  },
+  "tag_editor.as_binary": {
+    "message": "Som binær"
+  },
+  "tag_editor.cancel": {
+    "message": "Annuller"
+  },
+  "tag_editor.ask_audio": {
+    "message": "»{name}« er en sang. Vil du redigere dens tags i tag-editoren eller åbne selve filen som binær?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "»{name}« er et billede. Vil du redigere dets EXIF-data i tag-editoren eller åbne selve filen som binær?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Tag-editor: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Gem"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tags gemt"
+  },
+  "tag_editor.title": {
+    "message": "Titel"
+  },
+  "tag_editor.artist": {
+    "message": "Kunstner"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Albumkunstner"
+  },
+  "tag_editor.year": {
+    "message": "År"
+  },
+  "tag_editor.track": {
+    "message": "Spor"
+  },
+  "tag_editor.disc": {
+    "message": "Disk"
+  },
+  "tag_editor.of": {
+    "message": "af"
+  },
+  "tag_editor.genre": {
+    "message": "Genre"
+  },
+  "tag_editor.composer": {
+    "message": "Komponist"
+  },
+  "tag_editor.comment": {
+    "message": "Kommentar"
+  },
+  "tag_editor.cover": {
+    "message": "Omslag"
+  },
+  "tag_editor.replace": {
+    "message": "Erstat…"
+  },
+  "tag_editor.remove": {
+    "message": "Fjern"
+  },
+  "tag_editor.no_cover": {
+    "message": "Intet omslag"
+  },
+  "tag_editor.cover_is": {
+    "message": "Omslag: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Fjern omslaget"
+  },
+  "tag_editor.new_cover": {
+    "message": "Nyt omslag fra en fil:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Den fil er ikke et billede, en sang kan indeholde: brug en JPEG-, PNG-, GIF-, BMP- eller TIFF-fil."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: »{value}« er ikke et tal."
+  },
+  "tag_editor.unsupported": {
+    "message": "Tags i denne filtype kan ikke redigeres."
+  },
+  "tag_editor.date_taken": {
+    "message": "Optagelsesdato"
+  },
+  "tag_editor.description": {
+    "message": "Beskrivelse"
+  },
+  "tag_editor.copyright": {
+    "message": "Copyright"
+  },
+  "tag_editor.make": {
+    "message": "Kameraproducent"
+  },
+  "tag_editor.model": {
+    "message": "Kameramodel"
+  },
+  "tag_editor.orientation": {
+    "message": "Retning"
+  },
+  "tag_editor.location": {
+    "message": "Placering"
+  },
+  "tag_editor.remove_location": {
+    "message": "Fjern placering"
+  },
+  "tag_editor.other_tags": {
+    "message": "Andre tags"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Ingen andre tags"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Ryd en værdi for at fjerne dens tag."
+  },
+  "tag_editor.keep": {
+    "message": "Behold {tag} (rådata)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Tilføj tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Tagnavn eller hexadecimalt 0x-nummer"
+  },
+  "tag_editor.value": {
+    "message": "Værdi"
+  },
+  "tag_editor.add": {
+    "message": "Tilføj"
+  },
+  "tag_editor.remove_all": {
+    "message": "Fjern alle EXIF-data"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "»{name}« er ikke et EXIF-tag, der kan indtastes."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: »{value}« passer ikke til dette tag."
+  },
   "terminal.busy": {
     "message": "Et program kører i terminalen: kør kommandoen, når det er færdigt."
   },

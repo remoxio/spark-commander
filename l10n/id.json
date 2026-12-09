@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Hasil pencarian"
   },
+  "tag_editor.open": {
+    "message": "Editor Tag"
+  },
+  "tag_editor.as_binary": {
+    "message": "Sebagai Biner"
+  },
+  "tag_editor.cancel": {
+    "message": "Batal"
+  },
+  "tag_editor.ask_audio": {
+    "message": "“{name}” adalah lagu. Edit tagnya di Editor Tag, atau buka berkas itu sendiri sebagai biner?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "“{name}” adalah gambar. Edit data EXIF-nya di Editor Tag, atau buka berkas itu sendiri sebagai biner?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Editor Tag: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Simpan"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: tag disimpan"
+  },
+  "tag_editor.title": {
+    "message": "Judul"
+  },
+  "tag_editor.artist": {
+    "message": "Artis"
+  },
+  "tag_editor.album": {
+    "message": "Album"
+  },
+  "tag_editor.album_artist": {
+    "message": "Artis album"
+  },
+  "tag_editor.year": {
+    "message": "Tahun"
+  },
+  "tag_editor.track": {
+    "message": "Trek"
+  },
+  "tag_editor.disc": {
+    "message": "Disk"
+  },
+  "tag_editor.of": {
+    "message": "dari"
+  },
+  "tag_editor.genre": {
+    "message": "Genre"
+  },
+  "tag_editor.composer": {
+    "message": "Komposer"
+  },
+  "tag_editor.comment": {
+    "message": "Komentar"
+  },
+  "tag_editor.cover": {
+    "message": "Sampul"
+  },
+  "tag_editor.replace": {
+    "message": "Ganti…"
+  },
+  "tag_editor.remove": {
+    "message": "Hapus"
+  },
+  "tag_editor.no_cover": {
+    "message": "Tidak ada sampul"
+  },
+  "tag_editor.cover_is": {
+    "message": "Sampul: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Hapus sampul"
+  },
+  "tag_editor.new_cover": {
+    "message": "Sampul baru dari berkas:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Berkas itu bukan gambar yang dapat disimpan dalam lagu: gunakan berkas JPEG, PNG, GIF, BMP, atau TIFF."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: “{value}” bukan angka."
+  },
+  "tag_editor.unsupported": {
+    "message": "Tag jenis berkas ini tidak dapat diedit."
+  },
+  "tag_editor.date_taken": {
+    "message": "Tanggal diambil"
+  },
+  "tag_editor.description": {
+    "message": "Deskripsi"
+  },
+  "tag_editor.copyright": {
+    "message": "Hak cipta"
+  },
+  "tag_editor.make": {
+    "message": "Pembuat kamera"
+  },
+  "tag_editor.model": {
+    "message": "Model kamera"
+  },
+  "tag_editor.orientation": {
+    "message": "Orientasi"
+  },
+  "tag_editor.location": {
+    "message": "Lokasi"
+  },
+  "tag_editor.remove_location": {
+    "message": "Hapus Lokasi"
+  },
+  "tag_editor.other_tags": {
+    "message": "Tag lainnya"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Tidak ada tag lainnya"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Kosongkan nilai untuk menghapus tagnya."
+  },
+  "tag_editor.keep": {
+    "message": "Pertahankan {tag} (data mentah)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Tambah tag"
+  },
+  "tag_editor.tag_name": {
+    "message": "Nama tag atau angka heksadesimal 0x"
+  },
+  "tag_editor.value": {
+    "message": "Nilai"
+  },
+  "tag_editor.add": {
+    "message": "Tambah"
+  },
+  "tag_editor.remove_all": {
+    "message": "Hapus Semua Data EXIF"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "“{name}” bukan tag EXIF yang dapat diketik."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: “{value}” tidak sesuai untuk tag ini."
+  },
   "terminal.busy": {
     "message": "Ada program yang berjalan di terminal: jalankan perintah setelah program itu selesai."
   },

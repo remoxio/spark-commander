@@ -57,6 +57,9 @@ serde_json = "1"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 # A picture's size for Full view's Dimensions column, from its header; usvg builds it already.
 imagesize = "0.14"
+# F4's Tag Editor: audio tags (ID3, Vorbis comments, MP4, APE, RIFF) and pictures' EXIF, read and written.
+lofty = "0.26"
+little_exif = "0.6"
 # Runs the SSH connections, and rclone's for online storage; GPUI builds it already.
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "process"] }
 suppaftp = { version = "12", default-features = false, features = ["rustls-ring"] }

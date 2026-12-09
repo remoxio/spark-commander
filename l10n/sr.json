@@ -4607,6 +4607,150 @@
   "tabs.search_results": {
     "message": "Резултати претраге"
   },
+  "tag_editor.open": {
+    "message": "Уређивач ознака"
+  },
+  "tag_editor.as_binary": {
+    "message": "Бинарно"
+  },
+  "tag_editor.cancel": {
+    "message": "Откажи"
+  },
+  "tag_editor.ask_audio": {
+    "message": "„{name}“ је песма. Уредити њене ознаке у Уређивачу ознака или отворити саму датотеку бинарно?"
+  },
+  "tag_editor.ask_picture": {
+    "message": "„{name}“ је слика. Уредити њене EXIF податке у Уређивачу ознака или отворити саму датотеку бинарно?"
+  },
+  "tag_editor.dialog_title": {
+    "message": "Уређивач ознака: {name}"
+  },
+  "tag_editor.save": {
+    "message": "Сачувај"
+  },
+  "tag_editor.saved": {
+    "message": "{name}: ознаке су сачуване"
+  },
+  "tag_editor.title": {
+    "message": "Наслов"
+  },
+  "tag_editor.artist": {
+    "message": "Извођач"
+  },
+  "tag_editor.album": {
+    "message": "Албум"
+  },
+  "tag_editor.album_artist": {
+    "message": "Извођач албума"
+  },
+  "tag_editor.year": {
+    "message": "Година"
+  },
+  "tag_editor.track": {
+    "message": "Нумера"
+  },
+  "tag_editor.disc": {
+    "message": "Диск"
+  },
+  "tag_editor.of": {
+    "message": "од"
+  },
+  "tag_editor.genre": {
+    "message": "Жанр"
+  },
+  "tag_editor.composer": {
+    "message": "Композитор"
+  },
+  "tag_editor.comment": {
+    "message": "Коментар"
+  },
+  "tag_editor.cover": {
+    "message": "Омот"
+  },
+  "tag_editor.replace": {
+    "message": "Замени…"
+  },
+  "tag_editor.remove": {
+    "message": "Уклони"
+  },
+  "tag_editor.no_cover": {
+    "message": "Нема омота"
+  },
+  "tag_editor.cover_is": {
+    "message": "Омот: {kind}, {size}"
+  },
+  "tag_editor.remove_cover": {
+    "message": "Уклони омот"
+  },
+  "tag_editor.new_cover": {
+    "message": "Нови омот из датотеке:"
+  },
+  "tag_editor.not_a_picture": {
+    "message": "Та датотека није слика коју песма може да садржи: користите JPEG, PNG, GIF, BMP или TIFF датотеку."
+  },
+  "tag_editor.not_a_number": {
+    "message": "{field}: „{value}“ није број."
+  },
+  "tag_editor.unsupported": {
+    "message": "Ознаке ове врсте датотеке не могу да се уређују."
+  },
+  "tag_editor.date_taken": {
+    "message": "Датум снимања"
+  },
+  "tag_editor.description": {
+    "message": "Опис"
+  },
+  "tag_editor.copyright": {
+    "message": "Ауторска права"
+  },
+  "tag_editor.make": {
+    "message": "Произвођач фотоапарата"
+  },
+  "tag_editor.model": {
+    "message": "Модел фотоапарата"
+  },
+  "tag_editor.orientation": {
+    "message": "Оријентација"
+  },
+  "tag_editor.location": {
+    "message": "Локација"
+  },
+  "tag_editor.remove_location": {
+    "message": "Уклони локацију"
+  },
+  "tag_editor.other_tags": {
+    "message": "Друге ознаке"
+  },
+  "tag_editor.no_other_tags": {
+    "message": "Нема других ознака"
+  },
+  "tag_editor.clear_removes": {
+    "message": "Обришите вредност да бисте уклонили њену ознаку."
+  },
+  "tag_editor.keep": {
+    "message": "Задржи {tag} (сирови подаци)"
+  },
+  "tag_editor.add_tag": {
+    "message": "Додај ознаку"
+  },
+  "tag_editor.tag_name": {
+    "message": "Назив ознаке или хексадецимални број 0x"
+  },
+  "tag_editor.value": {
+    "message": "Вредност"
+  },
+  "tag_editor.add": {
+    "message": "Додај"
+  },
+  "tag_editor.remove_all": {
+    "message": "Уклони све EXIF податке"
+  },
+  "tag_editor.unknown_tag": {
+    "message": "„{name}“ није EXIF ознака која може да се унесе."
+  },
+  "tag_editor.bad_value": {
+    "message": "{tag}: „{value}“ не одговара овој ознаци."
+  },
   "terminal.busy": {
     "message": "У терминалу ради програм: покрените команду када се он заврши."
   },
