@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "स्थान"
   },
+  "sidebar.volume.eject": {
+    "message": "बाहर निकालें"
+  },
   "sidebar.volume.locked": {
     "message": "लॉक है"
   },

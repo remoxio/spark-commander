@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Risorse"
   },
+  "sidebar.volume.eject": {
+    "message": "Espelli"
+  },
   "sidebar.volume.locked": {
     "message": "bloccato"
   },

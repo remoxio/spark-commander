@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "위치"
   },
+  "sidebar.volume.eject": {
+    "message": "추출"
+  },
   "sidebar.volume.locked": {
     "message": "잠김"
   },

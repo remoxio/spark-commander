@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Sijainnit"
   },
+  "sidebar.volume.eject": {
+    "message": "Poista asemasta"
+  },
   "sidebar.volume.locked": {
     "message": "lukittu"
   },

@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Места"
   },
+  "sidebar.volume.eject": {
+    "message": "Изваждане"
+  },
   "sidebar.volume.locked": {
     "message": "заключен"
   },

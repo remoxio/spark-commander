@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Locais"
   },
+  "sidebar.volume.eject": {
+    "message": "Ejetar"
+  },
   "sidebar.volume.locked": {
     "message": "bloqueado"
   },

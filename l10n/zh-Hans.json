@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "位置"
   },
+  "sidebar.volume.eject": {
+    "message": "推出"
+  },
   "sidebar.volume.locked": {
     "message": "已锁定"
   },

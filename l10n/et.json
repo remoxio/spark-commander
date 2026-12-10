@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Asukohad"
   },
+  "sidebar.volume.eject": {
+    "message": "Väljuta"
+  },
   "sidebar.volume.locked": {
     "message": "lukus"
   },

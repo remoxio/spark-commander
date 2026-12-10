@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Tempat"
   },
+  "sidebar.volume.eject": {
+    "message": "Keluarkan"
+  },
   "sidebar.volume.locked": {
     "message": "terkunci"
   },

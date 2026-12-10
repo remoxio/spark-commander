@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "ตำแหน่ง"
   },
+  "sidebar.volume.eject": {
+    "message": "นำออก"
+  },
   "sidebar.volume.locked": {
     "message": "ล็อกอยู่"
   },

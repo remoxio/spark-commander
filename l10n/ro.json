@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Locuri"
   },
+  "sidebar.volume.eject": {
+    "message": "Scoate"
+  },
   "sidebar.volume.locked": {
     "message": "blocat"
   },

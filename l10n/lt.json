@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Vietos"
   },
+  "sidebar.volume.eject": {
+    "message": "Išstumti"
+  },
   "sidebar.volume.locked": {
     "message": "užrakintas"
   },

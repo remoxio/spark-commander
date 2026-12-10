@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Місця"
   },
+  "sidebar.volume.eject": {
+    "message": "Вилучити"
+  },
   "sidebar.volume.locked": {
     "message": "заблоковано"
   },

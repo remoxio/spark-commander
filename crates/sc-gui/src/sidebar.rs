@@ -1237,6 +1237,11 @@ impl Commander {
         cx.spawn_in(window, async move |this, cx| {
             let unmounted = unmount.await;
             let _ = this.update_in(cx, |this, window, cx| match unmounted {
+                // Ejected (macOS): gone from the list too.
+                Ok(volume) if volume.udisks.is_none() => {
+                    this.sidebar.volumes.retain(|listed| *listed != volume);
+                    cx.notify();
+                }
                 Ok(volume) => {
                     if let Some(listed) = this.sidebar.volumes.iter_mut().find(|listed| **listed == volume) {
                         listed.path = None;
@@ -1268,7 +1273,10 @@ impl Commander {
         let space = (volume.path.as_deref().filter(|_| disk))
             .and_then(|path| devices::disk_space(path).ok())
             .map(|(size, free)| t!("sidebar.volume.space", free = sc_core::human_size(free), total = sc_core::human_size(size)));
-        let (opened, menu_volume) = (volume.clone(), volume.clone());
+        let (opened, menu_volume, ejected) = (volume.clone(), volume.clone(), volume.clone());
+        let ejectable = devices::ejectable(volume);
+        let eject = if cfg!(target_os = "macos") { t!("sidebar.volume.eject") } else { t!("sidebar.volume.unmount") };
+        let (radius, pressed) = (theme.radius, theme.foreground.opacity(0.08));
         let commander = cx.entity().downgrade();
         let name = v_flex()
             .map(|el| match space.is_some() {
@@ -1292,6 +1300,28 @@ impl Commander {
             .child(icon.small().text_color(muted))
             .child(name)
             .when(!detail.is_empty(), |el| el.child(div().flex_1().min_w_0().truncate().text_xs().text_color(muted).child(detail)))
+            .when(ejectable, |el| {
+                let tip = eject.clone();
+                el.child(
+                    div()
+                        .id(("eject", ix))
+                        .ml_auto()
+                        .flex_none()
+                        .p_0p5()
+                        .rounded(radius)
+                        .hover(|style| style.bg(pressed))
+                        .child(Icon::new(Lucide::Eject).small().text_color(muted))
+                        .tooltip(move |window, cx| gpui_kit::component::tooltip::Tooltip::new(tip.clone()).build(window, cx))
+                        // Not the row's click, which would open it.
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(move |this, _, window, cx| {
+                                cx.stop_propagation();
+                                this.unmount_volume(ejected.clone(), window, cx);
+                            }),
+                        ),
+                )
+            })
             .map(|el| self.sidebar_cursor(el, Spot::Volume(ix), true, cx))
             .on_click(cx.listener(move |this, _, window, cx| this.open_volume(opened.clone(), window, cx)))
             .context_menu(move |menu, _, _| {
@@ -1305,10 +1335,10 @@ impl Commander {
                         });
                     })
                 };
-                let mounted = menu_volume.path.is_some() && menu_volume.udisks.is_some();
+                let mounted = menu_volume.path.is_some() && menu_volume.udisks.is_some() || ejectable;
                 let menu = menu.item(act(t!("sidebar.volume.open"), false));
                 match mounted {
-                    true => menu.item(act(t!("sidebar.volume.unmount"), true)),
+                    true => menu.item(act(eject.clone(), true)),
                     false => menu,
                 }
             })

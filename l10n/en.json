@@ -5855,6 +5855,10 @@
     "description": "Sidebar section heading (one section open at a time: its name in a list of them, or its icon's tooltip in a row of them). Keep it short. Holds bookmarks, drives, cloud folders, devices and network shares; translate as the desktop's file manager does (Dolphin, Nautilus).",
     "message": "Places"
   },
+  "sidebar.volume.eject": {
+    "description": "Sidebar › Places: the button beside a disk, and its right-click menu, on macOS: ejects a disk image, stick or card, or unmounts a share, as Finder's Eject.",
+    "message": "Eject"
+  },
   "sidebar.volume.locked": {
     "description": "Grey note beside a name in Sidebar › Places, in small letters. Keep it short; lower case as it follows the name. An encrypted disk not unlocked yet.",
     "message": "locked"

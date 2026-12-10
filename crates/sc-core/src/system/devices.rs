@@ -50,15 +50,42 @@ pub fn mount_volume(volume: &Volume, ask: &Ask) -> io::Result<PathBuf> {
     }
 }
 
-/// An encrypted one is locked again after, as Dolphin does, so the disk may go.
+/// An encrypted one is locked again after, as Dolphin does, so the disk may go; macOS ejects it.
 pub fn unmount_volume(volume: &Volume) -> io::Result<()> {
-    match &volume.udisks {
-        Some(object) => {
+    match (&volume.udisks, &volume.path) {
+        (Some(object), _) => {
             udisks::unmount(object)?;
             volume.encrypted.as_deref().map_or(Ok(()), udisks::lock)
         }
-        None => Err(io::Error::other(crate::t!("devices.error.system_only"))),
+        #[cfg(target_os = "macos")]
+        (None, Some(path)) => eject(path),
+        _ => Err(io::Error::other(crate::t!("devices.error.system_only"))),
     }
+}
+
+/// Has an eject button, as Finder's: on macOS every disk but the start-up disk, shares too;
+/// elsewhere a removable disk udisks2 mounted.
+pub fn ejectable(volume: &Volume) -> bool {
+    volume.path.is_some()
+        && match cfg!(target_os = "macos") {
+            true => volume.kind == VolumeKind::Drive,
+            false => volume.kind == VolumeKind::Removable && volume.udisks.is_some(),
+        }
+}
+
+/// As Finder: a disk image, stick or card ejected whole; an internal disk's volume or a share unmounted.
+#[cfg(target_os = "macos")]
+fn eject(path: &Path) -> io::Result<()> {
+    use std::process::Command;
+    let info = Command::new("diskutil").args(["info", "-plist"]).arg(path).output()?;
+    let plist = String::from_utf8_lossy(&info.stdout);
+    let whole = info.status.success() && plist.split("<key>Ejectable</key>").nth(1).is_some_and(|rest| rest.trim_start().starts_with("<true/>"));
+    let done = Command::new("diskutil").arg(if whole { "eject" } else { "unmount" }).arg(path).output()?;
+    if done.status.success() {
+        return Ok(());
+    }
+    let said = [&done.stderr, &done.stdout].map(|text| String::from_utf8_lossy(text).trim().to_owned());
+    Err(io::Error::other(said.into_iter().find(|text| !text.is_empty()).unwrap_or_default()))
 }
 
 /// Whether a folder may be watched: not Windows's removable drives, as a watch blocks ejecting.

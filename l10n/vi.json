@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Vị trí"
   },
+  "sidebar.volume.eject": {
+    "message": "Đẩy ra"
+  },
   "sidebar.volume.locked": {
     "message": "đã khóa"
   },

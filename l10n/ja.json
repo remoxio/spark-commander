@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "場所"
   },
+  "sidebar.volume.eject": {
+    "message": "取り出す"
+  },
   "sidebar.volume.locked": {
     "message": "ロック中"
   },

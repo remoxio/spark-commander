@@ -4391,6 +4391,9 @@
   "sidebar.section.places": {
     "message": "Helyek"
   },
+  "sidebar.volume.eject": {
+    "message": "Kiadás"
+  },
   "sidebar.volume.locked": {
     "message": "zárolva"
   },

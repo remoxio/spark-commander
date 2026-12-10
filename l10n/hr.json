@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Mjesta"
   },
+  "sidebar.volume.eject": {
+    "message": "Izbaci"
+  },
   "sidebar.volume.locked": {
     "message": "zaključano"
   },

@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Platser"
   },
+  "sidebar.volume.eject": {
+    "message": "Mata ut"
+  },
   "sidebar.volume.locked": {
     "message": "låst"
   },

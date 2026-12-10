@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Mesta"
   },
+  "sidebar.volume.eject": {
+    "message": "Izvrzi"
+  },
   "sidebar.volume.locked": {
     "message": "zaklenjeno"
   },

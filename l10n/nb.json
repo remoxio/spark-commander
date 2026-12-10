@@ -4382,6 +4382,9 @@
   "sidebar.section.places": {
     "message": "Steder"
   },
+  "sidebar.volume.eject": {
+    "message": "Løs ut"
+  },
   "sidebar.volume.locked": {
     "message": "låst"
   },
