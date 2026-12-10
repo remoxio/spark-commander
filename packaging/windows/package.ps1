@@ -37,11 +37,13 @@ $zip
 # The installer, Velopack's (vpk: dotnet tool install -g vpk): for the user alone, in
 # %LocalAppData%\<packId>, with shortcuts on the desktop and in the Start menu. Not
 # SparkCommander: %LocalAppData%\sparkcommander holds the app's data, which uninstalling would delete.
+# While installing it shows splash.png, the app's icon with room under it for the progress bar.
 $vpk = Get-Command vpk -ErrorAction SilentlyContinue
 if (-not $vpk) { 'No installer: vpk is missing (dotnet tool install -g vpk).'; return }
 $rid = if ($Arch -eq 'aarch64') { 'win-arm64' } else { 'win-x64' }
 & $vpk.Source pack --packId Remoxio.SparkCommander --packVersion $version --packDir $dir --mainExe sparkcommander.exe `
-    --icon packaging\windows\sparkcommander.ico --packTitle 'Spark Commander' --packAuthors remoxio `
+    --icon packaging\windows\sparkcommander.ico --splashImage packaging\windows\splash.png --splashProgressColor '#0A78E0' `
+    --packTitle 'Spark Commander' --packAuthors remoxio `
     --runtime $rid --channel $rid --outputDir target\velopack
 if ($LASTEXITCODE) { throw 'vpk pack failed' }
 $setup = "$dir-setup.exe"
