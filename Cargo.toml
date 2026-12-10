@@ -12,15 +12,15 @@ license = "GPL-3.0-or-later"
 [workspace.dependencies]
 sc-core = { path = "crates/sc-core" }
 # The desktop's look, and it on GPUI Kit.
-desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "ef7989486a0f325cbe8332815400a0780dc5dad6" }
-gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "ef7989486a0f325cbe8332815400a0780dc5dad6" }
+desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "045545120f06a8c0045c3c822c850ccafb04fec6" }
+gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "045545120f06a8c0045c3c822c850ccafb04fec6" }
 
 # GPUI Kit and GPUI's Linux backend with Spark Commander's patches, from gpui-helper (its README
 # lists them, and how a .cargo/config.toml points these at a checkout beside this one).
 [patch.crates-io]
-gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "ef7989486a0f325cbe8332815400a0780dc5dad6" }
-gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "ef7989486a0f325cbe8332815400a0780dc5dad6" }
-gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "ef7989486a0f325cbe8332815400a0780dc5dad6" }
+gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "045545120f06a8c0045c3c822c850ccafb04fec6" }
+gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "045545120f06a8c0045c3c822c850ccafb04fec6" }
+gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "045545120f06a8c0045c3c822c850ccafb04fec6" }
 
 # Dependencies optimized in debug builds too: unoptimized, a large JPEG took seconds.
 [profile.dev.package."*"]

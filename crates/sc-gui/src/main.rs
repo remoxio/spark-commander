@@ -447,13 +447,16 @@ fn name_the_app() {
     info.insert(ns_string!("CFBundleName"), ns_string!("Spark Commander"));
 }
 
+/// The app's icon outside its bundle, as run by `cargo run`.
+#[cfg(target_os = "macos")]
+const ICON: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/macos/SparkCommander.icns");
+
 /// Run outside its bundle, as by `cargo run`: the Dock shows its icon all the same.
 #[cfg(target_os = "macos")]
 fn dock_icon() {
     use objc2::{AllocAnyThread, MainThreadMarker};
     use objc2_app_kit::{NSApplication, NSImage};
     use objc2_foundation::{NSBundle, NSString, ns_string};
-    const ICON: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/macos/SparkCommander.icns");
     let bundled = NSBundle::mainBundle().infoDictionary().is_some_and(|info| info.objectForKey(ns_string!("CFBundleIconFile")).is_some());
     let Some(mtm) = MainThreadMarker::new().filter(|_| !bundled) else {
         return;
@@ -463,12 +466,15 @@ fn dock_icon() {
     }
 }
 
-/// On top of alerts, as AppKit's: the app's icon in the Dock, 64 px.
+/// On top of alerts, as AppKit's: the app's icon, 64 px. From its .icns, not the system's,
+/// which keeps a bundle's icon from before it changed.
 #[cfg(target_os = "macos")]
 fn alert_icon(cx: &mut App) {
-    use objc2::MainThreadMarker;
-    use objc2_app_kit::NSApplication;
-    let Some(icon) = MainThreadMarker::new().and_then(|mtm| NSApplication::sharedApplication(mtm).applicationIconImage()) else {
+    use objc2::AllocAnyThread;
+    use objc2_app_kit::NSImage;
+    use objc2_foundation::{NSBundle, NSString, ns_string};
+    let path = NSBundle::mainBundle().pathForResource_ofType(Some(ns_string!("SparkCommander")), Some(ns_string!("icns")));
+    let Some(icon) = NSImage::initWithContentsOfFile(NSImage::alloc(), &path.unwrap_or_else(|| NSString::from_str(ICON))) else {
         return;
     };
     // Twice as large: sharp on a Retina display.
