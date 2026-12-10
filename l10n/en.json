@@ -5856,7 +5856,7 @@
     "message": "Places"
   },
   "sidebar.volume.eject": {
-    "description": "Sidebar › Places: the button beside a disk, and its right-click menu, on macOS: ejects a disk image, stick or card, or unmounts a share, as Finder's Eject.",
+    "description": "Sidebar › Places: the button beside a disk, and its right-click menu, on macOS and Windows: ejects a disk image, stick, card or disc, or on macOS unmounts a share, as Finder's and Explorer's Eject.",
     "message": "Eject"
   },
   "sidebar.volume.locked": {

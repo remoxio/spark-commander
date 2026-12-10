@@ -50,27 +50,95 @@ pub fn mount_volume(volume: &Volume, ask: &Ask) -> io::Result<PathBuf> {
     }
 }
 
-/// An encrypted one is locked again after, as Dolphin does, so the disk may go; macOS ejects it.
+/// An encrypted one is locked again after, as Dolphin does, so the disk may go; macOS and Windows eject it.
 pub fn unmount_volume(volume: &Volume) -> io::Result<()> {
     match (&volume.udisks, &volume.path) {
         (Some(object), _) => {
             udisks::unmount(object)?;
             volume.encrypted.as_deref().map_or(Ok(()), udisks::lock)
         }
-        #[cfg(target_os = "macos")]
+        #[cfg(any(target_os = "macos", windows))]
         (None, Some(path)) => eject(path),
         _ => Err(io::Error::other(crate::t!("devices.error.system_only"))),
     }
 }
 
-/// Has an eject button, as Finder's: on macOS every disk but the start-up disk, shares too;
-/// elsewhere a removable disk udisks2 mounted.
+/// Has an eject button, as Finder's: on macOS every disk but the start-up disk, shares too; on
+/// Windows what Explorer ejects; on Linux a removable disk udisks2 mounted.
 pub fn ejectable(volume: &Volume) -> bool {
     volume.path.is_some()
-        && match cfg!(target_os = "macos") {
-            true => volume.kind == VolumeKind::Drive,
-            false => volume.kind == VolumeKind::Removable && volume.udisks.is_some(),
+        && match () {
+            _ if cfg!(target_os = "macos") => volume.kind == VolumeKind::Drive,
+            _ if cfg!(windows) => volume.kind == VolumeKind::Removable,
+            _ => volume.kind == VolumeKind::Removable && volume.udisks.is_some(),
         }
+}
+
+/// Explorer's Eject: a stick or card removed safely, a disc's tray opened, an ISO taken off;
+/// Windows itself says when it is in use. Done when it returns.
+#[cfg(windows)]
+fn eject(path: &Path) -> io::Result<()> {
+    use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
+    use windows::Win32::UI::Shell::{BHID_SFUIObject, CMF_NORMAL, CMINVOKECOMMANDINFO, IContextMenu, IShellItem, SEE_MASK_NOASYNC, SHCreateItemFromParsingName};
+    use windows::Win32::UI::WindowsAndMessaging::{CreatePopupMenu, DestroyMenu, SW_SHOWNORMAL};
+    use windows::core::{HSTRING, PCSTR};
+    // SAFETY: COM is ended only where it was started here; the menu is destroyed before returning.
+    unsafe {
+        let started = CoInitializeEx(None, COINIT_APARTMENTTHREADED).is_ok();
+        let ejected = (|| {
+            let item: IShellItem = SHCreateItemFromParsingName(&HSTRING::from(path.as_os_str()), None)?;
+            let menu: IContextMenu = item.BindToHandler(None, &BHID_SFUIObject)?;
+            // Asked for its items first, as its verbs are only known then.
+            let popup = CreatePopupMenu()?;
+            let info = CMINVOKECOMMANDINFO {
+                cbSize: size_of::<CMINVOKECOMMANDINFO>() as u32,
+                fMask: SEE_MASK_NOASYNC,
+                lpVerb: PCSTR(c"eject".as_ptr().cast()),
+                nShow: SW_SHOWNORMAL.0,
+                ..Default::default()
+            };
+            let invoked = menu.QueryContextMenu(popup, 0, 1, 0x7fff, CMF_NORMAL).ok().and_then(|()| menu.InvokeCommand(&info));
+            let _ = DestroyMenu(popup);
+            invoked
+        })();
+        if started {
+            CoUninitialize();
+        }
+        ejected.map_err(io::Error::other)
+    }
+}
+
+/// A disk on USB, FireWire or a card reader: Windows calls it fixed, but Explorer ejects it.
+#[cfg(windows)]
+fn external(root: &Path) -> bool {
+    use windows::Win32::Foundation::CloseHandle;
+    use windows::Win32::Storage::FileSystem::{BusType1394, BusTypeMmc, BusTypeSd, BusTypeUsb, CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
+    use windows::Win32::System::IO::DeviceIoControl;
+    use windows::Win32::System::Ioctl::{IOCTL_STORAGE_QUERY_PROPERTY, PropertyStandardQuery, STORAGE_DEVICE_DESCRIPTOR, STORAGE_PROPERTY_QUERY, StorageDeviceProperty};
+    let drive = root.to_string_lossy();
+    let volume = format!(r"\\.\{}", drive.trim_end_matches('\\'));
+    // SAFETY: the handle is closed before returning; the answer fits the buffer, read as its header.
+    unsafe {
+        // No access asked: the disk is not read, nor woken.
+        let Ok(handle) = CreateFileW(&windows::core::HSTRING::from(volume), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) else {
+            return false;
+        };
+        let query = STORAGE_PROPERTY_QUERY { PropertyId: StorageDeviceProperty, QueryType: PropertyStandardQuery, ..Default::default() };
+        let mut answer = [0u64; 128];
+        let asked = DeviceIoControl(
+            handle,
+            IOCTL_STORAGE_QUERY_PROPERTY,
+            Some(&query as *const _ as *const _),
+            size_of_val(&query) as u32,
+            Some(answer.as_mut_ptr().cast()),
+            size_of_val(&answer) as u32,
+            None,
+            None,
+        );
+        let _ = CloseHandle(handle);
+        let bus = (*answer.as_ptr().cast::<STORAGE_DEVICE_DESCRIPTOR>()).BusType;
+        asked.is_ok() && [BusTypeUsb, BusType1394, BusTypeSd, BusTypeMmc].contains(&bus)
+    }
 }
 
 /// As Finder: a disk image, stick or card ejected whole; an internal disk's volume or a share unmounted.
@@ -93,9 +161,14 @@ fn eject(path: &Path) -> io::Result<()> {
 pub fn watchable(path: &Path) -> bool {
     use windows::Win32::Storage::FileSystem::GetDriveTypeW;
     const REMOVABLE: u32 = 2;
+    const FIXED: u32 = 3;
     const CDROM: u32 = 5;
     let root = path.ancestors().last().unwrap_or(path);
-    !matches!(unsafe { GetDriveTypeW(&windows::core::HSTRING::from(root.as_os_str())) }, REMOVABLE | CDROM)
+    match unsafe { GetDriveTypeW(&windows::core::HSTRING::from(root.as_os_str())) } {
+        REMOVABLE | CDROM => false,
+        FIXED => !external(root),
+        _ => true,
+    }
 }
 
 #[cfg(not(windows))]
@@ -198,6 +271,7 @@ fn platform_volumes() -> Vec<Volume> {
             REMOTE => (VolumeKind::Network, share(&drive)),
             REMOVABLE | CDROM => (VolumeKind::Removable, label(&root)),
             FIXED if drive == system => (VolumeKind::System, label(&root)),
+            FIXED if external(Path::new(&root)) => (VolumeKind::Removable, label(&root)),
             FIXED => (VolumeKind::Drive, label(&root)),
             _ => return None,
         };

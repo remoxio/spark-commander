@@ -1237,9 +1237,11 @@ impl Commander {
         cx.spawn_in(window, async move |this, cx| {
             let unmounted = unmount.await;
             let _ = this.update_in(cx, |this, window, cx| match unmounted {
-                // Ejected (macOS): gone from the list too.
+                // Ejected: gone from macOS's list too; Windows' next look tells, as a disc drive stays.
                 Ok(volume) if volume.udisks.is_none() => {
-                    this.sidebar.volumes.retain(|listed| *listed != volume);
+                    if cfg!(target_os = "macos") {
+                        this.sidebar.volumes.retain(|listed| *listed != volume);
+                    }
                     cx.notify();
                 }
                 Ok(volume) => {
@@ -1275,7 +1277,7 @@ impl Commander {
             .map(|(size, free)| t!("sidebar.volume.space", free = sc_core::human_size(free), total = sc_core::human_size(size)));
         let (opened, menu_volume, ejected) = (volume.clone(), volume.clone(), volume.clone());
         let ejectable = devices::ejectable(volume);
-        let eject = if cfg!(target_os = "macos") { t!("sidebar.volume.eject") } else { t!("sidebar.volume.unmount") };
+        let eject = if cfg!(any(target_os = "macos", windows)) { t!("sidebar.volume.eject") } else { t!("sidebar.volume.unmount") };
         let (radius, pressed) = (theme.radius, theme.foreground.opacity(0.08));
         let commander = cx.entity().downgrade();
         let name = v_flex()
