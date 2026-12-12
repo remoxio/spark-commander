@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "กลับการเลือก"
   },
-  "command.left_drives": {
-    "message": "ไดรฟ์ (แผงซ้าย)"
-  },
   "command.list_tabs": {
     "message": "รายการแท็บ"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "ลำดับย้อนกลับ"
-  },
-  "command.right_drives": {
-    "message": "ไดรฟ์ (แผงขวา)"
   },
   "command.save_selection": {
     "message": "บันทึกการเลือก"

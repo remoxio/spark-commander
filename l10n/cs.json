@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Obrátit výběr"
   },
-  "command.left_drives": {
-    "message": "Jednotky (levý panel)"
-  },
   "command.list_tabs": {
     "message": "Seznam karet"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Obrácené pořadí"
-  },
-  "command.right_drives": {
-    "message": "Jednotky (pravý panel)"
   },
   "command.save_selection": {
     "message": "Uložit výběr"

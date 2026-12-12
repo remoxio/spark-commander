@@ -883,10 +883,6 @@
     "description": "Menu item: Mark. \"...\" means a dialog opens.",
     "message": "Invert Selection"
   },
-  "command.left_drives": {
-    "description": "Menu item: Go. \"...\" means a dialog opens.",
-    "message": "Drives (Left Panel)"
-  },
   "command.list_tabs": {
     "description": "Menu item: View › Tabs. \"...\" means a dialog opens.",
     "message": "List of Tabs"
@@ -1042,10 +1038,6 @@
   "command.reversed_order": {
     "description": "Menu item: View › Sort. \"...\" means a dialog opens.",
     "message": "Reversed Order"
-  },
-  "command.right_drives": {
-    "description": "Menu item: Go. \"...\" means a dialog opens.",
-    "message": "Drives (Right Panel)"
   },
   "command.save_selection": {
     "description": "Menu item: Mark › Selection. \"...\" means a dialog opens.",

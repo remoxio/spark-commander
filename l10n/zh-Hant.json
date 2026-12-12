@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "反向選取"
   },
-  "command.left_drives": {
-    "message": "磁碟機（左面板）"
-  },
   "command.list_tabs": {
     "message": "分頁清單"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "反向排序"
-  },
-  "command.right_drives": {
-    "message": "磁碟機（右面板）"
   },
   "command.save_selection": {
     "message": "儲存選取"

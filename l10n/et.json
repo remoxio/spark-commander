@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Pööra valik ümber"
   },
-  "command.left_drives": {
-    "message": "Kettad (vasak paneel)"
-  },
   "command.list_tabs": {
     "message": "Kaartide loend"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Vastupidine järjestus"
-  },
-  "command.right_drives": {
-    "message": "Kettad (parem paneel)"
   },
   "command.save_selection": {
     "message": "Salvesta valik"

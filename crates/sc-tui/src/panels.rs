@@ -1,6 +1,6 @@
 //! The window's panel commands in scmd: swaps, tabs, history, drives, filters, views.
 
-use sc_core::system::devices::{self, Volume, VolumeKind};
+use sc_core::system::devices::{self, Volume};
 use sc_core::{FileFilter, Panel, View, t};
 
 use crate::dialog::{Chooser, Choice, Form, List};
@@ -123,34 +123,7 @@ impl App {
         self.chooser = Some(Chooser { title: sc_core::menu::name(sc_core::menu::Command::FolderHistory), items, at, checked: Some(at), keys: t!("scmd.list.keys"), list: List::History(order) });
     }
 
-    /// Alt+F1/Alt+F2: drives and mounted shares for that side, the one its folder is on checked.
-    pub(crate) fn list_drives(&mut self, side: usize) {
-        self.active = side;
-        let local = devices::volumes().into_iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable | VolumeKind::Network));
-        let volumes: Vec<Volume> = local.collect();
-        if volumes.is_empty() {
-            return;
-        }
-        let panel = self.panel();
-        let here = panel.remote().is_none().then(|| panel.folder().to_owned());
-        let on = volumes
-            .iter()
-            .enumerate()
-            .filter(|(_, volume)| volume.path.as_ref().is_some_and(|path| here.as_ref().is_some_and(|here| here.starts_with(path))))
-            .max_by_key(|(_, volume)| volume.path.as_ref().map_or(0, |path| path.components().count()))
-            .map(|(ix, _)| ix);
-        let items = volumes
-            .iter()
-            .map(|volume| match &volume.path {
-                Some(path) => format!("{}   {}", volume.name, crate::ui::tilde(&path.to_string_lossy())),
-                None => volume.name.clone(),
-            })
-            .collect();
-        let title = sc_core::menu::name(if side == 0 { sc_core::menu::Command::LeftDrives } else { sc_core::menu::Command::RightDrives });
-        self.chooser = Some(Chooser { title, items, at: on.unwrap_or(0), checked: on, keys: t!("scmd.list.keys"), list: List::Drives(side, volumes) });
-    }
-
-    /// The tabs', history's and drives' lists: Enter goes, Esc closes.
+    /// The tabs' and history's lists: Enter goes, Esc closes.
     pub(crate) fn chose_listed(&mut self, choice: Choice) {
         let Some(chooser) = self.chooser.take() else {
             return;
@@ -167,11 +140,6 @@ impl App {
                 let place = order.get(ix).and_then(|&at| self.panel_mut().history.jump(at));
                 if let Some(place) = place {
                     self.navigate(move |panel| panel.go_to_folder(place.into()));
-                }
-            }
-            List::Drives(side, volumes) => {
-                if let Some(volume) = volumes.get(ix).cloned() {
-                    self.open_volume(side, volume);
                 }
             }
             _ => {}

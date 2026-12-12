@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Inversați selecția"
   },
-  "command.left_drives": {
-    "message": "Unități (panoul stâng)"
-  },
   "command.list_tabs": {
     "message": "Lista filelor"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Ordine inversă"
-  },
-  "command.right_drives": {
-    "message": "Unități (panoul drept)"
   },
   "command.save_selection": {
     "message": "Salvați selecția"

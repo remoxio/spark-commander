@@ -43,8 +43,6 @@ const fn mac(key: &'static str) -> &'static str {
 /// Total Commander's keys as the user had them (29 Nov 2026); `secondary` where macOS differs.
 const DEFAULT: Table = &[
     (QuickOpen, "f1", "secondary-shift-p"),
-    (LeftDrives, "shift-f1", ""),
-    (RightDrives, "shift-f2", ""),
     (ManageWorkspaces, "alt-w", ""),
     (Workspace1, "ctrl-alt-1", ""),
     (Workspace2, "ctrl-alt-2", ""),

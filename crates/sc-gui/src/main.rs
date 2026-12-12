@@ -682,8 +682,6 @@ struct Commander {
     colors: PanelColors,
     /// Show list of all tabs: the side and its popup.
     panel_list: Option<(usize, Entity<PopupMenu>, Subscription)>,
-    /// Items a letter reaches: letter, item, and whether it opens (Windows' drives) or highlights.
-    panel_letters: Vec<(char, usize, bool)>,
     /// The command line's last lines, the latest first, and their list when shown.
     commands: Vec<String>,
     command_list: Option<(Entity<PopupMenu>, Subscription)>,
@@ -912,7 +910,6 @@ impl Commander {
             settings,
             colors,
             panel_list: None,
-            panel_letters: Vec::new(),
             commands: session.commands.clone(),
             command_list: None,
             path_edit: None,
@@ -2177,35 +2174,6 @@ impl Commander {
         self.show_panel_list(list, window, cx);
     }
 
-    /// A letter over a panel's list: its next item highlighted, wrapping; a Windows drive opens.
-    fn panel_list_key(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
-        let keystroke = &event.keystroke;
-        let held = keystroke.modifiers;
-        if held.control || held.alt || held.platform || held.function {
-            return;
-        }
-        let mut chars = keystroke.key_char.as_deref().unwrap_or_default().chars();
-        let (Some(typed), None) = (chars.next(), chars.next()) else {
-            return;
-        };
-        let typed = typed.to_ascii_lowercase();
-        let found: Vec<(usize, bool)> = self.panel_letters.iter().filter(|(letter, ..)| *letter == typed).map(|&(_, ix, opens)| (ix, opens)).collect();
-        let Some((_, list, _)) = self.panel_list.as_ref().filter(|_| !found.is_empty()) else {
-            return;
-        };
-        cx.stop_propagation();
-        let after = list.read(cx).highlighted();
-        let (ix, opens) = found.iter().find(|(ix, _)| Some(*ix) > after).unwrap_or(&found[0]).to_owned();
-        // After this update: opening goes back to the Commander.
-        let list = list.clone();
-        window.defer(cx, move |window, cx| {
-            list.update(cx, |menu, cx| match opens {
-                true => menu.pick(ix, window, cx),
-                false => menu.highlight(ix, cx),
-            })
-        });
-    }
-
     /// A list over the active panel: its tabs, its history.
     pub(crate) fn show_panel_list(&mut self, list: Entity<PopupMenu>, window: &mut Window, cx: &mut Context<Self>) {
         let dismissed = cx.subscribe_in(&list, window, |this, _, _: &DismissEvent, window, cx| {
@@ -2215,7 +2183,6 @@ impl Commander {
         });
         list.read(cx).focus_handle(cx).focus(window, cx);
         self.panel_list = Some((self.active, list, dismissed));
-        self.panel_letters.clear();
         cx.notify();
     }
 
@@ -2714,7 +2681,7 @@ impl Commander {
                 el.child(div().h_0().child(deferred(
                     anchored()
                         .snap_to_window_with_margin(px(8.))
-                        .child(div().occlude().on_key_down(cx.listener(Self::panel_list_key)).child(list.clone())),
+                        .child(div().occlude().child(list.clone())),
                 )))
             })
             .child(match editing {
@@ -3154,8 +3121,6 @@ impl Render for Commander {
                     Command::GoHome => this.go_home(window, cx),
                     Command::Bookmarks => this.show_bookmarks(window, cx),
                     Command::QuickOpen => this.quick_open(window, cx),
-                    Command::LeftDrives => this.show_drives(0, window, cx),
-                    Command::RightDrives => this.show_drives(1, window, cx),
                     Command::BookmarkFolder => this.bookmark_folder(window, cx),
                     Command::ManageBookmarks => this.manage_bookmarks(window, cx),
                     Command::NewWorkspace => this.new_workspace(window, cx),

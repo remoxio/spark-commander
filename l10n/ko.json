@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "선택 반전"
   },
-  "command.left_drives": {
-    "message": "드라이브(왼쪽 패널)"
-  },
   "command.list_tabs": {
     "message": "탭 목록"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "역순"
-  },
-  "command.right_drives": {
-    "message": "드라이브(오른쪽 패널)"
   },
   "command.save_selection": {
     "message": "선택 저장"

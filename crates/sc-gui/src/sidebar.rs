@@ -11,7 +11,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::scroll::Scrollbar;
-use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, InteractiveElementExt as _, MacControls, Side, Sizable, StyledExt, TitleBar, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, IconName, InteractiveElementExt as _, MacControls, Sizable, StyledExt, TitleBar, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sc_core::remote::connections::{self, Connection, Connections};
@@ -1803,49 +1803,6 @@ impl Commander {
                 .action_context(focus)
         });
         self.show_panel_list(list, window, cx);
-    }
-
-    /// Alt+F1/Alt+F2 as Total Commander's: `side`'s local disks and shares listed over it.
-    pub(crate) fn show_drives(&mut self, side: usize, window: &mut Window, cx: &mut Context<Self>) {
-        self.active = side;
-        let panel = self.panels[side].tabs.current();
-        let here = panel.remote().is_none().then(|| panel.folder().to_owned());
-        let paths = self.sidebar.volumes.iter().filter_map(|volume| volume.path.clone());
-        // The deepest it is under: /home before /.
-        let on = paths.filter(|path| here.as_ref().is_some_and(|here| here.starts_with(path))).max_by_key(|path| path.components().count());
-        let local = self.sidebar.volumes.iter().filter(|volume| matches!(volume.kind, VolumeKind::System | VolumeKind::Drive | VolumeKind::Removable | VolumeKind::Network));
-        let drives: Vec<(Volume, String)> = local.map(|volume| {
-            let label = match &volume.path {
-                // Windows' names have the letter already.
-                Some(path) if !(cfg!(windows) && path.parent().is_none()) => format!("{}   {}", volume.name, sc_core::tilde(path)),
-                _ => volume.name.clone(),
-            };
-            (volume.clone(), label)
-        }).collect();
-        // Windows' drive letter opens it; elsewhere the name's first letter highlights it.
-        let letters: Vec<(char, usize, bool)> = drives.iter().enumerate().filter_map(|(ix, (volume, _))| {
-            let root = volume.path.as_ref().filter(|path| cfg!(windows) && path.parent().is_none());
-            let letter = match root {
-                Some(path) => path.to_string_lossy().chars().next(),
-                None => volume.name.chars().find(|c| c.is_alphanumeric()),
-            }?;
-            Some((letter.to_ascii_lowercase(), ix, root.is_some()))
-        }).collect();
-        let commander = cx.entity().downgrade();
-        let list = PopupMenu::build(window, cx, move |mut menu, _, _| {
-            menu = menu.check_side(Side::Right);
-            for (volume, label) in &drives {
-                let (commander, opened) = (commander.clone(), volume.clone());
-                let current = volume.path.is_some() && volume.path == on;
-                let item = PopupMenuItem::new(label.clone()).icon(volume_icon(volume.kind)).checked(current).on_click(move |_, window, cx| {
-                    let _ = commander.update(cx, |this, cx| this.open_volume(opened.clone(), window, cx));
-                });
-                menu = menu.item(item);
-            }
-            menu
-        });
-        self.show_panel_list(list, window, cx);
-        self.panel_letters = letters;
     }
 
     /// Over the Connections list: new, edit, delete, move up/down or into a folder.

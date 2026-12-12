@@ -343,8 +343,6 @@ pub enum List {
     Tabs,
     /// The history's places, newest first, by their index there.
     History(Vec<usize>),
-    /// The side they are for, and the drives.
-    Drives(usize, Vec<sc_core::system::devices::Volume>),
     /// Read only.
     Activity,
     /// The user's own, the Tools menu's.

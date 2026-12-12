@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Balikkan pilihan"
   },
-  "command.left_drives": {
-    "message": "Drive (panel kiri)"
-  },
   "command.list_tabs": {
     "message": "Daftar tab"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Urutan terbalik"
-  },
-  "command.right_drives": {
-    "message": "Drive (panel kanan)"
   },
   "command.save_selection": {
     "message": "Simpan pilihan"

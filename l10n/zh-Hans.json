@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "反向选择"
   },
-  "command.left_drives": {
-    "message": "驱动器（左面板）"
-  },
   "command.list_tabs": {
     "message": "标签页列表"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "倒序"
-  },
-  "command.right_drives": {
-    "message": "驱动器（右面板）"
   },
   "command.save_selection": {
     "message": "保存选择"

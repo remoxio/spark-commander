@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Αντιστροφή επιλογής"
   },
-  "command.left_drives": {
-    "message": "Μονάδες δίσκου (αριστερό πάνελ)"
-  },
   "command.list_tabs": {
     "message": "Λίστα καρτελών"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Αντίστροφη σειρά"
-  },
-  "command.right_drives": {
-    "message": "Μονάδες δίσκου (δεξί πάνελ)"
   },
   "command.save_selection": {
     "message": "Αποθήκευση επιλογής"

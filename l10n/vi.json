@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Đảo vùng chọn"
   },
-  "command.left_drives": {
-    "message": "Ổ đĩa (khung trái)"
-  },
   "command.list_tabs": {
     "message": "Danh sách thẻ"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Thứ tự đảo ngược"
-  },
-  "command.right_drives": {
-    "message": "Ổ đĩa (khung phải)"
   },
   "command.save_selection": {
     "message": "Lưu vùng chọn"

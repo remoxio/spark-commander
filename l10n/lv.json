@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Invertēt atlasi"
   },
-  "command.left_drives": {
-    "message": "Diski (kreisais panelis)"
-  },
   "command.list_tabs": {
     "message": "Ciļņu saraksts"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Apgriezta secība"
-  },
-  "command.right_drives": {
-    "message": "Diski (labais panelis)"
   },
   "command.save_selection": {
     "message": "Saglabāt atlasi"

@@ -154,8 +154,8 @@ fn lacks(command: Command) -> Option<&'static str> {
     match command {
         Copy | Move | NewFolder | Delete | DeletePermanently | CopyToClipboard | CutToClipboard | PasteFromClipboard | RenameInPlace | NewTextFile
         | Undo | Redo | OperationQueue | SwapPanels | SwapPanelsAndTabs | TargetEqualsSource | OpenInLeftPanel
-        | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory | LeftDrives
-        | RightDrives | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
+        | OpenInRightPanel | GoToRoot | OpenInNewTab | OpenInOtherNewTab | CopyTabToOtherPanel | RenameTab | ListTabs | FolderHistory
+        | PathToCommandLine | NameToCommandLine | PathAndNameToCommandLine | AllFiles | Programs | AllWithExtension | OnlySelectedFiles
         | Pack | UnpackSpecificFiles | TestArchives | CreateChecksumFiles | VerifyChecksums | SplitFile | CombineFiles | CreateLink | ChangeAttributes
         | Properties | CalculateOccupiedSpace | AllFolderSizes | DownloadLink | CopyNamesToClipboard | CopyNamesWithPathToClipboard | CopyWithAllDetails
         | CopyWithPathAndDetails | SaveSelectionToFile | LoadSelectionFromFile | ActivityLog | ConnectToServer | About | Website
@@ -693,7 +693,7 @@ impl App {
         if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tools)) {
             return self.chose_tool(choice);
         }
-        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Drives(..) | List::Activity)) {
+        if matches!(self.chooser.as_ref().map(|chooser| &chooser.list), Some(List::Tabs | List::History(_) | List::Activity)) {
             return self.chose_listed(choice);
         }
         let name = |this: &Self, ix: usize| this.workspaces.list.get(ix).map(|workspace| workspace.name.clone()).unwrap_or_default();
@@ -1371,8 +1371,6 @@ impl App {
             Command::RenameTab => self.ask_tab_name(),
             Command::ListTabs => self.list_tabs(),
             Command::FolderHistory => self.folder_history(),
-            Command::LeftDrives => self.list_drives(0),
-            Command::RightDrives => self.list_drives(1),
             Command::PathToCommandLine => self.to_command_line(true, false),
             Command::NameToCommandLine => self.to_command_line(false, true),
             Command::PathAndNameToCommandLine => self.to_command_line(true, true),

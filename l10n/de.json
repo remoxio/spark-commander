@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Auswahl umkehren"
   },
-  "command.left_drives": {
-    "message": "Laufwerke (linkes Panel)"
-  },
   "command.list_tabs": {
     "message": "Liste der Tabs"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Umgekehrte Reihenfolge"
-  },
-  "command.right_drives": {
-    "message": "Laufwerke (rechtes Panel)"
   },
   "command.save_selection": {
     "message": "Auswahl speichern"

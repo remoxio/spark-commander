@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Inverser la sélection"
   },
-  "command.left_drives": {
-    "message": "Lecteurs (panneau gauche)"
-  },
   "command.list_tabs": {
     "message": "Liste des onglets"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Ordre inverse"
-  },
-  "command.right_drives": {
-    "message": "Lecteurs (panneau droit)"
   },
   "command.save_selection": {
     "message": "Enregistrer la sélection"

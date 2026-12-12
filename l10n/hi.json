@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "चयन उलटें"
   },
-  "command.left_drives": {
-    "message": "ड्राइव (बायां पैनल)"
-  },
   "command.list_tabs": {
     "message": "टैब की सूची"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "उल्टा क्रम"
-  },
-  "command.right_drives": {
-    "message": "ड्राइव (दायां पैनल)"
   },
   "command.save_selection": {
     "message": "चयन सेव करें"

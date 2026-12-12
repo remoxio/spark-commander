@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Inverteix la selecció"
   },
-  "command.left_drives": {
-    "message": "Unitats (plafó esquerre)"
-  },
   "command.list_tabs": {
     "message": "Llista de pestanyes"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Ordre invers"
-  },
-  "command.right_drives": {
-    "message": "Unitats (plafó dret)"
   },
   "command.save_selection": {
     "message": "Desa la selecció"

@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Inverter merking"
   },
-  "command.left_drives": {
-    "message": "Stasjoner (venstre panel)"
-  },
   "command.list_tabs": {
     "message": "Liste over faner"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Omvendt rekkefølge"
-  },
-  "command.right_drives": {
-    "message": "Stasjoner (høyre panel)"
   },
   "command.save_selection": {
     "message": "Lagre merking"

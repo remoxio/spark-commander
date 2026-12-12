@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Invertér markering"
   },
-  "command.left_drives": {
-    "message": "Drev (venstre panel)"
-  },
   "command.list_tabs": {
     "message": "Liste over faner"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Omvendt rækkefølge"
-  },
-  "command.right_drives": {
-    "message": "Drev (højre panel)"
   },
   "command.save_selection": {
     "message": "Gem markering"

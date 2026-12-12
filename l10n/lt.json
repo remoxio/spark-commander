@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Apversti žymėjimą"
   },
-  "command.left_drives": {
-    "message": "Diskai (kairysis skydelis)"
-  },
   "command.list_tabs": {
     "message": "Kortelių sąrašas"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Atvirkštine tvarka"
-  },
-  "command.right_drives": {
-    "message": "Diskai (dešinysis skydelis)"
   },
   "command.save_selection": {
     "message": "Įsiminti žymėjimą"

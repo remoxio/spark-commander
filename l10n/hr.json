@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Obrni odabir"
   },
-  "command.left_drives": {
-    "message": "Pogoni (lijeva ploča)"
-  },
   "command.list_tabs": {
     "message": "Popis kartica"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Obrnuti redoslijed"
-  },
-  "command.right_drives": {
-    "message": "Pogoni (desna ploča)"
   },
   "command.save_selection": {
     "message": "Spremi odabir"

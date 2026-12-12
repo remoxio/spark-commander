@@ -88,7 +88,6 @@ pub fn icon(command: Command) -> Option<Lucide> {
         GoForward => Lucide::ArrowRight,
         FolderHistory => Lucide::FolderClock,
         GoHome => Lucide::House,
-        LeftDrives | RightDrives => Lucide::HardDrive,
         Bookmarks => Lucide::Bookmark,
         BookmarkFolder => Lucide::BookmarkPlus,
         QuickOpen => Lucide::Zap,

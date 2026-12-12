@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Selectie omkeren"
   },
-  "command.left_drives": {
-    "message": "Stations (linkerpaneel)"
-  },
   "command.list_tabs": {
     "message": "Lijst met tabbladen"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Omgekeerde volgorde"
-  },
-  "command.right_drives": {
-    "message": "Stations (rechterpaneel)"
   },
   "command.save_selection": {
     "message": "Selectie opslaan"

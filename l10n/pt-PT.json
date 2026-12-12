@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Inverter seleção"
   },
-  "command.left_drives": {
-    "message": "Unidades (painel esquerdo)"
-  },
   "command.list_tabs": {
     "message": "Lista de separadores"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Ordem inversa"
-  },
-  "command.right_drives": {
-    "message": "Unidades (painel direito)"
   },
   "command.save_selection": {
     "message": "Guardar seleção"

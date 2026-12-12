@@ -662,9 +662,6 @@
   "command.invert_selection": {
     "message": "Odwróć zaznaczenie"
   },
-  "command.left_drives": {
-    "message": "Dyski (lewy panel)"
-  },
   "command.list_tabs": {
     "message": "Lista kart"
   },
@@ -781,9 +778,6 @@
   },
   "command.reversed_order": {
     "message": "Odwrócona kolejność"
-  },
-  "command.right_drives": {
-    "message": "Dyski (prawy panel)"
   },
   "command.save_selection": {
     "message": "Zapamiętaj zaznaczenie"
