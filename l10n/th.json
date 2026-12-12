@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "วันที่"
   },
+  "settings.editor.ask": {
+    "message": "ถามทุกครั้ง"
+  },
   "settings.editor.browse": {
     "message": "เรียกดู..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 บนรูปภาพ:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 บนเพลง:"
   },
   "settings.editor.title": {
     "message": "ตัวแก้ไขสำหรับ F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "ผลการค้นหา"
+  },
+  "tag_editor.dont_ask": {
+    "message": "ไม่ต้องถามอีก"
   },
   "tag_editor.open": {
     "message": "ตัวแก้ไขแท็ก"

@@ -53,7 +53,7 @@ use sc_core::details::Column;
 use sc_core::menu::{BUTTON_BAR, Command, Item, TAB_MENU, ToolbarItem};
 use sc_core::remote::Address;
 use sc_core::session::{Session, SideState, WindowPlace, Workspaces};
-use sc_core::settings::{self, Settings};
+use sc_core::settings::{self, Settings, TagsOrBinary};
 use sc_core::sidebar::SidebarTab;
 use sc_core::system::theme::{self, Appearance};
 use sc_core::{FileFilter, Panel, Sort, SortKey, Tabs, Typed, View, archive, edit, remote::mounts, ops, viewer::origin};
@@ -1197,9 +1197,20 @@ impl Commander {
         let Some(name) = taggable else {
             return self.open_file_as(how, false, window, cx);
         };
+        match *self.settings.editor.tags_or_binary(Path::new(&name)) {
+            TagsOrBinary::TagEditor => return self.open_file_as(how, true, window, cx),
+            TagsOrBinary::Binary => return self.open_file_as(how, false, window, cx),
+            TagsOrBinary::Ask => {}
+        }
         let commander = cx.entity().downgrade();
-        dialogs::tag_editor::ask(&name, window, cx, move |tags, window, cx| {
-            let _ = commander.update(cx, |this, cx| this.open_file_as(how, tags, window, cx));
+        dialogs::tag_editor::ask(&name.clone(), window, cx, move |tags, remember, window, cx| {
+            let _ = commander.update(cx, |this, cx| {
+                if remember {
+                    *this.settings.editor.tags_or_binary(Path::new(&name)) = if tags { TagsOrBinary::TagEditor } else { TagsOrBinary::Binary };
+                    this.save_settings(window, cx);
+                }
+                this.open_file_as(how, tags, window, cx)
+            });
         });
     }
 

@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Data"
   },
+  "settings.editor.ask": {
+    "message": "Pregunta cada vegada"
+  },
   "settings.editor.browse": {
     "message": "Navega..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 sobre una imatge:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 sobre una cançó:"
   },
   "settings.editor.title": {
     "message": "Editor per a F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Resultats de la cerca"
+  },
+  "tag_editor.dont_ask": {
+    "message": "No ho tornis a preguntar"
   },
   "tag_editor.open": {
     "message": "Editor d’etiquetes"

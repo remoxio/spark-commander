@@ -199,6 +199,9 @@ impl Form {
             (_, KeyCode::Down) => self.focus = forward,
             (_, KeyCode::Up) => self.focus = back,
             (Field::Check { on, .. }, KeyCode::Char(' ')) => *on = !*on,
+            // A question with a check box: Left and Right still choose the answer.
+            (Field::Check { .. }, KeyCode::Right) if !self.buttons.is_empty() => self.button = (self.button + 1) % self.buttons.len(),
+            (Field::Check { .. }, KeyCode::Left) if !self.buttons.is_empty() => self.button = (self.button + self.buttons.len() - 1) % self.buttons.len(),
             (Field::Choice { options, at, .. }, KeyCode::Right | KeyCode::Char(' ')) => *at = (*at + 1) % options.len().max(1),
             (Field::Choice { options, at, .. }, KeyCode::Left) => *at = (*at + options.len().max(1) - 1) % options.len().max(1),
             (Field::Text { input, .. }, _) => {
@@ -501,6 +504,13 @@ mod tests {
         assert_eq!(form.chosen(0), 0);
         let labels: Vec<String> = ["Overwrite", "Overwrite all", "Skip", "Skip all", "Rename", "Cancel"].map(String::from).to_vec();
         assert_eq!(button_rows(&labels, 56), [vec![0, 1, 2, 3], vec![4, 5]]);
+        // A question with a check box: Space ticks it, Left and Right still choose the answer.
+        let mut asked = Form::new("song.mp3").note("Tag Editor or binary?").check("Don't ask again", false).buttons(vec!["Tag Editor".into(), "As Binary".into(), "Cancel".into()]);
+        asked.key(&key(KeyCode::Char(' ')));
+        asked.key(&key(KeyCode::Right));
+        assert!(asked.checked(1));
+        assert_eq!((asked.button(), asked.key(&key(KeyCode::Left))), (1, Answer::Open));
+        assert_eq!((asked.button(), asked.key(&key(KeyCode::Enter))), (0, Answer::Ok));
     }
 
     #[test]

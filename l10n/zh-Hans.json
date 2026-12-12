@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "日期"
   },
+  "settings.editor.ask": {
+    "message": "每次询问"
+  },
   "settings.editor.browse": {
     "message": "浏览..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "在图片上按 F4："
+  },
+  "settings.editor.songs": {
+    "message": "在歌曲上按 F4："
   },
   "settings.editor.title": {
     "message": "F4 编辑器"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "搜索结果"
+  },
+  "tag_editor.dont_ask": {
+    "message": "不再询问"
   },
   "tag_editor.open": {
     "message": "标签编辑器"

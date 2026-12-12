@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Dată"
   },
+  "settings.editor.ask": {
+    "message": "Întrebați de fiecare dată"
+  },
   "settings.editor.browse": {
     "message": "Răsfoiți..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 pe o imagine:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 pe o melodie:"
   },
   "settings.editor.title": {
     "message": "Editor pentru F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Rezultatele căutării"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Nu mai întreba"
   },
   "tag_editor.open": {
     "message": "Editor de etichete"

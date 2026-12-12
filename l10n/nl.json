@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Datum"
   },
+  "settings.editor.ask": {
+    "message": "Elke keer vragen"
+  },
   "settings.editor.browse": {
     "message": "Bladeren..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 op een afbeelding:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 op een muzieknummer:"
   },
   "settings.editor.title": {
     "message": "Editor voor F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Zoekresultaten"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Niet meer vragen"
   },
   "tag_editor.open": {
     "message": "Tag-editor"

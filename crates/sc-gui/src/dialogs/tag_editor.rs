@@ -23,21 +23,28 @@ pub(crate) fn offered(name: &str) -> bool {
     tags::is_audio(Path::new(name)) || exif::is_picture(Path::new(name))
 }
 
-/// F4's question: the Tag Editor, or the file as binary in the editor.
-pub(crate) fn ask(name: &str, window: &mut Window, cx: &mut App, tagged: impl Fn(bool, &mut Window, &mut App) + 'static) {
+/// F4's question: the Tag Editor, or the file as binary in the editor; `tagged` is told which, and
+/// whether to ask no more.
+pub(crate) fn ask(name: &str, window: &mut Window, cx: &mut App, tagged: impl Fn(bool, bool, &mut Window, &mut App) + 'static) {
     use dialog_window::{Choice, Style};
+    use std::rc::Rc;
     let text = match tags::is_audio(Path::new(name)) {
         true => t!("tag_editor.ask_audio", name = name),
         false => t!("tag_editor.ask_picture", name = name),
     };
-    let tagged = std::rc::Rc::new(tagged);
-    let (tags, binary) = (tagged.clone(), tagged);
+    let ticked = Rc::new(std::cell::Cell::new(false));
+    let tagged = Rc::new(tagged);
+    let pick = |tags: bool| {
+        let (tagged, ticked) = (tagged.clone(), ticked.clone());
+        Rc::new(move |window: &mut Window, cx: &mut App| tagged(tags, ticked.get(), window, cx))
+    };
     let choices = vec![
-        Choice { label: t!("tag_editor.open"), style: Style::Primary, run: std::rc::Rc::new(move |window, cx| tags(true, window, cx)) },
-        Choice { label: t!("tag_editor.as_binary"), style: Style::Outline, run: std::rc::Rc::new(move |window, cx| binary(false, window, cx)) },
-        Choice { label: t!("tag_editor.cancel"), style: Style::Outline, run: std::rc::Rc::new(|_, _| {}) },
+        Choice { label: t!("tag_editor.open"), style: Style::Primary, run: pick(true) },
+        Choice { label: t!("tag_editor.as_binary"), style: Style::Outline, run: pick(false) },
+        Choice { label: t!("tag_editor.cancel"), style: Style::Outline, run: Rc::new(|_, _| {}) },
     ];
-    dialog_window::choose(name.to_owned(), None, text, choices, px(480.), window, cx);
+    let check = Some((t!("tag_editor.dont_ask"), ticked));
+    dialog_window::choose_with_check(name.to_owned(), None, text, check, choices, px(480.), window, cx);
 }
 
 /// The Tag Editor on `file`; a server's copy goes back once saved.

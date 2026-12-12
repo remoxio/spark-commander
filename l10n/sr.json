@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Датум"
   },
+  "settings.editor.ask": {
+    "message": "Питај сваки пут"
+  },
   "settings.editor.browse": {
     "message": "Прегледај..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 на слици:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 на песми:"
   },
   "settings.editor.title": {
     "message": "Уређивач за F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Резултати претраге"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Не питај поново"
   },
   "tag_editor.open": {
     "message": "Уређивач ознака"

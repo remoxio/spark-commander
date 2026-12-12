@@ -5371,6 +5371,10 @@
     "description": "Settings › Date: the box's title over how dates are shown.",
     "message": "Date"
   },
+  "settings.editor.ask": {
+    "description": "Settings › Edit/View › Editor for F4: a choice under \"F4 on a song:\" and \"F4 on a picture:\", beside Tag Editor and As Binary: F4 asks which, as before. Keep it short.",
+    "message": "Ask each time"
+  },
   "settings.editor.browse": {
     "description": "Settings › Edit/View › Editor: button that picks the editor's program; keep it short.",
     "message": "Browse..."
@@ -5394,6 +5398,14 @@
   "settings.editor.limit_unit": {
     "description": "Settings › Edit/View › Editor: the unit after the size field, megabytes; keep it short.",
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "description": "Settings › Edit/View › Editor for F4: the label over what F4 opens a picture (jpg, png…) in: Ask each time, Tag Editor (its EXIF data) or As Binary (the file itself in the text editor). F4 is the key.",
+    "message": "F4 on a picture:"
+  },
+  "settings.editor.songs": {
+    "description": "Settings › Edit/View › Editor for F4: the label over what F4 opens a song (mp3, flac…) in: Ask each time, Tag Editor (its tags) or As Binary (the file itself in the text editor). F4 is the key.",
+    "message": "F4 on a song:"
   },
   "settings.editor.title": {
     "description": "Settings › Edit/View: the box's title (F4 is the key).",
@@ -6154,6 +6166,10 @@
   "tabs.search_results": {
     "description": "A folder tab's title while it lists the files a search found. Keep it short.",
     "message": "Search results"
+  },
+  "tag_editor.dont_ask": {
+    "description": "Check box under F4's question on a song or a picture; ticked, the button then pressed (Tag Editor or As Binary) is what F4 opens such files in from now on, without asking; Settings › Edit/View › Editor for F4 changes it back.",
+    "message": "Don't ask again"
   },
   "tag_editor.open": {
     "message": "Tag Editor",

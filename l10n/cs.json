@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Datum"
   },
+  "settings.editor.ask": {
+    "message": "Pokaždé se zeptat"
+  },
   "settings.editor.browse": {
     "message": "Procházet..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 na obrázku:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 na skladbě:"
   },
   "settings.editor.title": {
     "message": "Editor pro F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Výsledky hledání"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Příště se neptat"
   },
   "tag_editor.open": {
     "message": "Editor tagů"

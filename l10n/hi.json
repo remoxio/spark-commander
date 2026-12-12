@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "तारीख"
   },
+  "settings.editor.ask": {
+    "message": "हर बार पूछें"
+  },
   "settings.editor.browse": {
     "message": "ब्राउज़ करें..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "तस्वीर पर F4:"
+  },
+  "settings.editor.songs": {
+    "message": "गाने पर F4:"
   },
   "settings.editor.title": {
     "message": "F4 के लिए एडिटर"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "खोज के नतीजे"
+  },
+  "tag_editor.dont_ask": {
+    "message": "फिर से न पूछें"
   },
   "tag_editor.open": {
     "message": "टैग एडिटर"

@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Ημερομηνία"
   },
+  "settings.editor.ask": {
+    "message": "Ερώτηση κάθε φορά"
+  },
   "settings.editor.browse": {
     "message": "Αναζήτηση..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 σε εικόνα:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 σε τραγούδι:"
   },
   "settings.editor.title": {
     "message": "Επεξεργαστής για το F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Αποτελέσματα αναζήτησης"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Να μην γίνει ξανά ερώτηση"
   },
   "tag_editor.open": {
     "message": "Επεξεργαστής ετικετών"

@@ -2,7 +2,7 @@
 
 use sc_core::dates::{self, Clock};
 use sc_core::menu::{self, Command};
-use sc_core::settings::{Settings, StartMode};
+use sc_core::settings::{Settings, StartMode, TagsOrBinary};
 use sc_core::system::shells;
 use sc_core::{l10n, t};
 
@@ -12,6 +12,11 @@ use crate::{App, Purpose, skin};
 const PAGES: usize = 7;
 const START_MODES: [StartMode; 4] = [StartMode::Text, StartMode::Binary, StartMode::Hex, StartMode::Auto];
 const CLOCKS: [Clock; 3] = [Clock::System, Clock::H24, Clock::H12];
+
+/// What F4 opens a song or a picture in, as `TagsOrBinary::ALL`.
+fn f4() -> Vec<String> {
+    vec![t!("settings.editor.ask"), t!("tag_editor.open"), t!("tag_editor.as_binary")]
+}
 
 fn page_name(page: usize) -> String {
     match page {
@@ -96,6 +101,8 @@ fn form(page: usize, settings: &Settings) -> Form {
                 .text(&format!("{} ({})", t!("settings.editor.limit"), t!("settings.editor.limit_unit")), &settings.editor.limit_mb.to_string(), Vec::new())
                 .text(&t!("settings.editor.external"), &settings.editor.external, Vec::new())
                 .check(&t!("scmd.settings.external_editor"), settings.scmd_external_editor)
+                .choice(&t!("settings.editor.songs"), f4(), TagsOrBinary::ALL.iter().position(|choice| *choice == settings.editor.songs).unwrap_or(0))
+                .choice(&t!("settings.editor.pictures"), f4(), TagsOrBinary::ALL.iter().position(|choice| *choice == settings.editor.pictures).unwrap_or(0))
         }
         4 => {
             let queue = &settings.queue;
@@ -150,6 +157,8 @@ fn put(page: usize, form: &Form, settings: &mut Settings) {
             }
             settings.editor.external = form.value(5).trim().to_owned();
             settings.scmd_external_editor = form.checked(6);
+            settings.editor.songs = TagsOrBinary::ALL[form.chosen(7).min(2)];
+            settings.editor.pictures = TagsOrBinary::ALL[form.chosen(8).min(2)];
         }
         // Empty is 0.
         4 => {
@@ -241,6 +250,13 @@ mod tests {
         app.key(key(KeyCode::Char('x')));
         app.key(key(KeyCode::Enter));
         assert_eq!(app.settings.viewer.text_width, Settings::default().viewer.text_width);
+        // Edit/View again: F4 on a song, the last field but one, to the Tag Editor.
+        app.key(key(KeyCode::Enter));
+        app.key(key(KeyCode::Up));
+        app.key(key(KeyCode::Up));
+        app.key(key(KeyCode::Right));
+        app.key(key(KeyCode::Enter));
+        assert_eq!((app.settings.editor.songs, app.settings.editor.pictures), (TagsOrBinary::TagEditor, TagsOrBinary::Ask));
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

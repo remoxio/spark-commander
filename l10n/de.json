@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Datum"
   },
+  "settings.editor.ask": {
+    "message": "Jedes Mal fragen"
+  },
   "settings.editor.browse": {
     "message": "Durchsuchen..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 bei einem Bild:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 bei einem Song:"
   },
   "settings.editor.title": {
     "message": "Editor für F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Suchergebnisse"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Nicht mehr fragen"
   },
   "tag_editor.open": {
     "message": "Tag-Editor"

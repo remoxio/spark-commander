@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Kuupäev"
   },
+  "settings.editor.ask": {
+    "message": "Küsi iga kord"
+  },
   "settings.editor.browse": {
     "message": "Sirvi..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 pildi peal:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 loo peal:"
   },
   "settings.editor.title": {
     "message": "Redaktor (F4)"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Otsingutulemused"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Ära küsi uuesti"
   },
   "tag_editor.open": {
     "message": "Siltide redaktor"

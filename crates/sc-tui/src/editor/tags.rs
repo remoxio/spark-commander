@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 
 use sc_core::edit::exif::{self, COMMON, Item};
 use sc_core::edit::tags::{self, Cover, Field, Tags};
+use sc_core::settings::{Settings, TagsOrBinary};
 use sc_core::t;
 use sc_core::viewer::origin::Upload;
 
@@ -55,17 +56,44 @@ impl App {
             true => t!("tag_editor.ask_audio", name = name),
             false => t!("tag_editor.ask_picture", name = name),
         };
-        let form = Form::new(name).note(&text).buttons(vec![t!("tag_editor.open"), t!("tag_editor.as_binary"), t!("tag_editor.cancel")]);
+        let form = Form::new(name)
+            .note(&text)
+            .check(&t!("tag_editor.dont_ask"), false)
+            .buttons(vec![t!("tag_editor.open"), t!("tag_editor.as_binary"), t!("tag_editor.cancel")]);
         let opened = Opened { path, title, upload, tags: None };
         self.form = Some((form, Purpose::Edit(Asked::Tags(Box::new(opened)))));
     }
 
+    /// The Tag Editor on `path`, unasked.
+    pub fn open_tags(&mut self, path: PathBuf, title: Option<String>, upload: Option<Upload>) {
+        self.tags_form(Opened { path, title, upload, tags: None })
+    }
+
+    /// "Don't ask again": F4 opens `path`'s kind as `choice` from now on, in the window too.
+    fn keep_tags_or_binary(&mut self, path: &Path, choice: TagsOrBinary) {
+        let saved = Settings::load().and_then(|mut fresh| {
+            *fresh.editor.tags_or_binary(path) = choice;
+            fresh.save()
+        });
+        match saved {
+            Ok(()) => *self.settings.editor.tags_or_binary(path) = choice,
+            Err(err) => self.say(t!("main.error.save_settings", err = err), true),
+        }
+    }
+
     pub fn tags_answered(&mut self, mut opened: Opened, form: &Form) {
         let Some(shown) = opened.tags.take() else {
-            return match form.button() {
-                0 => self.tags_form(opened),
-                1 => self.open_text_editor(Some(opened.path), opened.title, opened.upload),
-                _ => {}
+            let choice = match form.button() {
+                0 => TagsOrBinary::TagEditor,
+                1 => TagsOrBinary::Binary,
+                _ => return,
+            };
+            if form.checked(1) {
+                self.keep_tags_or_binary(&opened.path, choice);
+            }
+            return match choice {
+                TagsOrBinary::TagEditor => self.tags_form(opened),
+                _ => self.open_text_editor(Some(opened.path), opened.title, opened.upload),
             };
         };
         let written = match &shown {

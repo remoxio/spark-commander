@@ -17,7 +17,7 @@ use gpui_kit::component::{Icon, IconName, IndexPath};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenu, PopupMenuItem};
 use sc_core::dates::{self, Clock};
 use sc_core::menu::{self, ToolbarItem};
-use sc_core::settings::{AddonUpdates, FontChoice, PAGES, Settings, Blur, SidebarButton, SidebarLayout, SidebarOpacity, ToolbarStyle, TerminalOpacity, StartFont, StartMode};
+use sc_core::settings::{AddonUpdates, EditorSettings, FontChoice, PAGES, Settings, TagsOrBinary, Blur, SidebarButton, SidebarLayout, SidebarOpacity, ToolbarStyle, TerminalOpacity, StartFont, StartMode};
 use sc_core::system::theme::Appearance;
 use sc_core::t;
 
@@ -870,6 +870,21 @@ impl SettingsDialog {
                 })
                 .detach();
             }));
+        // F4 on a song or a picture: asked, or always the Tag Editor or the file as binary.
+        let f4 = |label: String, id: &'static str, at: TagsOrBinary, field: fn(&mut EditorSettings) -> &mut TagsOrBinary| {
+            v_flex().gap_2().child(label).child(
+                RadioGroup::vertical(id)
+                    .children([t!("settings.editor.ask"), t!("tag_editor.open"), t!("tag_editor.as_binary")])
+                    .selected_index(TagsOrBinary::ALL.iter().position(|&choice| choice == at))
+                    .on_click(cx.listener(move |this, ix: &usize, _, cx| {
+                        *field(&mut this.draft.editor) = TagsOrBinary::ALL[*ix];
+                        cx.notify();
+                    })),
+            )
+        };
+        let editor = &self.draft.editor;
+        let songs = f4(t!("settings.editor.songs"), "editor-songs", editor.songs, |editor| &mut editor.songs);
+        let pictures = f4(t!("settings.editor.pictures"), "editor-pictures", editor.pictures, |editor| &mut editor.pictures);
         GroupBox::new().outline().title(t!("settings.editor.title")).child(
             v_flex()
                 .gap_3()
@@ -895,7 +910,8 @@ impl SettingsDialog {
                                 .text_color(theme.muted_foreground)
                                 .child(t!("settings.editor.external_help")),
                         ),
-                ),
+                )
+                .child(h_flex().items_start().gap_8().child(songs).child(pictures)),
         )
     }
 

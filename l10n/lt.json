@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Data"
   },
+  "settings.editor.ask": {
+    "message": "Klausti kaskart"
+  },
   "settings.editor.browse": {
     "message": "Naršyti..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 ant paveikslėlio:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 ant dainos:"
   },
   "settings.editor.title": {
     "message": "F4 redaktorius"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Paieškos rezultatai"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Daugiau neklausti"
   },
   "tag_editor.open": {
     "message": "Žymų redaktorius"

@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Dato"
   },
+  "settings.editor.ask": {
+    "message": "Spørg hver gang"
+  },
   "settings.editor.browse": {
     "message": "Gennemse..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 på et billede:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 på en sang:"
   },
   "settings.editor.title": {
     "message": "Editor til F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Søgeresultater"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Spørg ikke igen"
   },
   "tag_editor.open": {
     "message": "Tag-editor"

@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "日付"
   },
+  "settings.editor.ask": {
+    "message": "毎回確認する"
+  },
   "settings.editor.browse": {
     "message": "参照..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "画像で F4："
+  },
+  "settings.editor.songs": {
+    "message": "曲で F4："
   },
   "settings.editor.title": {
     "message": "F4 のエディター"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "検索結果"
+  },
+  "tag_editor.dont_ask": {
+    "message": "今後は確認しない"
   },
   "tag_editor.open": {
     "message": "タグエディター"

@@ -14,7 +14,7 @@ use sc_core::edit::syntax::{Open, Syntax};
 use sc_core::edit::text_edit::{self, TextCase, TextEdit};
 use sc_core::edit::text_find::{Finder, Options};
 use sc_core::edit::{self, Loaded};
-use sc_core::settings::{EditorSettings, Settings};
+use sc_core::settings::{EditorSettings, Settings, TagsOrBinary};
 use sc_core::t;
 use sc_core::viewer::Query;
 use sc_core::system::elevate;
@@ -719,12 +719,16 @@ impl App {
     /// The editor on `path`, a song or a picture asking first for the Tag Editor; a server's copy goes back once it closes.
     pub fn open_editor(&mut self, path: Option<PathBuf>, title: Option<String>, upload: Option<Upload>) {
         match path {
-            Some(path) if tags::offered(&path) => self.ask_tags(path, title, upload),
+            Some(path) if tags::offered(&path) => match *self.settings.editor.tags_or_binary(&path) {
+                TagsOrBinary::Ask => self.ask_tags(path, title, upload),
+                TagsOrBinary::TagEditor => self.open_tags(path, title, upload),
+                TagsOrBinary::Binary => self.open_text_editor(Some(path), title, upload),
+            },
             path => self.open_text_editor(path, title, upload),
         }
     }
 
-    fn open_text_editor(&mut self, path: Option<PathBuf>, title: Option<String>, upload: Option<Upload>) {
+    pub(crate) fn open_text_editor(&mut self, path: Option<PathBuf>, title: Option<String>, upload: Option<Upload>) {
         let name = title.clone().or_else(|| path.as_ref().map(|path| path.display().to_string())).unwrap_or_default();
         match Editor::open(path.clone(), title, self.settings.editor.clone()) {
             Ok(mut editor) => {

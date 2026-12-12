@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Ngày"
   },
+  "settings.editor.ask": {
+    "message": "Hỏi mỗi lần"
+  },
   "settings.editor.browse": {
     "message": "Duyệt..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 trên hình ảnh:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 trên bài hát:"
   },
   "settings.editor.title": {
     "message": "Trình soạn thảo cho F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Kết quả tìm kiếm"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Không hỏi lại"
   },
   "tag_editor.open": {
     "message": "Trình sửa thẻ"

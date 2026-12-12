@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Tanggal"
   },
+  "settings.editor.ask": {
+    "message": "Tanya setiap kali"
+  },
   "settings.editor.browse": {
     "message": "Telusuri..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 pada gambar:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 pada lagu:"
   },
   "settings.editor.title": {
     "message": "Editor untuk F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Hasil pencarian"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Jangan tanya lagi"
   },
   "tag_editor.open": {
     "message": "Editor Tag"

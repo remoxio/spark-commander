@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Datums"
   },
+  "settings.editor.ask": {
+    "message": "Jautāt katru reizi"
+  },
   "settings.editor.browse": {
     "message": "Pārlūkot..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 uz attēla:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 uz dziesmas:"
   },
   "settings.editor.title": {
     "message": "Redaktors taustiņam F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Meklēšanas rezultāti"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Vairs nejautāt"
   },
   "tag_editor.open": {
     "message": "Tagu redaktors"

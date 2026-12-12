@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Dato"
   },
+  "settings.editor.ask": {
+    "message": "Spør hver gang"
+  },
   "settings.editor.browse": {
     "message": "Bla gjennom..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 på et bilde:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 på en sang:"
   },
   "settings.editor.title": {
     "message": "Redigeringsprogram for F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Søkeresultater"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Ikke spør igjen"
   },
   "tag_editor.open": {
     "message": "Taggredigering"

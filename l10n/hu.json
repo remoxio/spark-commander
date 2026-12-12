@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Dátum"
   },
+  "settings.editor.ask": {
+    "message": "Mindig kérdezzen"
+  },
   "settings.editor.browse": {
     "message": "Tallózás..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 képen:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 dalon:"
   },
   "settings.editor.title": {
     "message": "Szerkesztő (F4)"
@@ -4615,6 +4624,9 @@
   },
   "tabs.search_results": {
     "message": "Keresési eredmények"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Ne kérdezz rá többé"
   },
   "tag_editor.open": {
     "message": "Címkeszerkesztő"

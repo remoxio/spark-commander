@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Дата"
   },
+  "settings.editor.ask": {
+    "message": "Питати щоразу"
+  },
   "settings.editor.browse": {
     "message": "Огляд..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "МБ"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 на зображенні:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 на пісні:"
   },
   "settings.editor.title": {
     "message": "Редактор для F4"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Результати пошуку"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Більше не питати"
   },
   "tag_editor.open": {
     "message": "Редактор тегів"

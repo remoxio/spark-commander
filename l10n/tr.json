@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Tarih"
   },
+  "settings.editor.ask": {
+    "message": "Her seferinde sor"
+  },
   "settings.editor.browse": {
     "message": "Gözat..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "MB"
+  },
+  "settings.editor.pictures": {
+    "message": "Resimde F4:"
+  },
+  "settings.editor.songs": {
+    "message": "Şarkıda F4:"
   },
   "settings.editor.title": {
     "message": "F4 düzenleyicisi"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Arama sonuçları"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Bir daha sorma"
   },
   "tag_editor.open": {
     "message": "Etiket Düzenleyici"

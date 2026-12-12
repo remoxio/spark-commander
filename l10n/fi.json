@@ -4028,6 +4028,9 @@
   "settings.date.title": {
     "message": "Päiväys"
   },
+  "settings.editor.ask": {
+    "message": "Kysy joka kerta"
+  },
   "settings.editor.browse": {
     "message": "Selaa..."
   },
@@ -4045,6 +4048,12 @@
   },
   "settings.editor.limit_unit": {
     "message": "Mt"
+  },
+  "settings.editor.pictures": {
+    "message": "F4 kuvan kohdalla:"
+  },
+  "settings.editor.songs": {
+    "message": "F4 kappaleen kohdalla:"
   },
   "settings.editor.title": {
     "message": "F4:n editori"
@@ -4606,6 +4615,9 @@
   },
   "tabs.search_results": {
     "message": "Hakutulokset"
+  },
+  "tag_editor.dont_ask": {
+    "message": "Älä kysy uudelleen"
   },
   "tag_editor.open": {
     "message": "Tunnisteeditori"

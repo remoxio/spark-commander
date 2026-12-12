@@ -230,6 +230,32 @@ pub struct EditorSettings {
     /// Where the file shows none of its own (`text_edit::detect_indent`).
     pub tab_size: usize,
     pub hard_tabs: bool,
+    /// F4 on a song, and on a picture.
+    pub songs: TagsOrBinary,
+    pub pictures: TagsOrBinary,
+}
+
+/// What F4 opens a song or a picture in: asked each time, or always one.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TagsOrBinary {
+    #[default]
+    Ask,
+    TagEditor,
+    Binary,
+}
+
+impl TagsOrBinary {
+    pub const ALL: [Self; 3] = [Self::Ask, Self::TagEditor, Self::Binary];
+}
+
+impl EditorSettings {
+    /// The F4 choice for `file`'s kind: a song's, else a picture's.
+    pub fn tags_or_binary(&mut self, file: &std::path::Path) -> &mut TagsOrBinary {
+        match crate::edit::tags::is_audio(file) {
+            true => &mut self.songs,
+            false => &mut self.pictures,
+        }
+    }
 }
 
 impl Default for EditorSettings {
@@ -249,6 +275,8 @@ impl Default for EditorSettings {
             folding: true,
             tab_size: 4,
             hard_tabs: false,
+            songs: TagsOrBinary::Ask,
+            pictures: TagsOrBinary::Ask,
         }
     }
 }
