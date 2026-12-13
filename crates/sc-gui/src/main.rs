@@ -22,6 +22,7 @@ mod remote;
 mod search_window;
 mod sidebar;
 mod sync_window;
+mod usage_window;
 #[cfg(debug_assertions)]
 mod style_preview;
 mod terminal;
@@ -88,7 +89,7 @@ actions!(
 include!(concat!(env!("OUT_DIR"), "/material_icons.rs"));
 
 // Lucide icons beyond GPUI Kit's own set.
-gpui_kit::assets::icon_assets!(ExtraIcons, [Bookmark, HardDrive, Eject, FolderClock, Wrench, SquareTerminal, Layers, PanelsTopLeft, Type, CalendarClock, Languages, FilePen, Puzzle, Server, Smartphone, Tablet, Laptop, Monitor, Tv, Usb, Menu, Cloud, CaseSensitive, WholeWord, Regex, Replace, ReplaceAll, CaseUpper, SquareDashedText, X, Funnel, Link, Pencil, FilePlus, FolderPlus, FolderInput, TextCursorInput, Trash, Diff, Package, PackageOpen, Split, Merge, Hash, ShieldCheck, LogOut, ListChecks, Scissors, ClipboardPaste, House, BookmarkPlus, Zap, FolderSync, GitCompareArrows, ListOrdered, ScrollText, ArrowLeftRight, Equal, Keyboard, Unplug, Rows2, Columns3, List, LayoutGrid, ListTree, Link2, FolderTree, PanelTop, KeyRound, Terminal, Lock, Download, Clock, AudioLines, Music, Files,
+gpui_kit::assets::icon_assets!(ExtraIcons, [Bookmark, HardDrive, Eject, FolderClock, Wrench, SquareTerminal, Layers, PanelsTopLeft, Type, CalendarClock, Languages, FilePen, Puzzle, Server, Smartphone, Tablet, Laptop, Monitor, Tv, Usb, Menu, Cloud, CaseSensitive, WholeWord, Regex, Replace, ReplaceAll, CaseUpper, SquareDashedText, X, Funnel, Link, Pencil, FilePlus, FolderPlus, FolderInput, TextCursorInput, Trash, Diff, Package, PackageOpen, Split, Merge, Hash, ShieldCheck, LogOut, ListChecks, Scissors, ClipboardPaste, House, BookmarkPlus, Zap, FolderSync, GitCompareArrows, ListOrdered, ScrollText, ArrowLeftRight, Equal, Keyboard, Unplug, Rows2, Columns3, List, LayoutGrid, ListTree, Link2, FolderTree, PanelTop, KeyRound, Terminal, Lock, Download, Clock, AudioLines, Music, Files, Pause, Play, LayoutDashboard,
     // Every menu command's, a toolbar button's.
     SquareArrowOutUpRight, CircleFadingArrowUp, FileX, FileCog, Calculator, PackageCheck, AppWindow, FileSliders, SquareCheck, ListPlus, ListMinus, ListX, Contrast, FileStack, Save, RotateCcw, FileDown, FileUp, ClipboardList, ClipboardCopy, ClipboardType, ClipboardPenLine, CalendarArrowUp, Binary, FunnelPlus, ListFilter, ArrowDownAZ, FileType, ArrowDownWideNarrow, Shuffle, ArrowUpDown, PanelTopOpen, SquareX, CopyMinus, SquareStack, LayersPlus, CopyPlus, Layers2, FolderRoot, BookMarked, FolderSearch, TextSearch, GitBranch, Repeat, BadgeInfo, PencilLine, SquareArrowRight, ArrowLeftToLine, ArrowRightToLine, FolderOutput, FolderCode, FileCode, FileTerminal, SquareCheckBig,
     // Submenus' toolbar buttons'.
@@ -235,7 +236,7 @@ const REPEAT: Duration = Duration::from_millis(1200);
 /// The path title's height, typing a path or not.
 const PATH_HEIGHT: Pixels = px(30.);
 /// Each column's first width, in `Column::ALL`'s order; kept whatever the window or sidebar do.
-const COLUMN_WIDTHS: [f32; 10] = [240., 56., 100., 132., 92., 132., 90., 150., 100., 64.];
+const COLUMN_WIDTHS: [f32; Column::ALL.len()] = [240., 56., 100., 132., 92., 132., 90., 150., 100., 64., 80.];
 const COLUMN_MIN: f32 = 24.;
 /// Row and header padding plus border, left of Name and right of Attr.
 const ROW_INSET: Pixels = px(5.);
@@ -376,6 +377,7 @@ fn main() {
         search_window::bind_keys(cx);
         dialogs::dialog_window::bind_keys(cx);
         sync_window::bind_keys(cx);
+        usage_window::bind_keys(cx);
         editor::bind_keys(cx);
         terminal::bind_keys(cx);
         addons::init(cx);
@@ -691,10 +693,11 @@ struct Commander {
     _appearance: Subscription,
     command: Entity<InputState>,
     /// Each column's width, both panels', in `Column::ALL`'s order.
-    widths: [f32; 10],
+    widths: [f32; Column::ALL.len()],
     /// Full view's columns, Name first, in `Column::ALL`'s order.
     shown_columns: Vec<Column>,
     details: panel::details::DetailsCache,
+    git: panel::details::GitCache,
     /// The left panel's share of the width.
     split: f32,
     _quit: Subscription,
@@ -899,6 +902,7 @@ impl Commander {
                 false => Column::ALL.into_iter().filter(|&column| column == Column::Name || column.offered() && session.shown_columns.contains(&column)).collect(),
             },
             details: panel::details::DetailsCache::start(cx),
+            git: panel::details::GitCache::start(cx),
             split: match session.split {
                 split if (0.15..=0.85).contains(&split) => split,
                 _ => 0.5,
@@ -2805,6 +2809,7 @@ impl Commander {
     fn render_row(&mut self, ix: usize, row: usize, cx: &mut Context<Self>) -> Stateful<Div> {
         let widths: Vec<(Column, Pixels)> = self.shown_columns.iter().map(|&column| (column, self.column_width(column, cx))).collect();
         let details = widths.iter().any(|(column, _)| column.is_detail()).then(|| self.details_of(ix, row)).flatten();
+        let git = widths.iter().any(|(column, _)| *column == Column::Git).then(|| self.git_of(ix)).flatten();
         let panel = self.panels[ix].tabs.current();
         let entry = &panel.entries()[row];
         let icon = self.entry_icon(ix, entry, px(16.), cx);
@@ -2830,8 +2835,10 @@ impl Commander {
                     .into_any_element(),
             ], false),
         };
+        let mark = git.as_ref().filter(|_| !entry.is_parent()).and_then(|marks| marks.get(&entry.name));
         let others = widths[1..].iter().filter(|(column, _)| !(renaming && *column == Column::Ext)).map(|&(column, width)| {
             let text: SharedString = match column {
+                Column::Git => mark.map(sc_core::git::Mark::text).unwrap_or_default().into(),
                 Column::Ext => extension.clone().into(),
                 Column::Size => panel.size_text(entry).into(),
                 Column::Date => entry.modified_text().into(),
@@ -2839,7 +2846,8 @@ impl Commander {
                 column => details.as_ref().map(|details| details.text(column)).unwrap_or_default().into(),
             };
             let right = matches!(column, Column::Size | Column::Length);
-            div().w(width).flex_none().px_1().truncate().when(right, |el| el.text_right()).child(text).into_any_element()
+            let colour = (column == Column::Git).then(|| mark.map(|mark| git_colour(mark, cx))).flatten();
+            div().w(width).flex_none().px_1().truncate().when(right, |el| el.text_right()).when_some(colour, |el, colour| el.text_color(colour)).child(text).into_any_element()
         });
         let cells: Vec<AnyElement> = cells.into_iter().chain(others).collect();
         self.entry_base(ix, row, true, cx)
@@ -2861,6 +2869,16 @@ impl Commander {
             Column::Date | Column::Created => width.max(date_fits(cx)),
             _ => width,
         }
+    }
+
+    /// The panel's Git marks, once read; none on a server, in an archive or search results, or outside a repository.
+    fn git_of(&mut self, ix: usize) -> Option<std::rc::Rc<sc_core::git::Marks>> {
+        let panel = self.panels[ix].tabs.current();
+        if panel.remote().is_some() || panel.in_archive() || panel.is_found() {
+            return None;
+        }
+        let (folder, listing) = (panel.folder().to_owned(), panel.listing());
+        self.git.get(folder, listing)
     }
 
     /// The further columns' details, once read; none on a server, in an archive, or for `..`.
@@ -3086,6 +3104,7 @@ impl Render for Commander {
                     Command::Search => this.find_files(false, window, cx),
                     Command::SearchInSeparateProcess => this.find_files(true, window, cx),
                     Command::SynchronizeDirs => this.synchronize_dirs(window, cx),
+                    Command::DiskUsage => this.disk_usage(window, cx),
                     Command::ManageTools => this.manage_tools(window, cx),
                     Command::AssociateWith => this.associate_with(window, cx),
                     Command::InternalAssociations => this.internal_associations(window, cx),
@@ -3419,6 +3438,18 @@ pub(crate) fn toolbar_styles() -> Vec<(settings::ToolbarStyle, String)> {
     styles
 }
 
+/// A Git mark's colour: changes as warnings, new files as successes, conflicts as dangers.
+fn git_colour(mark: sc_core::git::Mark, cx: &App) -> Hsla {
+    use sc_core::git::Mark;
+    let theme = cx.theme();
+    match mark {
+        Mark::Ignored => theme.muted_foreground,
+        Mark::New | Mark::Added => theme.success,
+        Mark::Modified => theme.warning,
+        Mark::Conflict => theme.danger,
+    }
+}
+
 /// A column's header: id, title, sort key (none for the further ones), right-aligned.
 fn column_heading(column: Column) -> (&'static str, String, Option<SortKey>, bool) {
     use sc_core::t;
@@ -3433,6 +3464,7 @@ fn column_heading(column: Column) -> (&'static str, String, Option<SortKey>, boo
         Column::Type => ("Type", t!("panel.column.type"), None, false),
         Column::Dimensions => ("Dimensions", t!("panel.column.dimensions"), None, false),
         Column::Length => ("Length", t!("panel.column.length"), None, true),
+        Column::Git => ("Git", t!("panel.column.git"), None, false),
     }
 }
 

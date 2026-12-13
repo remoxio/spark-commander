@@ -110,6 +110,10 @@ fn form(page: usize, settings: &Settings) -> Form {
                 .note(&t!("settings.queue.clear_after_note"))
                 .text(&format!("{} ({})", t!("settings.queue.download_limit"), t!("settings.queue.download_limit_unit")), &queue.download_limit_kb.to_string(), Vec::new())
                 .note(&t!("settings.queue.download_limit_help"))
+                .text(&format!("{} ({})", t!("settings.queue.copy_limit"), t!("settings.queue.download_limit_unit")), &queue.copy_limit_kb.to_string(), Vec::new())
+                .note(&t!("settings.queue.copy_limit_help"))
+                .check(&t!("transfer.verify"), queue.verify)
+                .note(&t!("settings.queue.verify_help"))
         }
         _ => {
             let default = t!("settings.shell.default", shell = shells::default_name());
@@ -164,6 +168,8 @@ fn put(page: usize, form: &Form, settings: &mut Settings) {
         4 => {
             settings.queue.clear_after_minutes = form.value(0).trim().parse().unwrap_or(0);
             settings.queue.download_limit_kb = number(2).unwrap_or(0);
+            settings.queue.copy_limit_kb = number(4).unwrap_or(0);
+            settings.queue.verify = form.checked(6);
         }
         _ => settings.terminal_shell = shells().into_iter().nth(form.chosen(0)).flatten(),
     }

@@ -18,16 +18,18 @@ pub enum Column {
     Type,
     Dimensions,
     Length,
+    /// What `git status` says, in a repository's work tree.
+    Git,
 }
 
 impl Column {
-    pub const ALL: [Column; 10] = [Column::Name, Column::Ext, Column::Size, Column::Date, Column::Attr, Column::Created, Column::Owner, Column::Type, Column::Dimensions, Column::Length];
+    pub const ALL: [Column; 11] = [Column::Name, Column::Ext, Column::Size, Column::Date, Column::Attr, Column::Created, Column::Owner, Column::Type, Column::Dimensions, Column::Length, Column::Git];
     /// Shown at first.
     pub const USUAL: [Column; 5] = [Column::Name, Column::Ext, Column::Size, Column::Date, Column::Attr];
 
     /// Read with `details`, not with the folder.
     pub fn is_detail(self) -> bool {
-        self >= Column::Created
+        self >= Column::Created && self != Column::Git
     }
 
     /// Offered on this system: Windows has no owner here, as Properties shows none.

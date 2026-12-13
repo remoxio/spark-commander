@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Vom Server trennen"
   },
+  "command.disk_usage": {
+    "message": "Speicherbelegung..."
+  },
   "command.download_link": {
     "message": "Von Link herunterladen..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "noch {time}"
   },
+  "operations.job.pause": {
+    "message": "Pausieren"
+  },
+  "operations.job.paused": {
+    "message": "Pausiert"
+  },
+  "operations.job.resume": {
+    "message": "Fortsetzen"
+  },
   "operations.job.running": {
     "message": "Läuft"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Nach oben"
+  },
+  "operations.menu.pause": {
+    "message": "Pausieren"
+  },
+  "operations.menu.resume": {
+    "message": "Fortsetzen"
   },
   "operations.settings_tooltip": {
     "message": "Einstellungen der Warteschlange"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "kann nicht in sich selbst kopiert werden"
+  },
+  "ops.error.verify_failed": {
+    "message": "Die Kopie weicht beim erneuten Lesen vom Original ab und wurde daher nicht behalten."
   },
   "ops.exists_already": {
     "message": "{name} existiert bereits"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Erw."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Länge"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Suchergebnisse:"
   },
+  "panel.git.added": {
+    "message": "Hinzugefügt"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Ignoriert"
+  },
+  "panel.git.modified": {
+    "message": "Geändert"
+  },
+  "panel.git.new": {
+    "message": "Neu"
+  },
   "panel.new_text_file.label": {
     "message": "Dateiname, wird im Editor geöffnet:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Archiv wird geöffnet"
+  },
+  "panel.paste.image_name": {
+    "message": "Eingefügtes Bild"
+  },
+  "panel.paste.text_name": {
+    "message": "Eingefügter Text"
   },
   "panel.quick_filter.hint": {
     "message": "blendet Nichtpassendes aus; Escape zeigt alles"
@@ -3456,7 +3501,7 @@
     "message": "Gruppe abwählen"
   },
   "scmd.jobs.keys": {
-    "message": "Entf Abbrechen  Strg+↑↓ Verschieben  C Erledigte entfernen  Esc Schließen"
+    "message": "Entf Abbrechen  P Pausieren  Strg+↑↓ Verschieben  C Erledigte entfernen  Esc Schließen"
   },
   "scmd.key_bar.copy": {
     "message": "Kopier"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "Minuten"
   },
+  "settings.queue.copy_limit": {
+    "message": "Kopier-Limit"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopien und Verschiebungen auf diesem Computer sowie Uploads auf Server; auch laufende. 0: kein Limit."
+  },
   "settings.queue.download_limit": {
     "message": "Download-Limit"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Auch für abgelegte oder eingefügte Dateien. Es dauert länger: Jede Kopie wird erneut von der Festplatte gelesen, nicht aus dem Cache des Systems."
   },
   "settings.shell.default": {
     "message": "Standard: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Verschieben"
   },
+  "transfer.verify": {
+    "message": "Überprüfen: jede Kopie erneut lesen und vergleichen"
+  },
   "update.download": {
     "message": "Herunterladen"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} ist erschienen; dies ist {current}."
+  },
+  "usage.counting": {
+    "message": "Wird gezählt… Dateien: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "„Speicherbelegung“ funktioniert mit Ordnern dieses Computers, nicht auf Servern, in Archiven oder in Suchergebnissen."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Kein Ordner."
+  },
+  "usage.error.scan": {
+    "message": "Lesen fehlgeschlagen: {err}"
+  },
+  "usage.others": {
+    "message": "Weitere Dateien: {count}"
+  },
+  "usage.rescan": {
+    "message": "Erneut einlesen"
+  },
+  "usage.show_in_panel": {
+    "message": "Im Panel anzeigen"
+  },
+  "usage.stop": {
+    "message": "Stopp"
+  },
+  "usage.stopped": {
+    "message": "Angehalten."
+  },
+  "usage.title": {
+    "message": "Speicherbelegung: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Dateien: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Ordner, die nicht gelesen werden konnten: {count}"
+  },
+  "usage.up": {
+    "message": "Eine Ebene höher"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 zeigt die Datei als Text."

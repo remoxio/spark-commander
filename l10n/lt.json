@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Atsijungti nuo serverio"
   },
+  "command.disk_usage": {
+    "message": "Disko naudojimas..."
+  },
   "command.download_link": {
     "message": "Atsisiųsti iš nuorodos..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Liko {time}"
   },
+  "operations.job.pause": {
+    "message": "Pristabdyti"
+  },
+  "operations.job.paused": {
+    "message": "Pristabdyta"
+  },
+  "operations.job.resume": {
+    "message": "Tęsti"
+  },
   "operations.job.running": {
     "message": "Vykdoma"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Perkelti aukštyn"
+  },
+  "operations.menu.pause": {
+    "message": "Pristabdyti"
+  },
+  "operations.menu.resume": {
+    "message": "Tęsti"
   },
   "operations.settings_tooltip": {
     "message": "Operacijų eilės nustatymai"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "negalima kopijuoti į save patį"
+  },
+  "ops.error.verify_failed": {
+    "message": "Iš naujo nuskaityta kopija skiriasi nuo originalo, todėl ji nebuvo išsaugota."
   },
   "ops.exists_already": {
     "message": "{name} jau yra"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Plėt."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Trukmė"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Paieškos rezultatai:"
   },
+  "panel.git.added": {
+    "message": "Pridėtas"
+  },
+  "panel.git.conflict": {
+    "message": "Konfliktas"
+  },
+  "panel.git.ignored": {
+    "message": "Nepaisomas"
+  },
+  "panel.git.modified": {
+    "message": "Pakeistas"
+  },
+  "panel.git.new": {
+    "message": "Naujas"
+  },
   "panel.new_text_file.label": {
     "message": "Failo pavadinimas (atsidarys redaktoriuje):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Atidaromas archyvas"
+  },
+  "panel.paste.image_name": {
+    "message": "Įklijuotas paveikslėlis"
+  },
+  "panel.paste.text_name": {
+    "message": "Įklijuotas tekstas"
   },
   "panel.quick_filter.hint": {
     "message": "slepia tai, kas neatitinka; Escape rodo viską"
@@ -3456,7 +3501,7 @@
     "message": "Atžymėti grupę"
   },
   "scmd.jobs.keys": {
-    "message": "Del Atšaukti  Ctrl+↑↓ Perkelti  C Išvalyti baigtas  Esc Uždaryti"
+    "message": "Del Atšaukti  P Pristabdyti  Ctrl+↑↓ Perkelti  C Išvalyti baigtas  Esc Uždaryti"
   },
   "scmd.key_bar.copy": {
     "message": "Kopij."
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "min."
   },
+  "settings.queue.copy_limit": {
+    "message": "Kopijavimo greičio riba"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopijavimas ir perkėlimas šiame kompiuteryje bei įkėlimas į serverius, taip pat jau vykdomi. 0: be ribos."
+  },
   "settings.queue.download_limit": {
     "message": "Atsisiuntimo greičio riba"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Taip pat numestiems ar įklijuotiems failams. Užtrunka ilgiau: kiekviena kopija iš naujo nuskaitoma iš disko, o ne iš sistemos podėlio."
   },
   "settings.shell.default": {
     "message": "Numatytasis: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Perkelti"
   },
+  "transfer.verify": {
+    "message": "Tikrinti: iš naujo nuskaityti kiekvieną kopiją ir palyginti"
+  },
   "update.download": {
     "message": "Atsisiųsti"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Išleista Spark Commander {version}; ši versija – {current}."
+  },
+  "usage.counting": {
+    "message": "Skaičiuojama… Failai: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Disko naudojimas veikia su šio kompiuterio aplankais, o ne serveriuose, archyvuose ar paieškos rezultatuose."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Tai ne aplankas."
+  },
+  "usage.error.scan": {
+    "message": "Nepavyko nuskaityti: {err}"
+  },
+  "usage.others": {
+    "message": "Kiti failai: {count}"
+  },
+  "usage.rescan": {
+    "message": "Nuskaityti iš naujo"
+  },
+  "usage.show_in_panel": {
+    "message": "Rodyti skydelyje"
+  },
+  "usage.stop": {
+    "message": "Stabdyti"
+  },
+  "usage.stopped": {
+    "message": "Sustabdyta."
+  },
+  "usage.title": {
+    "message": "Disko naudojimas: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Failai: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Nenuskaityti aplankai: {count}"
+  },
+  "usage.up": {
+    "message": "Vienu aplanku aukštyn"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 parodo failą kaip tekstą."

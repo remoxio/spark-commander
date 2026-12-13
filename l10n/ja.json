@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "サーバーから切断"
   },
+  "command.disk_usage": {
+    "message": "ディスク使用量..."
+  },
   "command.download_link": {
     "message": "リンクからダウンロード..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "残り {time}"
   },
+  "operations.job.pause": {
+    "message": "一時停止"
+  },
+  "operations.job.paused": {
+    "message": "一時停止中"
+  },
+  "operations.job.resume": {
+    "message": "再開"
+  },
   "operations.job.running": {
     "message": "実行中"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "上へ移動"
+  },
+  "operations.menu.pause": {
+    "message": "一時停止"
+  },
+  "operations.menu.resume": {
+    "message": "再開"
   },
   "operations.settings_tooltip": {
     "message": "操作キューの設定"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "それ自体の中にはコピーできません"
+  },
+  "ops.error.verify_failed": {
+    "message": "読み直したコピーが元のファイルと一致しないため、コピーは残しませんでした。"
   },
   "ops.exists_already": {
     "message": "{name} はすでに存在します"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "拡張子"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "長さ"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "検索結果："
   },
+  "panel.git.added": {
+    "message": "追加"
+  },
+  "panel.git.conflict": {
+    "message": "競合"
+  },
+  "panel.git.ignored": {
+    "message": "無視"
+  },
+  "panel.git.modified": {
+    "message": "変更"
+  },
+  "panel.git.new": {
+    "message": "新規"
+  },
   "panel.new_text_file.label": {
     "message": "ファイル名（エディターで開きます）："
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "アーカイブを開いています"
+  },
+  "panel.paste.image_name": {
+    "message": "貼り付けた画像"
+  },
+  "panel.paste.text_name": {
+    "message": "貼り付けたテキスト"
   },
   "panel.quick_filter.hint": {
     "message": "一致しない項目を非表示。Escape ですべて表示"
@@ -3456,7 +3501,7 @@
     "message": "グループの選択解除"
   },
   "scmd.jobs.keys": {
-    "message": "Del 中止  Ctrl+↑↓ 移動  C 完了分を消去  Esc 閉じる"
+    "message": "Del 中止  P 一時停止  Ctrl+↑↓ 移動  C 完了分を消去  Esc 閉じる"
   },
   "scmd.key_bar.copy": {
     "message": "コピー"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "分"
   },
+  "settings.queue.copy_limit": {
+    "message": "コピー速度の上限"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "このコンピューター上のコピーと移動、およびサーバーへのアップロードに適用されます（実行中のものも含む）。0：無制限。"
+  },
   "settings.queue.download_limit": {
     "message": "ダウンロード速度の上限"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "ドロップや貼り付けでコピーしたファイルにも適用されます。各コピーをシステムのキャッシュではなくディスクから読み直すため、時間が長くかかります。"
   },
   "settings.shell.default": {
     "message": "デフォルト：{shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "移動"
   },
+  "transfer.verify": {
+    "message": "検証：各コピーを読み直して比較する"
+  },
   "update.download": {
     "message": "ダウンロード"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} が公開されました（このバージョンは {current}）。"
+  },
+  "usage.counting": {
+    "message": "集計中… ファイル：{files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "ディスク使用量は、このコンピューター上のフォルダーでのみ使えます。サーバー、アーカイブ内、検索結果では使えません。"
+  },
+  "usage.error.not_a_folder": {
+    "message": "フォルダーではありません。"
+  },
+  "usage.error.scan": {
+    "message": "読み取れませんでした：{err}"
+  },
+  "usage.others": {
+    "message": "その他のファイル：{count}"
+  },
+  "usage.rescan": {
+    "message": "再読み込み"
+  },
+  "usage.show_in_panel": {
+    "message": "パネルに表示"
+  },
+  "usage.stop": {
+    "message": "停止"
+  },
+  "usage.stopped": {
+    "message": "停止しました。"
+  },
+  "usage.title": {
+    "message": "ディスク使用量：{folder}"
+  },
+  "usage.total": {
+    "message": "{size} · ファイル：{files}"
+  },
+  "usage.unreadable": {
+    "message": "読み取れなかったフォルダー：{count}"
+  },
+  "usage.up": {
+    "message": "1 つ上のフォルダー"
   },
   "viewer.as_text_hint": {
     "message": "{err}。1 キーでファイルをテキストとして表示します。"

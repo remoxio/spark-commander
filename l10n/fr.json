@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Se déconnecter du serveur"
   },
+  "command.disk_usage": {
+    "message": "Utilisation du disque..."
+  },
   "command.download_link": {
     "message": "Télécharger depuis un lien..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} restant"
   },
+  "operations.job.pause": {
+    "message": "Mettre en pause"
+  },
+  "operations.job.paused": {
+    "message": "En pause"
+  },
+  "operations.job.resume": {
+    "message": "Reprendre"
+  },
   "operations.job.running": {
     "message": "En cours"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Monter"
+  },
+  "operations.menu.pause": {
+    "message": "Mettre en pause"
+  },
+  "operations.menu.resume": {
+    "message": "Reprendre"
   },
   "operations.settings_tooltip": {
     "message": "Réglages de la file d’attente"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "impossible de le copier dans lui-même"
+  },
+  "ops.error.verify_failed": {
+    "message": "La copie relue diffère de l’original : elle n’a donc pas été conservée."
   },
   "ops.exists_already": {
     "message": "{name} existe déjà"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Durée"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Résultats de recherche :"
   },
+  "panel.git.added": {
+    "message": "Ajouté"
+  },
+  "panel.git.conflict": {
+    "message": "Conflit"
+  },
+  "panel.git.ignored": {
+    "message": "Ignoré"
+  },
+  "panel.git.modified": {
+    "message": "Modifié"
+  },
+  "panel.git.new": {
+    "message": "Nouveau"
+  },
   "panel.new_text_file.label": {
     "message": "Nom du fichier, ouvert dans l’éditeur :"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Ouverture de l’archive"
+  },
+  "panel.paste.image_name": {
+    "message": "Image collée"
+  },
+  "panel.paste.text_name": {
+    "message": "Texte collé"
   },
   "panel.quick_filter.hint": {
     "message": "masque ce qui ne correspond pas ; Escape affiche tout"
@@ -3456,7 +3501,7 @@
     "message": "Désélectionner un groupe"
   },
   "scmd.jobs.keys": {
-    "message": "Suppr Annuler  Ctrl+↑↓ Déplacer  C Effacer les terminées  Échap Fermer"
+    "message": "Suppr Annuler  P Pause  Ctrl+↑↓ Déplacer  C Effacer les terminées  Échap Fermer"
   },
   "scmd.key_bar.copy": {
     "message": "Copier"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutes"
   },
+  "settings.queue.copy_limit": {
+    "message": "Limite de vitesse de copie"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Les copies et déplacements sur cet ordinateur, et les envois vers des serveurs, y compris ceux en cours. 0 : aucune limite."
+  },
   "settings.queue.download_limit": {
     "message": "Limite de vitesse de téléchargement"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "Ko/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Aussi pour les fichiers déposés ou collés. Cela prend plus de temps : chaque copie est relue depuis le disque, et non depuis le cache du système."
   },
   "settings.shell.default": {
     "message": "Par défaut : {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Déplacer"
   },
+  "transfer.verify": {
+    "message": "Vérifier : relire chaque copie et la comparer"
+  },
   "update.download": {
     "message": "Télécharger"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} est disponible ; celui-ci est en {current}."
+  },
+  "usage.counting": {
+    "message": "Comptage… Fichiers : {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Utilisation du disque fonctionne sur les dossiers de cet ordinateur, pas sur les serveurs, ni dans les archives, ni dans les résultats de recherche."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Ce n’est pas un dossier."
+  },
+  "usage.error.scan": {
+    "message": "Impossible de le lire : {err}"
+  },
+  "usage.others": {
+    "message": "Autres fichiers : {count}"
+  },
+  "usage.rescan": {
+    "message": "Relire"
+  },
+  "usage.show_in_panel": {
+    "message": "Afficher dans le panneau"
+  },
+  "usage.stop": {
+    "message": "Arrêter"
+  },
+  "usage.stopped": {
+    "message": "Arrêté."
+  },
+  "usage.title": {
+    "message": "Utilisation du disque : {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Fichiers : {files}"
+  },
+  "usage.unreadable": {
+    "message": "Dossiers illisibles : {count}"
+  },
+  "usage.up": {
+    "message": "Dossier parent"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 affiche le fichier en texte."

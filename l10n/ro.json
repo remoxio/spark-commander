@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Deconectați-vă de la server"
   },
+  "command.disk_usage": {
+    "message": "Utilizarea discului..."
+  },
   "command.download_link": {
     "message": "Descărcați dintr-un link..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Rămas: {time}"
   },
+  "operations.job.pause": {
+    "message": "Întrerupeți"
+  },
+  "operations.job.paused": {
+    "message": "În pauză"
+  },
+  "operations.job.resume": {
+    "message": "Reluați"
+  },
   "operations.job.running": {
     "message": "Rulează"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Mutați în sus"
+  },
+  "operations.menu.pause": {
+    "message": "Întrerupeți"
+  },
+  "operations.menu.resume": {
+    "message": "Reluați"
   },
   "operations.settings_tooltip": {
     "message": "Setările cozii de operații"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "nu poate fi copiat în el însuși"
+  },
+  "ops.error.verify_failed": {
+    "message": "Copia citită din nou diferă de original, așa că nu a fost păstrată."
   },
   "ops.exists_already": {
     "message": "{name} există deja"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Durată"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Rezultatele căutării:"
   },
+  "panel.git.added": {
+    "message": "Adăugat"
+  },
+  "panel.git.conflict": {
+    "message": "Conflict"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorat"
+  },
+  "panel.git.modified": {
+    "message": "Modificat"
+  },
+  "panel.git.new": {
+    "message": "Nou"
+  },
   "panel.new_text_file.label": {
     "message": "Numele fișierului, deschis în editor:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Se deschide arhiva"
+  },
+  "panel.paste.image_name": {
+    "message": "Imagine lipită"
+  },
+  "panel.paste.text_name": {
+    "message": "Text lipit"
   },
   "panel.quick_filter.hint": {
     "message": "ascunde ce nu se potrivește; Escape afișează tot"
@@ -3456,7 +3501,7 @@
     "message": "Deselectați un grup"
   },
   "scmd.jobs.keys": {
-    "message": "Del Anulează  Ctrl+↑↓ Mută  C Șterge cele terminate  Esc Închide"
+    "message": "Del Anulează  P Întrerupe  Ctrl+↑↓ Mută  C Șterge cele terminate  Esc Închide"
   },
   "scmd.key_bar.copy": {
     "message": "Copie"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minute"
   },
+  "settings.queue.copy_limit": {
+    "message": "Limită de viteză la copiere"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Copierile și mutările pe acest computer și încărcările pe servere, inclusiv cele în curs. 0: fără limită."
+  },
   "settings.queue.download_limit": {
     "message": "Limită de viteză la descărcare"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Și pentru fișierele plasate prin tragere sau lipite. Durează mai mult: fiecare copie este citită din nou de pe disc, nu din memoria cache a sistemului."
   },
   "settings.shell.default": {
     "message": "Implicit: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Mutați"
   },
+  "transfer.verify": {
+    "message": "Verificare: fiecare copie este citită din nou și comparată"
+  },
   "update.download": {
     "message": "Descarcă"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "A apărut Spark Commander {version}; aceasta este {current}."
+  },
+  "usage.counting": {
+    "message": "Se numără… Fișiere: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Utilizarea discului funcționează pentru folderele acestui computer, nu pe servere, în arhive sau în rezultatele căutării."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Nu este un folder."
+  },
+  "usage.error.scan": {
+    "message": "Folderul nu a putut fi citit: {err}"
+  },
+  "usage.others": {
+    "message": "Alte fișiere: {count}"
+  },
+  "usage.rescan": {
+    "message": "Citiți din nou"
+  },
+  "usage.show_in_panel": {
+    "message": "Afișați în panou"
+  },
+  "usage.stop": {
+    "message": "Opriți"
+  },
+  "usage.stopped": {
+    "message": "Oprit."
+  },
+  "usage.title": {
+    "message": "Utilizarea discului: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Fișiere: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Foldere care nu au putut fi citite: {count}"
+  },
+  "usage.up": {
+    "message": "Un folder mai sus"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Tasta 1 afișează fișierul ca text."

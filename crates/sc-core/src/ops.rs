@@ -23,9 +23,17 @@ use crate::vfs::{self, Fs, Meta};
 /// Bytes a second for reads from servers (Download from Link, FTP and SFTP copies); 0: no limit.
 static DOWNLOAD_LIMIT: AtomicU64 = AtomicU64::new(0);
 
+/// Bytes a second for every other copy (this computer's files, and uploads); 0: no limit.
+static COPY_LIMIT: AtomicU64 = AtomicU64::new(0);
+
 /// The download limit, in bytes a second (0: none); running transfers follow it at once.
 pub fn set_download_limit(bytes: u64) {
     DOWNLOAD_LIMIT.store(bytes, Ordering::Relaxed);
+}
+
+/// The limit of copies not from a server, in bytes a second (0: none); running ones follow it at once.
+pub fn set_copy_limit(bytes: u64) {
+    COPY_LIMIT.store(bytes, Ordering::Relaxed);
 }
 
 /// Paces reading to a limit read as it goes: ahead of it, waits.
@@ -45,6 +53,16 @@ impl Pace {
     /// Paced by the download limit.
     pub(crate) fn download() -> Self {
         Pace::new(|| DOWNLOAD_LIMIT.load(Ordering::Relaxed))
+    }
+
+    /// Paced by the copy limit.
+    fn copy() -> Self {
+        Pace::new(|| COPY_LIMIT.load(Ordering::Relaxed))
+    }
+
+    /// Counts from now, as after a pause: no burst to catch up.
+    fn restart(&mut self) {
+        (self.start, self.taken) = (std::time::Instant::now(), 0);
     }
 
     /// After `bytes` more: waits in small steps while ahead of the limit; `stop` ends the wait.
@@ -212,6 +230,9 @@ pub struct JobView {
     pub started: Option<std::time::Instant>,
     /// When it finished: a done one is forgotten some minutes after.
     pub finished: Option<std::time::Instant>,
+    /// A copy, which can be paused.
+    pub pausable: bool,
+    pub paused: bool,
 }
 
 /// Work other than copying: fills in its progress, stops once cancelled, says what it found.
@@ -238,6 +259,8 @@ struct Choices {
     overwrite: Option<Overwrite>,
     skip_errors: bool,
     stopped: bool,
+    /// Each copied file read back and compared before it takes its name.
+    verify: bool,
     /// One Undo for them all: its id there and the whole copy's title.
     undo: Option<(u64, String)>,
 }
@@ -276,6 +299,9 @@ struct Job {
     work: Option<Work>,
     answer: Option<Answer>,
     cancel: Arc<AtomicBool>,
+    pause: Arc<AtomicBool>,
+    /// Since when it is paused, to leave out of its speed.
+    paused_at: Option<std::time::Instant>,
 }
 
 #[derive(Default)]
@@ -297,13 +323,14 @@ impl Queue {
         self.add(operation.title(), Work::Copy(operation, true, Batch::default()))
     }
 
-    /// Each item its own job to cancel or reorder, sharing "all" answers and Cancel as one job would.
-    pub fn push_each(&self, operation: Operation) -> Vec<u64> {
+    /// Each item its own job to cancel or reorder, sharing "all" answers and Cancel as one job would; `verify` reads each copy back.
+    pub fn push_each(&self, operation: Operation, verify: bool) -> Vec<u64> {
+        let batch = Batch::default();
+        batch.0.lock().unwrap().verify = verify;
         let Target::Into(_) = &operation.target else {
-            return vec![self.push(operation)];
+            return vec![self.add(operation.title(), Work::Copy(operation, true, batch))];
         };
         static NEXT: AtomicU64 = AtomicU64::new(1);
-        let batch = Batch::default();
         batch.0.lock().unwrap().undo = Some((NEXT.fetch_add(1, Ordering::Relaxed), operation.title()));
         let each = |source: &PathBuf| Operation { sources: vec![source.clone()], from: operation.from.clone(), to: operation.to.clone(), target: operation.target.clone(), ..operation };
         operation.sources.iter().map(|source| {
@@ -337,10 +364,14 @@ impl Queue {
                     note: None,
                     started: Some(std::time::Instant::now()),
                     finished: None,
+                    pausable: false,
+                    paused: false,
                 },
                 work: None,
                 answer: None,
                 cancel: cancel.clone(),
+                pause: Arc::default(),
+                paused_at: None,
             });
             state.version += 1;
             (id, cancel)
@@ -367,10 +398,14 @@ impl Queue {
                 note: None,
                 started: None,
                 finished: None,
+                pausable: matches!(work, Work::Copy(..)),
+                paused: false,
             },
             work: Some(work),
             answer: None,
             cancel: Arc::default(),
+            pause: Arc::default(),
+            paused_at: None,
         });
         state.version += 1;
         if !state.working {
@@ -421,6 +456,24 @@ impl Queue {
             state.jobs.insert(waiting[to], job);
             state.version += 1;
         }
+    }
+
+    /// Pauses a running copy at its next buffer, or goes on with it; the time paused is left out of its speed.
+    pub fn pause(&self, id: u64, paused: bool) {
+        self.update(id, |job| {
+            if job.view.status != Status::Running || !job.view.pausable || job.view.paused == paused {
+                return;
+            }
+            job.view.paused = paused;
+            job.pause.store(paused, Ordering::Relaxed);
+            match paused {
+                true => job.paused_at = Some(std::time::Instant::now()),
+                false => {
+                    let pause = job.paused_at.take().map(|at| at.elapsed()).unwrap_or_default();
+                    job.view.started = job.view.started.map(|at| at + pause);
+                }
+            }
+        });
     }
 
     pub fn answer(&self, id: u64, answer: Answer) {
@@ -493,7 +546,7 @@ impl Queue {
                 job.view.status = Status::Running;
                 job.view.started = Some(std::time::Instant::now());
                 let work = job.work.take().expect("a waiting job has its work");
-                let found = (job.view.id, work, job.cancel.clone());
+                let found = (job.view.id, work, (job.cancel.clone(), job.pause.clone()));
                 state.version += 1;
                 found
             };
@@ -506,15 +559,18 @@ impl Queue {
                 Work::Copy(_, _, batch) if batch.0.lock().unwrap().stopped => (Status::Cancelled, None),
                 Work::Copy(operation, remembered, batch) => {
                     let at = std::time::SystemTime::now();
-                    let (overwrite, skip_errors) = {
+                    let (overwrite, skip_errors, verify) = {
                         let choices = batch.0.lock().unwrap();
-                        (choices.overwrite.unwrap_or(operation.overwrite), choices.skip_errors)
+                        (choices.overwrite.unwrap_or(operation.overwrite), choices.skip_errors, choices.verify)
                     };
+                    let (cancel, pause) = cancel;
                     let by_hand = cancel.clone();
                     let mut run = Run {
                         queue: &self,
                         id,
                         cancel,
+                        pause,
+                        verify,
                         overwrite,
                         skip_errors,
                         progress: Progress::default(),
@@ -527,6 +583,7 @@ impl Queue {
                         refused: Vec::new(),
                         elevated: None,
                         pace: Pace::download(),
+                        copy_pace: Pace::copy(),
                     };
                     let ran = match run.all() {
                         Ok(()) if let Some(why) = run.elevated.take() => (Status::Failed, Some(why)),
@@ -558,7 +615,7 @@ impl Queue {
                     }
                     ran
                 }
-                Work::Task(task) => self.run_task(id, task, cancel),
+                Work::Task(task) => self.run_task(id, task, cancel.0),
             };
             let title = self.lock().jobs.iter().find(|job| job.view.id == id).map(|job| job.view.title.clone()).unwrap_or_default();
             let outcome = match status {
@@ -626,6 +683,9 @@ struct Run<'a> {
     queue: &'a Queue,
     id: u64,
     cancel: Arc<AtomicBool>,
+    pause: Arc<AtomicBool>,
+    /// Each copied file read back and compared before it takes its name.
+    verify: bool,
     op: &'a Operation,
     /// Ask until the user picks one for all.
     overwrite: Overwrite,
@@ -647,6 +707,8 @@ struct Run<'a> {
     elevated: Option<String>,
     /// Reading from a server, kept to the download limit.
     pace: Pace,
+    /// Any other copy, kept to the copy limit.
+    copy_pace: Pace,
 }
 
 impl Run<'_> {
@@ -889,23 +951,38 @@ impl Run<'_> {
         let (from, to) = (self.op.from.clone(), self.op.to.clone());
         let before = (self.progress.bytes, self.progress.resumed);
         let mut trashed = false;
-        let mut put = |part: &Path, target: &Path| place(&*to, part, target).map(|went| trashed = went);
+        let (verify, cancel) = (self.verify, self.cancel.clone());
+        let mut put = |part: &Path, target: &Path| {
+            if verify && !vfs::same_content(&*from, source, &*to, part, &mut || stopped(&cancel))? {
+                // Not resumed from: its bytes are wrong somewhere.
+                let _ = to.remove(part, false);
+                return Err(io::Error::other(crate::t!("ops.error.verify_failed")));
+            }
+            place(&*to, part, target).map(|went| trashed = went)
+        };
         let server = from.id() != "local";
         let written = vfs::copy_file_with(&*from, source, &*to, target, meta, &mut put, &mut |bytes, resumed| {
-            let cancel = self.cancel.clone();
-            let mut stop = || match cancel.load(Ordering::Relaxed) {
-                true => Err(io::Error::from(io::ErrorKind::Interrupted)),
-                false => Ok(()),
-            };
+            let (cancel, pause) = (self.cancel.clone(), self.pause.clone());
+            let mut stop = || stopped(&cancel);
             stop()?;
+            if pause.load(Ordering::Relaxed) {
+                while pause.load(Ordering::Relaxed) {
+                    stop()?;
+                    std::thread::sleep(std::time::Duration::from_millis(100));
+                }
+                self.pace.restart();
+                self.copy_pace.restart();
+            }
             self.progress.bytes += bytes;
             if resumed {
                 self.progress.resumed += bytes;
             }
             self.report();
-            // What a server sends is a download: as fast as the limit lets it.
-            if server && !resumed {
-                self.pace.after(bytes, &mut stop)?;
+            // What a server sends is a download: as fast as its limit lets it; the rest by the copy limit.
+            match (resumed, server) {
+                (true, _) => {}
+                (false, true) => self.pace.after(bytes, &mut stop)?,
+                (false, false) => self.copy_pace.after(bytes, &mut stop)?,
             }
             Ok(())
         });
@@ -958,10 +1035,16 @@ impl Run<'_> {
         }
     }
 
+    /// Cancelled, else on once not paused.
     fn check(&self) -> Result<(), Cancelled> {
-        match self.cancel.load(Ordering::Relaxed) {
-            true => Err(Cancelled),
-            false => Ok(()),
+        loop {
+            if self.cancel.load(Ordering::Relaxed) {
+                return Err(Cancelled);
+            }
+            if !self.pause.load(Ordering::Relaxed) {
+                return Ok(());
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
         }
     }
 
@@ -969,6 +1052,14 @@ impl Run<'_> {
         let progress = self.progress.clone();
         self.queue
             .update(self.id, |job| job.view.progress = progress);
+    }
+}
+
+/// An error once `cancel` is set, to leave a copy's loops.
+fn stopped(cancel: &AtomicBool) -> io::Result<()> {
+    match cancel.load(Ordering::Relaxed) {
+        true => Err(io::Error::from(io::ErrorKind::Interrupted)),
+        false => Ok(()),
     }
 }
 
@@ -1024,7 +1115,7 @@ fn place(fs: &dyn Fs, from: &Path, target: &Path) -> io::Result<bool> {
 }
 
 /// `a (2).txt`, `a (3).txt`, … the first not `taken`.
-fn free_name(target: &Path, taken: impl Fn(&Path) -> bool) -> PathBuf {
+pub(crate) fn free_name(target: &Path, taken: impl Fn(&Path) -> bool) -> PathBuf {
     let stem = target.file_stem().unwrap_or_default().to_string_lossy();
     let extension = target.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
     (2..).map(|n| target.with_file_name(format!("{stem} ({n}){extension}"))).find(|path| !taken(path)).expect("some number is free")
@@ -1141,7 +1232,7 @@ mod tests {
         let sources = [src.join("a"), src.join("b"), src.join("c")];
         let finish = |answer: Answer| {
             let queue = Queue::default();
-            let ids = queue.push_each(operation(Kind::Copy, &sources, Target::Into(dst.clone()), Overwrite::Ask));
+            let ids = queue.push_each(operation(Kind::Copy, &sources, Target::Into(dst.clone()), Overwrite::Ask), false);
             let mut asked = 0;
             loop {
                 let jobs: Vec<JobView> = queue.jobs().into_iter().filter(|job| ids.contains(&job.id)).collect();
@@ -1163,6 +1254,57 @@ mod tests {
         let (statuses, _) = finish(Answer::OverwriteAll);
         assert_eq!(statuses, vec![Status::Done; 3]);
         assert_eq!(read(&dst.join("c")), "new");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// Paused, a copy writes nothing more until it goes on; verified, the copies match.
+    #[test]
+    fn pauses_and_verifies_a_copy() {
+        let dir = temp("pause");
+        let (src, dst) = (dir.join("src"), dir.join("dst"));
+        fs::create_dir_all(&src).unwrap();
+        fs::create_dir_all(&dst).unwrap();
+        fs::write(src.join("a"), "a new").unwrap();
+        // Held at its question, so it is running when paused.
+        fs::write(dst.join("a"), "old").unwrap();
+        let queue = Queue::default();
+        let id = queue.push_each(operation(Kind::Copy, &[src.join("a")], Target::As(dst.join("a")), Overwrite::Ask), true)[0];
+        let job = |queue: &Queue| queue.jobs().into_iter().find(|job| job.id == id).unwrap();
+        while job(&queue).question.is_none() {
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        assert!(job(&queue).pausable);
+        queue.pause(id, true);
+        queue.answer(id, Answer::Overwrite);
+        std::thread::sleep(Duration::from_millis(300));
+        let paused = job(&queue);
+        assert_eq!((paused.status, paused.paused, paused.progress.bytes), (Status::Running, true, 0));
+        assert_eq!(read(&dst.join("a")), "old");
+        queue.pause(id, false);
+        while !job(&queue).status.finished() {
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        assert_eq!(job(&queue).status, Status::Done);
+        assert_eq!(read(&dst.join("a")), "a new");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn same_content_tells_a_wrong_copy() {
+        let dir = temp("same");
+        let same = |a: &[u8], b: &[u8]| {
+            fs::write(dir.join("a"), a).unwrap();
+            fs::write(dir.join("b"), b).unwrap();
+            vfs::same_content(&Local, &dir.join("a"), &Local, &dir.join("b"), &mut || Ok(())).unwrap()
+        };
+        let big: Vec<u8> = (0..3_000_000u32).map(|n| n as u8).collect();
+        let mut flipped = big.clone();
+        flipped[2_500_000] ^= 1;
+        assert!(same(&big, &big));
+        assert!(same(b"", b""));
+        assert!(!same(&big, &flipped));
+        assert!(!same(&big, &big[..big.len() - 1]));
+        assert!(!same(b"abc", b"abcd"));
         fs::remove_dir_all(dir).unwrap();
     }
 

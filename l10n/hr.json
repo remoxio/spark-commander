@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Prekini vezu s poslužiteljem"
   },
+  "command.disk_usage": {
+    "message": "Zauzeće diska..."
+  },
   "command.download_link": {
     "message": "Preuzmi s poveznice..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Preostalo {time}"
   },
+  "operations.job.pause": {
+    "message": "Pauziraj"
+  },
+  "operations.job.paused": {
+    "message": "Pauzirano"
+  },
+  "operations.job.resume": {
+    "message": "Nastavi"
+  },
   "operations.job.running": {
     "message": "U tijeku"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Pomakni gore"
+  },
+  "operations.menu.pause": {
+    "message": "Pauziraj"
+  },
+  "operations.menu.resume": {
+    "message": "Nastavi"
   },
   "operations.settings_tooltip": {
     "message": "Postavke reda operacija"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "ne može se kopirati u samu sebe"
+  },
+  "ops.error.verify_failed": {
+    "message": "Ponovno pročitana kopija razlikuje se od izvornika pa nije zadržana."
   },
   "ops.exists_already": {
     "message": "{name} već postoji"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Nast."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Trajanje"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Rezultati pretraživanja:"
   },
+  "panel.git.added": {
+    "message": "Dodano"
+  },
+  "panel.git.conflict": {
+    "message": "Sukob"
+  },
+  "panel.git.ignored": {
+    "message": "Zanemareno"
+  },
+  "panel.git.modified": {
+    "message": "Izmijenjeno"
+  },
+  "panel.git.new": {
+    "message": "Novo"
+  },
   "panel.new_text_file.label": {
     "message": "Naziv datoteke, otvara se u uređivaču:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Otvaranje arhive"
+  },
+  "panel.paste.image_name": {
+    "message": "Zalijepljena slika"
+  },
+  "panel.paste.text_name": {
+    "message": "Zalijepljeni tekst"
   },
   "panel.quick_filter.hint": {
     "message": "skriva ono što se ne podudara; Escape prikazuje sve"
@@ -3456,7 +3501,7 @@
     "message": "Poništi odabir grupe"
   },
   "scmd.jobs.keys": {
-    "message": "Del Odustani  Ctrl+↑↓ Pomakni  C Ukloni završene  Esc Zatvori"
+    "message": "Del Odustani  P Pauziraj  Ctrl+↑↓ Pomakni  C Ukloni završene  Esc Zatvori"
   },
   "scmd.key_bar.copy": {
     "message": "Kopir"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minuta"
   },
+  "settings.queue.copy_limit": {
+    "message": "Ograničenje brzine kopiranja"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopiranja i premještanja na ovom računalu te otpremanja na poslužitelje, uključujući ona u tijeku. 0: bez ograničenja."
+  },
   "settings.queue.download_limit": {
     "message": "Ograničenje brzine preuzimanja"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Također za ispuštene ili zalijepljene datoteke. Traje dulje: svaka se kopija ponovno čita s diska, a ne iz predmemorije sustava."
   },
   "settings.shell.default": {
     "message": "Zadano: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Premjesti"
   },
+  "transfer.verify": {
+    "message": "Provjeri: ponovno pročitaj svaku kopiju i usporedi je"
+  },
   "update.download": {
     "message": "Preuzmi"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Izašao je Spark Commander {version}; ovo je {current}."
+  },
+  "usage.counting": {
+    "message": "Brojanje… Datoteke: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Zauzeće diska radi s mapama ovog računala, a ne na poslužiteljima, u arhivama ni u rezultatima pretraživanja."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Nije mapa."
+  },
+  "usage.error.scan": {
+    "message": "Nije moguće pročitati: {err}"
+  },
+  "usage.others": {
+    "message": "Ostale datoteke: {count}"
+  },
+  "usage.rescan": {
+    "message": "Ponovno pročitaj"
+  },
+  "usage.show_in_panel": {
+    "message": "Prikaži u ploči"
+  },
+  "usage.stop": {
+    "message": "Zaustavi"
+  },
+  "usage.stopped": {
+    "message": "Zaustavljeno."
+  },
+  "usage.title": {
+    "message": "Zauzeće diska: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Datoteke: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mape koje nije moguće pročitati: {count}"
+  },
+  "usage.up": {
+    "message": "Nadređena mapa"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Tipka 1 prikazuje datoteku kao tekst."

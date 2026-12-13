@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Sunucu bağlantısını kes"
   },
+  "command.disk_usage": {
+    "message": "Disk kullanımı..."
+  },
   "command.download_link": {
     "message": "Bağlantıdan indir..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} kaldı"
   },
+  "operations.job.pause": {
+    "message": "Duraklat"
+  },
+  "operations.job.paused": {
+    "message": "Duraklatıldı"
+  },
+  "operations.job.resume": {
+    "message": "Sürdür"
+  },
   "operations.job.running": {
     "message": "Çalışıyor"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Yukarı taşı"
+  },
+  "operations.menu.pause": {
+    "message": "Duraklat"
+  },
+  "operations.menu.resume": {
+    "message": "Sürdür"
   },
   "operations.settings_tooltip": {
     "message": "İşlem kuyruğu ayarları"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "kendi içine kopyalanamaz"
+  },
+  "ops.error.verify_failed": {
+    "message": "Kopya geri okunduğunda özgün dosyadan farklı çıktı, bu yüzden tutulmadı."
   },
   "ops.exists_already": {
     "message": "{name} zaten var"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Uzt"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Uzunluk"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Arama sonuçları:"
   },
+  "panel.git.added": {
+    "message": "Eklendi"
+  },
+  "panel.git.conflict": {
+    "message": "Çakışma"
+  },
+  "panel.git.ignored": {
+    "message": "Yok sayıldı"
+  },
+  "panel.git.modified": {
+    "message": "Değiştirildi"
+  },
+  "panel.git.new": {
+    "message": "Yeni"
+  },
   "panel.new_text_file.label": {
     "message": "Dosya adı (düzenleyicide açılır):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Arşiv açılıyor"
+  },
+  "panel.paste.image_name": {
+    "message": "Yapıştırılan resim"
+  },
+  "panel.paste.text_name": {
+    "message": "Yapıştırılan metin"
   },
   "panel.quick_filter.hint": {
     "message": "eşleşmeyenleri gizler; Escape tümünü gösterir"
@@ -3456,7 +3501,7 @@
     "message": "Grup seçimini kaldır"
   },
   "scmd.jobs.keys": {
-    "message": "Del İptal  Ctrl+↑↓ Taşı  C Bitenleri temizle  Esc Kapat"
+    "message": "Del İptal  P Duraklat  Ctrl+↑↓ Taşı  C Bitenleri temizle  Esc Kapat"
   },
   "scmd.key_bar.copy": {
     "message": "Kopya"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "dakika"
   },
+  "settings.queue.copy_limit": {
+    "message": "Kopyalama hızı sınırı"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Bu bilgisayardaki kopyalama ve taşımalar ile sunuculara yüklemeler; çalışmakta olanlar da dahil. 0: sınır yok."
+  },
   "settings.queue.download_limit": {
     "message": "İndirme hızı sınırı"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/sn"
+  },
+  "settings.queue.verify_help": {
+    "message": "Bırakılan veya yapıştırılan dosyalar için de geçerlidir. Daha uzun sürer: her kopya sistemin önbelleğinden değil, diskten yeniden okunur."
   },
   "settings.shell.default": {
     "message": "Varsayılan: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Taşı"
   },
+  "transfer.verify": {
+    "message": "Doğrula: her kopyayı geri okuyup karşılaştır"
+  },
   "update.download": {
     "message": "İndir"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} çıktı; bu sürüm {current}."
+  },
+  "usage.counting": {
+    "message": "Sayılıyor… Dosyalar: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Disk kullanımı bu bilgisayardaki klasörlerde çalışır; sunucularda, arşivlerde veya arama sonuçlarında çalışmaz."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Klasör değil."
+  },
+  "usage.error.scan": {
+    "message": "Okunamadı: {err}"
+  },
+  "usage.others": {
+    "message": "Diğer dosyalar: {count}"
+  },
+  "usage.rescan": {
+    "message": "Yeniden oku"
+  },
+  "usage.show_in_panel": {
+    "message": "Panelde göster"
+  },
+  "usage.stop": {
+    "message": "Durdur"
+  },
+  "usage.stopped": {
+    "message": "Durduruldu."
+  },
+  "usage.title": {
+    "message": "Disk kullanımı: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Dosyalar: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Okunamayan klasörler: {count}"
+  },
+  "usage.up": {
+    "message": "Üst klasöre çık"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 tuşu dosyayı metin olarak gösterir."

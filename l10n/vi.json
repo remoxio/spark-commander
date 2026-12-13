@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Ngắt kết nối khỏi máy chủ"
   },
+  "command.disk_usage": {
+    "message": "Dung lượng đĩa..."
+  },
   "command.download_link": {
     "message": "Tải về từ liên kết..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Còn {time}"
   },
+  "operations.job.pause": {
+    "message": "Tạm dừng"
+  },
+  "operations.job.paused": {
+    "message": "Đã tạm dừng"
+  },
+  "operations.job.resume": {
+    "message": "Tiếp tục"
+  },
   "operations.job.running": {
     "message": "Đang chạy"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Chuyển lên"
+  },
+  "operations.menu.pause": {
+    "message": "Tạm dừng"
+  },
+  "operations.menu.resume": {
+    "message": "Tiếp tục"
   },
   "operations.settings_tooltip": {
     "message": "Cài đặt hàng đợi thao tác"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "không thể sao chép vào chính nó"
+  },
+  "ops.error.verify_failed": {
+    "message": "Bản sao khi đọc lại khác với bản gốc nên không được giữ lại."
   },
   "ops.exists_already": {
     "message": "{name} đã tồn tại"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Đuôi"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Thời lượng"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Kết quả tìm kiếm:"
   },
+  "panel.git.added": {
+    "message": "Đã thêm"
+  },
+  "panel.git.conflict": {
+    "message": "Xung đột"
+  },
+  "panel.git.ignored": {
+    "message": "Bị bỏ qua"
+  },
+  "panel.git.modified": {
+    "message": "Đã sửa đổi"
+  },
+  "panel.git.new": {
+    "message": "Mới"
+  },
   "panel.new_text_file.label": {
     "message": "Tên tệp, sẽ mở trong trình soạn thảo:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Đang mở tệp nén"
+  },
+  "panel.paste.image_name": {
+    "message": "Hình ảnh đã dán"
+  },
+  "panel.paste.text_name": {
+    "message": "Văn bản đã dán"
   },
   "panel.quick_filter.hint": {
     "message": "ẩn những gì không khớp; Escape để hiện tất cả"
@@ -3456,7 +3501,7 @@
     "message": "Bỏ chọn nhóm"
   },
   "scmd.jobs.keys": {
-    "message": "Del Hủy  Ctrl+↑↓ Di chuyển  C Xóa mục đã xong  Esc Đóng"
+    "message": "Del Hủy  P Tạm dừng  Ctrl+↑↓ Di chuyển  C Xóa mục đã xong  Esc Đóng"
   },
   "scmd.key_bar.copy": {
     "message": "Chép"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "phút"
   },
+  "settings.queue.copy_limit": {
+    "message": "Giới hạn tốc độ sao chép"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Sao chép và di chuyển trên máy tính này, và tải lên máy chủ; áp dụng cả cho các tác vụ đang chạy. 0: không giới hạn."
+  },
   "settings.queue.download_limit": {
     "message": "Giới hạn tốc độ tải về"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Áp dụng cả cho tệp được thả vào hoặc dán. Mất nhiều thời gian hơn: mỗi bản sao được đọc lại từ đĩa, không phải từ bộ nhớ đệm của hệ thống."
   },
   "settings.shell.default": {
     "message": "Mặc định: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Di chuyển"
   },
+  "transfer.verify": {
+    "message": "Xác minh: đọc lại từng bản sao và so sánh"
+  },
   "update.download": {
     "message": "Tải xuống"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Đã có Spark Commander {version}; bản này là {current}."
+  },
+  "usage.counting": {
+    "message": "Đang đếm… Tệp: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Dung lượng đĩa hoạt động với thư mục trên máy tính này, không hoạt động trên máy chủ, trong tệp nén hay trong kết quả tìm kiếm."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Không phải thư mục."
+  },
+  "usage.error.scan": {
+    "message": "Không đọc được: {err}"
+  },
+  "usage.others": {
+    "message": "Tệp khác: {count}"
+  },
+  "usage.rescan": {
+    "message": "Đọc lại"
+  },
+  "usage.show_in_panel": {
+    "message": "Hiển thị trong khung"
+  },
+  "usage.stop": {
+    "message": "Dừng"
+  },
+  "usage.stopped": {
+    "message": "Đã dừng."
+  },
+  "usage.title": {
+    "message": "Dung lượng đĩa: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Tệp: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Thư mục không đọc được: {count}"
+  },
+  "usage.up": {
+    "message": "Lên thư mục cha"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Phím 1 hiển thị tệp dưới dạng văn bản."

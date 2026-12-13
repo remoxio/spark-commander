@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Rozłącz z serwerem"
   },
+  "command.disk_usage": {
+    "message": "Użycie dysku..."
+  },
   "command.download_link": {
     "message": "Pobierz z linku..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Pozostało {time}"
   },
+  "operations.job.pause": {
+    "message": "Wstrzymaj"
+  },
+  "operations.job.paused": {
+    "message": "Wstrzymano"
+  },
+  "operations.job.resume": {
+    "message": "Wznów"
+  },
   "operations.job.running": {
     "message": "W toku"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Przesuń w górę"
+  },
+  "operations.menu.pause": {
+    "message": "Wstrzymaj"
+  },
+  "operations.menu.resume": {
+    "message": "Wznów"
   },
   "operations.settings_tooltip": {
     "message": "Ustawienia kolejki operacji"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "nie można skopiować do samego siebie"
+  },
+  "ops.error.verify_failed": {
+    "message": "Ponownie odczytana kopia różni się od oryginału, więc nie została zachowana."
   },
   "ops.exists_already": {
     "message": "{name} już istnieje"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Rozsz"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Długość"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Wyniki wyszukiwania:"
   },
+  "panel.git.added": {
+    "message": "Dodany"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorowany"
+  },
+  "panel.git.modified": {
+    "message": "Zmieniony"
+  },
+  "panel.git.new": {
+    "message": "Nowy"
+  },
   "panel.new_text_file.label": {
     "message": "Nazwa pliku (otworzy się w edytorze):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Otwieranie archiwum"
+  },
+  "panel.paste.image_name": {
+    "message": "Wklejony obraz"
+  },
+  "panel.paste.text_name": {
+    "message": "Wklejony tekst"
   },
   "panel.quick_filter.hint": {
     "message": "ukrywa niepasujące; Escape pokazuje wszystko"
@@ -3456,7 +3501,7 @@
     "message": "Odznacz grupę"
   },
   "scmd.jobs.keys": {
-    "message": "Del Anuluj  Ctrl+↑↓ Przesuń  C Wyczyść zakończone  Esc Zamknij"
+    "message": "Del Anuluj  P Wstrzymaj  Ctrl+↑↓ Przesuń  C Wyczyść zakończone  Esc Zamknij"
   },
   "scmd.key_bar.copy": {
     "message": "Kopiuj"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutach"
   },
+  "settings.queue.copy_limit": {
+    "message": "Limit prędkości kopiowania"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopiowanie i przenoszenie na tym komputerze oraz wysyłanie na serwery; także już trwające. 0: bez limitu."
+  },
   "settings.queue.download_limit": {
     "message": "Limit prędkości pobierania"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Także dla plików upuszczonych lub wklejonych. Trwa to dłużej: każda kopia jest ponownie odczytywana z dysku, a nie z pamięci podręcznej systemu."
   },
   "settings.shell.default": {
     "message": "Domyślna: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Przenieś"
   },
+  "transfer.verify": {
+    "message": "Weryfikuj: ponownie odczytaj każdą kopię i porównaj ją"
+  },
   "update.download": {
     "message": "Pobierz"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Wyszedł Spark Commander {version}; ta wersja to {current}."
+  },
+  "usage.counting": {
+    "message": "Liczenie… Pliki: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Użycie dysku działa na folderach tego komputera, nie na serwerach, w archiwach ani w wynikach wyszukiwania."
+  },
+  "usage.error.not_a_folder": {
+    "message": "To nie jest folder."
+  },
+  "usage.error.scan": {
+    "message": "Nie udało się odczytać folderu: {err}"
+  },
+  "usage.others": {
+    "message": "Inne pliki: {count}"
+  },
+  "usage.rescan": {
+    "message": "Odczytaj ponownie"
+  },
+  "usage.show_in_panel": {
+    "message": "Pokaż w panelu"
+  },
+  "usage.stop": {
+    "message": "Zatrzymaj"
+  },
+  "usage.stopped": {
+    "message": "Zatrzymano."
+  },
+  "usage.title": {
+    "message": "Użycie dysku: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Pliki: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Foldery, których nie udało się odczytać: {count}"
+  },
+  "usage.up": {
+    "message": "Folder wyżej"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Klawisz 1 pokaże plik jako tekst."

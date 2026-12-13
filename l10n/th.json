@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "ตัดการเชื่อมต่อจากเซิร์ฟเวอร์"
   },
+  "command.disk_usage": {
+    "message": "การใช้ดิสก์..."
+  },
   "command.download_link": {
     "message": "ดาวน์โหลดจากลิงก์..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "เหลือ {time}"
   },
+  "operations.job.pause": {
+    "message": "หยุดชั่วคราว"
+  },
+  "operations.job.paused": {
+    "message": "หยุดชั่วคราว"
+  },
+  "operations.job.resume": {
+    "message": "ทำต่อ"
+  },
   "operations.job.running": {
     "message": "กำลังทำงาน"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "ย้ายขึ้น"
+  },
+  "operations.menu.pause": {
+    "message": "หยุดชั่วคราว"
+  },
+  "operations.menu.resume": {
+    "message": "ทำต่อ"
   },
   "operations.settings_tooltip": {
     "message": "การตั้งค่าคิวการดำเนินการ"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "คัดลอกเข้าไปในตัวเองไม่ได้"
+  },
+  "ops.error.verify_failed": {
+    "message": "สำเนาที่อ่านกลับมาไม่ตรงกับต้นฉบับ จึงไม่เก็บไว้"
   },
   "ops.exists_already": {
     "message": "มี {name} อยู่แล้ว"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "นามสกุล"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "ความยาว"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "ผลการค้นหา:"
   },
+  "panel.git.added": {
+    "message": "เพิ่มแล้ว"
+  },
+  "panel.git.conflict": {
+    "message": "ขัดแย้ง"
+  },
+  "panel.git.ignored": {
+    "message": "ละเว้น"
+  },
+  "panel.git.modified": {
+    "message": "แก้ไขแล้ว"
+  },
+  "panel.git.new": {
+    "message": "ใหม่"
+  },
   "panel.new_text_file.label": {
     "message": "ชื่อไฟล์ (เปิดในตัวแก้ไข):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "กำลังเปิดไฟล์บีบอัด"
+  },
+  "panel.paste.image_name": {
+    "message": "รูปภาพที่วาง"
+  },
+  "panel.paste.text_name": {
+    "message": "ข้อความที่วาง"
   },
   "panel.quick_filter.hint": {
     "message": "ซ่อนรายการที่ไม่ตรงกัน Escape เพื่อแสดงทั้งหมด"
@@ -3456,7 +3501,7 @@
     "message": "ยกเลิกการเลือกกลุ่ม"
   },
   "scmd.jobs.keys": {
-    "message": "Del ยกเลิก  Ctrl+↑↓ ย้าย  C ล้างที่เสร็จแล้ว  Esc ปิด"
+    "message": "Del ยกเลิก  P หยุดชั่วคราว  Ctrl+↑↓ ย้าย  C ล้างที่เสร็จแล้ว  Esc ปิด"
   },
   "scmd.key_bar.copy": {
     "message": "คัดลอก"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "นาที"
   },
+  "settings.queue.copy_limit": {
+    "message": "จำกัดความเร็วคัดลอก"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "ใช้กับการคัดลอกและย้ายในคอมพิวเตอร์เครื่องนี้ และการอัปโหลดไปยังเซิร์ฟเวอร์ รวมถึงที่กำลังทำงานอยู่ 0: ไม่จำกัด"
+  },
   "settings.queue.download_limit": {
     "message": "จำกัดความเร็วดาวน์โหลด"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "ใช้กับไฟล์ที่ลากมาวางหรือวางจากคลิปบอร์ดด้วย ใช้เวลานานขึ้น: สำเนาแต่ละไฟล์จะถูกอ่านใหม่จากดิสก์ ไม่ใช่จากแคชของระบบ"
   },
   "settings.shell.default": {
     "message": "ค่าเริ่มต้น: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "ย้าย"
   },
+  "transfer.verify": {
+    "message": "ตรวจสอบ: อ่านสำเนาแต่ละไฟล์กลับมาและเปรียบเทียบ"
+  },
   "update.download": {
     "message": "ดาวน์โหลด"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} ออกแล้ว ขณะนี้ใช้ {current}"
+  },
+  "usage.counting": {
+    "message": "กำลังนับ… ไฟล์: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "การใช้ดิสก์ทำงานกับโฟลเดอร์ในคอมพิวเตอร์เครื่องนี้ ไม่ใช่บนเซิร์ฟเวอร์ ในไฟล์บีบอัด หรือในผลการค้นหา"
+  },
+  "usage.error.not_a_folder": {
+    "message": "ไม่ใช่โฟลเดอร์"
+  },
+  "usage.error.scan": {
+    "message": "อ่านไม่ได้: {err}"
+  },
+  "usage.others": {
+    "message": "ไฟล์อื่นๆ: {count}"
+  },
+  "usage.rescan": {
+    "message": "อ่านใหม่"
+  },
+  "usage.show_in_panel": {
+    "message": "แสดงในแผง"
+  },
+  "usage.stop": {
+    "message": "หยุด"
+  },
+  "usage.stopped": {
+    "message": "หยุดแล้ว"
+  },
+  "usage.title": {
+    "message": "การใช้ดิสก์: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · ไฟล์: {files}"
+  },
+  "usage.unreadable": {
+    "message": "โฟลเดอร์ที่อ่านไม่ได้: {count}"
+  },
+  "usage.up": {
+    "message": "ขึ้นไปหนึ่งโฟลเดอร์"
   },
   "viewer.as_text_hint": {
     "message": "{err} กด 1 เพื่อแสดงไฟล์เป็นข้อความ"

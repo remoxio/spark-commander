@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Αποσύνδεση από τον διακομιστή"
   },
+  "command.disk_usage": {
+    "message": "Χρήση δίσκου..."
+  },
   "command.download_link": {
     "message": "Λήψη από σύνδεσμο..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Απομένουν {time}"
   },
+  "operations.job.pause": {
+    "message": "Παύση"
+  },
+  "operations.job.paused": {
+    "message": "Σε παύση"
+  },
+  "operations.job.resume": {
+    "message": "Συνέχιση"
+  },
   "operations.job.running": {
     "message": "Εκτελείται"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Μετακίνηση πάνω"
+  },
+  "operations.menu.pause": {
+    "message": "Παύση"
+  },
+  "operations.menu.resume": {
+    "message": "Συνέχιση"
   },
   "operations.settings_tooltip": {
     "message": "Ρυθμίσεις ουράς λειτουργιών"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "δεν μπορεί να αντιγραφεί μέσα στον εαυτό του"
+  },
+  "ops.error.verify_failed": {
+    "message": "Το αντίγραφο, όταν διαβάστηκε ξανά, διέφερε από το πρωτότυπο, γι’ αυτό δεν διατηρήθηκε."
   },
   "ops.exists_already": {
     "message": "Το {name} υπάρχει ήδη"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Επέκ."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Διάρκεια"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Αποτελέσματα αναζήτησης:"
   },
+  "panel.git.added": {
+    "message": "Προστέθηκε"
+  },
+  "panel.git.conflict": {
+    "message": "Διένεξη"
+  },
+  "panel.git.ignored": {
+    "message": "Αγνοείται"
+  },
+  "panel.git.modified": {
+    "message": "Τροποποιημένο"
+  },
+  "panel.git.new": {
+    "message": "Νέο"
+  },
   "panel.new_text_file.label": {
     "message": "Όνομα αρχείου, θα ανοίξει στον επεξεργαστή:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Άνοιγμα αρχειοθήκης"
+  },
+  "panel.paste.image_name": {
+    "message": "Επικολλημένη εικόνα"
+  },
+  "panel.paste.text_name": {
+    "message": "Επικολλημένο κείμενο"
   },
   "panel.quick_filter.hint": {
     "message": "κρύβει ό,τι δεν ταιριάζει· το Escape εμφανίζει όλα"
@@ -3456,7 +3501,7 @@
     "message": "Αποεπιλογή ομάδας"
   },
   "scmd.jobs.keys": {
-    "message": "Del Ακύρωση  Ctrl+↑↓ Μετακίνηση  C Εκκαθάριση ολοκληρωμένων  Esc Κλείσιμο"
+    "message": "Del Ακύρωση  P Παύση  Ctrl+↑↓ Μετακίνηση  C Εκκαθάριση ολοκληρωμένων  Esc Κλείσιμο"
   },
   "scmd.key_bar.copy": {
     "message": "Αντιγρ"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "λεπτά"
   },
+  "settings.queue.copy_limit": {
+    "message": "Όριο ταχύτητας αντιγραφής"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Αντιγραφές και μετακινήσεις σε αυτόν τον υπολογιστή και αποστολές σε διακομιστές· και όσες εκτελούνται ήδη. 0: χωρίς όριο."
+  },
   "settings.queue.download_limit": {
     "message": "Όριο ταχύτητας λήψης"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Ισχύει και για αρχεία που αφήνονται ή επικολλώνται. Διαρκεί περισσότερο: κάθε αντίγραφο διαβάζεται ξανά από τον δίσκο, όχι από την κρυφή μνήμη του συστήματος."
   },
   "settings.shell.default": {
     "message": "Προεπιλογή: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Μετακίνηση"
   },
+  "transfer.verify": {
+    "message": "Επαλήθευση: κάθε αντίγραφο διαβάζεται ξανά και συγκρίνεται"
+  },
   "update.download": {
     "message": "Λήψη"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Κυκλοφόρησε το Spark Commander {version}· αυτή είναι η {current}."
+  },
+  "usage.counting": {
+    "message": "Καταμέτρηση… Αρχεία: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Η Χρήση δίσκου λειτουργεί σε φακέλους αυτού του υπολογιστή, όχι σε διακομιστές, αρχειοθήκες ή αποτελέσματα αναζήτησης."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Δεν είναι φάκελος."
+  },
+  "usage.error.scan": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση: {err}"
+  },
+  "usage.others": {
+    "message": "Άλλα αρχεία: {count}"
+  },
+  "usage.rescan": {
+    "message": "Ανάγνωση ξανά"
+  },
+  "usage.show_in_panel": {
+    "message": "Εμφάνιση στο πάνελ"
+  },
+  "usage.stop": {
+    "message": "Διακοπή"
+  },
+  "usage.stopped": {
+    "message": "Διακόπηκε."
+  },
+  "usage.title": {
+    "message": "Χρήση δίσκου: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Αρχεία: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Φάκελοι που δεν ήταν δυνατό να διαβαστούν: {count}"
+  },
+  "usage.up": {
+    "message": "Γονικός φάκελος"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Το 1 εμφανίζει το αρχείο ως κείμενο."

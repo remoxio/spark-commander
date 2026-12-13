@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Koppla från servern"
   },
+  "command.disk_usage": {
+    "message": "Diskanvändning..."
+  },
   "command.download_link": {
     "message": "Hämta från länk..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} kvar"
   },
+  "operations.job.pause": {
+    "message": "Pausa"
+  },
+  "operations.job.paused": {
+    "message": "Pausad"
+  },
+  "operations.job.resume": {
+    "message": "Återuppta"
+  },
   "operations.job.running": {
     "message": "Körs"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Flytta upp"
+  },
+  "operations.menu.pause": {
+    "message": "Pausa"
+  },
+  "operations.menu.resume": {
+    "message": "Återuppta"
   },
   "operations.settings_tooltip": {
     "message": "Inställningar för åtgärdskön"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "kan inte kopieras in i sig själv"
+  },
+  "ops.error.verify_failed": {
+    "message": "Kopian skilde sig från originalet när den lästes tillbaka, så den behölls inte."
   },
   "ops.exists_already": {
     "message": "{name} finns redan"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Typ"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Längd"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Sökresultat:"
   },
+  "panel.git.added": {
+    "message": "Tillagd"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorerad"
+  },
+  "panel.git.modified": {
+    "message": "Ändrad"
+  },
+  "panel.git.new": {
+    "message": "Ny"
+  },
   "panel.new_text_file.label": {
     "message": "Filnamn, öppnas i redigeraren:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Öppnar arkiv"
+  },
+  "panel.paste.image_name": {
+    "message": "Inklistrad bild"
+  },
+  "panel.paste.text_name": {
+    "message": "Inklistrad text"
   },
   "panel.quick_filter.hint": {
     "message": "döljer det som inte matchar; Escape visar allt"
@@ -3456,7 +3501,7 @@
     "message": "Avmarkera grupp"
   },
   "scmd.jobs.keys": {
-    "message": "Del Avbryt  Ctrl+↑↓ Flytta  C Rensa klara  Esc Stäng"
+    "message": "Del Avbryt  P Pausa  Ctrl+↑↓ Flytta  C Rensa klara  Esc Stäng"
   },
   "scmd.key_bar.copy": {
     "message": "Kopia"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minuter"
   },
+  "settings.queue.copy_limit": {
+    "message": "Gräns för kopieringshastighet"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopieringar och flyttningar på den här datorn, och uppladdningar till servrar; även de som körs. 0: ingen gräns."
+  },
   "settings.queue.download_limit": {
     "message": "Gräns för nedladdningshastighet"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Även för filer som släpps eller klistras in. Det tar längre tid: varje kopia läses igen från disken, inte från systemets cache."
   },
   "settings.shell.default": {
     "message": "Standard: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Flytta"
   },
+  "transfer.verify": {
+    "message": "Verifiera: läs tillbaka varje kopia och jämför den"
+  },
   "update.download": {
     "message": "Hämta"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} har kommit; detta är {current}."
+  },
+  "usage.counting": {
+    "message": "Räknar… Filer: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Diskanvändning fungerar på mappar på den här datorn, inte på servrar, i arkiv eller i sökresultat."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Inte en mapp."
+  },
+  "usage.error.scan": {
+    "message": "Det gick inte att läsa: {err}"
+  },
+  "usage.others": {
+    "message": "Övriga filer: {count}"
+  },
+  "usage.rescan": {
+    "message": "Läs igen"
+  },
+  "usage.show_in_panel": {
+    "message": "Visa i panelen"
+  },
+  "usage.stop": {
+    "message": "Stoppa"
+  },
+  "usage.stopped": {
+    "message": "Stoppad."
+  },
+  "usage.title": {
+    "message": "Diskanvändning: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Filer: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mappar som inte kunde läsas: {count}"
+  },
+  "usage.up": {
+    "message": "Upp en nivå"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 visar filen som text."

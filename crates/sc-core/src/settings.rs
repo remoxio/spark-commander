@@ -182,6 +182,10 @@ pub struct QueueSettings {
     pub clear_after_minutes: u32,
     /// Download from Link's speed limit in KB/s; 0: none.
     pub download_limit_kb: u64,
+    /// Other copies' speed limit in KB/s; 0: none.
+    pub copy_limit_kb: u64,
+    /// F5 and F6 read each copy back and compare it: the Copy dialog's last choice.
+    pub verify: bool,
 }
 
 /// The toolbar's buttons in their order, separators between their groups; none hides it.
@@ -390,6 +394,7 @@ impl Settings {
         crate::dates::set(&self.date);
         crate::set_folders_like_files(self.folders_like_files);
         crate::ops::set_download_limit(self.queue.download_limit_kb.saturating_mul(1024));
+        crate::ops::set_copy_limit(self.queue.copy_limit_kb.saturating_mul(1024));
         crate::l10n::set_language(self.language.as_deref());
     }
 

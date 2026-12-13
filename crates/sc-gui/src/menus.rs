@@ -72,6 +72,7 @@ pub fn icon(command: Command) -> Option<Lucide> {
         Delete => Lucide::Trash,
         Properties => Lucide::Info,
         CalculateOccupiedSpace => Lucide::ChartPie,
+        DiskUsage => Lucide::LayoutDashboard,
         MultiRenameTool => Lucide::Replace,
         CompareByContent => Lucide::Diff,
         Pack => Lucide::Package,

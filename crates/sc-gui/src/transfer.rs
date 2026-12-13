@@ -7,6 +7,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime};
 
 use gpui_kit::component::button::{Button, ButtonVariant, ButtonVariants};
+use gpui_kit::assets::IconName as Lucide;
+use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::progress::Progress as Bar;
@@ -64,8 +66,6 @@ pub struct Transfers {
     seen: HashSet<u64>,
     /// The job whose question is on screen.
     asked: Option<u64>,
-    /// The running job, when it started, and its bytes then: for the speed.
-    started: Option<(u64, Instant)>,
     /// Operations' rows, and the queue's version they show.
     listed: Vec<Row>,
     listed_version: u64,
@@ -295,7 +295,7 @@ impl Commander {
             Kind::Move => Command::Move,
         };
         let [key, _] = self.settings.keys.keys_of(command);
-        let shown = Shown::new(kind, &batch, to.server.as_deref(), &key);
+        let shown = Shown::new(kind, &batch, to.server.as_deref(), &key, self.settings.queue.verify);
         let commander = cx.entity().downgrade();
         let Place { fs: to, server, folder, .. } = to;
         open_dialog(
@@ -303,8 +303,13 @@ impl Commander {
             target,
             window,
             cx,
-            move |text, overwrite, window, cx| {
+            move |text, overwrite, verify, window, cx| {
                 let _ = commander.update(cx, |this, cx| {
+                    // Kept for the next copy, and for those dropped or pasted without asking.
+                    if this.settings.queue.verify != verify {
+                        this.settings.queue.verify = verify;
+                        this.save_settings(window, cx);
+                    }
                     // The server's own address typed: its path.
                     let text = server
                         .as_deref()
@@ -397,6 +402,7 @@ impl Commander {
     ) {
         let queue = self.transfers.queue.clone();
         let from = batch.from.clone();
+        let verify = self.settings.queue.verify;
         // Moved out of an archive: what was moved goes from it, by 7-Zip, once the move is done.
         let leave = match (&batch.archived, kind) {
             (Some((panel, names)), Kind::Move) => panel.archive_place().ok().map(|(archive, dir)| {
@@ -416,14 +422,7 @@ impl Commander {
         let push = move |sources: Vec<PathBuf>| {
             let leave = leave.map(|leave| leave(sources.clone()));
             // An item a job: each cancelled apart.
-            queue.push_each(Operation {
-                kind,
-                from,
-                sources,
-                to,
-                target,
-                overwrite,
-            });
+            queue.push_each(Operation { kind, from, sources, to, target, overwrite }, verify);
             if let Some(leave) = leave {
                 leave();
             }
@@ -494,13 +493,6 @@ impl Commander {
         }
         transfers.version = version;
         let jobs = transfers.queue.jobs();
-        let running = jobs
-            .iter()
-            .find(|job| job.status == Status::Running)
-            .map(|job| job.id);
-        if transfers.started.map(|(id, _)| id) != running {
-            transfers.started = running.map(|id| (id, Instant::now()));
-        }
         let finished: Vec<u64> = jobs
             .iter()
             .filter(|job| job.status.finished())
@@ -578,7 +570,7 @@ impl Commander {
             true => sc_core::t!("transfer.strip.counting", count = p.total_files),
             false => sc_core::t!("transfer.strip.progress", files = p.files, count = p.total_files, percent = format!("{percent:.0}")),
         };
-        let speed = self.transfers.started.and_then(|(_, at)| {
+        let speed = job.started.filter(|_| !job.paused).and_then(|at| {
             let seconds = at.elapsed().as_secs_f64();
             (seconds > 1. && !p.scanning).then(|| {
                 sc_core::t!(
@@ -633,7 +625,8 @@ fn folder_text(folder: &std::path::Path) -> String {
     text
 }
 
-type Done = Rc<dyn Fn(String, Overwrite, &mut Window, &mut App)>;
+/// The target typed, what to do with files there, and whether to verify the copies.
+type Done = Rc<dyn Fn(String, Overwrite, bool, &mut Window, &mut App)>;
 
 /// The F5 or F6 dialog's words and what it shows of what goes.
 struct Shown {
@@ -653,10 +646,12 @@ struct Shown {
     file_name: Option<OsString>,
     /// The command's key, which pressed again here does it.
     key: Option<Keystroke>,
+    /// Verify ticked to begin with.
+    verify: bool,
 }
 
 impl Shown {
-    fn new(kind: Kind, batch: &Batch, server: Option<&str>, key: &str) -> Self {
+    fn new(kind: Kind, batch: &Batch, server: Option<&str>, key: &str, verify: bool) -> Self {
         let (summary, count) = (&batch.summary, batch.sources.len());
         let when = summary.modified.map(sc_core::dates::date_time);
         let detail = match &batch.one {
@@ -694,12 +689,13 @@ impl Shown {
             local: server.is_none(),
             file_name: batch.one.as_ref().filter(|(_, _, folder)| !folder).map(|(name, _, _)| name.clone()),
             key: stroke,
+            verify,
         }
     }
 }
 
 /// What goes, where to, and what to do with files there already.
-fn open_dialog(shown: Shown, target: String, window: &mut Window, cx: &mut App, done: impl Fn(String, Overwrite, &mut Window, &mut App) + 'static) {
+fn open_dialog(shown: Shown, target: String, window: &mut Window, cx: &mut App, done: impl Fn(String, Overwrite, bool, &mut Window, &mut App) + 'static) {
     let title = verb(shown.kind);
     // Linux and macOS: a window of its own (macOS's sheet); its answer goes to the main window.
     if crate::dialogs::dialog_window::separate() {
@@ -728,6 +724,7 @@ struct TransferDialog {
     input: Entity<InputState>,
     overwrite: Overwrite,
     choices: Entity<SelectState<Vec<String>>>,
+    verify: bool,
     done: Done,
     /// In a window of its own: the main window, which takes the answer.
     main: Option<crate::dialogs::dialog_window::Main>,
@@ -759,17 +756,18 @@ impl TransferDialog {
                 }
             }));
         }
-        TransferDialog { shown, input, overwrite: Overwrite::Ask, choices, done, main, _subscriptions: subscriptions }
+        let verify = shown.verify;
+        TransferDialog { shown, input, overwrite: Overwrite::Ask, choices, verify, done, main, _subscriptions: subscriptions }
     }
 
     fn finish(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let target = self.input.read(cx).value().to_string();
         match self.main {
             Some(main) => {
-                let (done, overwrite) = (self.done.clone(), self.overwrite);
-                main.run(cx, move |window, cx| done(target, overwrite, window, cx));
+                let (done, overwrite, verify) = (self.done.clone(), self.overwrite, self.verify);
+                main.run(cx, move |window, cx| done(target, overwrite, verify, window, cx));
             }
-            None => (self.done)(target, self.overwrite, window, cx),
+            None => (self.done)(target, self.overwrite, self.verify, window, cx),
         }
     }
 
@@ -842,6 +840,10 @@ impl Render for TransferDialog {
             .child(label(shown.destination.clone()))
             .child(h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.input))).child(browse));
         let exists = v_flex().gap_1p5().child(label(sc_core::t!("transfer.if_exists"))).child(Select::new(&self.choices));
+        let verify = Checkbox::new("transfer-verify").label(sc_core::t!("transfer.verify")).checked(self.verify).on_click(cx.listener(|this, checked: &bool, _, cx| {
+            this.verify = *checked;
+            cx.notify();
+        }));
         v_flex()
             .w_full()
             .gap_4()
@@ -860,6 +862,7 @@ impl Render for TransferDialog {
             .child(card)
             .child(destination)
             .child(exists)
+            .child(verify)
             .child(
                 crate::dialogs::responses(cx, [
                     (Role::Main, Button::new("transfer-ok")
@@ -1075,7 +1078,8 @@ impl Commander {
         let mut running = jobs.iter().filter(|job| job.status == Status::Running).peekable();
         let state = match done {
             _ if running.peek().is_none() => State::Off,
-            done if running.any(|job| job.question.is_some()) => State::Asking(done.unwrap_or(0.)),
+            // Paused waits for the user as a question does.
+            done if running.any(|job| job.question.is_some() || job.paused) => State::Asking(done.unwrap_or(0.)),
             Some(done) => State::Running(done),
             None => State::Counting,
         };
@@ -1135,6 +1139,7 @@ impl Commander {
         let (detail, color) = match &job.status {
             Status::Waiting => (sc_core::t!("operations.job.waiting"), theme.muted_foreground),
             Status::Running if job.question.is_some() => (sc_core::t!("operations.job.answer"), theme.warning),
+            Status::Running if job.paused => (sc_core::t!("operations.job.paused"), theme.warning),
             Status::Running if p.scanning => (sc_core::t!("operations.job.counting", count = p.total_files), theme.muted_foreground),
             Status::Running => (running_text(job), theme.muted_foreground),
             Status::Done if p.skipped > 0 => (sc_core::t!("operations.job.done_skipped", count = p.skipped), theme.muted_foreground),
@@ -1148,6 +1153,15 @@ impl Commander {
         let cancel = (!job.status.finished()).then(|| {
             let (queue, title) = (queue.clone(), job.title.clone());
             Button::new(("job-cancel", id)).ghost().xsmall().icon(IconName::Close).tooltip(sc_core::t!("operations.job.cancel_tooltip")).on_click(move |_, window, cx| ask_stop(&queue, id, &title, window, cx))
+        });
+        let paused = job.paused;
+        let pause = (running && job.pausable).then(|| {
+            let queue = queue.clone();
+            let (icon, tip) = match paused {
+                true => (Lucide::Play, sc_core::t!("operations.job.resume")),
+                false => (Lucide::Pause, sc_core::t!("operations.job.pause")),
+            };
+            Button::new(("job-pause", id)).ghost().xsmall().icon(Icon::new(icon)).tooltip(tip).on_click(move |_, _, _| queue.pause(id, !paused))
         });
         let title = job.title.clone();
         let target = theme.drop_target;
@@ -1163,6 +1177,7 @@ impl Commander {
                 h_flex()
                     .gap_1()
                     .child(div().flex_1().min_w_0().truncate().child(title.clone()))
+                    .children(pause)
                     .children(cancel),
             )
             .when(running, |el| el.child(Bar::new(("job-bar", id)).value(percent.unwrap_or(0.))))
@@ -1186,10 +1201,22 @@ impl Commander {
             gpui_kit::component::menu::PopupMenuItem::new(label).on_click(move |_, _, _| queue.reorder(id, by))
         };
         let (menu_queue, going, menu_title) = (self.transfers.queue.clone(), !job.status.finished(), job.title.clone());
+        let pausable = running && job.pausable;
         row.context_menu(move |menu, _, _| {
             let (queue, title) = (menu_queue.clone(), menu_title.clone());
             let menu = match is_waiting {
                 true => menu.item(step(-1, sc_core::t!("operations.menu.move_up"))).item(step(1, sc_core::t!("operations.menu.move_down"))).separator(),
+                false => menu,
+            };
+            let menu = match pausable {
+                true => {
+                    let label = match paused {
+                        true => sc_core::t!("operations.menu.resume"),
+                        false => sc_core::t!("operations.menu.pause"),
+                    };
+                    let queue = queue.clone();
+                    menu.item(gpui_kit::component::menu::PopupMenuItem::new(label).on_click(move |_, _, _| queue.pause(id, !paused)))
+                }
                 false => menu,
             };
             match going {

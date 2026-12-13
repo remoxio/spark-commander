@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "서버 연결 끊기"
   },
+  "command.disk_usage": {
+    "message": "디스크 사용량..."
+  },
   "command.download_link": {
     "message": "링크에서 다운로드..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} 남음"
   },
+  "operations.job.pause": {
+    "message": "일시 정지"
+  },
+  "operations.job.paused": {
+    "message": "일시 정지됨"
+  },
+  "operations.job.resume": {
+    "message": "재개"
+  },
   "operations.job.running": {
     "message": "실행 중"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "위로 이동"
+  },
+  "operations.menu.pause": {
+    "message": "일시 정지"
+  },
+  "operations.menu.resume": {
+    "message": "재개"
   },
   "operations.settings_tooltip": {
     "message": "작업 대기열 설정"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "자기 자신 안으로 복사할 수 없음"
+  },
+  "ops.error.verify_failed": {
+    "message": "다시 읽은 복사본이 원본과 달라서 보관하지 않았습니다."
   },
   "ops.exists_already": {
     "message": "{name}이(가) 이미 있습니다"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "확장자"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "길이"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "검색 결과:"
   },
+  "panel.git.added": {
+    "message": "추가됨"
+  },
+  "panel.git.conflict": {
+    "message": "충돌"
+  },
+  "panel.git.ignored": {
+    "message": "무시됨"
+  },
+  "panel.git.modified": {
+    "message": "수정됨"
+  },
+  "panel.git.new": {
+    "message": "신규"
+  },
   "panel.new_text_file.label": {
     "message": "파일 이름(편집기에서 열림):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "압축 파일 여는 중"
+  },
+  "panel.paste.image_name": {
+    "message": "붙여넣은 이미지"
+  },
+  "panel.paste.text_name": {
+    "message": "붙여넣은 텍스트"
   },
   "panel.quick_filter.hint": {
     "message": "일치하지 않는 항목 숨기기, Escape를 누르면 모두 표시"
@@ -3456,7 +3501,7 @@
     "message": "그룹 선택 해제"
   },
   "scmd.jobs.keys": {
-    "message": "Del 취소  Ctrl+↑↓ 이동  C 완료 항목 지우기  Esc 닫기"
+    "message": "Del 취소  P 일시 정지  Ctrl+↑↓ 이동  C 완료 항목 지우기  Esc 닫기"
   },
   "scmd.key_bar.copy": {
     "message": "복사"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "분 후"
   },
+  "settings.queue.copy_limit": {
+    "message": "복사 속도 제한"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "이 컴퓨터에서의 복사 및 이동, 서버로의 업로드에 적용되며 실행 중인 작업에도 적용됩니다. 0: 제한 없음."
+  },
   "settings.queue.download_limit": {
     "message": "다운로드 속도 제한"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "끌어다 놓거나 붙여넣은 파일에도 적용됩니다. 각 복사본을 시스템 캐시가 아닌 디스크에서 다시 읽으므로 시간이 더 걸립니다."
   },
   "settings.shell.default": {
     "message": "기본값: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "이동"
   },
+  "transfer.verify": {
+    "message": "검증: 각 복사본을 다시 읽어 비교"
+  },
   "update.download": {
     "message": "다운로드"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version}이(가) 나왔습니다. 현재 버전은 {current}입니다."
+  },
+  "usage.counting": {
+    "message": "계산 중… 파일: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "디스크 사용량은 이 컴퓨터의 폴더에서만 작동하며 서버, 압축 파일, 검색 결과에서는 작동하지 않습니다."
+  },
+  "usage.error.not_a_folder": {
+    "message": "폴더가 아닙니다."
+  },
+  "usage.error.scan": {
+    "message": "읽지 못했습니다: {err}"
+  },
+  "usage.others": {
+    "message": "기타 파일: {count}"
+  },
+  "usage.rescan": {
+    "message": "다시 읽기"
+  },
+  "usage.show_in_panel": {
+    "message": "패널에 표시"
+  },
+  "usage.stop": {
+    "message": "중지"
+  },
+  "usage.stopped": {
+    "message": "중지됨."
+  },
+  "usage.title": {
+    "message": "디스크 사용량: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · 파일: {files}"
+  },
+  "usage.unreadable": {
+    "message": "읽을 수 없는 폴더: {count}"
+  },
+  "usage.up": {
+    "message": "상위 폴더"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1을 누르면 파일을 텍스트로 표시합니다."

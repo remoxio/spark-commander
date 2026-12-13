@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "सर्वर से डिस्कनेक्ट करें"
   },
+  "command.disk_usage": {
+    "message": "डिस्क उपयोग..."
+  },
   "command.download_link": {
     "message": "लिंक से डाउनलोड करें..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} बाकी"
   },
+  "operations.job.pause": {
+    "message": "रोकें"
+  },
+  "operations.job.paused": {
+    "message": "रुका हुआ"
+  },
+  "operations.job.resume": {
+    "message": "जारी रखें"
+  },
   "operations.job.running": {
     "message": "चल रहा है"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "ऊपर ले जाएं"
+  },
+  "operations.menu.pause": {
+    "message": "रोकें"
+  },
+  "operations.menu.resume": {
+    "message": "जारी रखें"
   },
   "operations.settings_tooltip": {
     "message": "ऑपरेशन कतार की सेटिंग"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "इसे इसके अपने अंदर कॉपी नहीं किया जा सकता"
+  },
+  "ops.error.verify_failed": {
+    "message": "दोबारा पढ़ने पर कॉपी मूल फ़ाइल से अलग निकली, इसलिए उसे नहीं रखा गया।"
   },
   "ops.exists_already": {
     "message": "{name} पहले से मौजूद है"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "एक्स."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "अवधि"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "खोज के नतीजे:"
   },
+  "panel.git.added": {
+    "message": "जोड़ा गया"
+  },
+  "panel.git.conflict": {
+    "message": "टकराव"
+  },
+  "panel.git.ignored": {
+    "message": "अनदेखा"
+  },
+  "panel.git.modified": {
+    "message": "बदला गया"
+  },
+  "panel.git.new": {
+    "message": "नया"
+  },
   "panel.new_text_file.label": {
     "message": "फ़ाइल का नाम, एडिटर में खुलेगी:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "आर्काइव खुल रहा है"
+  },
+  "panel.paste.image_name": {
+    "message": "पेस्ट की गई तस्वीर"
+  },
+  "panel.paste.text_name": {
+    "message": "पेस्ट किया गया टेक्स्ट"
   },
   "panel.quick_filter.hint": {
     "message": "जो मेल नहीं खाता, उसे छिपाता है; Escape सब दिखाता है"
@@ -3456,7 +3501,7 @@
     "message": "समूह का चयन हटाएं"
   },
   "scmd.jobs.keys": {
-    "message": "Del रद्द करें  Ctrl+↑↓ खिसकाएँ  C पूरे हटाएँ  Esc बंद करें"
+    "message": "Del रद्द करें  P रोकें  Ctrl+↑↓ खिसकाएँ  C पूरे हटाएँ  Esc बंद करें"
   },
   "scmd.key_bar.copy": {
     "message": "कॉपी"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "मिनट"
   },
+  "settings.queue.copy_limit": {
+    "message": "कॉपी स्पीड की सीमा"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "इस कंप्यूटर पर कॉपी और मूव, और सर्वर पर अपलोड; चल रहे ऑपरेशन भी। 0: कोई सीमा नहीं।"
+  },
   "settings.queue.download_limit": {
     "message": "डाउनलोड स्पीड की सीमा"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "छोड़ी गई या पेस्ट की गई फ़ाइलों के लिए भी। इसमें ज़्यादा समय लगता है: हर कॉपी सिस्टम के कैश से नहीं, बल्कि डिस्क से दोबारा पढ़ी जाती है।"
   },
   "settings.shell.default": {
     "message": "डिफ़ॉल्ट: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "मूव करें"
   },
+  "transfer.verify": {
+    "message": "जांचें: हर कॉपी को दोबारा पढ़कर मिलाएं"
+  },
   "update.download": {
     "message": "डाउनलोड करें"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} आ गया है; यह {current} है।"
+  },
+  "usage.counting": {
+    "message": "गिनती हो रही है… फ़ाइलें: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "डिस्क उपयोग सिर्फ़ इस कंप्यूटर के फ़ोल्डरों पर काम करता है, सर्वर, आर्काइव या खोज के नतीजों में नहीं।"
+  },
+  "usage.error.not_a_folder": {
+    "message": "यह फ़ोल्डर नहीं है।"
+  },
+  "usage.error.scan": {
+    "message": "इसे पढ़ा नहीं जा सका: {err}"
+  },
+  "usage.others": {
+    "message": "अन्य फ़ाइलें: {count}"
+  },
+  "usage.rescan": {
+    "message": "फिर से पढ़ें"
+  },
+  "usage.show_in_panel": {
+    "message": "पैनल में दिखाएं"
+  },
+  "usage.stop": {
+    "message": "रोकें"
+  },
+  "usage.stopped": {
+    "message": "रोका गया।"
+  },
+  "usage.title": {
+    "message": "डिस्क उपयोग: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · फ़ाइलें: {files}"
+  },
+  "usage.unreadable": {
+    "message": "जो फ़ोल्डर पढ़े नहीं जा सके: {count}"
+  },
+  "usage.up": {
+    "message": "एक फ़ोल्डर ऊपर"
   },
   "viewer.as_text_hint": {
     "message": "{err}। 1 दबाने पर फ़ाइल टेक्स्ट के रूप में दिखेगी।"

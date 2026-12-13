@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Desconnecta del servidor"
   },
+  "command.disk_usage": {
+    "message": "Ús del disc..."
+  },
   "command.download_link": {
     "message": "Baixa des d’un enllaç..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Falten {time}"
   },
+  "operations.job.pause": {
+    "message": "Posa en pausa"
+  },
+  "operations.job.paused": {
+    "message": "En pausa"
+  },
+  "operations.job.resume": {
+    "message": "Reprèn"
+  },
   "operations.job.running": {
     "message": "En curs"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Mou amunt"
+  },
+  "operations.menu.pause": {
+    "message": "Posa en pausa"
+  },
+  "operations.menu.resume": {
+    "message": "Reprèn"
   },
   "operations.settings_tooltip": {
     "message": "Configuració de la cua d’operacions"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "no es pot copiar dins de si mateix"
+  },
+  "ops.error.verify_failed": {
+    "message": "La còpia, llegida de nou, no coincideix amb l’original; per això no s’ha conservat."
   },
   "ops.exists_already": {
     "message": "{name} ja existeix"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ext."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Durada"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Resultats de la cerca:"
   },
+  "panel.git.added": {
+    "message": "Afegit"
+  },
+  "panel.git.conflict": {
+    "message": "Conflicte"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorat"
+  },
+  "panel.git.modified": {
+    "message": "Modificat"
+  },
+  "panel.git.new": {
+    "message": "Nou"
+  },
   "panel.new_text_file.label": {
     "message": "Nom del fitxer, que s’obrirà a l’editor:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "S’està obrint l’arxiu"
+  },
+  "panel.paste.image_name": {
+    "message": "Imatge enganxada"
+  },
+  "panel.paste.text_name": {
+    "message": "Text enganxat"
   },
   "panel.quick_filter.hint": {
     "message": "amaga el que no coincideix; Escape ho mostra tot"
@@ -3456,7 +3501,7 @@
     "message": "Desselecciona un grup"
   },
   "scmd.jobs.keys": {
-    "message": "Del Cancel·la  Ctrl+↑↓ Mou  C Neteja les acabades  Esc Tanca"
+    "message": "Del Cancel·la  P Pausa  Ctrl+↑↓ Mou  C Neteja les acabades  Esc Tanca"
   },
   "scmd.key_bar.copy": {
     "message": "Copia"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minuts"
   },
+  "settings.queue.copy_limit": {
+    "message": "Límit de velocitat de còpia"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Les còpies i els moviments en aquest ordinador i les pujades a servidors; també les operacions en curs. 0: sense límit."
+  },
   "settings.queue.download_limit": {
     "message": "Límit de velocitat de baixada"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "També per als fitxers deixats anar o enganxats. Tarda més: cada còpia es torna a llegir del disc, no de la memòria cau del sistema."
   },
   "settings.shell.default": {
     "message": "Predeterminat: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Mou"
   },
+  "transfer.verify": {
+    "message": "Comprova: rellegeix cada còpia i compara-la"
+  },
   "update.download": {
     "message": "Baixa"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Ha sortit l’Spark Commander {version}; aquesta és la {current}."
+  },
+  "usage.counting": {
+    "message": "S’està comptant… Fitxers: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Ús del disc funciona amb les carpetes d’aquest ordinador, no amb servidors, arxius ni resultats de cerca."
+  },
+  "usage.error.not_a_folder": {
+    "message": "No és una carpeta."
+  },
+  "usage.error.scan": {
+    "message": "No s’ha pogut llegir: {err}"
+  },
+  "usage.others": {
+    "message": "Altres fitxers: {count}"
+  },
+  "usage.rescan": {
+    "message": "Torna a llegir"
+  },
+  "usage.show_in_panel": {
+    "message": "Mostra al plafó"
+  },
+  "usage.stop": {
+    "message": "Atura"
+  },
+  "usage.stopped": {
+    "message": "S’ha aturat."
+  },
+  "usage.title": {
+    "message": "Ús del disc: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Fitxers: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Carpetes que no s’han pogut llegir: {count}"
+  },
+  "usage.up": {
+    "message": "Puja un nivell"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Amb 1 es mostra el fitxer com a text."

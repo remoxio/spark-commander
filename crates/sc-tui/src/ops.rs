@@ -196,6 +196,7 @@ pub(crate) fn state(job: &JobView) -> String {
     let p = &job.progress;
     match job.status {
         _ if job.question.is_some() => t!("operations.job.answer"),
+        Status::Running if job.paused => t!("operations.job.paused"),
         Status::Waiting => t!("operations.job.waiting"),
         Status::Running if p.scanning => t!("operations.job.counting", count = p.total_files),
         Status::Running => match percent(job) {
@@ -241,7 +242,7 @@ impl App {
             None => t!("transfer.destination"),
         };
         let options = OVERWRITE.map(overwrite_label).to_vec();
-        let form = Form::new(verb(kind)).note(&batch.described(kind)).text(&destination, &target, Vec::new()).choice(&t!("transfer.if_exists"), options, 0);
+        let form = Form::new(verb(kind)).note(&batch.described(kind)).text(&destination, &target, Vec::new()).choice(&t!("transfer.if_exists"), options, 0).check(&t!("transfer.verify"), self.settings.queue.verify);
         self.form = Some((form, Purpose::Ops(Asked::Transfer { kind, batch, to, server, folder })));
     }
 
@@ -287,6 +288,12 @@ impl App {
                 let text = server.as_deref().and_then(|url| text.strip_prefix(url)).unwrap_or(text);
                 let base = if server.is_some() { &folder } else { &batch.folder };
                 let target = Target::parse(text, base, batch.sources.len(), &*to);
+                // Kept for the next copy, and for those dropped without asking.
+                let verify = form.checked(3);
+                if self.settings.queue.verify != verify {
+                    self.settings.queue.verify = verify;
+                    let _ = self.change_settings(|settings| settings.queue.verify = verify);
+                }
                 self.enqueue(kind, batch, to, target, OVERWRITE[form.chosen(2).min(OVERWRITE.len() - 1)]);
             }
             Asked::PackInto { kind, batch, archive, dir, title } => self.pack_into(kind, batch, archive, dir, title),
@@ -315,6 +322,7 @@ impl App {
     fn enqueue(&mut self, kind: Kind, batch: Batch, to: Arc<dyn Fs>, target: Target, overwrite: Overwrite) {
         let queue = self.transfers.queue.clone();
         let from = batch.from.clone();
+        let verify = self.settings.queue.verify;
         // Moved out of an archive: what was moved goes from it, by 7-Zip, once the move is done.
         let leave = match (&batch.archived, kind) {
             (Some((panel, names)), Kind::Move) => panel.archive_place().ok().map(|(archive, dir)| {
@@ -333,7 +341,7 @@ impl App {
         };
         let push = move |sources: Vec<PathBuf>| {
             let leave = leave.map(|leave| leave(sources.clone()));
-            queue.push_each(Operation { kind, from, sources, to, target, overwrite });
+            queue.push_each(Operation { kind, from, sources, to, target, overwrite }, verify);
             if let Some(leave) = leave {
                 leave();
             }
@@ -726,7 +734,7 @@ impl App {
         self.transfers.listed = Some(0);
     }
 
-    /// The list's keys: Del cancels, Ctrl+Up/Down reorder waiting, C clears finished, Esc closes.
+    /// The list's keys: Del cancels, P pauses or goes on, Ctrl+Up/Down reorder waiting, C clears finished, Esc closes.
     pub(crate) fn jobs_key(&mut self, key: &KeyEvent) {
         let jobs = self.transfers.queue.jobs();
         let Some(at) = self.transfers.listed else {
@@ -754,6 +762,11 @@ impl App {
             KeyCode::Delete | KeyCode::F(8) => {
                 if let Some(job) = jobs.get(at) {
                     queue.cancel(job.id);
+                }
+            }
+            KeyCode::Char('p' | 'P') => {
+                if let Some(job) = jobs.get(at) {
+                    queue.pause(job.id, !job.paused);
                 }
             }
             KeyCode::Char('c' | 'C') => queue.clear_finished(),

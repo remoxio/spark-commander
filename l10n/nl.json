@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Verbinding met de server verbreken"
   },
+  "command.disk_usage": {
+    "message": "Schijfgebruik..."
+  },
   "command.download_link": {
     "message": "Downloaden via link..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "nog {time}"
   },
+  "operations.job.pause": {
+    "message": "Pauzeren"
+  },
+  "operations.job.paused": {
+    "message": "Gepauzeerd"
+  },
+  "operations.job.resume": {
+    "message": "Hervatten"
+  },
   "operations.job.running": {
     "message": "Bezig"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Omhoog"
+  },
+  "operations.menu.pause": {
+    "message": "Pauzeren"
+  },
+  "operations.menu.resume": {
+    "message": "Hervatten"
   },
   "operations.settings_tooltip": {
     "message": "Instellingen van de bewerkingswachtrij"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "kan niet in zichzelf worden gekopieerd"
+  },
+  "ops.error.verify_failed": {
+    "message": "De teruggelezen kopie wijkt af van het origineel en is daarom niet bewaard."
   },
   "ops.exists_already": {
     "message": "{name} bestaat al"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Lengte"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Zoekresultaten:"
   },
+  "panel.git.added": {
+    "message": "Toegevoegd"
+  },
+  "panel.git.conflict": {
+    "message": "Conflict"
+  },
+  "panel.git.ignored": {
+    "message": "Genegeerd"
+  },
+  "panel.git.modified": {
+    "message": "Gewijzigd"
+  },
+  "panel.git.new": {
+    "message": "Nieuw"
+  },
   "panel.new_text_file.label": {
     "message": "Bestandsnaam, geopend in de editor:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Archief openen"
+  },
+  "panel.paste.image_name": {
+    "message": "Geplakte afbeelding"
+  },
+  "panel.paste.text_name": {
+    "message": "Geplakte tekst"
   },
   "panel.quick_filter.hint": {
     "message": "verbergt wat niet overeenkomt; Escape toont alles"
@@ -3456,7 +3501,7 @@
     "message": "Groep deselecteren"
   },
   "scmd.jobs.keys": {
-    "message": "Del Annuleren  Ctrl+↑↓ Verplaatsen  C Voltooide wissen  Esc Sluiten"
+    "message": "Del Annuleren  P Pauzeren  Ctrl+↑↓ Verplaatsen  C Voltooide wissen  Esc Sluiten"
   },
   "scmd.key_bar.copy": {
     "message": "Kopie"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minuten"
   },
+  "settings.queue.copy_limit": {
+    "message": "Maximale kopieersnelheid"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopieën en verplaatsingen op deze computer, en uploads naar servers; ook lopende. 0: geen limiet."
+  },
   "settings.queue.download_limit": {
     "message": "Maximale downloadsnelheid"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Ook voor bestanden die hierheen gesleept of geplakt worden. Het duurt langer: elke kopie wordt opnieuw van de schijf gelezen, niet uit de cache van het systeem."
   },
   "settings.shell.default": {
     "message": "Standaard: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Verplaatsen"
   },
+  "transfer.verify": {
+    "message": "Verifiëren: elke kopie teruglezen en vergelijken"
+  },
   "update.download": {
     "message": "Downloaden"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} is uit; dit is {current}."
+  },
+  "usage.counting": {
+    "message": "Tellen… Bestanden: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Schijfgebruik werkt op mappen van deze computer, niet op servers, in archieven of in zoekresultaten."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Geen map."
+  },
+  "usage.error.scan": {
+    "message": "Kan de map niet lezen: {err}"
+  },
+  "usage.others": {
+    "message": "Overige bestanden: {count}"
+  },
+  "usage.rescan": {
+    "message": "Opnieuw lezen"
+  },
+  "usage.show_in_panel": {
+    "message": "Tonen in paneel"
+  },
+  "usage.stop": {
+    "message": "Stoppen"
+  },
+  "usage.stopped": {
+    "message": "Gestopt."
+  },
+  "usage.title": {
+    "message": "Schijfgebruik: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Bestanden: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mappen die niet gelezen konden worden: {count}"
+  },
+  "usage.up": {
+    "message": "Een map omhoog"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 toont het bestand als tekst."

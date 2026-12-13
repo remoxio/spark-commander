@@ -7,6 +7,7 @@ pub mod command;
 pub mod dates;
 pub mod details;
 pub mod edit;
+pub mod git;
 pub mod icons;
 pub mod keymap;
 pub mod l10n;
@@ -22,6 +23,7 @@ pub mod sidebar;
 pub mod system;
 pub mod tools;
 pub mod update;
+pub mod usage;
 pub mod vfs;
 pub mod viewer;
 
@@ -323,6 +325,8 @@ pub struct Panel {
     pub history: History,
     /// A server's folder shown as kept (`listings`): when it was listed.
     listed: Option<SystemTime>,
+    /// Which listing it shows, of all panels': what is read per listing (Git's marks) is read again for another.
+    listing: u64,
 }
 
 /// How many places a tab's history keeps.
@@ -405,6 +409,7 @@ impl Panel {
             notes: HashMap::new(),
             history: History::default(),
             listed: None,
+            listing: 0,
         };
         panel.reload()?;
         Ok(panel)
@@ -1110,6 +1115,21 @@ impl Panel {
         self.go_to(self.path.clone(), Some(OsString::from(name)))
     }
 
+    /// Pasted text or a picture as a new file `name`, or `name (2)` and on when that is taken; cursor on it.
+    pub fn new_file_with(&mut self, name: &str, bytes: &[u8]) -> io::Result<()> {
+        self.on_disk()?;
+        let fs = self.fs();
+        let mut target = self.path.join(name);
+        if fs.metadata(&target).is_ok() {
+            target = crate::ops::free_name(&target, |path| fs.metadata(path).is_ok());
+        }
+        let mut file = fs.create(&target)?;
+        io::Write::write_all(&mut file, bytes)?;
+        io::Write::flush(&mut file)?;
+        drop(file);
+        self.go_to(self.path.clone(), target.file_name().map(OsString::from))
+    }
+
     /// Renames here or on a server (`name` may be a path, as in search results), cursor on it.
     pub fn rename_entry(&mut self, name: &OsStr, to: &str) -> io::Result<()> {
         let to = to.trim();
@@ -1470,7 +1490,14 @@ impl Panel {
         }
     }
 
+    /// Which listing it shows: another after each reading, sorting or filtering.
+    pub fn listing(&self) -> u64 {
+        self.listing
+    }
+
     fn show(&mut self, mut entries: Vec<Entry>, select: Option<OsString>) {
+        static LISTINGS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        self.listing = LISTINGS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         // What a search found shows, hidden or not.
         entries.retain(|entry| self.found.is_some() || (self.filter.shows(entry) && self.file_filter.shows(entry)));
         // Marks stay on what is still there.
@@ -2340,6 +2367,19 @@ mod tests {
         fs::remove_dir_all(root.join("sub")).unwrap();
         let gone = Tabs::restore(&tabs.state(), Filter::default(), || unreachable!());
         assert_eq!(gone.panels()[1].path(), root, "the nearest folder left");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn pastes_as_a_new_file_beside_one_of_its_name() {
+        let root = std::env::temp_dir().join(format!("sc-paste-test-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let mut panel = Panel::new(&root, Filter::default()).unwrap();
+        panel.new_file_with("Pasted text.txt", b"one").unwrap();
+        panel.new_file_with("Pasted text.txt", b"two").unwrap();
+        assert_eq!(fs::read(root.join("Pasted text.txt")).unwrap(), b"one");
+        assert_eq!(fs::read(root.join("Pasted text (2).txt")).unwrap(), b"two");
+        assert_eq!(panel.current_entry().map(Entry::display_name).as_deref(), Some("Pasted text (2).txt"));
         fs::remove_dir_all(&root).unwrap();
     }
 

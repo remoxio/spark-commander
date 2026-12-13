@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Koble fra serveren"
   },
+  "command.disk_usage": {
+    "message": "Diskbruk..."
+  },
   "command.download_link": {
     "message": "Last ned fra lenke..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} igjen"
   },
+  "operations.job.pause": {
+    "message": "Pause"
+  },
+  "operations.job.paused": {
+    "message": "Pauset"
+  },
+  "operations.job.resume": {
+    "message": "Fortsett"
+  },
   "operations.job.running": {
     "message": "Kjører"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Flytt opp"
+  },
+  "operations.menu.pause": {
+    "message": "Pause"
+  },
+  "operations.menu.resume": {
+    "message": "Fortsett"
   },
   "operations.settings_tooltip": {
     "message": "Innstillinger for operasjonskøen"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "kan ikke kopieres inn i seg selv"
+  },
+  "ops.error.verify_failed": {
+    "message": "Kopien som ble lest inn på nytt, er ikke lik originalen, så den ble ikke beholdt."
   },
   "ops.exists_already": {
     "message": "{name} finnes allerede"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "End."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Lengde"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Søkeresultater:"
   },
+  "panel.git.added": {
+    "message": "Lagt til"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorert"
+  },
+  "panel.git.modified": {
+    "message": "Endret"
+  },
+  "panel.git.new": {
+    "message": "Ny"
+  },
   "panel.new_text_file.label": {
     "message": "Filnavn, åpnes i redigeringsprogrammet:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Åpner arkiv"
+  },
+  "panel.paste.image_name": {
+    "message": "Innlimt bilde"
+  },
+  "panel.paste.text_name": {
+    "message": "Innlimt tekst"
   },
   "panel.quick_filter.hint": {
     "message": "skjuler det som ikke passer; Escape viser alt"
@@ -3456,7 +3501,7 @@
     "message": "Fjern merking av gruppe"
   },
   "scmd.jobs.keys": {
-    "message": "Del Avbryt  Ctrl+↑↓ Flytt  C Fjern fullførte  Esc Lukk"
+    "message": "Del Avbryt  P Pause  Ctrl+↑↓ Flytt  C Fjern fullførte  Esc Lukk"
   },
   "scmd.key_bar.copy": {
     "message": "Kopier"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutter"
   },
+  "settings.queue.copy_limit": {
+    "message": "Grense for kopieringshastighet"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopiering og flytting på denne datamaskinen, og opplasting til servere; også de som kjører. 0: ingen grense."
+  },
   "settings.queue.download_limit": {
     "message": "Grense for nedlastingshastighet"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Også for filer som slippes eller limes inn. Det tar lengre tid: hver kopi leses på nytt fra disken, ikke fra systemets hurtigbuffer."
   },
   "settings.shell.default": {
     "message": "Standard: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Flytt"
   },
+  "transfer.verify": {
+    "message": "Kontroller: les hver kopi på nytt og sammenlign den"
+  },
   "update.download": {
     "message": "Last ned"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} er kommet; dette er {current}."
+  },
+  "usage.counting": {
+    "message": "Teller… Filer: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Diskbruk fungerer på mapper på denne datamaskinen, ikke på servere, i arkiver eller i søkeresultater."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Ikke en mappe."
+  },
+  "usage.error.scan": {
+    "message": "Kunne ikke lese mappen: {err}"
+  },
+  "usage.others": {
+    "message": "Andre filer: {count}"
+  },
+  "usage.rescan": {
+    "message": "Les på nytt"
+  },
+  "usage.show_in_panel": {
+    "message": "Vis i panelet"
+  },
+  "usage.stop": {
+    "message": "Stopp"
+  },
+  "usage.stopped": {
+    "message": "Stoppet."
+  },
+  "usage.title": {
+    "message": "Diskbruk: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Filer: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mapper som ikke kunne leses: {count}"
+  },
+  "usage.up": {
+    "message": "Opp ett nivå"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 viser filen som tekst."

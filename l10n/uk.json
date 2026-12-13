@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Від’єднатися від сервера"
   },
+  "command.disk_usage": {
+    "message": "Використання диска..."
+  },
   "command.download_link": {
     "message": "Завантажити за посиланням..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Залишилося {time}"
   },
+  "operations.job.pause": {
+    "message": "Призупинити"
+  },
+  "operations.job.paused": {
+    "message": "Призупинено"
+  },
+  "operations.job.resume": {
+    "message": "Продовжити"
+  },
   "operations.job.running": {
     "message": "Виконується"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Перемістити вгору"
+  },
+  "operations.menu.pause": {
+    "message": "Призупинити"
+  },
+  "operations.menu.resume": {
+    "message": "Продовжити"
   },
   "operations.settings_tooltip": {
     "message": "Параметри черги операцій"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "неможливо скопіювати в саму себе"
+  },
+  "ops.error.verify_failed": {
+    "message": "Повторно прочитана копія відрізняється від оригіналу, тому її не збережено."
   },
   "ops.exists_already": {
     "message": "{name} уже існує"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Розш"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Тривалість"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Результати пошуку:"
   },
+  "panel.git.added": {
+    "message": "Додано"
+  },
+  "panel.git.conflict": {
+    "message": "Конфлікт"
+  },
+  "panel.git.ignored": {
+    "message": "Ігнорується"
+  },
+  "panel.git.modified": {
+    "message": "Змінено"
+  },
+  "panel.git.new": {
+    "message": "Новий"
+  },
   "panel.new_text_file.label": {
     "message": "Ім’я файлу (відкриється в редакторі):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Відкриття архіву"
+  },
+  "panel.paste.image_name": {
+    "message": "Вставлене зображення"
+  },
+  "panel.paste.text_name": {
+    "message": "Вставлений текст"
   },
   "panel.quick_filter.hint": {
     "message": "приховує невідповідне; Escape показує все"
@@ -3456,7 +3501,7 @@
     "message": "Зняти виділення з групи"
   },
   "scmd.jobs.keys": {
-    "message": "Del Скасувати  Ctrl+↑↓ Перемістити  C Прибрати завершені  Esc Закрити"
+    "message": "Del Скасувати  P Пауза  Ctrl+↑↓ Перемістити  C Прибрати завершені  Esc Закрити"
   },
   "scmd.key_bar.copy": {
     "message": "Копія"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "хв"
   },
+  "settings.queue.copy_limit": {
+    "message": "Обмеження швидкості копіювання"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Копіювання й переміщення на цьому комп’ютері, а також вивантаження на сервери, зокрема вже запущені. 0: без обмеження."
+  },
   "settings.queue.download_limit": {
     "message": "Обмеження швидкості завантаження"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "КБ/с"
+  },
+  "settings.queue.verify_help": {
+    "message": "Також для перетягнутих або вставлених файлів. Це триває довше: кожну копію знову читають з диска, а не із системного кешу."
   },
   "settings.shell.default": {
     "message": "Типова: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Перемістити"
   },
+  "transfer.verify": {
+    "message": "Перевіряти: повторно читати кожну копію й порівнювати її"
+  },
   "update.download": {
     "message": "Завантажити"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Вийшов Spark Commander {version}; ця версія — {current}."
+  },
+  "usage.counting": {
+    "message": "Підрахунок… Файлів: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "«Використання диска» працює з теками на цьому комп’ютері, а не на серверах, в архівах чи в результатах пошуку."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Це не тека."
+  },
+  "usage.error.scan": {
+    "message": "Не вдалося прочитати: {err}"
+  },
+  "usage.others": {
+    "message": "Інші файли: {count}"
+  },
+  "usage.rescan": {
+    "message": "Прочитати знову"
+  },
+  "usage.show_in_panel": {
+    "message": "Показати в панелі"
+  },
+  "usage.stop": {
+    "message": "Зупинити"
+  },
+  "usage.stopped": {
+    "message": "Зупинено."
+  },
+  "usage.title": {
+    "message": "Використання диска: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Файлів: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Не вдалося прочитати тек: {count}"
+  },
+  "usage.up": {
+    "message": "На теку вище"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Клавіша 1 покаже файл як текст."

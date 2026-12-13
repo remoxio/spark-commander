@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Kapcsolat bontása a kiszolgálóval"
   },
+  "command.disk_usage": {
+    "message": "Lemezhasználat..."
+  },
   "command.download_link": {
     "message": "Letöltés webcímről..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "még {time}"
   },
+  "operations.job.pause": {
+    "message": "Szüneteltetés"
+  },
+  "operations.job.paused": {
+    "message": "Szüneteltetve"
+  },
+  "operations.job.resume": {
+    "message": "Folytatás"
+  },
   "operations.job.running": {
     "message": "Fut"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Mozgatás felfelé"
+  },
+  "operations.menu.pause": {
+    "message": "Szüneteltetés"
+  },
+  "operations.menu.resume": {
+    "message": "Folytatás"
   },
   "operations.settings_tooltip": {
     "message": "A műveleti sor beállításai"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "nem másolható önmagába"
+  },
+  "ops.error.verify_failed": {
+    "message": "A visszaolvasott másolat eltér az eredetitől, ezért nem lett megtartva."
   },
   "ops.exists_already": {
     "message": "Már létezik: {name}"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Kit."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Hossz"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Keresési eredmények:"
   },
+  "panel.git.added": {
+    "message": "Hozzáadva"
+  },
+  "panel.git.conflict": {
+    "message": "Ütközés"
+  },
+  "panel.git.ignored": {
+    "message": "Kihagyva"
+  },
+  "panel.git.modified": {
+    "message": "Módosítva"
+  },
+  "panel.git.new": {
+    "message": "Új"
+  },
   "panel.new_text_file.label": {
     "message": "Fájlnév (a szerkesztőben nyílik meg):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Archívum megnyitása"
+  },
+  "panel.paste.image_name": {
+    "message": "Beillesztett kép"
+  },
+  "panel.paste.text_name": {
+    "message": "Beillesztett szöveg"
   },
   "panel.quick_filter.hint": {
     "message": "elrejti, ami nem illeszkedik; az Escape mindent mutat"
@@ -3456,7 +3501,7 @@
     "message": "Csoport kijelölésének megszüntetése"
   },
   "scmd.jobs.keys": {
-    "message": "Del Megszakítás  Ctrl+↑↓ Mozgatás  C Befejezettek törlése  Esc Bezárás"
+    "message": "Del Megszakítás  P Szünet  Ctrl+↑↓ Mozgatás  C Befejezettek törlése  Esc Bezárás"
   },
   "scmd.key_bar.copy": {
     "message": "Másol"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "perc"
   },
+  "settings.queue.copy_limit": {
+    "message": "Másolási sebességkorlát:"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Az ezen a gépen végzett másolásra és áthelyezésre, valamint a kiszolgálókra való feltöltésre vonatkozik, a már futókra is. 0: nincs korlát."
+  },
   "settings.queue.download_limit": {
     "message": "Letöltési sebességkorlát:"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Az ide húzott vagy beillesztett fájlokra is vonatkozik. Tovább tart: minden másolatot újra beolvas a lemezről, nem a rendszer gyorsítótárából."
   },
   "settings.shell.default": {
     "message": "Alapértelmezett: {shell}"
@@ -4985,6 +5039,9 @@
   "transfer.title.move": {
     "message": "Áthelyezés"
   },
+  "transfer.verify": {
+    "message": "Ellenőrzés: minden másolat visszaolvasása és összevetése"
+  },
   "update.download": {
     "message": "Letöltés"
   },
@@ -4996,6 +5053,45 @@
   },
   "update.newer": {
     "message": "Megjelent a Spark Commander {version}; a jelenlegi: {current}."
+  },
+  "usage.counting": {
+    "message": "Számolás… Fájlok: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "A Lemezhasználat ennek a gépnek a mappáin működik, kiszolgálókon, archívumokban és keresési eredményekben nem."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Ez nem mappa."
+  },
+  "usage.error.scan": {
+    "message": "Nem sikerült beolvasni: {err}"
+  },
+  "usage.others": {
+    "message": "Egyéb fájlok: {count}"
+  },
+  "usage.rescan": {
+    "message": "Újraolvasás"
+  },
+  "usage.show_in_panel": {
+    "message": "Megjelenítés a panelen"
+  },
+  "usage.stop": {
+    "message": "Leállítás"
+  },
+  "usage.stopped": {
+    "message": "Leállítva."
+  },
+  "usage.title": {
+    "message": "Lemezhasználat: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Fájlok: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Nem olvasható mappák: {count}"
+  },
+  "usage.up": {
+    "message": "Egy mappával feljebb"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Az 1-es billentyű szövegként mutatja a fájlt."

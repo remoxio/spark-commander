@@ -173,6 +173,13 @@ impl App {
                     self.transfers.queue.cancel(*id);
                 }
             }
+            KeyCode::Char('p' | 'P') if plain && sidebar.tab == SidebarTab::Operations => {
+                if let Some(Row::Job(id)) = sidebar.rows.get(sidebar.at)
+                    && let Some(job) = self.transfers.queue.jobs().into_iter().find(|job| job.id == *id)
+                {
+                    self.transfers.queue.pause(job.id, !job.paused);
+                }
+            }
             KeyCode::F(7) | KeyCode::Insert if plain && sidebar.tab == SidebarTab::Connections => self.new_connection(),
             KeyCode::F(4) if plain && sidebar.tab == SidebarTab::Connections => self.edit_connection(),
             KeyCode::Delete | KeyCode::F(8) if plain && sidebar.tab == SidebarTab::Connections => self.ask_delete_connection(),

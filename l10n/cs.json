@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Odpojit od serveru"
   },
+  "command.disk_usage": {
+    "message": "Využití disku..."
+  },
   "command.download_link": {
     "message": "Stáhnout z odkazu..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "zbývá {time}"
   },
+  "operations.job.pause": {
+    "message": "Pozastavit"
+  },
+  "operations.job.paused": {
+    "message": "Pozastaveno"
+  },
+  "operations.job.resume": {
+    "message": "Pokračovat"
+  },
   "operations.job.running": {
     "message": "Probíhá"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Posunout nahoru"
+  },
+  "operations.menu.pause": {
+    "message": "Pozastavit"
+  },
+  "operations.menu.resume": {
+    "message": "Pokračovat"
   },
   "operations.settings_tooltip": {
     "message": "Nastavení fronty operací"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "nelze kopírovat do sebe sama"
+  },
+  "ops.error.verify_failed": {
+    "message": "Kopie po opětovném načtení neodpovídá originálu, proto nebyla ponechána."
   },
   "ops.exists_already": {
     "message": "{name} už existuje"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Příp"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Délka"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Výsledky hledání:"
   },
+  "panel.git.added": {
+    "message": "Přidáno"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorováno"
+  },
+  "panel.git.modified": {
+    "message": "Změněno"
+  },
+  "panel.git.new": {
+    "message": "Nové"
+  },
   "panel.new_text_file.label": {
     "message": "Název souboru, otevře se v editoru:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Otevírání archivu"
+  },
+  "panel.paste.image_name": {
+    "message": "Vložený obrázek"
+  },
+  "panel.paste.text_name": {
+    "message": "Vložený text"
   },
   "panel.quick_filter.hint": {
     "message": "skryje, co neodpovídá; Escape zobrazí vše"
@@ -3456,7 +3501,7 @@
     "message": "Odznačit skupinu"
   },
   "scmd.jobs.keys": {
-    "message": "Del Zrušit  Ctrl+↑↓ Posunout  C Vymazat dokončené  Esc Zavřít"
+    "message": "Del Zrušit  P Pozastavit  Ctrl+↑↓ Posunout  C Vymazat dokončené  Esc Zavřít"
   },
   "scmd.key_bar.copy": {
     "message": "Kopír"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutách"
   },
+  "settings.queue.copy_limit": {
+    "message": "Omezení rychlosti kopírování"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopírování a přesouvání na tomto počítači a nahrávání na servery; i u probíhajících. 0: bez omezení."
+  },
   "settings.queue.download_limit": {
     "message": "Omezení rychlosti stahování"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Platí i pro přetažené nebo vložené soubory. Trvá to déle: každá kopie se znovu čte z disku, ne z mezipaměti systému."
   },
   "settings.shell.default": {
     "message": "Výchozí: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Přesunout"
   },
+  "transfer.verify": {
+    "message": "Ověřit: každou kopii znovu načíst a porovnat"
+  },
   "update.download": {
     "message": "Stáhnout"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Vyšel Spark Commander {version}; toto je {current}."
+  },
+  "usage.counting": {
+    "message": "Počítání… Soubory: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Využití disku funguje se složkami tohoto počítače, ne na serverech, v archivech ani ve výsledcích hledání."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Není to složka."
+  },
+  "usage.error.scan": {
+    "message": "Nelze načíst: {err}"
+  },
+  "usage.others": {
+    "message": "Ostatní soubory: {count}"
+  },
+  "usage.rescan": {
+    "message": "Znovu načíst"
+  },
+  "usage.show_in_panel": {
+    "message": "Zobrazit v panelu"
+  },
+  "usage.stop": {
+    "message": "Zastavit"
+  },
+  "usage.stopped": {
+    "message": "Zastaveno."
+  },
+  "usage.title": {
+    "message": "Využití disku: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Soubory: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Složky, které nelze načíst: {count}"
+  },
+  "usage.up": {
+    "message": "O úroveň výš"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Klávesa 1 zobrazí soubor jako text."

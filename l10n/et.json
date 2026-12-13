@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Katkesta ühendus serveriga"
   },
+  "command.disk_usage": {
+    "message": "Kettakasutus..."
+  },
   "command.download_link": {
     "message": "Laadi alla lingilt..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} jäänud"
   },
+  "operations.job.pause": {
+    "message": "Paus"
+  },
+  "operations.job.paused": {
+    "message": "Pausil"
+  },
+  "operations.job.resume": {
+    "message": "Jätka"
+  },
   "operations.job.running": {
     "message": "Käib"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Liiguta üles"
+  },
+  "operations.menu.pause": {
+    "message": "Paus"
+  },
+  "operations.menu.resume": {
+    "message": "Jätka"
   },
   "operations.settings_tooltip": {
     "message": "Toimingute järjekorra seaded"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "ei saa kopeerida iseendasse"
+  },
+  "ops.error.verify_failed": {
+    "message": "Uuesti loetud koopia erineb originaalist, seega seda ei säilitatud."
   },
   "ops.exists_already": {
     "message": "{name} on juba olemas"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Laiend"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Kestus"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Otsingutulemused:"
   },
+  "panel.git.added": {
+    "message": "Lisatud"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikt"
+  },
+  "panel.git.ignored": {
+    "message": "Eiratud"
+  },
+  "panel.git.modified": {
+    "message": "Muudetud"
+  },
+  "panel.git.new": {
+    "message": "Uus"
+  },
   "panel.new_text_file.label": {
     "message": "Faili nimi, avatakse redaktoris:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Arhiivi avamine"
+  },
+  "panel.paste.image_name": {
+    "message": "Kleebitud pilt"
+  },
+  "panel.paste.text_name": {
+    "message": "Kleebitud tekst"
   },
   "panel.quick_filter.hint": {
     "message": "peidab mittesobivad; Escape näitab kõiki"
@@ -3456,7 +3501,7 @@
     "message": "Tühista rühma valik"
   },
   "scmd.jobs.keys": {
-    "message": "Del Tühista  Ctrl+↑↓ Liiguta  C Eemalda lõpetatud  Esc Sulge"
+    "message": "Del Tühista  P Paus  Ctrl+↑↓ Liiguta  C Eemalda lõpetatud  Esc Sulge"
   },
   "scmd.key_bar.copy": {
     "message": "Koopia"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutit"
   },
+  "settings.queue.copy_limit": {
+    "message": "Kopeerimiskiiruse piirang"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopeerimine ja teisaldamine selles arvutis ning üleslaadimine serveritesse; ka juba käimasolevad. 0: piiranguta."
+  },
   "settings.queue.download_limit": {
     "message": "Allalaadimiskiiruse piirang"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Kehtib ka lohistatud või kleebitud failidele. See võtab kauem aega: iga koopia loetakse uuesti kettalt, mitte süsteemi vahemälust."
   },
   "settings.shell.default": {
     "message": "Vaikimisi: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Teisalda"
   },
+  "transfer.verify": {
+    "message": "Kontrolli: loe iga koopia uuesti ja võrdle"
+  },
   "update.download": {
     "message": "Laadi alla"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} on väljas; see on {current}."
+  },
+  "usage.counting": {
+    "message": "Loendamine… Failid: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Kettakasutus töötab selle arvuti kaustadega, mitte serverites, arhiivides ega otsingutulemustes."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Pole kaust."
+  },
+  "usage.error.scan": {
+    "message": "Lugemine ebaõnnestus: {err}"
+  },
+  "usage.others": {
+    "message": "Muud failid: {count}"
+  },
+  "usage.rescan": {
+    "message": "Loe uuesti"
+  },
+  "usage.show_in_panel": {
+    "message": "Näita paneelis"
+  },
+  "usage.stop": {
+    "message": "Peata"
+  },
+  "usage.stopped": {
+    "message": "Peatatud."
+  },
+  "usage.title": {
+    "message": "Kettakasutus: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Failid: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Kaustad, mida ei saanud lugeda: {count}"
+  },
+  "usage.up": {
+    "message": "Üks tase üles"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 näitab faili tekstina."

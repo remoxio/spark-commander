@@ -105,6 +105,7 @@ pub fn open(
     let pattern = input(settings.date.custom.clone().unwrap_or_else(|| "yyyy-MM-dd".into()), 0, cx);
     let clear_after = input(settings.queue.clear_after_minutes.to_string(), 4, cx);
     let download_limit = input(settings.queue.download_limit_kb.to_string(), 7, cx);
+    let copy_limit = input(settings.queue.copy_limit_kb.to_string(), 7, cx);
     let slider = |value: u8, cx: &mut App| cx.new(|_| SliderState::new().min(0.).max(100.).step(5.).default_value(f32::from(value)));
     let opacity = slider(settings.sidebar_opacity.0, cx);
     let terminal_opacity = slider(settings.terminal_opacity.0, cx);
@@ -193,6 +194,7 @@ pub fn open(
                 // Empty is 0.
                 bind(cx, &clear_after, |s, text| s.queue.clear_after_minutes = text.parse().unwrap_or(0)),
                 bind(cx, &download_limit, |s, text| s.queue.download_limit_kb = text.parse().unwrap_or(0)),
+                bind(cx, &copy_limit, |s, text| s.queue.copy_limit_kb = text.parse().unwrap_or(0)),
             ],
             _pickers: pickers.into_iter().flatten().collect(),
             _measuring: measuring,
@@ -203,6 +205,7 @@ pub fn open(
             pattern,
             clear_after,
             download_limit,
+            copy_limit,
             main,
             fixed,
             installed,
@@ -422,6 +425,7 @@ struct SettingsDialog {
     pattern: Entity<InputState>,
     clear_after: Entity<InputState>,
     download_limit: Entity<InputState>,
+    copy_limit: Entity<InputState>,
     main: Picker,
     fixed: Picker,
     /// The fonts this computer has, for the samples.
@@ -434,7 +438,7 @@ struct SettingsDialog {
     system_language: Option<String>,
     /// Saved passwords: how many, a master password set, locked here; read as the page shows.
     passwords: (usize, bool, bool),
-    _inputs: [Subscription; 7],
+    _inputs: [Subscription; 8],
     _pickers: Vec<Subscription>,
     _measuring: Task<()>,
     _opacity: [Subscription; 2],
@@ -928,7 +932,17 @@ impl SettingsDialog {
             v_flex()
                 .gap_4()
                 .child(row(t!("settings.queue.clear_after"), &self.clear_after, t!("settings.queue.clear_after_unit"), t!("settings.queue.clear_after_note")))
-                .child(row(t!("settings.queue.download_limit"), &self.download_limit, t!("settings.queue.download_limit_unit"), t!("settings.queue.download_limit_help"))),
+                .child(row(t!("settings.queue.download_limit"), &self.download_limit, t!("settings.queue.download_limit_unit"), t!("settings.queue.download_limit_help")))
+                .child(row(t!("settings.queue.copy_limit"), &self.copy_limit, t!("settings.queue.download_limit_unit"), t!("settings.queue.copy_limit_help")))
+                .child(
+                    v_flex()
+                        .gap_1()
+                        .child(Checkbox::new("queue-verify").label(t!("transfer.verify")).checked(self.draft.queue.verify).on_click(cx.listener(|this, checked: &bool, _, cx| {
+                            this.draft.queue.verify = *checked;
+                            cx.notify();
+                        })))
+                        .child(div().whitespace_normal().text_color(muted).child(t!("settings.queue.verify_help"))),
+                ),
         )
     }
 

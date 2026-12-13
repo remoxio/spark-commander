@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Desconectar do servidor"
   },
+  "command.disk_usage": {
+    "message": "Uso do disco..."
+  },
   "command.download_link": {
     "message": "Baixar de um link..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "{time} restantes"
   },
+  "operations.job.pause": {
+    "message": "Pausar"
+  },
+  "operations.job.paused": {
+    "message": "Pausada"
+  },
+  "operations.job.resume": {
+    "message": "Retomar"
+  },
   "operations.job.running": {
     "message": "Em execução"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Mover para cima"
+  },
+  "operations.menu.pause": {
+    "message": "Pausar"
+  },
+  "operations.menu.resume": {
+    "message": "Retomar"
   },
   "operations.settings_tooltip": {
     "message": "Configurações da fila de operações"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "não pode ser copiada para dentro de si mesma"
+  },
+  "ops.error.verify_failed": {
+    "message": "A cópia, lida de novo, é diferente do original, por isso não foi mantida."
   },
   "ops.exists_already": {
     "message": "{name} já existe"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ext"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Duração"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Resultados da pesquisa:"
   },
+  "panel.git.added": {
+    "message": "Adicionado"
+  },
+  "panel.git.conflict": {
+    "message": "Conflito"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorado"
+  },
+  "panel.git.modified": {
+    "message": "Modificado"
+  },
+  "panel.git.new": {
+    "message": "Novo"
+  },
   "panel.new_text_file.label": {
     "message": "Nome do arquivo, aberto no editor:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Abrindo arquivo compactado"
+  },
+  "panel.paste.image_name": {
+    "message": "Imagem colada"
+  },
+  "panel.paste.text_name": {
+    "message": "Texto colado"
   },
   "panel.quick_filter.hint": {
     "message": "oculta o que não corresponde; Escape mostra tudo"
@@ -3456,7 +3501,7 @@
     "message": "Desmarcar grupo"
   },
   "scmd.jobs.keys": {
-    "message": "Del Cancelar  Ctrl+↑↓ Mover  C Limpar concluídas  Esc Fechar"
+    "message": "Del Cancelar  P Pausar  Ctrl+↑↓ Mover  C Limpar concluídas  Esc Fechar"
   },
   "scmd.key_bar.copy": {
     "message": "Copiar"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutos"
   },
+  "settings.queue.copy_limit": {
+    "message": "Limite de velocidade de cópia"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Cópias e movimentações neste computador e envios para servidores; também as que estão em execução. 0: sem limite."
+  },
   "settings.queue.download_limit": {
     "message": "Limite de velocidade de download"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Também para arquivos arrastados ou colados. Demora mais: cada cópia é lida de novo do disco, não do cache do sistema."
   },
   "settings.shell.default": {
     "message": "Padrão: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Mover"
   },
+  "transfer.verify": {
+    "message": "Conferir: ler cada cópia de novo e compará-la"
+  },
   "update.download": {
     "message": "Baixar"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "O Spark Commander {version} foi lançado; esta é a {current}."
+  },
+  "usage.counting": {
+    "message": "Contando… Arquivos: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "O Uso do disco funciona nas pastas deste computador, não em servidores, em arquivos compactados nem em resultados de pesquisa."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Não é uma pasta."
+  },
+  "usage.error.scan": {
+    "message": "Não foi possível ler a pasta: {err}"
+  },
+  "usage.others": {
+    "message": "Outros arquivos: {count}"
+  },
+  "usage.rescan": {
+    "message": "Ler de novo"
+  },
+  "usage.show_in_panel": {
+    "message": "Mostrar no painel"
+  },
+  "usage.stop": {
+    "message": "Parar"
+  },
+  "usage.stopped": {
+    "message": "Interrompido."
+  },
+  "usage.title": {
+    "message": "Uso do disco: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Arquivos: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Pastas que não puderam ser lidas: {count}"
+  },
+  "usage.up": {
+    "message": "Subir uma pasta"
   },
   "viewer.as_text_hint": {
     "message": "{err}. 1 mostra o arquivo como texto."

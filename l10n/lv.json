@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Atvienoties no servera"
   },
+  "command.disk_usage": {
+    "message": "Diska lietojums..."
+  },
   "command.download_link": {
     "message": "Lejupielādēt no saites..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Atlicis {time}"
   },
+  "operations.job.pause": {
+    "message": "Pauzēt"
+  },
+  "operations.job.paused": {
+    "message": "Pauzēts"
+  },
+  "operations.job.resume": {
+    "message": "Turpināt"
+  },
   "operations.job.running": {
     "message": "Darbojas"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Pārvietot uz augšu"
+  },
+  "operations.menu.pause": {
+    "message": "Pauzēt"
+  },
+  "operations.menu.resume": {
+    "message": "Turpināt"
   },
   "operations.settings_tooltip": {
     "message": "Darbību rindas iestatījumi"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "nevar kopēt pašā sevī"
+  },
+  "ops.error.verify_failed": {
+    "message": "Vēlreiz nolasītā kopija atšķiras no oriģināla, tāpēc tā netika saglabāta."
   },
   "ops.exists_already": {
     "message": "{name} jau pastāv"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Papl."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Ilgums"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Meklēšanas rezultāti:"
   },
+  "panel.git.added": {
+    "message": "Pievienots"
+  },
+  "panel.git.conflict": {
+    "message": "Konflikts"
+  },
+  "panel.git.ignored": {
+    "message": "Ignorēts"
+  },
+  "panel.git.modified": {
+    "message": "Mainīts"
+  },
+  "panel.git.new": {
+    "message": "Jauns"
+  },
   "panel.new_text_file.label": {
     "message": "Faila nosaukums (tiks atvērts redaktorā):"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Arhīva atvēršana"
+  },
+  "panel.paste.image_name": {
+    "message": "Ielīmēts attēls"
+  },
+  "panel.paste.text_name": {
+    "message": "Ielīmēts teksts"
   },
   "panel.quick_filter.hint": {
     "message": "paslēpj neatbilstošos; Escape rāda visus"
@@ -3456,7 +3501,7 @@
     "message": "Noņemt atlasi grupai"
   },
   "scmd.jobs.keys": {
-    "message": "Del Atcelt  Ctrl+↑↓ Pārvietot  C Notīrīt pabeigtās  Esc Aizvērt"
+    "message": "Del Atcelt  P Pauzēt  Ctrl+↑↓ Pārvietot  C Notīrīt pabeigtās  Esc Aizvērt"
   },
   "scmd.key_bar.copy": {
     "message": "Kopēt"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minūtēm"
   },
+  "settings.queue.copy_limit": {
+    "message": "Kopēšanas ātruma ierobežojums"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopēšana un pārvietošana šajā datorā un augšupielāde uz serveriem, arī jau notiekošā. 0: bez ierobežojuma."
+  },
   "settings.queue.download_limit": {
     "message": "Lejupielādes ātruma ierobežojums"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Arī nomestiem vai ielīmētiem failiem. Tas aizņem vairāk laika: katra kopija tiek vēlreiz nolasīta no diska, nevis no sistēmas kešatmiņas."
   },
   "settings.shell.default": {
     "message": "Noklusējums: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Pārvietot"
   },
+  "transfer.verify": {
+    "message": "Pārbaudīt: nolasīt katru kopiju vēlreiz un salīdzināt"
+  },
   "update.download": {
     "message": "Lejupielādēt"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Iznākusi Spark Commander {version}; šī ir {current}."
+  },
+  "usage.counting": {
+    "message": "Skaita… Faili: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Diska lietojums darbojas ar šī datora mapēm, nevis serveros, arhīvos vai meklēšanas rezultātos."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Tā nav mape."
+  },
+  "usage.error.scan": {
+    "message": "Neizdevās nolasīt mapi: {err}"
+  },
+  "usage.others": {
+    "message": "Citi faili: {count}"
+  },
+  "usage.rescan": {
+    "message": "Nolasīt vēlreiz"
+  },
+  "usage.show_in_panel": {
+    "message": "Rādīt panelī"
+  },
+  "usage.stop": {
+    "message": "Apturēt"
+  },
+  "usage.stopped": {
+    "message": "Apturēts."
+  },
+  "usage.title": {
+    "message": "Diska lietojums: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Faili: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mapes, kuras neizdevās nolasīt: {count}"
+  },
+  "usage.up": {
+    "message": "Vienu mapi augstāk"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Taustiņš 1 parāda failu kā tekstu."

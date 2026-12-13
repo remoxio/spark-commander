@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Prekini povezavo s strežnikom"
   },
+  "command.disk_usage": {
+    "message": "Poraba diska..."
+  },
   "command.download_link": {
     "message": "Prenesi s povezave..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "še {time}"
   },
+  "operations.job.pause": {
+    "message": "Začasno ustavi"
+  },
+  "operations.job.paused": {
+    "message": "Začasno ustavljeno"
+  },
+  "operations.job.resume": {
+    "message": "Nadaljuj"
+  },
   "operations.job.running": {
     "message": "Se izvaja"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Premakni navzgor"
+  },
+  "operations.menu.pause": {
+    "message": "Začasno ustavi"
+  },
+  "operations.menu.resume": {
+    "message": "Nadaljuj"
   },
   "operations.settings_tooltip": {
     "message": "Nastavitve čakalne vrste opravil"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "ni je mogoče kopirati same vase"
+  },
+  "ops.error.verify_failed": {
+    "message": "Ponovno prebrana kopija se razlikuje od izvirnika, zato ni bila ohranjena."
   },
   "ops.exists_already": {
     "message": "{name} že obstaja"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Konč."
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Dolžina"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Rezultati iskanja:"
   },
+  "panel.git.added": {
+    "message": "Dodano"
+  },
+  "panel.git.conflict": {
+    "message": "Spor"
+  },
+  "panel.git.ignored": {
+    "message": "Prezrto"
+  },
+  "panel.git.modified": {
+    "message": "Spremenjeno"
+  },
+  "panel.git.new": {
+    "message": "Novo"
+  },
   "panel.new_text_file.label": {
     "message": "Ime datoteke, odprte v urejevalniku:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Odpiranje arhiva"
+  },
+  "panel.paste.image_name": {
+    "message": "Prilepljena slika"
+  },
+  "panel.paste.text_name": {
+    "message": "Prilepljeno besedilo"
   },
   "panel.quick_filter.hint": {
     "message": "skrije, kar se ne ujema; Escape pokaže vse"
@@ -3456,7 +3501,7 @@
     "message": "Odstrani skupino iz izbora"
   },
   "scmd.jobs.keys": {
-    "message": "Del Prekliči  Ctrl+↑↓ Premakni  C Počisti končana  Esc Zapri"
+    "message": "Del Prekliči  P Premor  Ctrl+↑↓ Premakni  C Počisti končana  Esc Zapri"
   },
   "scmd.key_bar.copy": {
     "message": "Kopir."
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "minutah"
   },
+  "settings.queue.copy_limit": {
+    "message": "Omejitev hitrosti kopiranja"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Kopiranje in premikanje v tem računalniku ter nalaganje na strežnike; tudi tista, ki že tečejo. 0: brez omejitve."
+  },
   "settings.queue.download_limit": {
     "message": "Omejitev hitrosti prenosa"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Tudi za spuščene ali prilepljene datoteke. Traja dlje: vsaka kopija se znova prebere z diska, ne iz sistemskega predpomnilnika."
   },
   "settings.shell.default": {
     "message": "Privzeto: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Premakni"
   },
+  "transfer.verify": {
+    "message": "Preveri: vsako kopijo znova preberi in primerjaj"
+  },
   "update.download": {
     "message": "Prenesi"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Izšel je Spark Commander {version}; trenutna različica je {current}."
+  },
+  "usage.counting": {
+    "message": "Štetje … Datoteke: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Poraba diska deluje na mapah tega računalnika, ne na strežnikih, v arhivih ali v rezultatih iskanja."
+  },
+  "usage.error.not_a_folder": {
+    "message": "To ni mapa."
+  },
+  "usage.error.scan": {
+    "message": "Mape ni bilo mogoče prebrati: {err}"
+  },
+  "usage.others": {
+    "message": "Druge datoteke: {count}"
+  },
+  "usage.rescan": {
+    "message": "Znova preberi"
+  },
+  "usage.show_in_panel": {
+    "message": "Pokaži v plošči"
+  },
+  "usage.stop": {
+    "message": "Ustavi"
+  },
+  "usage.stopped": {
+    "message": "Ustavljeno."
+  },
+  "usage.title": {
+    "message": "Poraba diska: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Datoteke: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Mape, ki jih ni bilo mogoče prebrati: {count}"
+  },
+  "usage.up": {
+    "message": "Mapo višje"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Tipka 1 prikaže datoteko kot besedilo."

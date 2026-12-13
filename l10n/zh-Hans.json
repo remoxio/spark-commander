@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "断开与服务器的连接"
   },
+  "command.disk_usage": {
+    "message": "磁盘使用情况..."
+  },
   "command.download_link": {
     "message": "从链接下载..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "剩余 {time}"
   },
+  "operations.job.pause": {
+    "message": "暂停"
+  },
+  "operations.job.paused": {
+    "message": "已暂停"
+  },
+  "operations.job.resume": {
+    "message": "继续"
+  },
   "operations.job.running": {
     "message": "正在运行"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "上移"
+  },
+  "operations.menu.pause": {
+    "message": "暂停"
+  },
+  "operations.menu.resume": {
+    "message": "继续"
   },
   "operations.settings_tooltip": {
     "message": "操作队列设置"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "无法复制到其自身中"
+  },
+  "ops.error.verify_failed": {
+    "message": "回读的副本与原文件不同，因此未保留。"
   },
   "ops.exists_already": {
     "message": "{name} 已存在"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "扩展名"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "时长"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "搜索结果："
   },
+  "panel.git.added": {
+    "message": "已添加"
+  },
+  "panel.git.conflict": {
+    "message": "冲突"
+  },
+  "panel.git.ignored": {
+    "message": "已忽略"
+  },
+  "panel.git.modified": {
+    "message": "已修改"
+  },
+  "panel.git.new": {
+    "message": "新文件"
+  },
   "panel.new_text_file.label": {
     "message": "文件名（将在编辑器中打开）："
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "正在打开压缩包"
+  },
+  "panel.paste.image_name": {
+    "message": "粘贴的图片"
+  },
+  "panel.paste.text_name": {
+    "message": "粘贴的文本"
   },
   "panel.quick_filter.hint": {
     "message": "隐藏不匹配的项；按 Escape 显示全部"
@@ -3456,7 +3501,7 @@
     "message": "取消选择文件组"
   },
   "scmd.jobs.keys": {
-    "message": "Del 取消  Ctrl+↑↓ 移动  C 清除已完成  Esc 关闭"
+    "message": "Del 取消  P 暂停  Ctrl+↑↓ 移动  C 清除已完成  Esc 关闭"
   },
   "scmd.key_bar.copy": {
     "message": "复制"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "分钟"
   },
+  "settings.queue.copy_limit": {
+    "message": "复制速度限制"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "适用于本机上的复制和移动，以及上传到服务器，包括正在进行的操作。0：不限制。"
+  },
   "settings.queue.download_limit": {
     "message": "下载速度限制"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "也适用于拖放或粘贴的文件。耗时更长：每个副本都会从磁盘重新读取，而不是从系统缓存读取。"
   },
   "settings.shell.default": {
     "message": "默认：{shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "移动"
   },
+  "transfer.verify": {
+    "message": "校验：回读每个副本并进行比较"
+  },
   "update.download": {
     "message": "下载"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Spark Commander {version} 已发布；当前版本为 {current}。"
+  },
+  "usage.counting": {
+    "message": "正在统计… 文件：{files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "磁盘使用情况仅适用于本机上的文件夹，不适用于服务器、压缩包或搜索结果。"
+  },
+  "usage.error.not_a_folder": {
+    "message": "不是文件夹。"
+  },
+  "usage.error.scan": {
+    "message": "无法读取：{err}"
+  },
+  "usage.others": {
+    "message": "其他文件：{count}"
+  },
+  "usage.rescan": {
+    "message": "重新读取"
+  },
+  "usage.show_in_panel": {
+    "message": "在面板中显示"
+  },
+  "usage.stop": {
+    "message": "停止"
+  },
+  "usage.stopped": {
+    "message": "已停止。"
+  },
+  "usage.title": {
+    "message": "磁盘使用情况：{folder}"
+  },
+  "usage.total": {
+    "message": "{size} · 文件：{files}"
+  },
+  "usage.unreadable": {
+    "message": "无法读取的文件夹：{count}"
+  },
+  "usage.up": {
+    "message": "上一级文件夹"
   },
   "viewer.as_text_hint": {
     "message": "{err}。按 1 以文本形式显示文件。"

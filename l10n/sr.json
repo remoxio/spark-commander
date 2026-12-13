@@ -617,6 +617,9 @@
   "command.disconnect": {
     "message": "Прекини везу са сервером"
   },
+  "command.disk_usage": {
+    "message": "Искоришћеност диска..."
+  },
   "command.download_link": {
     "message": "Преузми са адресе..."
   },
@@ -2387,6 +2390,15 @@
   "operations.job.left": {
     "message": "Преостало {time}"
   },
+  "operations.job.pause": {
+    "message": "Паузирај"
+  },
+  "operations.job.paused": {
+    "message": "Паузирано"
+  },
+  "operations.job.resume": {
+    "message": "Настави"
+  },
   "operations.job.running": {
     "message": "У току"
   },
@@ -2404,6 +2416,12 @@
   },
   "operations.menu.move_up": {
     "message": "Помери нагоре"
+  },
+  "operations.menu.pause": {
+    "message": "Паузирај"
+  },
+  "operations.menu.resume": {
+    "message": "Настави"
   },
   "operations.settings_tooltip": {
     "message": "Подешавања реда операција"
@@ -2449,6 +2467,9 @@
   },
   "ops.error.into_itself": {
     "message": "не може да се копира у саму себе"
+  },
+  "ops.error.verify_failed": {
+    "message": "Поново прочитана копија разликује се од оригинала, па није задржана."
   },
   "ops.exists_already": {
     "message": "{name} већ постоји"
@@ -2672,6 +2693,9 @@
   "panel.column.ext": {
     "message": "Ект"
   },
+  "panel.column.git": {
+    "message": "Git"
+  },
   "panel.column.length": {
     "message": "Трајање"
   },
@@ -2744,6 +2768,21 @@
   "panel.found.search_results": {
     "message": "Резултати претраге:"
   },
+  "panel.git.added": {
+    "message": "Додато"
+  },
+  "panel.git.conflict": {
+    "message": "Конфликт"
+  },
+  "panel.git.ignored": {
+    "message": "Занемарено"
+  },
+  "panel.git.modified": {
+    "message": "Измењено"
+  },
+  "panel.git.new": {
+    "message": "Ново"
+  },
   "panel.new_text_file.label": {
     "message": "Назив датотеке, отвара се у уређивачу:"
   },
@@ -2758,6 +2797,12 @@
   },
   "panel.opening.title": {
     "message": "Отварање архиве"
+  },
+  "panel.paste.image_name": {
+    "message": "Налепљена слика"
+  },
+  "panel.paste.text_name": {
+    "message": "Налепљени текст"
   },
   "panel.quick_filter.hint": {
     "message": "скрива оно што се не подудара; Escape приказује све"
@@ -3456,7 +3501,7 @@
     "message": "Поништавање избора групе"
   },
   "scmd.jobs.keys": {
-    "message": "Del Откажи  Ctrl+↑↓ Помери  C Уклони завршене  Esc Затвори"
+    "message": "Del Откажи  P Паузирај  Ctrl+↑↓ Помери  C Уклони завршене  Esc Затвори"
   },
   "scmd.key_bar.copy": {
     "message": "Копија"
@@ -4184,6 +4229,12 @@
   "settings.queue.clear_after_unit": {
     "message": "минута"
   },
+  "settings.queue.copy_limit": {
+    "message": "Ограничење брзине копирања"
+  },
+  "settings.queue.copy_limit_help": {
+    "message": "Копирање и премештање на овом рачунару и отпремање на сервере; важи и за она у току. 0: без ограничења."
+  },
   "settings.queue.download_limit": {
     "message": "Ограничење брзине преузимања"
   },
@@ -4192,6 +4243,9 @@
   },
   "settings.queue.download_limit_unit": {
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "message": "Важи и за превучене или налепљене датотеке. Траје дуже: свака копија се поново чита са диска, а не из системског кеша."
   },
   "settings.shell.default": {
     "message": "Подразумевано: {shell}"
@@ -4976,6 +5030,9 @@
   "transfer.title.move": {
     "message": "Премештање"
   },
+  "transfer.verify": {
+    "message": "Провери: поново прочитај сваку копију и упореди је"
+  },
   "update.download": {
     "message": "Преузми"
   },
@@ -4987,6 +5044,45 @@
   },
   "update.newer": {
     "message": "Изашао је Spark Commander {version}; ово је {current}."
+  },
+  "usage.counting": {
+    "message": "Бројање… Датотеке: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "message": "Искоришћеност диска ради са фасциклама на овом рачунару, а не на серверима, у архивама или у резултатима претраге."
+  },
+  "usage.error.not_a_folder": {
+    "message": "Није фасцикла."
+  },
+  "usage.error.scan": {
+    "message": "Није могуће прочитати: {err}"
+  },
+  "usage.others": {
+    "message": "Остале датотеке: {count}"
+  },
+  "usage.rescan": {
+    "message": "Поново прочитај"
+  },
+  "usage.show_in_panel": {
+    "message": "Прикажи у панелу"
+  },
+  "usage.stop": {
+    "message": "Заустави"
+  },
+  "usage.stopped": {
+    "message": "Заустављено."
+  },
+  "usage.title": {
+    "message": "Искоришћеност диска: {folder}"
+  },
+  "usage.total": {
+    "message": "{size} · Датотеке: {files}"
+  },
+  "usage.unreadable": {
+    "message": "Фасцикле које нису могле да се прочитају: {count}"
+  },
+  "usage.up": {
+    "message": "Иди у фасциклу изнад"
   },
   "viewer.as_text_hint": {
     "message": "{err}. Тастер 1 приказује датотеку као текст."

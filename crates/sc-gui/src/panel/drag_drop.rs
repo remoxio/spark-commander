@@ -183,15 +183,15 @@ impl Commander {
         let ours = self.file_clip.as_ref().filter(|clip| held.as_ref() == Some(&clip.text));
         let (batch, cut) = match ours {
             Some(clip) => (clip.batch.clone(), clip.cut),
-            // Another program's: this computer's files, copied or cut.
+            // Another program's: this computer's files, copied or cut; else a picture or text, as a new file.
             None => match item.as_ref().and_then(other_files) {
                 Some((batch, cut)) => (batch, cut),
-                #[cfg(windows)]
-                None => return self.paste_virtual_files(to, window, cx),
-                #[cfg(not(windows))]
                 None => {
-                    let text = sc_core::t!("panel.clipboard.no_files");
-                    return window.push_notification(Notification::warning(text), cx);
+                    let pasted = item.as_ref().and_then(as_file);
+                    #[cfg(windows)]
+                    return self.paste_virtual_files(to, pasted, window, cx);
+                    #[cfg(not(windows))]
+                    return self.paste_as_file(pasted, window, cx);
                 }
             },
         };
@@ -219,7 +219,7 @@ impl Commander {
 impl Commander {
     /// Windows: pathless files (an Outlook attachment), saved off-thread as a source may be slow.
     #[cfg(windows)]
-    fn paste_virtual_files(&mut self, to: Place, window: &mut Window, cx: &mut Context<Self>) {
+    fn paste_virtual_files(&mut self, to: Place, pasted: Option<(String, Vec<u8>)>, window: &mut Window, cx: &mut Context<Self>) {
         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |since| since.as_nanos());
         let dir = std::env::temp_dir().join(format!("sparkcommander-paste-{stamp}"));
         let saving = std::thread::spawn(move || sc_core::system::clipboard::save_virtual_files(&dir));
@@ -228,12 +228,44 @@ impl Commander {
             let saved = saved.await;
             let _ = this.update_in(cx, |this, window, cx| match saved.map(Batch::paths) {
                 Ok(Some(batch)) => this.enqueue(Kind::Move, batch, to.fs, Target::Into(to.folder), Overwrite::Ask, window, cx),
-                Ok(None) => window.push_notification(Notification::warning(sc_core::t!("panel.clipboard.no_files")), cx),
+                Ok(None) => this.paste_as_file(pasted, window, cx),
                 Err(err) => window.push_notification(Notification::error(err.to_string()), cx),
             });
         })
         .detach();
     }
+
+    /// A picture or text pasted as a new file in the active panel's folder, its name then edited in place.
+    fn paste_as_file(&mut self, pasted: Option<(String, Vec<u8>)>, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((name, bytes)) = pasted else {
+            return window.push_notification(Notification::warning(sc_core::t!("panel.clipboard.no_files")), cx);
+        };
+        let side = self.active;
+        let panel = self.panels[side].tabs.current_mut();
+        // shortcut: on a server the file is made off the window's thread, its name not edited after.
+        if panel.remote().is_some() {
+            return self.navigate_on(side, true, move |panel: &mut sc_core::Panel| panel.new_file_with(&name, &bytes), window, cx);
+        }
+        let folder = panel.folder().to_owned();
+        if let Err(err) = panel.new_file_with(&name, &bytes) {
+            return window.push_notification(Notification::error(sc_core::t!("panel.error.make_file", err = err)), cx);
+        }
+        self.refresh_folder(&folder, cx);
+        cx.defer_in(window, |this, window, cx| this.rename_in_place(window, cx));
+    }
+}
+
+/// The clipboard's picture, else its text, as a file's name and bytes.
+fn as_file(item: &ClipboardItem) -> Option<(String, Vec<u8>)> {
+    let image = item.entries().iter().find_map(|entry| match entry {
+        ClipboardEntry::Image(image) => Some(image),
+        _ => None,
+    });
+    if let Some(image) = image {
+        return Some((format!("{}.{}", sc_core::t!("panel.paste.image_name"), image.format.extension()), image.bytes.clone()));
+    }
+    let text = item.text().filter(|text| !text.trim().is_empty())?;
+    Some((format!("{}.txt", sc_core::t!("panel.paste.text_name")), text.into_bytes()))
 }
 
 fn kind(window: &Window) -> Kind {

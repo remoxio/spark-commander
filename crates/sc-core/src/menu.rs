@@ -20,6 +20,8 @@ pub enum Command {
     CalculateOccupiedSpace,
     /// Every folder shown gets its size in the Size column.
     AllFolderSizes,
+    /// What takes the space under a folder, listed and drawn as a map.
+    DiskUsage,
     /// Links to the chosen in the other panel's folder (`links`).
     CreateLink,
     MultiRenameTool,
@@ -255,6 +257,7 @@ pub const MENUS: &[Menu] = &[
             cmd("Change Attributes...", ChangeAttributes),
             cmd("Calculate Occupied Space...", CalculateOccupiedSpace),
             cmd("Calculate All Folder Sizes", AllFolderSizes),
+            cmd("Disk Usage...", DiskUsage),
             cmd("Multi-Rename Tool...", MultiRenameTool),
             cmd("Compare By Content...", CompareByContent),
             SEP,

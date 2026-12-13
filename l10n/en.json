@@ -823,6 +823,10 @@
     "description": "A command on no menu: its name in the Shortcuts dialog and Quick Open.",
     "message": "Disconnect from the server"
   },
+  "command.disk_usage": {
+    "description": "Menu item: Files. \"...\" means a dialog opens.",
+    "message": "Disk Usage..."
+  },
   "command.download_link": {
     "description": "Menu item: Files. \"...\" means a dialog opens.",
     "message": "Download from Link..."
@@ -3183,6 +3187,18 @@
     "description": "Under a running job in the Operations list: the time left. {time} is \"12 s\", \"4:10\" or \"1:05:00\". Keep it short.",
     "message": "{time} left"
   },
+  "operations.job.pause": {
+    "description": "Tooltip of the pause button of a running copy in the Operations list.",
+    "message": "Pause"
+  },
+  "operations.job.paused": {
+    "description": "Under a running copy in the Operations list that the user paused. Keep it short.",
+    "message": "Paused"
+  },
+  "operations.job.resume": {
+    "description": "Tooltip of the same button while the copy is paused: the copy goes on.",
+    "message": "Resume"
+  },
   "operations.job.running": {
     "description": "Under a running job in the Operations list, before anything else is known. Keep it short.",
     "message": "Running"
@@ -3206,6 +3222,14 @@
   "operations.menu.move_up": {
     "description": "Context menu of a waiting job in the Operations list: earlier in the queue.",
     "message": "Move Up"
+  },
+  "operations.menu.pause": {
+    "description": "Context menu of a running copy in the Operations list.",
+    "message": "Pause"
+  },
+  "operations.menu.resume": {
+    "description": "Context menu of a paused copy in the Operations list: the copy goes on.",
+    "message": "Resume"
   },
   "operations.settings_tooltip": {
     "description": "Tooltip of the gear button under the sidebar's Operations list.",
@@ -3266,6 +3290,10 @@
   "ops.error.into_itself": {
     "description": "Error under a folder's path when it is copied or moved into a folder inside itself.",
     "message": "cannot be copied into itself"
+  },
+  "ops.error.verify_failed": {
+    "description": "Error of one file during a copy with Verify on: the copied file, read again, was not the same as the original. Retry and Skip buttons follow.",
+    "message": "The copy read back differs from the original, so it was not kept."
   },
   "ops.exists_already": {
     "description": "Error when a file to be made (an archive, a split part, a renamed file) is there already. {name} is its name or path (\"photos.tar.gz\").",
@@ -3563,6 +3591,10 @@
     "description": "Column title over a panel's file list: the file's extension (e.g. txt). Keep it very short, an abbreviation.",
     "message": "Ext"
   },
+  "panel.column.git": {
+    "description": "Column title over a panel's file list, picked from the titles' right-click menu: what the version control system Git says of each file. Usually kept as Git.",
+    "message": "Git"
+  },
   "panel.column.length": {
     "description": "Column title over a panel's file list, picked from the titles' right-click menu: how long a recording plays, e.g. 3:07. Keep it short.",
     "message": "Length"
@@ -3659,6 +3691,26 @@
     "description": "Path bar, bold before the folder: the panel lists the files a search found. Keep it short.",
     "message": "Search results:"
   },
+  "panel.git.added": {
+    "description": "Git column: a file staged to be committed for the first time. Keep it short.",
+    "message": "Added"
+  },
+  "panel.git.conflict": {
+    "description": "Git column: a file with a merge conflict to resolve, or a folder with one. Keep it short.",
+    "message": "Conflict"
+  },
+  "panel.git.ignored": {
+    "description": "Git column: a file Git leaves out (.gitignore). Keep it short.",
+    "message": "Ignored"
+  },
+  "panel.git.modified": {
+    "description": "Git column: the file changed since the last commit, or a folder with such files in it. Keep it short.",
+    "message": "Modified"
+  },
+  "panel.git.new": {
+    "description": "Git column: a file not in the repository yet (Git's untracked), or a folder with such files. Keep it short.",
+    "message": "New"
+  },
   "panel.new_text_file.label": {
     "description": "Label of the field in the New text file dialog.",
     "message": "File name, opened in the editor:"
@@ -3678,6 +3730,14 @@
   "panel.opening.title": {
     "description": "Title of the dialog shown while a large archive is listed or downloaded.",
     "message": "Opening archive"
+  },
+  "panel.paste.image_name": {
+    "description": "Name, without its extension (.png), of the file that Paste (Ctrl+V) makes in the folder from a copied picture or screenshot. A file name: no punctuation.",
+    "message": "Pasted picture"
+  },
+  "panel.paste.text_name": {
+    "description": "Name, without its .txt, of the file that Paste (Ctrl+V) makes in the folder from copied text. A file name: no punctuation.",
+    "message": "Pasted text"
   },
   "panel.quick_filter.hint": {
     "description": "Hint in the empty quick filter field under a panel. Escape is the key's name. Lowercase, short.",
@@ -4609,7 +4669,7 @@
   },
   "scmd.jobs.keys": {
     "description": "scmd: the keys under the operations' list (copies, moves, deletes). Keep it short; the keys' names stay.",
-    "message": "Del Cancel  Ctrl+↑↓ Move  C Clear finished  Esc Close"
+    "message": "Del Cancel  P Pause  Ctrl+↑↓ Move  C Clear finished  Esc Close"
   },
   "scmd.key_bar.copy": {
     "description": "F5: scmd's function key bar at the bottom of the screen, as Midnight Commander's; each label has about 6 columns at 80 columns wide and is cut in the middle with ~ beyond that: keep it as short as possible.",
@@ -5579,6 +5639,14 @@
     "description": "Settings › Operations: the unit after the field of Clear done operations after; keep it short.",
     "message": "minutes"
   },
+  "settings.queue.copy_limit": {
+    "description": "Settings › Operations: the text before a number field; the unit (KB/s) follows the field. Beside Download speed limit (settings.queue.download_limit).",
+    "message": "Copy speed limit"
+  },
+  "settings.queue.copy_limit_help": {
+    "description": "Settings › Operations: a note under Copy speed limit.",
+    "message": "Copies and moves on this computer, and uploads to servers; also those running. 0: no limit."
+  },
   "settings.queue.download_limit": {
     "description": "Settings › Operations: the text before a number field; the unit (KB/s) follows the field.",
     "message": "Download speed limit"
@@ -5590,6 +5658,10 @@
   "settings.queue.download_limit_unit": {
     "description": "Settings › Operations: the unit after the speed limit's field, kilobytes per second; keep it short.",
     "message": "KB/s"
+  },
+  "settings.queue.verify_help": {
+    "description": "Settings › Operations: a note under the Verify check box (transfer.verify).",
+    "message": "Also for files dropped or pasted. It takes longer: each copy is read again from the disk, not from the system's cache."
   },
   "settings.shell.default": {
     "description": "Settings › Terminal › Shell: a choice; shell = the default shell, e.g. /bin/bash or Windows PowerShell.",
@@ -6647,6 +6719,10 @@
     "description": "Title and button of the F6 Move dialog, and of the question when moving into an archive. Keep it short.",
     "message": "Move"
   },
+  "transfer.verify": {
+    "description": "Check box in the Copy (F5) and Move (F6) dialogs and in Settings › Operations.",
+    "message": "Verify: read each copy back and compare it"
+  },
   "update.download": {
     "description": "Button in the notification of a newer Spark Commander: opens its release page on GitHub; keep it short.",
     "message": "Download"
@@ -6662,6 +6738,58 @@
   "update.newer": {
     "description": "Notification: a newer Spark Commander is out; version = the new one, current = this one's, e.g. 0.2.0 and 0.1.0. A Download button follows.",
     "message": "Spark Commander {version} is out; this is {current}."
+  },
+  "usage.counting": {
+    "description": "Disk Usage window: shown while folders are read. {files}: how many so far, e.g. 45,678; {size}: their size so far, e.g. 12.3 GB.",
+    "message": "Counting… Files: {files} · {size}"
+  },
+  "usage.error.local_only": {
+    "description": "Notification when Files › Disk Usage is chosen where it does not work.",
+    "message": "Disk Usage works on this computer's folders, not on servers, in archives or in search results."
+  },
+  "usage.error.not_a_folder": {
+    "description": "Disk Usage window: what is shown when the path is not a folder.",
+    "message": "Not a folder."
+  },
+  "usage.error.scan": {
+    "description": "Disk Usage window: shown when the folder could not be read. {err}: the system's error, e.g. Permission denied.",
+    "message": "Could not read it: {err}"
+  },
+  "usage.others": {
+    "description": "Disk Usage window: a row and a block standing for a folder's smaller files, counted together. {count}: how many, e.g. 1,234.",
+    "message": "Other files: {count}"
+  },
+  "usage.rescan": {
+    "description": "Disk Usage window: tooltip of the button that counts the folder again.",
+    "message": "Read again"
+  },
+  "usage.show_in_panel": {
+    "description": "Disk Usage window: button that puts the active panel's cursor on the chosen file or folder. Keep it short.",
+    "message": "Show in Panel"
+  },
+  "usage.stop": {
+    "description": "Disk Usage window: button that stops the counting. Keep it short.",
+    "message": "Stop"
+  },
+  "usage.stopped": {
+    "description": "Disk Usage window: shown when the counting was stopped.",
+    "message": "Stopped."
+  },
+  "usage.title": {
+    "description": "Disk Usage window (Files › Disk Usage): its title. {folder}: the folder's name, e.g. Documents.",
+    "message": "Disk Usage: {folder}"
+  },
+  "usage.total": {
+    "description": "Disk Usage window, top bar: the shown folder's size and how many files are in it. {size}: e.g. 12.3 GB; {files}: e.g. 45,678.",
+    "message": "{size} · Files: {files}"
+  },
+  "usage.unreadable": {
+    "description": "Disk Usage window: a line at the bottom when some folders were not readable (no permission); they count as empty. {count}: e.g. 3.",
+    "message": "Folders that could not be read: {count}"
+  },
+  "usage.up": {
+    "description": "Disk Usage window: tooltip of the up-arrow button that shows the folder above.",
+    "message": "Up a folder"
   },
   "viewer.as_text_hint": {
     "description": "Viewer, in place of a picture or a converted document that cannot be shown; err = why, often the system's own text. 1 is the key that switches the viewer to plain text.",

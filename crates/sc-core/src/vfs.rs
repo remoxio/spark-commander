@@ -120,6 +120,112 @@ pub fn copy_file_with(
     written
 }
 
+/// Whether `copy` on `to` holds what `source` on `from` does; on this computer read back from the disk, not the system's cache.
+pub fn same_content(from: &dyn Fs, source: &Path, to: &dyn Fs, copy: &Path, stop: &mut dyn FnMut() -> io::Result<()>) -> io::Result<bool> {
+    let mut theirs = from.open(source)?;
+    let mut ours = match to.id() == "local" {
+        true => uncached(copy)?,
+        false => to.open(copy)?,
+    };
+    let (mut a, mut b) = (vec![0; BUFFER], vec![0; BUFFER]);
+    loop {
+        stop()?;
+        let (read, got) = (fill(&mut *theirs, &mut a)?, fill(&mut *ours, &mut b)?);
+        if a[..read] != b[..got] {
+            return Ok(false);
+        }
+        if read == 0 {
+            return Ok(true);
+        }
+    }
+}
+
+/// Reads until `buffer` is full or the file ends.
+fn fill(reader: &mut dyn Read, buffer: &mut [u8]) -> io::Result<usize> {
+    let mut filled = 0;
+    while filled < buffer.len() {
+        match reader.read(&mut buffer[filled..]) {
+            Ok(0) => break,
+            Ok(read) => filled += read,
+            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
+            Err(err) => return Err(err),
+        }
+    }
+    Ok(filled)
+}
+
+/// This computer's file written out to its disk, then read from the disk past the system's cache.
+fn uncached(path: &Path) -> io::Result<Box<dyn Read + Send>> {
+    let file = File::options().read(true).write(true).open(path)?;
+    #[cfg(target_os = "linux")]
+    // SAFETY: a valid descriptor. Only this file's data is written out, no journal commit: fsync took 5 ms a file on btrfs.
+    unsafe {
+        let fd = std::os::fd::AsRawFd::as_raw_fd(&file);
+        let all = libc::SYNC_FILE_RANGE_WAIT_BEFORE | libc::SYNC_FILE_RANGE_WRITE | libc::SYNC_FILE_RANGE_WAIT_AFTER;
+        if libc::sync_file_range(fd, 0, 0, all) != 0 {
+            file.sync_all()?;
+        }
+        // Drops the now clean pages.
+        libc::posix_fadvise(fd, 0, 0, libc::POSIX_FADV_DONTNEED);
+    }
+    #[cfg(target_os = "macos")]
+    // SAFETY: a valid descriptor; reads through it skip the cache.
+    unsafe {
+        file.sync_all()?;
+        libc::fcntl(std::os::fd::AsRawFd::as_raw_fd(&file), libc::F_NOCACHE, 1);
+    }
+    // Windows: NTFS writes out what is cached before a read that skips the cache.
+    #[cfg(windows)]
+    if let Ok(direct) = Unbuffered::open(path) {
+        return Ok(Box::new(direct));
+    }
+    Ok(Box::new(file))
+}
+
+/// Windows' reads past its cache: whole sectors into a buffer aligned to them.
+#[cfg(windows)]
+struct Unbuffered {
+    file: File,
+    buffer: Vec<u8>,
+    /// Where in `buffer` the aligned part starts, and what of it is read and not yet given.
+    start: usize,
+    at: usize,
+    len: usize,
+    end: bool,
+}
+
+#[cfg(windows)]
+impl Unbuffered {
+    /// Sectors are at most this big.
+    const ALIGN: usize = 4096;
+
+    fn open(path: &Path) -> io::Result<Self> {
+        use std::os::windows::fs::OpenOptionsExt;
+        let file = File::options().read(true).custom_flags(windows::Win32::Storage::FileSystem::FILE_FLAG_NO_BUFFERING.0).open(path)?;
+        let buffer = vec![0; BUFFER + Self::ALIGN];
+        let start = buffer.as_ptr().align_offset(Self::ALIGN);
+        Ok(Unbuffered { file, buffer, start, at: 0, len: 0, end: false })
+    }
+}
+
+#[cfg(windows)]
+impl Read for Unbuffered {
+    fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
+        if self.at == self.len {
+            // After a short read the file is at its end, where an unaligned read would fail.
+            if self.end {
+                return Ok(0);
+            }
+            self.len = self.file.read(&mut self.buffer[self.start..self.start + BUFFER])?;
+            (self.at, self.end) = (0, self.len < BUFFER);
+        }
+        let n = out.len().min(self.len - self.at);
+        out[..n].copy_from_slice(&self.buffer[self.start + self.at..][..n]);
+        self.at += n;
+        Ok(n)
+    }
+}
+
 /// The part file beside `target`, named by the source's `meta` so only that file resumes it.
 pub fn part_of(from: &dyn Fs, source: &Path, meta: &Meta, target: &Path) -> PathBuf {
     // Nanoseconds where the file system keeps them: an edit in the same second is another file.
