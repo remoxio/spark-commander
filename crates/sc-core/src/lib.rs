@@ -183,7 +183,10 @@ impl Sort {
         }
         let files = match self.key {
             SortKey::Name => by_name(a, b),
-            SortKey::Extension => extension(a).cmp(&extension(b)).then_with(|| by_name(a, b)),
+            SortKey::Extension => {
+                let (x, y) = (Path::new(&a.name).extension(), Path::new(&b.name).extension());
+                cmp_lower(x.unwrap_or_default(), y.unwrap_or_default()).then_with(|| by_name(a, b))
+            }
             SortKey::Modified => a.modified.cmp(&b.modified).then_with(|| by_name(a, b)),
             SortKey::Size => a.size.cmp(&b.size).then_with(|| by_name(a, b)),
             SortKey::Attributes => a.attributes.cmp(&b.attributes).then_with(|| by_name(a, b)),
@@ -1905,29 +1908,19 @@ pub fn load_selection(path: &Path) -> io::Result<Vec<OsString>> {
 
 /// Unsorted, `..` first but in the root.
 pub(crate) fn read_dir(path: &Path) -> io::Result<Vec<Entry>> {
-    let mut entries: Vec<Entry> = fs::read_dir(path)?
-        // Skip unreadable entries, not the whole folder.
-        .filter_map(Result::ok)
-        .map(|item| {
-            // Follow links; a broken link stays itself.
-            let meta = fs::metadata(item.path()).or_else(|_| item.metadata()).ok();
-            let name = item.file_name();
-            // Windows: a link's own attributes, as Explorer's (hides the profile's "Application Data").
-            let own = if cfg!(windows) { item.metadata().ok() } else { None };
-            let (hidden, system, attributes) = attributes(&name, own.as_ref().or(meta.as_ref()));
-            Entry {
-                tags: system::tags::colours(&item.path()),
-                online: meta.as_ref().is_some_and(online_only),
-                name,
-                is_dir: meta.as_ref().is_some_and(fs::Metadata::is_dir),
-                size: meta.as_ref().map_or(0, fs::Metadata::len),
-                modified: meta.and_then(|m| m.modified().ok()),
-                hidden,
-                system,
-                attributes,
-            }
+    // Skip unreadable entries, not the whole folder.
+    let items: Vec<fs::DirEntry> = fs::read_dir(path)?.filter_map(Result::ok).collect();
+    // Looking each up is most of the time: a big folder's on several cores.
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
+    let part = items.len().div_ceil(threads).max(2000);
+    let mut entries: Vec<Entry> = if items.len() <= part {
+        items.iter().map(listed).collect()
+    } else {
+        std::thread::scope(|scope| {
+            let parts: Vec<_> = items.chunks(part).map(|part| scope.spawn(|| part.iter().map(listed).collect::<Vec<_>>())).collect();
+            parts.into_iter().flat_map(|part| part.join().unwrap()).collect()
         })
-        .collect();
+    };
     if path.parent().is_some() {
         let modified = fs::metadata(path.join(PARENT))
             .and_then(|m| m.modified())
@@ -1935,6 +1928,30 @@ pub(crate) fn read_dir(path: &Path) -> io::Result<Vec<Entry>> {
         entries.insert(0, parent_entry(modified));
     }
     Ok(entries)
+}
+
+fn listed(item: &fs::DirEntry) -> Entry {
+    // Looked up by name in the open folder (free on Windows); only links by path, to follow them.
+    let own = item.metadata().ok();
+    let meta = match &own {
+        // A broken link stays itself.
+        Some(link) if link.is_symlink() => fs::metadata(item.path()).ok().or(own.clone()),
+        _ => own.clone(),
+    };
+    let name = item.file_name();
+    // Windows: a link's own attributes, as Explorer's (hides the profile's "Application Data").
+    let (hidden, system, attributes) = attributes(&name, if cfg!(windows) { own.as_ref() } else { meta.as_ref() });
+    Entry {
+        tags: if cfg!(target_os = "macos") { system::tags::colours(&item.path()) } else { Vec::new() },
+        online: meta.as_ref().is_some_and(online_only),
+        name,
+        is_dir: meta.as_ref().is_some_and(fs::Metadata::is_dir),
+        size: meta.as_ref().map_or(0, fs::Metadata::len),
+        modified: meta.and_then(|m| m.modified().ok()),
+        hidden,
+        system,
+        attributes,
+    }
 }
 
 /// Thousands apart: `1 234 567`.
@@ -2048,8 +2065,16 @@ pub(crate) fn dot_file(name: &OsStr) -> bool {
 }
 
 fn by_name(a: &Entry, b: &Entry) -> Ordering {
-    let key = |e: &Entry| e.name.to_string_lossy().to_lowercase();
-    key(a).cmp(&key(b)).then_with(|| a.name.cmp(&b.name))
+    cmp_lower(&a.name, &b.name).then_with(|| a.name.cmp(&b.name))
+}
+
+/// Case-blind; plain ASCII names without copies, as a sort compares each many times.
+fn cmp_lower(a: &OsStr, b: &OsStr) -> Ordering {
+    let (a, b) = (a.to_string_lossy(), b.to_string_lossy());
+    if a.is_ascii() && b.is_ascii() {
+        return a.bytes().map(|c| c.to_ascii_lowercase()).cmp(b.bytes().map(|c| c.to_ascii_lowercase()));
+    }
+    a.to_lowercase().cmp(&b.to_lowercase())
 }
 
 #[cfg(test)]
@@ -2708,6 +2733,37 @@ mod tests {
         };
         assert_eq!(order(&mut entries, false), ["a", "b", "new.txt", "old.txt"]);
         assert_eq!(order(&mut entries, true), ["b", "a", "new.txt", "old.txt"], "newest first, folders still first");
+    }
+
+    #[test]
+    fn names_sort_case_blind() {
+        let names = ["b.TXT", "Á", "a.txt", "B.txt", "A.txt", "c"];
+        let mut sorted = names.map(OsStr::new);
+        sorted.sort_by(|a, b| cmp_lower(a, b).then_with(|| a.cmp(b)));
+        assert_eq!(sorted, ["A.txt", "a.txt", "B.txt", "b.TXT", "c", "Á"].map(OsStr::new));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn lists_links_and_big_folders() {
+        let root = std::env::temp_dir().join(format!("sc-core-list-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("dir")).unwrap();
+        fs::write(root.join("file"), "abc").unwrap();
+        // Enough to be read on several threads.
+        (0..2500).for_each(|i| fs::write(root.join(format!("n{i}")), "").unwrap());
+        std::os::unix::fs::symlink("file", root.join("to-file")).unwrap();
+        std::os::unix::fs::symlink("dir", root.join("to-dir")).unwrap();
+        std::os::unix::fs::symlink("gone", root.join("broken")).unwrap();
+        let entries = read_dir(&root).unwrap();
+        let names: HashSet<&OsString> = entries.iter().map(|entry| &entry.name).collect();
+        assert_eq!((entries.len(), names.len()), (2506, 2506));
+        let get = |name: &str| entries.iter().find(|entry| entry.name == name).unwrap();
+        assert_eq!((get("to-file").is_dir, get("to-file").size), (false, 3));
+        assert!(get("to-dir").is_dir && get("dir").is_dir);
+        assert!(!get("broken").is_dir);
+        assert!(entries[0].is_parent());
+        fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
