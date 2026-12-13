@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Nur ganze Wörter"
   },
+  "in_use.end": {
+    "message": "Beenden und löschen"
+  },
+  "in_use.end_failed": {
+    "message": "{name} konnte nicht beendet werden: {err}"
+  },
+  "in_use.forced": {
+    "message": "Wurde auf Anfrage nicht geschlossen: Diesmal wird es sofort beendet, und nicht gespeicherte Arbeit darin geht verloren."
+  },
+  "in_use.more": {
+    "message": "{path} und {count, plural, one {# weiteres} other {# weitere}}"
+  },
+  "in_use.program": {
+    "message": "{name} (Prozess {pid})"
+  },
+  "in_use.retry": {
+    "message": "Erneut versuchen"
+  },
+  "in_use.text": {
+    "message": "Diese Programme haben Dateien in dem geöffnet, was du löschst, daher konnte es nicht gelöscht werden. Die markierten beenden und erneut löschen?"
+  },
+  "in_use.title": {
+    "message": "Wird verwendet"
+  },
   "keys.apply": {
     "message": "Übernehmen"
   },

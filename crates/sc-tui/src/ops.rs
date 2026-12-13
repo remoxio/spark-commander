@@ -14,6 +14,7 @@ use ratatui::widgets::{Block, Clear, Padding};
 use sc_core::ops::{Answer, JobView, Kind, Operation, Overwrite, Question, Queue, Status, Target, Task};
 use sc_core::system::clipboard;
 use sc_core::system::elevate::{self, Action};
+use sc_core::system::in_use::{self, Holder};
 use sc_core::vfs::{Fs, Local, Meta};
 use sc_core::{Panel, t};
 
@@ -51,10 +52,22 @@ pub enum Asked {
     Rename(usize, String, OsString),
     NewTextFile(usize),
     Admin(Action),
+    /// Other programs keep what a delete left: which to end before it tries again.
+    InUse(Deleting, Vec<Holder>),
     /// F10 while operations run.
     Quit,
     /// F10 with nothing under way, as Settings' Exit asks (its check: never again).
     Exit,
+}
+
+/// A delete under way: its side, folder and cursor, what is left, to the trash, the programs that ignored being asked to close.
+pub struct Deleting {
+    side: usize,
+    folder: PathBuf,
+    cursor: usize,
+    paths: Vec<PathBuf>,
+    to_trash: bool,
+    forced: Vec<u32>,
 }
 
 /// What goes: a side's chosen entries.
@@ -281,6 +294,26 @@ impl App {
                 self.transfers.queue.answer(id, answer);
                 self.transfers.asked = None;
             }
+            // End and Delete, or Try Again.
+            Asked::InUse(deleting, holders) if ok && form.button() < 2 => {
+                let chosen: Vec<Holder> = match form.button() {
+                    0 => holders.into_iter().enumerate().filter(|(ix, _)| form.checked(ix + 1)).map(|(_, holder)| holder).collect(),
+                    _ => Vec::new(),
+                };
+                let sender = self.done.0.clone();
+                std::thread::spawn(move || {
+                    let failed = in_use::end(&chosen, &deleting.forced);
+                    let mut deleting = deleting;
+                    deleting.forced.extend(chosen.iter().map(|holder| holder.pid));
+                    let _ = sender.send(Box::new(move |app: &mut App| {
+                        let failed: Vec<String> = failed.into_iter().map(|(holder, err)| t!("in_use.end_failed", name = holder.name, err = err)).collect();
+                        if !failed.is_empty() {
+                            app.say(failed.join("; "), true);
+                        }
+                        app.delete_paths(deleting);
+                    }));
+                });
+            }
             _ if !yes => {}
             Asked::Transfer { kind, batch, to, server, folder } => {
                 let text = form.value(1);
@@ -301,7 +334,7 @@ impl App {
             // Only where it was asked: a folder that finished reading meanwhile is not.
             Asked::Delete(side, to_trash, asked) if self.sides[side].tabs.current().choice() == asked => self.delete(side, to_trash),
             Asked::Rename(side, at, name) if self.sides[side].tabs.current().location() == at => self.rename_to(side, name, form.value(0).trim().to_owned()),
-            Asked::Delete(..) | Asked::Rename(..) => {}
+            Asked::Delete(..) | Asked::Rename(..) | Asked::InUse(..) => {}
             Asked::NewTextFile(side) => self.make_text_file(side, form.value(0).trim().to_owned()),
             Asked::Admin(action) => self.as_admin(action),
             Asked::Quit => {
@@ -553,26 +586,63 @@ impl App {
         }
         let (folder, cursor) = (panel.folder().to_owned(), panel.cursor());
         let paths: Vec<PathBuf> = panel.chosen().iter().map(|entry| folder.join(&entry.name)).collect();
-        // In the queue: a big folder takes a while, and may be cancelled.
-        let title = sc_core::ops::delete::title(&paths, &folder, to_trash);
+        self.delete_paths(Deleting { side, folder, cursor, paths, to_trash, forced: Vec::new() });
+    }
+
+    /// In the queue: a big folder takes a while, and may be cancelled.
+    fn delete_paths(&mut self, deleting: Deleting) {
+        let title = sc_core::ops::delete::title(&deleting.paths, &deleting.folder, deleting.to_trash);
         let sender = self.done.0.clone();
-        let task = sc_core::ops::delete::task(title, paths.clone(), to_trash, move |failed| {
-            let _ = sender.send(Box::new(move |app: &mut App| app.deleted(side, folder, cursor, paths, failed)));
+        let (paths, to_trash) = (deleting.paths.clone(), deleting.to_trash);
+        let task = sc_core::ops::delete::task(title, paths, to_trash, move |failed| {
+            let _ = sender.send(Box::new(move |app: &mut App| app.deleted(deleting, failed)));
         });
         self.transfers.queue.run_now(task);
     }
 
-    fn deleted(&mut self, side: usize, folder: PathBuf, cursor: usize, paths: Vec<PathBuf>, failed: Option<io::ErrorKind>) {
+    fn deleted(&mut self, mut deleting: Deleting, failed: Option<io::ErrorKind>) {
         // The cursor stays where it was: on what came after the deleted.
-        let panel = self.sides[side].tabs.current_mut();
-        if panel.remote().is_none() && panel.folder() == folder && panel.reload().is_ok() {
-            panel.set_cursor(cursor);
+        let panel = self.sides[deleting.side].tabs.current_mut();
+        if panel.remote().is_none() && panel.folder() == deleting.folder && panel.reload().is_ok() {
+            panel.set_cursor(deleting.cursor);
         }
-        self.reload_folder(&folder);
-        if failed == Some(io::ErrorKind::PermissionDenied) {
-            let left: Vec<PathBuf> = paths.into_iter().filter(|path| path.symlink_metadata().is_ok()).collect();
-            let what = t!("main.admin.deleting", count = left.len());
-            self.offer_admin(what, Action::Delete(left), true);
+        self.reload_folder(&deleting.folder);
+        let Some(kind) = failed else {
+            return;
+        };
+        deleting.paths.retain(|path| path.symlink_metadata().is_ok());
+        if !in_use::may_be_held(kind) {
+            return self.held(deleting, Vec::new(), kind);
+        }
+        let sender = self.done.0.clone();
+        std::thread::spawn(move || {
+            let holders = in_use::find(&deleting.paths);
+            let _ = sender.send(Box::new(move |app: &mut App| app.held(deleting, holders, kind)));
+        });
+    }
+
+    /// The programs keeping what is left offered to end; none, what permission kept as administrator.
+    fn held(&mut self, deleting: Deleting, holders: Vec<Holder>, kind: io::ErrorKind) {
+        if !holders.is_empty() {
+            let mut form = Form::new(t!("in_use.title")).note(&t!("in_use.text"));
+            for holder in &holders {
+                let held = match holder.count {
+                    1 => holder.path.display().to_string(),
+                    count => t!("in_use.more", path = holder.path.display(), count = count - 1),
+                };
+                let mut label = format!("{}: {held}", t!("in_use.program", name = holder.name, pid = holder.pid));
+                if deleting.forced.contains(&holder.pid) {
+                    label = format!("{label} – {}", t!("in_use.forced"));
+                }
+                form = form.check(&label, true);
+            }
+            let form = form.buttons(vec![t!("in_use.end"), t!("in_use.retry"), t!("alert.cancel")]);
+            self.form = Some((form, Purpose::Ops(Asked::InUse(deleting, holders))));
+            return;
+        }
+        if kind == io::ErrorKind::PermissionDenied {
+            let what = t!("main.admin.deleting", count = deleting.paths.len());
+            self.offer_admin(what, Action::Delete(deleting.paths), true);
         }
     }
 

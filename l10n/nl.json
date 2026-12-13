@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Alleen hele woorden"
   },
+  "in_use.end": {
+    "message": "Beëindigen en verwijderen"
+  },
+  "in_use.end_failed": {
+    "message": "Kan {name} niet beëindigen: {err}"
+  },
+  "in_use.forced": {
+    "message": "Sloot niet toen daarom werd gevraagd: deze keer wordt het meteen beëindigd en gaat niet-opgeslagen werk erin verloren."
+  },
+  "in_use.more": {
+    "message": "{path} en nog {count, plural, one {# item} other {# items}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Opnieuw proberen"
+  },
+  "in_use.text": {
+    "message": "Deze programma’s hebben bestanden geopend in wat je verwijdert, dus het kon niet worden verwijderd. De aangevinkte beëindigen en opnieuw verwijderen?"
+  },
+  "in_use.title": {
+    "message": "In gebruik"
+  },
   "keys.apply": {
     "message": "Toepassen"
   },

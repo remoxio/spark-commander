@@ -1413,7 +1413,14 @@ impl Commander {
         }
         let (folder, cursor) = (panel.folder().to_owned(), panel.cursor());
         let paths: Vec<PathBuf> = panel.chosen().iter().map(|entry| folder.join(&entry.name)).collect();
-        // In the queue, beside the copies: a big folder takes a while, and may be cancelled.
+        self.delete_paths(side, (folder, cursor), paths, to_trash, Vec::new(), window, cx);
+    }
+
+    /// In the queue, beside the copies: a big folder takes a while, and may be cancelled. What other
+    /// programs keep is offered to end first, `forced` those that ignored being asked to close.
+    #[allow(clippy::too_many_arguments)]
+    fn delete_paths(&mut self, side: usize, (folder, cursor): (PathBuf, usize), paths: Vec<PathBuf>, to_trash: bool, forced: Vec<u32>, window: &mut Window, cx: &mut Context<Self>) {
+        use sc_core::system::in_use;
         let title = sc_core::ops::delete::title(&paths, &folder, to_trash);
         let (sent, ended) = futures::channel::oneshot::channel();
         let task = sc_core::ops::delete::task(title, paths.clone(), to_trash, move |failed| {
@@ -1421,20 +1428,61 @@ impl Commander {
         });
         self.transfers.queue.run_now(task);
         cx.spawn_in(window, async move |this, cx| {
-            let failed = ended.await;
-            let _ = this.update_in(cx, |this, window, cx| {
+            let failed = ended.await.ok().flatten();
+            let _ = this.update_in(cx, |this, _, cx| {
                 // The cursor stays where it was: on what came after the deleted.
                 let panel = this.panels[side].tabs.current_mut();
                 if panel.remote().is_none() && panel.folder() == folder && panel.reload().is_ok() {
                     panel.set_cursor(cursor);
                 }
                 cx.notify();
-                // The queue shows how it ended; what permission kept is offered as administrator, for good.
-                if let Ok(Some(io::ErrorKind::PermissionDenied)) = failed {
-                    let left: Vec<PathBuf> = paths.into_iter().filter(|path| path.symlink_metadata().is_ok()).collect();
-                    let what = sc_core::t!("main.admin.deleting", count = left.len());
-                    this.offer_admin(what, sc_core::system::elevate::Action::Delete(left), window, cx);
+            });
+            // The queue shows how it ended.
+            let Some(kind) = failed else {
+                return;
+            };
+            let left: Vec<PathBuf> = paths.into_iter().filter(|path| path.symlink_metadata().is_ok()).collect();
+            let holders = match in_use::may_be_held(kind) {
+                true => {
+                    let left = left.clone();
+                    cx.background_executor().spawn(async move { in_use::find(&left) }).await
                 }
+                false => Vec::new(),
+            };
+            let _ = this.update_in(cx, |this, window, cx| {
+                if holders.is_empty() {
+                    // What permission kept is offered as administrator, for good.
+                    if kind == io::ErrorKind::PermissionDenied {
+                        let what = sc_core::t!("main.admin.deleting", count = left.len());
+                        this.offer_admin(what, sc_core::system::elevate::Action::Delete(left), window, cx);
+                    }
+                    return;
+                }
+                let commander = cx.entity().downgrade();
+                crate::dialogs::in_use_dialog::open(holders, forced.clone(), window, cx, move |answer, window, cx| {
+                    let (left, forced, commander) = (left.clone(), forced.clone(), commander.clone());
+                    let chosen = match answer {
+                        crate::dialogs::in_use_dialog::Answer::End(chosen) => chosen,
+                        crate::dialogs::in_use_dialog::Answer::Retry => Vec::new(),
+                    };
+                    let folder = folder.clone();
+                    window
+                        .spawn(cx, async move |cx| {
+                            let failed = {
+                                let chosen = chosen.clone();
+                                let forced = forced.clone();
+                                cx.background_executor().spawn(async move { in_use::end(&chosen, &forced) }).await
+                            };
+                            let forced: Vec<u32> = forced.into_iter().chain(chosen.iter().map(|holder| holder.pid)).collect();
+                            let _ = cx.update(|window, cx| {
+                                for (holder, err) in failed {
+                                    window.push_notification(Notification::warning(sc_core::t!("in_use.end_failed", name = holder.name, err = err)), cx);
+                                }
+                                let _ = commander.update(cx, |this, cx| this.delete_paths(side, (folder, cursor), left, to_trash, forced, window, cx));
+                            });
+                        })
+                        .detach();
+                });
             });
         })
         .detach();

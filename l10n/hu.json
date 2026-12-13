@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Csak teljes szavak"
   },
+  "in_use.end": {
+    "message": "Befejezés és törlés"
+  },
+  "in_use.end_failed": {
+    "message": "Nem sikerült befejezni ({name}): {err}"
+  },
+  "in_use.forced": {
+    "message": "Kérésre nem zárult be: ezúttal azonnal befejeződik, és a benne lévő nem mentett munka elvész."
+  },
+  "in_use.more": {
+    "message": "{path} és még {count, plural, one {# elem} other {# elem}}"
+  },
+  "in_use.program": {
+    "message": "{name} (folyamat: {pid})"
+  },
+  "in_use.retry": {
+    "message": "Újra"
+  },
+  "in_use.text": {
+    "message": "Ezek a programok fájlokat tartanak megnyitva abban, amit törölsz, ezért nem sikerült törölni. Befejezed a bejelölteket, és újra törlöd?"
+  },
+  "in_use.title": {
+    "message": "Használatban"
+  },
   "keys.apply": {
     "message": "Alkalmaz"
   },

@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "전체 단어만"
   },
+  "in_use.end": {
+    "message": "끝내고 삭제"
+  },
+  "in_use.end_failed": {
+    "message": "{name}을(를) 끝내지 못했습니다: {err}"
+  },
+  "in_use.forced": {
+    "message": "요청해도 닫히지 않았습니다. 이번에는 즉시 강제로 끝내므로 저장하지 않은 작업은 손실됩니다."
+  },
+  "in_use.more": {
+    "message": "{path} 외 {count, plural, other {#개}}"
+  },
+  "in_use.program": {
+    "message": "{name} (프로세스 {pid})"
+  },
+  "in_use.retry": {
+    "message": "다시 시도"
+  },
+  "in_use.text": {
+    "message": "삭제하려는 항목 안의 파일을 이 프로그램들이 열고 있어서 삭제하지 못했습니다. 선택한 프로그램을 끝내고 다시 삭제하시겠습니까?"
+  },
+  "in_use.title": {
+    "message": "사용 중"
+  },
   "keys.apply": {
     "message": "적용"
   },

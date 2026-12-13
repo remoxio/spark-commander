@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Hanya seluruh kata"
   },
+  "in_use.end": {
+    "message": "Akhiri dan hapus"
+  },
+  "in_use.end_failed": {
+    "message": "Tidak dapat mengakhiri {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Tidak tertutup saat diminta: kali ini program diakhiri seketika, dan pekerjaan yang belum disimpan di dalamnya akan hilang."
+  },
+  "in_use.more": {
+    "message": "{path} dan {count, plural, other {# item lainnya}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proses {pid})"
+  },
+  "in_use.retry": {
+    "message": "Coba lagi"
+  },
+  "in_use.text": {
+    "message": "Program-program ini membuka berkas di dalam yang sedang Anda hapus, sehingga tidak dapat dihapus. Akhiri yang dicentang lalu hapus lagi?"
+  },
+  "in_use.title": {
+    "message": "Sedang digunakan"
+  },
   "keys.apply": {
     "message": "Terapkan"
   },

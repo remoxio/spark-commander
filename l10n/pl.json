@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Tylko całe wyrazy"
   },
+  "in_use.end": {
+    "message": "Zakończ i usuń"
+  },
+  "in_use.end_failed": {
+    "message": "Nie udało się zakończyć programu {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Nie zamknął się na prośbę: tym razem zostanie zakończony od razu, a niezapisana w nim praca przepadnie."
+  },
+  "in_use.more": {
+    "message": "{path} i jeszcze {count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Spróbuj ponownie"
+  },
+  "in_use.text": {
+    "message": "Te programy mają otwarte pliki w tym, co usuwasz, więc nie udało się tego usunąć. Zakończyć zaznaczone i usunąć ponownie?"
+  },
+  "in_use.title": {
+    "message": "W użyciu"
+  },
   "keys.apply": {
     "message": "Zastosuj"
   },

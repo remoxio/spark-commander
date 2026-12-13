@@ -9,6 +9,7 @@ pub mod connections_dialog;
 pub mod dialog_window;
 pub mod download_dialog;
 pub mod find_dialog;
+pub mod in_use_dialog;
 pub mod keys_dialog;
 pub mod name_dialog;
 pub mod pack_dialog;

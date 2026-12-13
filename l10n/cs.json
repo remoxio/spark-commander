@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Jen celá slova"
   },
+  "in_use.end": {
+    "message": "Ukončit a smazat"
+  },
+  "in_use.end_failed": {
+    "message": "Nelze ukončit {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Na požádání se neukončil: tentokrát bude ukončen okamžitě a neuložená práce v něm bude ztracena."
+  },
+  "in_use.more": {
+    "message": "{path} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Zkusit znovu"
+  },
+  "in_use.text": {
+    "message": "Tyto programy mají otevřené soubory v tom, co mažete, a proto to nešlo smazat. Ukončit zaškrtnuté a smazat znovu?"
+  },
+  "in_use.title": {
+    "message": "Používá se"
+  },
   "keys.apply": {
     "message": "Použít"
   },

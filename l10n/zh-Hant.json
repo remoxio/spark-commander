@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "僅限完整單字"
   },
+  "in_use.end": {
+    "message": "結束並刪除"
+  },
+  "in_use.end_failed": {
+    "message": "無法結束 {name}：{err}"
+  },
+  "in_use.forced": {
+    "message": "要求關閉時未關閉：這次將立即結束，其中未儲存的工作將會遺失。"
+  },
+  "in_use.more": {
+    "message": "{path} 及另外 {count, plural, other {# 項}}"
+  },
+  "in_use.program": {
+    "message": "{name}（處理程序 {pid}）"
+  },
+  "in_use.retry": {
+    "message": "重試"
+  },
+  "in_use.text": {
+    "message": "這些程式在你要刪除的內容中開啟了檔案，因此無法刪除。要結束已勾選的程式並再次刪除嗎？"
+  },
+  "in_use.title": {
+    "message": "使用中"
+  },
   "keys.apply": {
     "message": "套用"
   },

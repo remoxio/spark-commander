@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Само целе речи"
   },
+  "in_use.end": {
+    "message": "Заврши и избриши"
+  },
+  "in_use.end_failed": {
+    "message": "Није могуће завршити {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Није се затворио када је затражено: овог пута се завршава одмах, а несачувани рад у њему се губи."
+  },
+  "in_use.more": {
+    "message": "{path} и још {count, plural, one {#} few {#} other {#}}"
+  },
+  "in_use.program": {
+    "message": "{name} (процес {pid})"
+  },
+  "in_use.retry": {
+    "message": "Покушај поново"
+  },
+  "in_use.text": {
+    "message": "Ови програми имају отворене датотеке у ономе што бришете, па брисање није успело. Завршити означене програме и поново избрисати?"
+  },
+  "in_use.title": {
+    "message": "У употреби"
+  },
   "keys.apply": {
     "message": "Примени"
   },

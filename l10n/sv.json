@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Endast hela ord"
   },
+  "in_use.end": {
+    "message": "Avsluta och ta bort"
+  },
+  "in_use.end_failed": {
+    "message": "Det gick inte att avsluta {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Stängdes inte på begäran: den här gången avslutas det direkt och osparat arbete i det går förlorat."
+  },
+  "in_use.more": {
+    "message": "{path} och {count, plural, one {# till} other {# till}}"
+  },
+  "in_use.program": {
+    "message": "{name} (process {pid})"
+  },
+  "in_use.retry": {
+    "message": "Försök igen"
+  },
+  "in_use.text": {
+    "message": "De här programmen har filer öppna i det du tar bort, så det gick inte att ta bort. Vill du avsluta de markerade och ta bort igen?"
+  },
+  "in_use.title": {
+    "message": "Används"
+  },
   "keys.apply": {
     "message": "Verkställ"
   },

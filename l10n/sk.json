@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Iba celé slová"
   },
+  "in_use.end": {
+    "message": "Ukončiť a odstrániť"
+  },
+  "in_use.end_failed": {
+    "message": "{name} sa nepodarilo ukončiť: {err}"
+  },
+  "in_use.forced": {
+    "message": "Na výzvu sa nezavrel: tentoraz sa ukončí okamžite a neuložená práca v ňom sa stratí."
+  },
+  "in_use.more": {
+    "message": "{path} a {count, plural, one {# ďalší} few {# ďalšie} many {# ďalšieho} other {# ďalších}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Skúsiť znova"
+  },
+  "in_use.text": {
+    "message": "Tieto programy majú otvorené súbory v tom, čo odstraňujete, preto sa to nepodarilo odstrániť. Ukončiť začiarknuté programy a odstrániť znova?"
+  },
+  "in_use.title": {
+    "message": "Používa sa"
+  },
   "keys.apply": {
     "message": "Použiť"
   },

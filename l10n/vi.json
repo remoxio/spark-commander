@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Chỉ khớp cả từ"
   },
+  "in_use.end": {
+    "message": "Kết thúc và xóa"
+  },
+  "in_use.end_failed": {
+    "message": "Không kết thúc được {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Không đóng khi được yêu cầu: lần này chương trình bị kết thúc ngay, và dữ liệu chưa lưu trong đó sẽ bị mất."
+  },
+  "in_use.more": {
+    "message": "{path} và {count, plural, other {# mục khác}}"
+  },
+  "in_use.program": {
+    "message": "{name} (tiến trình {pid})"
+  },
+  "in_use.retry": {
+    "message": "Thử lại"
+  },
+  "in_use.text": {
+    "message": "Các chương trình này đang mở tệp trong mục bạn đang xóa, nên không xóa được. Kết thúc các chương trình đã chọn và xóa lại?"
+  },
+  "in_use.title": {
+    "message": "Đang được sử dụng"
+  },
   "keys.apply": {
     "message": "Áp dụng"
   },

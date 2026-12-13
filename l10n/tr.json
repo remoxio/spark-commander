@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Yalnızca tam sözcükler"
   },
+  "in_use.end": {
+    "message": "Sonlandır ve sil"
+  },
+  "in_use.end_failed": {
+    "message": "{name} sonlandırılamadı: {err}"
+  },
+  "in_use.forced": {
+    "message": "İstendiğinde kapanmadı: bu kez hemen sonlandırılır ve içindeki kaydedilmemiş çalışmalar kaybolur."
+  },
+  "in_use.more": {
+    "message": "{path} ve {count, plural, one {# öğe daha} other {# öğe daha}}"
+  },
+  "in_use.program": {
+    "message": "{name} (işlem {pid})"
+  },
+  "in_use.retry": {
+    "message": "Yeniden dene"
+  },
+  "in_use.text": {
+    "message": "Bu programların, sildiğiniz öğelerin içinde açık dosyaları var; bu yüzden silinemedi. İşaretli olanlar sonlandırılıp yeniden silinsin mi?"
+  },
+  "in_use.title": {
+    "message": "Kullanımda"
+  },
   "keys.apply": {
     "message": "Uygula"
   },

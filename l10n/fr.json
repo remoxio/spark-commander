@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Mots entiers seulement"
   },
+  "in_use.end": {
+    "message": "Terminer et supprimer"
+  },
+  "in_use.end_failed": {
+    "message": "Impossible de terminer {name} : {err}"
+  },
+  "in_use.forced": {
+    "message": "Ne s’est pas fermé à la demande : cette fois, il est terminé immédiatement et le travail non enregistré qu’il contient est perdu."
+  },
+  "in_use.more": {
+    "message": "{path} et {count, plural, one {# autre} many {# autres} other {# autres}}"
+  },
+  "in_use.program": {
+    "message": "{name} (processus {pid})"
+  },
+  "in_use.retry": {
+    "message": "Réessayer"
+  },
+  "in_use.text": {
+    "message": "Ces programmes ont des fichiers ouverts dans ce que vous supprimez, la suppression n’a donc pas pu se faire. Terminer les programmes cochés et supprimer à nouveau ?"
+  },
+  "in_use.title": {
+    "message": "En cours d’utilisation"
+  },
   "keys.apply": {
     "message": "Appliquer"
   },

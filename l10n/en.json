@@ -2483,6 +2483,38 @@
     "description": "Viewer's Find dialog (F7 in the viewer): checkbox.",
     "message": "Whole words only"
   },
+  "in_use.end": {
+    "description": "Button of that dialog: ends (closes) the ticked programs, then tries the delete again. Short.",
+    "message": "End and Delete"
+  },
+  "in_use.end_failed": {
+    "description": "Notification: a program could not be ended. {name} is its file name, {err} the system's error message.",
+    "message": "Could not end {name}: {err}"
+  },
+  "in_use.forced": {
+    "description": "Under a program in that list, in red, when it was asked to close the last time but is still running.",
+    "message": "Did not close when asked: this time it is ended at once, and unsaved work in it is lost."
+  },
+  "in_use.more": {
+    "description": "Under a program in that list: what it has open. {path} is the first file or folder; {count} how many others it has open too (1 or more).",
+    "message": "{path} and {count, plural, one {# more} other {# more}}"
+  },
+  "in_use.program": {
+    "description": "A row of that list (a checkbox label): {name} is the program's file name (e.g. WINWORD.EXE, dolphin), {pid} its process number (e.g. 4812).",
+    "message": "{name} (process {pid})"
+  },
+  "in_use.retry": {
+    "description": "Button of that dialog: tries the delete again without ending any program. Short.",
+    "message": "Try Again"
+  },
+  "in_use.text": {
+    "description": "Text at the top of that dialog, above a list of programs, each with a checkbox (ticked).",
+    "message": "These programs have files open in what you are deleting, so it could not be deleted. End the ticked ones and delete again?"
+  },
+  "in_use.title": {
+    "description": "Title of the dialog shown when a delete failed because other programs have files open in what is being deleted. Short.",
+    "message": "In Use"
+  },
   "keys.apply": {
     "description": "Configuration › Shortcuts dialog: button applying the changes, the dialog staying open. Keep it short.",
     "message": "Apply"

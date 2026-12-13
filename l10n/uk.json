@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Лише цілі слова"
   },
+  "in_use.end": {
+    "message": "Завершити й видалити"
+  },
+  "in_use.end_failed": {
+    "message": "Не вдалося завершити {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Не закрилася на запит: цього разу її буде завершено негайно, а незбережену роботу в ній буде втрачено."
+  },
+  "in_use.more": {
+    "message": "{path} і ще {count, plural, one {#} few {#} many {#} other {#}}"
+  },
+  "in_use.program": {
+    "message": "{name} (процес {pid})"
+  },
+  "in_use.retry": {
+    "message": "Спробувати ще раз"
+  },
+  "in_use.text": {
+    "message": "Ці програми мають відкриті файли в тому, що ви видаляєте, тому видалити не вдалося. Завершити позначені й видалити знову?"
+  },
+  "in_use.title": {
+    "message": "Використовується"
+  },
   "keys.apply": {
     "message": "Застосувати"
   },

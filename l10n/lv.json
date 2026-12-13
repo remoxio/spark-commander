@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Tikai veseli vārdi"
   },
+  "in_use.end": {
+    "message": "Beigt un dzēst"
+  },
+  "in_use.end_failed": {
+    "message": "Neizdevās beigt programmu {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Pēc pieprasījuma neaizvērās: šoreiz tā tiek beigta uzreiz, un tajā nesaglabātais darbs tiek zaudēts."
+  },
+  "in_use.more": {
+    "message": "{path} un vēl {count, plural, zero {# vienumi} one {# vienums} other {# vienumi}}"
+  },
+  "in_use.program": {
+    "message": "{name} (process {pid})"
+  },
+  "in_use.retry": {
+    "message": "Mēģināt vēlreiz"
+  },
+  "in_use.text": {
+    "message": "Šīm programmām ir atvērti faili tajā, ko dzēšat, tāpēc to nevarēja izdzēst. Beigt atzīmētās un dzēst vēlreiz?"
+  },
+  "in_use.title": {
+    "message": "Tiek izmantots"
+  },
   "keys.apply": {
     "message": "Lietot"
   },

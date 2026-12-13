@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Само цели думи"
   },
+  "in_use.end": {
+    "message": "Прекратяване и изтриване"
+  },
+  "in_use.end_failed": {
+    "message": "Не можа да се прекрати {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Не се затвори при поискване: този път се прекратява веднага и незапазената работа в нея се губи."
+  },
+  "in_use.more": {
+    "message": "{path} и {count, plural, one {още #} other {още #}}"
+  },
+  "in_use.program": {
+    "message": "{name} (процес {pid})"
+  },
+  "in_use.retry": {
+    "message": "Нов опит"
+  },
+  "in_use.text": {
+    "message": "Тези програми имат отворени файлове в това, което изтривате, затова то не можа да бъде изтрито. Да се прекратят ли отметнатите и да се изтрие отново?"
+  },
+  "in_use.title": {
+    "message": "Използва се"
+  },
   "keys.apply": {
     "message": "Прилагане"
   },

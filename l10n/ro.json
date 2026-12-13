@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Doar cuvinte întregi"
   },
+  "in_use.end": {
+    "message": "Terminați și ștergeți"
+  },
+  "in_use.end_failed": {
+    "message": "Nu s-a putut termina {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Nu s-a închis când i s-a cerut: de data aceasta este terminat imediat, iar lucrul nesalvat din el se pierde."
+  },
+  "in_use.more": {
+    "message": "{path} și încă {count, plural, one {#} few {#} other {#}}"
+  },
+  "in_use.program": {
+    "message": "{name} (procesul {pid})"
+  },
+  "in_use.retry": {
+    "message": "Încercați din nou"
+  },
+  "in_use.text": {
+    "message": "Aceste programe au fișiere deschise în ceea ce ștergeți, așa că nu s-a putut șterge. Terminați-le pe cele bifate și ștergeți din nou?"
+  },
+  "in_use.title": {
+    "message": "În uz"
+  },
   "keys.apply": {
     "message": "Aplicați"
   },

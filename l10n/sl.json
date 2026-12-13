@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Samo cele besede"
   },
+  "in_use.end": {
+    "message": "Končaj in izbriši"
+  },
+  "in_use.end_failed": {
+    "message": "{name} ni bilo mogoče končati: {err}"
+  },
+  "in_use.forced": {
+    "message": "Ob pozivu se ni zaprl: tokrat bo končan takoj, neshranjeno delo v njem pa bo izgubljeno."
+  },
+  "in_use.more": {
+    "message": "{path} in še {count, plural, one {#} two {#} few {#} other {#}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Poskusi znova"
+  },
+  "in_use.text": {
+    "message": "Ti programi imajo odprte datoteke v tem, kar brišete, zato tega ni bilo mogoče izbrisati. Želite končati označene programe in znova izbrisati?"
+  },
+  "in_use.title": {
+    "message": "V uporabi"
+  },
   "keys.apply": {
     "message": "Uporabi"
   },

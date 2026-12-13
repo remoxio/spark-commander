@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Vain kokonaiset sanat"
   },
+  "in_use.end": {
+    "message": "Lopeta ja poista"
+  },
+  "in_use.end_failed": {
+    "message": "Ohjelmaa {name} ei voitu lopettaa: {err}"
+  },
+  "in_use.forced": {
+    "message": "Ei sulkeutunut pyydettäessä: tällä kertaa se lopetetaan heti, ja siinä oleva tallentamaton työ menetetään."
+  },
+  "in_use.more": {
+    "message": "{path} ja {count, plural, one {# muu} other {# muuta}}"
+  },
+  "in_use.program": {
+    "message": "{name} (prosessi {pid})"
+  },
+  "in_use.retry": {
+    "message": "Yritä uudelleen"
+  },
+  "in_use.text": {
+    "message": "Näillä ohjelmilla on tiedostoja auki siinä, mitä olet poistamassa, joten sitä ei voitu poistaa. Lopetetaanko valitut ohjelmat ja poistetaanko uudelleen?"
+  },
+  "in_use.title": {
+    "message": "Käytössä"
+  },
   "keys.apply": {
     "message": "Käytä"
   },

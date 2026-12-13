@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "単語単位で検索"
   },
+  "in_use.end": {
+    "message": "終了して削除"
+  },
+  "in_use.end_failed": {
+    "message": "{name} を終了できませんでした：{err}"
+  },
+  "in_use.forced": {
+    "message": "要求しても終了しませんでした。今回は直ちに強制終了されるため、保存していない作業は失われます。"
+  },
+  "in_use.more": {
+    "message": "{path} ほか {count, plural, other {# 件}}"
+  },
+  "in_use.program": {
+    "message": "{name} (プロセス {pid})"
+  },
+  "in_use.retry": {
+    "message": "再試行"
+  },
+  "in_use.text": {
+    "message": "削除しようとしている項目内のファイルをこれらのプログラムが開いているため、削除できませんでした。チェックしたプログラムを終了して、もう一度削除しますか？"
+  },
+  "in_use.title": {
+    "message": "使用中"
+  },
   "keys.apply": {
     "message": "適用"
   },

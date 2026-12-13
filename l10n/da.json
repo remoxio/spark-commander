@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Kun hele ord"
   },
+  "in_use.end": {
+    "message": "Afslut og slet"
+  },
+  "in_use.end_failed": {
+    "message": "Kunne ikke afslutte {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Lukkede ikke, da det blev bedt om det: denne gang afsluttes det med det samme, og arbejde i det, der ikke er gemt, går tabt."
+  },
+  "in_use.more": {
+    "message": "{path} og {count, plural, one {# mere} other {# mere}}"
+  },
+  "in_use.program": {
+    "message": "{name} (proces {pid})"
+  },
+  "in_use.retry": {
+    "message": "Prøv igen"
+  },
+  "in_use.text": {
+    "message": "Disse programmer har filer åbne i det, du sletter, så det kunne ikke slettes. Vil du afslutte de markerede og slette igen?"
+  },
+  "in_use.title": {
+    "message": "I brug"
+  },
   "keys.apply": {
     "message": "Anvend"
   },

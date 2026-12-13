@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "เฉพาะทั้งคำ"
   },
+  "in_use.end": {
+    "message": "สิ้นสุดและลบ"
+  },
+  "in_use.end_failed": {
+    "message": "สิ้นสุด {name} ไม่ได้: {err}"
+  },
+  "in_use.forced": {
+    "message": "ไม่ปิดเมื่อได้รับคำขอ: ครั้งนี้จะสิ้นสุดทันที และงานที่ยังไม่ได้บันทึกในโปรแกรมจะสูญหาย"
+  },
+  "in_use.more": {
+    "message": "{path} และอีก {count, plural, other {# รายการ}}"
+  },
+  "in_use.program": {
+    "message": "{name} (กระบวนการ {pid})"
+  },
+  "in_use.retry": {
+    "message": "ลองอีกครั้ง"
+  },
+  "in_use.text": {
+    "message": "โปรแกรมเหล่านี้เปิดไฟล์ในสิ่งที่คุณกำลังลบอยู่ จึงลบไม่ได้ สิ้นสุดโปรแกรมที่ทำเครื่องหมายไว้แล้วลบอีกครั้งหรือไม่"
+  },
+  "in_use.title": {
+    "message": "กำลังใช้งานอยู่"
+  },
   "keys.apply": {
     "message": "นำไปใช้"
   },

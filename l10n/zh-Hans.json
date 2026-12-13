@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "全字匹配"
   },
+  "in_use.end": {
+    "message": "结束并删除"
+  },
+  "in_use.end_failed": {
+    "message": "无法结束 {name}：{err}"
+  },
+  "in_use.forced": {
+    "message": "请求关闭时未关闭：这次将立即结束，其中未保存的工作将会丢失。"
+  },
+  "in_use.more": {
+    "message": "{path} 及另外 {count, plural, other {# 项}}"
+  },
+  "in_use.program": {
+    "message": "{name}（进程 {pid}）"
+  },
+  "in_use.retry": {
+    "message": "重试"
+  },
+  "in_use.text": {
+    "message": "这些程序在您要删除的内容中打开了文件，因此无法删除。要结束已勾选的程序并再次删除吗？"
+  },
+  "in_use.title": {
+    "message": "正在使用"
+  },
   "keys.apply": {
     "message": "应用"
   },

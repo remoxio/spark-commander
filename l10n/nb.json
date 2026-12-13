@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Bare hele ord"
   },
+  "in_use.end": {
+    "message": "Avslutt og slett"
+  },
+  "in_use.end_failed": {
+    "message": "Kunne ikke avslutte {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Lukket seg ikke da det ble bedt om det: denne gangen avsluttes det med en gang, og ulagret arbeid i det går tapt."
+  },
+  "in_use.more": {
+    "message": "{path} og {count, plural, one {# til} other {# til}}"
+  },
+  "in_use.program": {
+    "message": "{name} (prosess {pid})"
+  },
+  "in_use.retry": {
+    "message": "Prøv igjen"
+  },
+  "in_use.text": {
+    "message": "Disse programmene har filer åpne i det du sletter, så det kunne ikke slettes. Vil du avslutte de avkryssede og slette på nytt?"
+  },
+  "in_use.title": {
+    "message": "I bruk"
+  },
   "keys.apply": {
     "message": "Bruk"
   },

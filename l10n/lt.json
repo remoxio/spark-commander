@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Tik ištisi žodžiai"
   },
+  "in_use.end": {
+    "message": "Baigti ir ištrinti"
+  },
+  "in_use.end_failed": {
+    "message": "Nepavyko baigti programos {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "Paprašius neužsidarė: šį kartą ji baigiama iš karto, o joje neįrašytas darbas prarandamas."
+  },
+  "in_use.more": {
+    "message": "{path} ir dar {count, plural, one {# elementas} few {# elementai} many {# elemento} other {# elementų}}"
+  },
+  "in_use.program": {
+    "message": "{name} (procesas {pid})"
+  },
+  "in_use.retry": {
+    "message": "Bandyti dar kartą"
+  },
+  "in_use.text": {
+    "message": "Šios programos turi atidarytų failų tame, ką trinate, todėl to ištrinti nepavyko. Baigti pažymėtas ir ištrinti dar kartą?"
+  },
+  "in_use.title": {
+    "message": "Naudojama"
+  },
   "keys.apply": {
     "message": "Taikyti"
   },

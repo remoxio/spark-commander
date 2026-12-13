@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Només paraules senceres"
   },
+  "in_use.end": {
+    "message": "Finalitza i suprimeix"
+  },
+  "in_use.end_failed": {
+    "message": "No s’ha pogut finalitzar {name}: {err}"
+  },
+  "in_use.forced": {
+    "message": "No s’ha tancat quan se li ha demanat: aquesta vegada es finalitza de seguida i es perd la feina no desada que hi hagi."
+  },
+  "in_use.more": {
+    "message": "{path} i {count, plural, one {# més} many {# més} other {# més}}"
+  },
+  "in_use.program": {
+    "message": "{name} (procés {pid})"
+  },
+  "in_use.retry": {
+    "message": "Torna-ho a provar"
+  },
+  "in_use.text": {
+    "message": "Aquests programes tenen fitxers oberts en allò que suprimeixes, per això no s’ha pogut suprimir. Vols finalitzar els marcats i tornar a suprimir?"
+  },
+  "in_use.title": {
+    "message": "En ús"
+  },
   "keys.apply": {
     "message": "Aplica"
   },

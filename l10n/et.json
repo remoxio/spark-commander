@@ -1862,6 +1862,30 @@
   "find.whole_words": {
     "message": "Ainult terved sõnad"
   },
+  "in_use.end": {
+    "message": "Lõpeta ja kustuta"
+  },
+  "in_use.end_failed": {
+    "message": "Programmi {name} lõpetamine ebaõnnestus: {err}"
+  },
+  "in_use.forced": {
+    "message": "Ei sulgunud palve peale: seekord lõpetatakse see kohe ja salvestamata töö selles läheb kaotsi."
+  },
+  "in_use.more": {
+    "message": "{path} ja {count, plural, one {veel #} other {veel #}}"
+  },
+  "in_use.program": {
+    "message": "{name} (protsess {pid})"
+  },
+  "in_use.retry": {
+    "message": "Proovi uuesti"
+  },
+  "in_use.text": {
+    "message": "Neil programmidel on avatud faile selles, mida kustutad, seega ei saanud seda kustutada. Kas lõpetada märgitud ja kustutada uuesti?"
+  },
+  "in_use.title": {
+    "message": "Kasutusel"
+  },
   "keys.apply": {
     "message": "Rakenda"
   },
