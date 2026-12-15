@@ -791,6 +791,22 @@ pub fn english_entries() -> Vec<(String, String, String)> {
     entries
 }
 
+/// Whether access keys stay unseen until Alt is held: Windows' and Breeze's default, GTK's way.
+pub fn mnemonics_on_alt() -> bool {
+    #[cfg(windows)]
+    {
+        use windows::Win32::UI::WindowsAndMessaging::{SystemParametersInfoW, SPI_GETKEYBOARDCUES, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS};
+        let mut cues = windows::core::BOOL(0);
+        let read = unsafe { SystemParametersInfoW(SPI_GETKEYBOARDCUES, 0, Some(&mut cues as *mut _ as *mut _), SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0)) };
+        read.is_ok() && !cues.as_bool()
+    }
+    #[cfg(not(windows))]
+    {
+        let breeze = || dirs::config_dir().and_then(|dir| std::fs::read_to_string(dir.join("breezerc")).ok()).unwrap_or_default();
+        !(crate::system::theme::on_kde() && breeze().lines().any(|line| matches!(line.replace(' ', "").as_str(), "MnemonicsMode=MN_ALWAYS" | "MnemonicsMode=2")))
+    }
+}
+
 /// Each label's unique access key, none in `taken`; letterless scripts get one added: `ファイル(A)`.
 pub fn mnemonics(labels: &[&str], taken: &[char]) -> Vec<(String, Option<usize>)> {
     let lower = |c: char| c.to_lowercase().next().unwrap_or(c);

@@ -363,9 +363,7 @@ pub fn init(cx: &mut App) {
     cx.set_global(SubmenuIcons(Rc::new(submenus)));
     // macOS's menus have no letters to press.
     #[cfg(not(target_os = "macos"))]
-    // GTK's desktops underline them only while Alt is held, KDE's always.
-    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-    if !sc_core::system::theme::on_kde() {
+    if sc_core::menu::mnemonics_on_alt() {
         cx.set_global(gpui_kit::component::menu::MnemonicsOnAlt);
     }
     #[cfg(not(target_os = "macos"))]
