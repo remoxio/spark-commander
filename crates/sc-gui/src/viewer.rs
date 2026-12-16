@@ -348,6 +348,8 @@ struct Viewer {
     selection: (u64, u64),
     /// The left button is down for a selection.
     selecting: bool,
+    /// Dragging a zoomed picture: where the pointer and the scrolling were at the press.
+    panning: Option<(Point<Pixels>, Point<Pixels>)>,
     /// A running Find; setting it stops the search.
     finding: Option<Arc<AtomicBool>>,
     minimap: Entity<Minimap>,
@@ -644,6 +646,7 @@ impl Viewer {
             only_larger: true,
             selection: (0, 0),
             selecting: false,
+            panning: None,
             finding: None,
             minimap: {
                 let viewer = ViewerMap(cx.entity().downgrade());
@@ -909,6 +912,18 @@ impl Viewer {
             self.selection = (at, at);
         }
         self.selecting = event.click_count == 1;
+        cx.notify();
+    }
+
+    /// The zoomed picture follows the pointer while the left button is down.
+    fn pan(&mut self, event: &MouseMoveEvent, cx: &mut Context<Self>) {
+        let Some((from, offset)) = self.panning else {
+            return;
+        };
+        match event.pressed_button {
+            Some(MouseButton::Left) => self.picture_scroll.set_offset(offset + (event.position - from)),
+            _ => self.panning = None,
+        }
         cx.notify();
     }
 
@@ -1794,6 +1809,7 @@ impl Viewer {
                 // Centred while smaller, else from its corner: auto margins would centre past the scrolling.
                 let margin = |side: Pixels, size: Pixels| ((side - size) / 2.).max(px(0.));
                 let boxed = div().flex_none().ml(margin(area.width, width)).mt(margin(area.height, height)).w(width).h(height);
+                let pans = width > area.width || height > area.height;
                 div()
                     .id("picture-pan")
                     .size_full()
@@ -1801,11 +1817,37 @@ impl Viewer {
                     .items_start()
                     .overflow_scroll()
                     .track_scroll(&self.picture_scroll)
+                    .when(pans, |el| {
+                        let el = if self.panning.is_some() { el.cursor_grabbing() } else { el.cursor_grab() };
+                        el.on_mouse_down(MouseButton::Left, cx.listener(|this, event: &MouseDownEvent, _, cx| {
+                            this.panning = Some((event.position, this.picture_scroll.offset()));
+                            cx.notify();
+                        }))
+                    })
                     .child(boxed.child(picture.object_fit(ObjectFit::Fill)))
                     .into_any_element()
             }
         };
         let zoomed = zoomed.is_some();
+        // Followed past the picture's edge, as long as the button is down.
+        let viewer = cx.entity().downgrade();
+        let panning = move |_, _, window: &mut Window, _: &mut App| {
+            let moved = viewer.clone();
+            window.on_mouse_event(move |event: &MouseMoveEvent, phase, _, cx| {
+                if phase == DispatchPhase::Bubble {
+                    let _ = moved.update(cx, |this, cx| this.pan(event, cx));
+                }
+            });
+            window.on_mouse_event(move |_: &MouseUpEvent, phase, _, cx| {
+                if phase == DispatchPhase::Bubble {
+                    let _ = viewer.update(cx, |this, cx| {
+                        if this.panning.take().is_some() {
+                            cx.notify();
+                        }
+                    });
+                }
+            });
+        };
         // Measured inside the padding: the picture's room, where a zoomed one centres as a fitted one.
         let inner = v_flex()
             .relative()
@@ -1814,7 +1856,8 @@ impl Viewer {
             .w_full()
             .child(crate::panel::views::measure(self.picture_area.clone(), cx.entity_id()))
             .child(picture)
-            .when(zoomed, |el| el.child(div().absolute().inset_0().child(Scrollbar::new(&self.picture_scroll))));
+            .when(zoomed, |el| el.child(div().absolute().inset_0().child(Scrollbar::new(&self.picture_scroll))))
+            .when(zoomed, |el| el.child(canvas(|_, _, _| {}, panning).absolute().size_full()));
         v_flex().absolute().inset_0().p_2().child(inner).into_any_element()
     }
 }
