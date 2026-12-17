@@ -1107,22 +1107,23 @@ impl Viewer {
         }
     }
 
-    /// What the zoom steps go by: a picture's shown size against its own pixels, else the zoom.
-    fn zoom_steps(&self, cx: &mut Context<Self>) -> (f32, f32, f32) {
+    /// What the zoom steps go by: a picture's shown size against its own pixels, its fitted size a step too
+    /// (11% for a big one); else the zoom. Then the steps, and the zoom per step.
+    fn zoom_steps(&self, cx: &mut Context<Self>) -> (f32, Vec<f32>, f32) {
         let picture = (self.shown.mode == Mode::Picture).then(|| self.picture_scale(cx)).flatten();
         match picture {
-            Some(scale) => (scale, ZOOMS[ZOOMS.len() - 1], self.zoom / scale),
-            None => (self.zoom, OTHER_MOST, 1.),
+            Some(scale) => (scale, ZOOMS.iter().copied().chain([scale / self.zoom]).collect(), self.zoom / scale),
+            None => (self.zoom, ZOOMS.iter().copied().filter(|&step| step <= OTHER_MOST).collect(), 1.),
         }
     }
 
     /// A `ZOOMS` step up (`steps` > 0) or down, or 0 back to 100%, a picture to fit the window.
     fn zoom_by(&mut self, steps: i32, cx: &mut Context<Self>) {
-        let (now, most, per) = self.zoom_steps(cx);
+        let (now, stops, per) = self.zoom_steps(cx);
         let shown = match steps {
             0 => None,
-            _ if steps > 0 => ZOOMS.iter().copied().find(|&step| step > now + 0.001 && step <= most + 0.001),
-            _ => ZOOMS.iter().copied().rev().find(|&step| step < now - 0.001),
+            _ if steps > 0 => stops.into_iter().filter(|&step| step > now + 0.001).min_by(f32::total_cmp),
+            _ => stops.into_iter().filter(|&step| step < now - 0.001).max_by(f32::total_cmp),
         };
         let zoom = match (steps, shown) {
             (0, _) => 1.,
@@ -1206,8 +1207,8 @@ impl Viewer {
             Some(scale) => (scale, sc_core::t!("viewer.zoom.fit")),
             None => (self.zoom, sc_core::t!("viewer.zoom.reset")),
         };
-        let (now, most, _) = self.zoom_steps(cx);
-        let (fewest, top) = (now <= ZOOMS[0] + 0.001, now >= most - 0.001);
+        let (now, stops, _) = self.zoom_steps(cx);
+        let (fewest, top) = (!stops.iter().any(|&step| step < now - 0.001), !stops.iter().any(|&step| step > now + 0.001));
         let step = |id: &'static str, icon: IconName, tip: String, steps: i32, at_end: bool| {
             Button::new(id)
                 .ghost()
