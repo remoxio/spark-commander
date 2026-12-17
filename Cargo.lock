@@ -7963,6 +7963,7 @@ dependencies = [
  "rust-embed",
  "sc-core",
  "tree-sitter",
+ "tree-sitter-c-sharp",
  "tree-sitter-xml",
  "velopack",
  "winresource",

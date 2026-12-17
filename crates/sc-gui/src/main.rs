@@ -383,7 +383,7 @@ fn main() {
         addons::init(cx);
         updates::init(cx);
         dialogs::passwords_dialog::init(cx);
-        register_xml();
+        register_grammars();
         header::round_corners(cx);
         #[cfg(debug_assertions)]
         if std::env::var_os("SC_STYLE_PREVIEW").is_some() {
@@ -634,12 +634,15 @@ fn minimap_shown(cx: &App) -> bool {
     cx.try_global::<ShowMinimap>().is_none_or(|shown| shown.0)
 }
 
-/// XML's colours, which GPUI Kit's own languages lack: its tree-sitter grammar.
-fn register_xml() {
+/// Colours GPUI Kit's own languages lack: XML's, and C#'s (it parses C# but colours nothing).
+fn register_grammars() {
     use gpui_kit::component::highlighter::{GrammarConfig, LanguageRegistry};
     let language = tree_sitter::Language::new(tree_sitter_xml::LANGUAGE_XML);
     let config = GrammarConfig::new("xml", language, Vec::new(), tree_sitter_xml::XML_HIGHLIGHT_QUERY, "", "");
     LanguageRegistry::singleton().register("xml", &config);
+    let language = tree_sitter::Language::new(tree_sitter_c_sharp::LANGUAGE);
+    let config = GrammarConfig::new("csharp", language, Vec::new(), tree_sitter_c_sharp::HIGHLIGHTS_QUERY, "", "");
+    LanguageRegistry::singleton().register("csharp", &config);
 }
 
 /// Shows or hides the minimap, and saves the setting.

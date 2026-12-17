@@ -17,6 +17,8 @@ gpui-kit = { version = "0.12.0", features = ["tree-sitter-languages"] }
 # And XML's, which GPUI Kit lacks: its grammar, for GPUI Kit's tree-sitter.
 tree-sitter = "0.26"
 tree-sitter-xml = "0.7"
+# C#'s colour rules, which GPUI Kit's C# leaves out (its grammar is GPUI Kit's).
+tree-sitter-c-sharp = "0.23"
 # Rendered PDF pages become GPUI images; GPUI builds it already.
 image = { version = "0.25", default-features = false, features = ["png"] }
 # Server prompts reach the window by a channel; GPUI builds it already.
