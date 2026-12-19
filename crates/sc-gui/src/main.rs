@@ -1225,6 +1225,10 @@ impl Commander {
             return;
         };
         let around = (how == remote::Open::View && origin.is_local()).then(|| panel.files_around());
+        let elsewhere = (how == remote::Open::View && !origin.is_local()).then(|| {
+            let (origins, at) = panel.origins_around();
+            (Arc::new(origins), at)
+        });
         let (settings, bounds, name) = (self.settings.clone(), Over::window(window, cx), origin.name());
         // F3 held down repeats: the same file, the same way, this soon after is the same ask.
         let again = self.last_open.as_ref().is_some_and(|(at, was, file)| *was == how && *file == name && at.elapsed() < REPEAT);
@@ -1261,12 +1265,12 @@ impl Commander {
                     let (files, at) = around.unwrap_or_else(|| (vec![file], 0));
                     let wanted = sc_core::addons::wanted_for(&files[at]).filter(|_| !settings.never_offer_addons);
                     let Some(addon) = wanted else {
-                        return viewer::open(files, at, settings.viewer, bounds, cx);
+                        return viewer::open_with(files, at, elsewhere.clone(), settings.viewer, bounds, false, cx);
                     };
                     let shown = files[at].file_name().map_or_else(|| name.clone(), |file| file.to_string_lossy().into_owned());
                     let viewer = settings.viewer.clone();
                     let go_on = move |window: &mut Window, cx: &mut App| {
-                        if let Err(err) = viewer::open(files.clone(), at, viewer.clone(), bounds, cx) {
+                        if let Err(err) = viewer::open_with(files.clone(), at, elsewhere.clone(), viewer.clone(), bounds, false, cx) {
                             window.push_notification(Notification::error(err.to_string()), cx);
                         }
                     };

@@ -180,7 +180,7 @@ pub fn open(
     over: crate::Over,
     cx: &mut App,
 ) -> io::Result<()> {
-    open_with(files, at, settings, over, false, cx)
+    open_with(files, at, None, settings, over, false, cx)
 }
 
 /// As `open`, at the first match of the last Find: Find Files' text.
@@ -191,12 +191,16 @@ pub(crate) fn open_finding(
     over: crate::Over,
     cx: &mut App,
 ) -> io::Result<()> {
-    open_with(files, at, settings, over, true, cx)
+    open_with(files, at, None, settings, over, true, cx)
 }
 
-fn open_with(
+/// An archive's or a server's files and which is shown: Next and Previous fetch theirs.
+pub(crate) type Elsewhere = (Arc<Vec<sc_core::viewer::origin::Origin>>, usize);
+
+pub(crate) fn open_with(
     files: Vec<PathBuf>,
     at: usize,
+    elsewhere: Option<Elsewhere>,
     settings: ViewerSettings,
     over: crate::Over,
     find: bool,
@@ -206,7 +210,11 @@ fn open_with(
     let text = shown.start()?;
     let options = crate::over_main_window(title(shown.path()), over, cx);
     gpui_kit::open_window(options, cx, |window, cx| {
-        let viewer = cx.new(|cx| Viewer::new(shown, text, false, window, cx));
+        let viewer = cx.new(|cx| {
+            let mut viewer = Viewer::new(shown, text, false, window, cx);
+            viewer.elsewhere = elsewhere;
+            viewer
+        });
         if find {
             viewer.update(cx, |viewer, cx| viewer.find_next(false, window, cx));
         }
@@ -298,6 +306,7 @@ fn searches(cx: &mut App) -> &mut Searches {
 
 struct Viewer {
     shown: Shown,
+    elsewhere: Option<Elsewhere>,
     /// Quick View's: inside a panel.
     quick: bool,
     /// Why Quick View shows nothing: it says so in place of the file.
@@ -616,6 +625,7 @@ impl Viewer {
             window.focus(&focus, cx);
         }
         let mut viewer = Self {
+            elsewhere: None,
             quick,
             problem: None,
             zoom: 1.,
@@ -808,6 +818,29 @@ impl Viewer {
 
     /// The panel's next or previous file.
     fn step(&mut self, by: isize, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some((origins, at)) = &mut self.elsewhere {
+            let Some(to) = at.checked_add_signed(by).filter(|to| *to < origins.len()) else {
+                return;
+            };
+            *at = to;
+            let origins = origins.clone();
+            // shortcut: a server's file comes without the queue's task, so it cannot be cancelled.
+            let fetching = cx.background_executor().spawn(async move { origins[to].view() });
+            cx.spawn_in(window, async move |this, cx| {
+                let fetched = fetching.await;
+                let _ = this.update_in(cx, |this, window, cx| match fetched {
+                    // A later step wins over a slower earlier one.
+                    _ if this.elsewhere.as_ref().is_some_and(|(_, at)| *at != to) => {}
+                    Ok(file) => {
+                        (this.shown.files, this.shown.at) = (vec![file], 0);
+                        this.restart(window, cx);
+                    }
+                    Err(err) => this.failed(err, window, cx),
+                });
+            })
+            .detach();
+            return;
+        }
         if self.shown.step(by) {
             self.restart(window, cx);
         }

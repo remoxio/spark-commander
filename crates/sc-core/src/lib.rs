@@ -826,6 +826,14 @@ impl Panel {
         (files, at.unwrap_or(0))
     }
 
+    /// As `files_around`, as origins: in an archive or on a server, fetched when stepped to.
+    pub fn origins_around(&self) -> (Vec<viewer::origin::Origin>, usize) {
+        let files = self.entries.iter().filter(|entry| !entry.is_dir);
+        let (origins, names): (Vec<_>, Vec<_>) = files.filter_map(|entry| Some((self.origin_of(entry)?, &entry.name))).unzip();
+        let at = self.current_entry().and_then(|entry| names.iter().position(|name| **name == entry.name));
+        (origins, at.unwrap_or(0))
+    }
+
     /// Extracts the chosen archive entries to a temporary folder for F5 to copy from. Blocks.
     pub fn extract_chosen(&self) -> io::Result<Vec<PathBuf>> {
         let names: Vec<OsString> = self.chosen().iter().map(|e| e.name.clone()).collect();
