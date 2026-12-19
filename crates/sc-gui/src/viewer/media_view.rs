@@ -509,7 +509,7 @@ impl MediaView {
     }
 }
 
-/// LED columns, green at the foot to red at the top: unlit segments faint, each peak lit.
+/// LED columns, grey at the foot to near white at the top: unlit segments faint, each peak lit.
 fn paint_bars(meter: &Meter, bounds: Bounds<Pixels>, window: &mut Window) {
     let rows = (f32::from(bounds.size.height) / 9.).clamp(6., 40.) as usize;
     let (column, row) = (bounds.size.width / BANDS as f32, bounds.size.height / rows as f32);
@@ -518,16 +518,11 @@ fn paint_bars(meter: &Meter, bounds: Bounds<Pixels>, window: &mut Window) {
         let peak = (meter.peaks[band] * rows as f32).ceil() as usize;
         for at in 0..rows {
             let share = (at as f32 + 0.5) / rows as f32;
-            // Yellow at 60%.
-            let hue = match share < 0.6 {
-                true => 120. - share / 0.6 * 60.,
-                false => 60. - (share - 0.6) / 0.4 * 60.,
-            };
             let on = at < lit || (peak > lit && at + 1 == peak);
             let x = bounds.origin.x + column * (band as f32 + 0.12);
             let y = bounds.origin.y + bounds.size.height - row * (at + 1) as f32;
             let segment = Bounds::new(point(x.round(), y.round()), size((column * 0.76).round(), (row * 0.72).round().max(px(1.))));
-            window.paint_quad(fill(segment, hsla(hue / 360., 0.9, 0.5, if on { 1. } else { 0.1 })));
+            window.paint_quad(fill(segment, hsla(0., 0., 0.6 + share * 0.35, if on { 1. } else { 0.12 })));
         }
     }
 }

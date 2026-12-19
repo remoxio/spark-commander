@@ -234,7 +234,7 @@ fn middle(frame: &mut Frame, area: Rect, text: String, style: Style) {
     frame.render_widget(Paragraph::new(text).style(style).centered().wrap(Wrap { trim: true }), at);
 }
 
-/// LED columns, a segment a row, green at the foot to red at the top, each peak lit.
+/// LED columns, a segment a row, grey at the foot to near white at the top, each peak lit.
 fn paint_bars(buf: &mut Buffer, area: Rect, meter: &Meter) {
     let rows = area.height as usize;
     for band in 0..BANDS {
@@ -258,12 +258,10 @@ fn paint_bars(buf: &mut Buffer, area: Rect, meter: &Meter) {
     }
 }
 
-/// Green at the foot, yellow at 60%, red at the top.
+/// Grey at the foot to near white at the top.
 fn led(share: f32) -> Color {
-    match share < 0.6 {
-        true => Color::Rgb((share / 0.6 * 255.) as u8, 220, 40),
-        false => Color::Rgb(255, (220. - (share - 0.6) / 0.4 * 220.) as u8, 40),
-    }
+    let grey = (150. + share * 100.) as u8;
+    Color::Rgb(grey, grey, grey)
 }
 
 /// ▶ 1:05 / 3:20 ━━━─── 100%, keys where there is room; volume struck through when muted.
@@ -308,7 +306,7 @@ mod tests {
         assert_eq!((lit(0), lit(1)), (10, 0), "a column, then a gap");
         assert_eq!((lit(62), lit(63)), (5, 0));
         assert_eq!(lit(30), 0);
-        assert_eq!(buf[(0, 9)].fg, led(0.05), "green at the foot");
+        assert_eq!(buf[(0, 9)].fg, led(0.05), "grey at the foot");
     }
 
     #[test]
