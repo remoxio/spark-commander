@@ -31,7 +31,7 @@ case $PLATFORM in
     # From an x86_64 Linux too, with that target's linker (packaging/linux/Dockerfile.arm64).
     linux-aarch64) TARGET=aarch64-unknown-linux-gnu OUTDIR=$TARGET/release ;;
 esac
-TOOLS="wordcraft:v0.20.1:f2e6403b9cf5284ea13101187aa365842a438f8e
+TOOLS="wordcraft:v0.21.0:261c6192c03d90fe6de6ca2ccd4beae37f865159
 gridcraft:v0.20.0:fc9fd456b70041e7beced6d295085b83349c3ea3
 deckcraft:v0.20.0:99f845c691382f9d6e38d224cd19b617ac49096d"
 mkdir -p "$HERE/$PLATFORM"
