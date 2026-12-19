@@ -114,7 +114,9 @@ if [ "${1:-}" = --upload ] && [ -n "$MADE" ]; then
     gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 ||
         gh release create "$TAG" -R "$REPO" --title "Add-ons" --latest=false \
             --notes "Spark Commander's add-ons, downloaded by Settings > Add-ons: libmpv (video and sound), rclone (online storage), the Craft tools (office documents). addons.json lists them."
+    # The list only once its zips are up: gh uploads in parallel, and a failed zip left the list pointing at nothing.
     # shellcheck disable=SC2086
-    gh release upload "$TAG" -R "$REPO" --clobber $MADE "$MANIFEST"
+    gh release upload "$TAG" -R "$REPO" --clobber $MADE
+    gh release upload "$TAG" -R "$REPO" --clobber "$MANIFEST"
 fi
 echo "$MANIFEST"
