@@ -166,6 +166,37 @@ pub fn clock(seconds: f64) -> String {
     }
 }
 
+/// What a song's tags say, its format, its words.
+pub struct Song {
+    pub title: String,
+    pub artist: Option<String>,
+    pub album: Option<String>,
+    pub format: Vec<String>,
+    /// Track, year, genre, comment; empty when untagged.
+    pub details: [String; 4],
+    pub lyrics: Option<lyrics::Lyrics>,
+}
+
+impl Song {
+    /// From the tags and format the player read (`Player::tags`, `Player::sound_format`); reads a .lrc beside it.
+    pub fn of(path: &Path, tags: Vec<(String, String)>, format: Vec<String>) -> Song {
+        let tag = |name: &str| tags.iter().find(|(key, _)| key.eq_ignore_ascii_case(name)).map(|(_, value)| value.trim().to_owned()).filter(|value| !value.is_empty());
+        let track = match (tag("track"), tag("tracktotal").or_else(|| tag("totaltracks"))) {
+            (Some(track), Some(total)) if !track.contains('/') => format!("{track} / {total}"),
+            (track, _) => track.unwrap_or_default().replace('/', " / "),
+        };
+        let year = tag("date").or_else(|| tag("year")).unwrap_or_default();
+        Song {
+            title: tag("title").unwrap_or_else(|| path.file_stem().unwrap_or_default().to_string_lossy().into_owned()),
+            artist: tag("artist"),
+            album: tag("album"),
+            format,
+            details: [track, year, tag("genre").unwrap_or_default(), tag("comment").unwrap_or_default()],
+            lyrics: lyrics::Lyrics::of(path, &tags),
+        }
+    }
+}
+
 /// Plays a file until dropped.
 pub struct Player {
     mpv: &'static Mpv,
@@ -1134,6 +1165,15 @@ mod gl {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_a_songs_tags() {
+        let tags = |list: &[(&str, &str)]| list.iter().map(|(key, value)| (key.to_string(), value.to_string())).collect();
+        let song = Song::of(Path::new("/nowhere/01 Song.flac"), tags(&[("TRACK", "1"), ("TRACKTOTAL", "12"), ("Date", "1993"), ("genre", " ")]), Vec::new());
+        assert_eq!((song.title.as_str(), song.artist), ("01 Song", None));
+        assert_eq!(song.details, ["1 / 12".to_owned(), "1993".to_owned(), String::new(), String::new()]);
+        assert_eq!(Song::of(Path::new("a.mp3"), tags(&[("track", "3/9")]), Vec::new()).details[0], "3 / 9");
+    }
 
     #[test]
     fn tells_media_and_clocks() {

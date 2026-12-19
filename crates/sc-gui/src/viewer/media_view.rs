@@ -15,7 +15,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sc_core::viewer::media::lyrics::Lyrics;
 use sc_core::viewer::media::spectrum::{BANDS, Meter, Spectrum};
-use sc_core::viewer::media::{Player, State, clock, is_video};
+use sc_core::viewer::media::{Player, Song, State, clock, is_video};
 use sc_core::viewer::resume;
 
 /// The player's icons, Lucide's (assets/media).
@@ -82,15 +82,6 @@ pub struct MediaView {
     lyrics_scroll: ScrollHandle,
     sung: Option<usize>,
     _frames: Task<()>,
-}
-
-/// What a song's tags say, its format, its words.
-struct Song {
-    title: String,
-    artist: Option<String>,
-    album: Option<String>,
-    format: Vec<String>,
-    lyrics: Option<Lyrics>,
 }
 
 /// While playing, the place is saved this often.
@@ -202,16 +193,12 @@ impl MediaView {
             return;
         };
         self.reading = true;
-        let tags = player.tags();
-        let tag = |name: &str| tags.iter().find(|(key, _)| key.eq_ignore_ascii_case(name)).map(|(_, value)| value.trim().to_owned()).filter(|value| !value.is_empty());
-        let stem = self.path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-        let (title, artist, album, format) = (tag("title").unwrap_or(stem), tag("artist"), tag("album"), player.sound_format());
-        let path = self.path.clone();
-        let reading = cx.background_executor().spawn(async move { Lyrics::of(&path, &tags) });
+        let (tags, format, path) = (player.tags(), player.sound_format(), self.path.clone());
+        let reading = cx.background_executor().spawn(async move { Song::of(&path, tags, format) });
         cx.spawn(async move |this, cx| {
-            let lyrics = reading.await;
+            let song = reading.await;
             let _ = this.update(cx, |this, cx| {
-                this.song = Some(Rc::new(Song { title, artist, album, format, lyrics }));
+                this.song = Some(Rc::new(song));
                 cx.notify();
             });
         })
@@ -361,22 +348,42 @@ impl Render for MediaView {
 }
 
 impl MediaView {
-    /// The cover, the song's names and format over its words, the bars under them.
+    /// The cover, the bars and the tags on the left; the song's names and format over its words.
     fn render_song(&mut self, state: &State, picture: Canvas<()>, meter: Meter, cx: &mut Context<Self>) -> Div {
         let theme = cx.theme().clone();
         let song = self.song.clone();
         let frame = |el: Div| el.rounded(theme.radius).border_1().border_color(theme.border).overflow_hidden();
-        let cover = frame(div().h_full().flex_none().aspect_ratio(1.).max_w(relative(0.45)).bg(gpui_kit::black())).map(|el| match state.video {
+        // Square while there is room; in a low window it gives way and mpv letterboxes the cover.
+        let cover = frame(div().w_full().aspect_ratio(1.).flex_shrink(1.).min_h(px(80.)).bg(gpui_kit::black())).map(|el| match state.video {
             true => el.child(picture),
             false => el.flex().items_center().justify_center().bg(theme.muted).child(Icon::new(Lucide::Music).size(px(64.)).text_color(theme.muted_foreground)),
         });
+        let bars = frame(div().w_full().flex_1().min_h(px(60.)).px_2().pt_2().pb_2().bg(gpui_kit::black()))
+            .child(canvas(|_, _, _| {}, move |bounds, (), window, _| paint_bars(&meter, bounds, window)).size_full());
+        let details = song.as_ref().map(|song| {
+            let names = [
+                (Lucide::Music, sc_core::t!("tag_editor.track")),
+                (Lucide::Calendar, sc_core::t!("tag_editor.year")),
+                (Lucide::Tag, sc_core::t!("tag_editor.genre")),
+                (Lucide::FileText, sc_core::t!("tag_editor.comment")),
+            ];
+            let rows = names.into_iter().zip(song.details.iter()).map(|((icon, name), value)| {
+                h_flex()
+                    .gap_2()
+                    .child(Icon::new(icon).size_4().flex_none().text_color(theme.muted_foreground))
+                    .child(div().w(px(100.)).flex_none().truncate().text_color(theme.muted_foreground).child(name))
+                    .child(div().min_w_0().truncate().child(if value.is_empty() { "—".to_owned() } else { value.clone() }))
+            });
+            frame(v_flex().flex_none().w_full().gap_1().px_4().py_3().text_sm()).children(rows)
+        });
+        let left = v_flex().h_full().flex_none().w(relative(0.28)).min_w(px(200.)).max_w(px(440.)).gap_4().child(cover).child(bars).children(details);
         let names = song.as_ref().map(|song| {
             v_flex()
                 .flex_1()
                 .min_w_0()
-                .child(div().text_2xl().font_bold().truncate().child(song.title.clone()))
-                .children(song.artist.clone().map(|artist| div().text_lg().truncate().child(artist)))
-                .children(song.album.clone().map(|album| div().text_color(theme.muted_foreground).truncate().child(album)))
+                .child(div().text_3xl().font_bold().truncate().child(song.title.clone()))
+                .children(song.artist.clone().map(|artist| div().text_xl().truncate().child(artist)))
+                .children(song.album.clone().map(|album| div().text_lg().text_color(theme.muted_foreground).truncate().child(album)))
         });
         let format = song.as_ref().map(|song| {
             let mut parts = song.format.clone();
@@ -395,27 +402,12 @@ impl MediaView {
                 .when(!parts.is_empty(), |el| el.child(line(Lucide::AudioLines, parts.join(" · "))))
         });
         let lyrics = song.as_ref().and_then(|song| song.lyrics.as_ref()).map(|lyrics| self.render_lyrics(lyrics, state.position, cx));
-        let header = h_flex().flex_none().items_stretch().gap_4().children(names).children(format);
-        let side = v_flex()
-            .flex_1()
-            .min_w_0()
-            .h_full()
-            .gap_4()
-            .map(|el| match lyrics {
-                Some(lyrics) => {
-                    let scrollbar = div().absolute().inset_0().child(Scrollbar::vertical(&self.lyrics_scroll));
-                    el.child(header).child(frame(div().relative().flex_1().min_h_0().flex().flex_col()).child(lyrics).child(scrollbar))
-                }
-                None => el.justify_center().child(header),
-            });
-        let bars = frame(div().flex_none().h(relative(0.32)).px_4().pt_3().pb_3().bg(gpui_kit::black()))
-            .child(canvas(|_, _, _| {}, move |bounds, (), window, _| paint_bars(&meter, bounds, window)).size_full());
-        v_flex()
-            .size_full()
-            .p_4()
-            .gap_4()
-            .child(h_flex().flex_1().min_h_0().gap_4().child(cover).child(side))
-            .child(bars)
+        let header = h_flex().flex_none().items_start().gap_4().children(names).children(format);
+        let side = v_flex().flex_1().min_w_0().h_full().gap_4().child(header).when_some(lyrics, |el, lyrics| {
+            let scrollbar = div().absolute().inset_0().child(Scrollbar::vertical(&self.lyrics_scroll));
+            el.child(frame(div().relative().flex_1().min_h_0().flex().flex_col()).child(lyrics).child(scrollbar))
+        });
+        h_flex().size_full().p_4().gap_6().child(left).child(side)
     }
 
     /// The words, the line sung lit and kept in the middle; a synced line clicked goes there.
@@ -451,7 +443,7 @@ impl MediaView {
                     }))
                 })
         });
-        v_flex().id("lyrics").size_full().p_2().overflow_y_scroll().track_scroll(&self.lyrics_scroll).children(lines)
+        v_flex().id("lyrics").size_full().px_6().py_4().text_lg().overflow_y_scroll().track_scroll(&self.lyrics_scroll).children(lines)
     }
 
     /// Play, the place, the seek bar, mute and the volume, full screen.

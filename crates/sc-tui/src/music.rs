@@ -8,12 +8,13 @@ use ratatui::buffer::Buffer;
 use ratatui::crossterm::event::KeyCode;
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
-use ratatui::widgets::{Paragraph, Wrap};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, BorderType, Paragraph, Wrap};
 use ratatui_image::picker::Picker;
 use sc_core::t;
 use sc_core::viewer::Mode;
 use sc_core::viewer::media::spectrum::{BANDS, Meter, Spectrum};
-use sc_core::viewer::media::{Player, clock, is_video};
+use sc_core::viewer::media::{Player, Song, clock, is_video};
 use unicode_width::UnicodeWidthStr;
 
 use crate::App;
@@ -33,6 +34,8 @@ pub struct Music {
     metered: Instant,
     /// Playing, or the bars still move.
     pub moving: bool,
+    /// Its tags and words, read once it is loaded.
+    song: Option<Song>,
 }
 
 impl Music {
@@ -43,6 +46,7 @@ impl Music {
             meter: Meter::default(),
             metered: Instant::now(),
             moving: true,
+            song: None,
         }
     }
 
@@ -64,15 +68,44 @@ impl Music {
     }
 }
 
-/// The cover's rows, the bars' and the line under them, in the viewer's body.
-fn split(body: Rect) -> (Rect, Rect, Rect) {
-    let bars = (body.height.saturating_sub(1) * 2 / 5).max(3).min(body.height.saturating_sub(1));
-    let cover = body.height.saturating_sub(bars + 1);
-    (
-        Rect::new(body.x, body.y, body.width, cover),
-        Rect::new(body.x + 1, body.y + cover, body.width.saturating_sub(2), bars),
-        Rect::new(body.x + 1, body.y + cover + bars, body.width.saturating_sub(2), body.height.min(1)),
-    )
+/// Where each part goes in the viewer's body: the cover, the bars and the tags on the left,
+/// the names and the words on the right, the place along the foot.
+#[derive(Debug, PartialEq)]
+struct Parts {
+    cover: Rect,
+    bars: Rect,
+    tags: Option<Rect>,
+    names: Option<Rect>,
+    lyrics: Option<Rect>,
+    line: Rect,
+}
+
+/// The tags' box: four rows and its border.
+const TAGS: u16 = 6;
+
+fn split(body: Rect) -> Parts {
+    let high = body.height.saturating_sub(1);
+    let line = Rect::new(body.x + 1, body.y + high, body.width.saturating_sub(2), body.height.min(1));
+    let mut left = (body.width * 36 / 100).clamp(20, 48).min(body.width);
+    // Too narrow for two columns: the left one alone.
+    if body.width - left < 24 {
+        left = body.width;
+    }
+    let tags = (high >= TAGS + 8).then_some(TAGS).unwrap_or(0);
+    // A cell is about twice as high as wide: a square cover is half its width high; the bars keep a third.
+    let cover = (left / 2).min(high.saturating_sub(tags) * 2 / 3);
+    let bars = high - cover - tags;
+    let (x, y) = (body.x, body.y);
+    let right = Rect::new(x + left + 2, y, body.width.saturating_sub(left + 3), high);
+    let two = right.width > 0 && left < body.width;
+    Parts {
+        cover: Rect::new(x, y, left, cover),
+        bars: Rect::new(x + 1, y + cover, left.saturating_sub(2), bars),
+        tags: (tags > 0).then(|| Rect::new(x, y + cover + bars, left, tags)),
+        names: two.then(|| Rect::new(right.x, y, right.width, high.min(3))),
+        lyrics: (two && high > 6).then(|| Rect::new(right.x, y + 4, right.width, high - 4)),
+        line,
+    }
 }
 
 impl App {
@@ -92,7 +125,7 @@ impl App {
         };
         let picker = self.picker.get_or_insert_with(Picker::halfblocks);
         let font = picker.font_size();
-        let (cover, _, _) = split(Rect::new(0, 0, viewer.width as u16, viewer.height as u16));
+        let cover = split(Rect::new(0, 0, viewer.width as u16, viewer.height as u16)).cover;
         let room = (u32::from(cover.width) * u32::from(font.width), u32::from(cover.height) * u32::from(font.height));
         // At the cover's own shape, so mpv adds no black bars.
         if let Some((width, height)) = player.video_size() {
@@ -117,9 +150,10 @@ impl App {
     }
 }
 
-/// The cover or the file's name, the bars, the place and the volume.
+/// The cover or the file's name, the bars, the tags, the names and the words, the place and the volume.
 pub fn draw(frame: &mut Frame, body: Rect, viewer: &mut Viewer) {
-    let name = viewer.shown.path().file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let path = viewer.shown.path().to_owned();
+    let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let Some(music) = viewer.music.as_mut() else {
         return;
     };
@@ -129,18 +163,69 @@ pub fn draw(frame: &mut Frame, body: Rect, viewer: &mut Viewer) {
         Err(err) => return middle(frame, body, t!("media.cannot_play", err = err), style),
     };
     let state = player.state();
+    if music.song.is_none() && state.duration > 0. {
+        music.song = Some(Song::of(&path, player.tags(), player.sound_format()));
+    }
     let levels = music.spectrum.at(state.position);
     let seconds = music.metered.elapsed().as_secs_f32().min(0.1);
     music.metered = Instant::now();
     music.moving = music.meter.update(levels, seconds) || !state.paused;
     let meter = music.meter.clone();
-    let (cover, bars, line) = split(body);
-    paint_bars(frame.buffer_mut(), bars, &meter);
-    place(frame.buffer_mut(), line, &state, style);
+    let parts = split(body);
+    paint_bars(frame.buffer_mut(), parts.bars, &meter);
+    place(frame.buffer_mut(), parts.line, &state, style);
     match (&state.error, state.video) {
-        (Some(err), _) => middle(frame, cover, t!("media.cannot_play", err = err), style),
-        (None, true) if viewer.picture.is_some() => picture::draw(frame.buffer_mut(), cover, viewer.picture.as_mut()),
-        _ => middle(frame, cover, name, style),
+        (Some(err), _) => middle(frame, parts.cover, t!("media.cannot_play", err = err), style),
+        (None, true) if viewer.picture.is_some() => picture::draw(frame.buffer_mut(), parts.cover, viewer.picture.as_mut()),
+        _ => middle(frame, parts.cover, name, style),
+    }
+    let Some(song) = &music.song else {
+        return;
+    };
+    let dim = style.add_modifier(Modifier::DIM);
+    let frame_of = || Block::bordered().border_type(BorderType::Rounded).border_style(dim).style(style);
+    if let Some(area) = parts.tags {
+        let names = [t!("tag_editor.track"), t!("tag_editor.year"), t!("tag_editor.genre"), t!("tag_editor.comment")];
+        let wide = names.iter().map(|name| name.width()).max().unwrap_or(0) + 2;
+        let rows = names.iter().zip(&song.details).map(|(name, value)| {
+            let value = if value.is_empty() { "—" } else { value.as_str() };
+            Line::from(vec![Span::styled(format!("{name}{}", " ".repeat(wide - name.width())), dim), Span::raw(value.to_owned())])
+        });
+        frame.render_widget(Paragraph::new(rows.collect::<Vec<_>>()).block(frame_of().padding(ratatui::widgets::Padding::horizontal(1))), area);
+    }
+    if let Some(area) = parts.names {
+        let mut about = vec![clock(state.duration)];
+        about.extend(song.format.iter().cloned());
+        if state.bitrate > 0. {
+            about.push(format!("{:.0} kb/s", state.bitrate / 1000.));
+        }
+        let about = about.join(" · ");
+        // Beside the names where it fits, else on the free row under them.
+        let beside = song.title.width() + about.width() + 2 <= area.width as usize;
+        let room = if beside { area.width - about.width() as u16 - 2 } else { area.width };
+        let names = [
+            Some(Line::styled(song.title.clone(), style.add_modifier(Modifier::BOLD))),
+            song.artist.clone().map(Line::raw),
+            song.album.clone().map(|album| Line::styled(album, dim)),
+        ];
+        frame.render_widget(Paragraph::new(names.into_iter().flatten().collect::<Vec<_>>()), Rect { width: room, ..area });
+        let row = if beside { area.y } else { area.y + area.height };
+        frame.render_widget(Paragraph::new(about).style(dim).right_aligned(), Rect { y: row, height: 1, ..area });
+    }
+    if let (Some(area), Some(lyrics)) = (parts.lyrics, &song.lyrics) {
+        let sung = lyrics.line_at(state.position);
+        let high = area.height.saturating_sub(2) as usize;
+        // shortcut: plain words show from their start, no keys scroll them; add Up/Down if asked.
+        let top = sung.map_or(0, |sung| sung.saturating_sub(high / 2).min(lyrics.lines.len().saturating_sub(high)));
+        let lines = lyrics.lines.iter().enumerate().skip(top).take(high).map(|(ix, line)| {
+            let text = if line.text.is_empty() { "♪".to_owned() } else { line.text.clone() };
+            match sung.map(|sung| ix.cmp(&sung)) {
+                Some(std::cmp::Ordering::Equal) => Line::styled(format!("▶ {text}"), skin().selected),
+                Some(std::cmp::Ordering::Less) => Line::styled(format!("  {text}"), dim),
+                _ => Line::raw(format!("  {text}")),
+            }
+        });
+        frame.render_widget(Paragraph::new(lines.collect::<Vec<_>>()).block(frame_of()), area);
     }
 }
 
@@ -228,9 +313,15 @@ mod tests {
 
     #[test]
     fn splits_the_body() {
-        let (cover, bars, line) = split(Rect::new(0, 1, 80, 22));
-        assert_eq!((cover.y, cover.height), (1, 13));
-        assert_eq!((bars.y, bars.height), (14, 8));
-        assert_eq!((line.y, line.height), (22, 1));
+        let parts = split(Rect::new(0, 1, 80, 22));
+        assert_eq!((parts.cover.width, parts.cover.height), (28, 10));
+        assert_eq!((parts.bars.y, parts.bars.height), (11, 5));
+        assert_eq!(parts.tags, Some(Rect::new(0, 16, 28, 6)));
+        assert_eq!(parts.names, Some(Rect::new(30, 1, 49, 3)));
+        assert_eq!(parts.lyrics, Some(Rect::new(30, 5, 49, 17)));
+        assert_eq!((parts.line.y, parts.line.height), (22, 1));
+        // Narrow and low: the left column alone, no tags.
+        let parts = split(Rect::new(0, 0, 40, 12));
+        assert_eq!((parts.cover.width, parts.tags, parts.names), (40, None, None));
     }
 }
