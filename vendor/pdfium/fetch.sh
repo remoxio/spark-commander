@@ -3,7 +3,7 @@
 # Windows: fetch.bat.
 set -eu
 cd "$(dirname "$0")"
-VERSION=8125
+VERSION=8206
 URL=https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/$VERSION
 DL=.download
 mkdir -p $DL

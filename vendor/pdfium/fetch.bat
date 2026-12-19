@@ -3,7 +3,7 @@ rem Downloads the bundled PDFium into vendor\pdfium\windows-*, checked against S
 rem Needs Windows 10 or later (curl, certutil, tar). Linux and macOS: fetch.sh.
 setlocal
 cd /d "%~dp0"
-set VERSION=8125
+set VERSION=8206
 set URL=https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/%VERSION%
 set DL=%~dp0.download
 if not exist "%DL%" mkdir "%DL%"
