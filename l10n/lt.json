@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "vaizdo įrašai kol kas leidžiami tik Linux, macOS ir Windows sistemose"
   },
+  "media.no_lyrics": {
+    "message": "Dainos žodžių nėra"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Šalia dainos padėkite to paties pavadinimo .lrc failą arba įrašykite žodžius į jos žymes."
+  },
   "menu.archive": {
     "message": "Archyvas"
   },

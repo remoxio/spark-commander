@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "η αναπαραγωγή βίντεο γίνεται προς το παρόν μόνο σε Linux, macOS και Windows"
   },
+  "media.no_lyrics": {
+    "message": "Χωρίς στίχους"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι ή τους στίχους στις ετικέτες του."
+  },
   "menu.archive": {
     "message": "Αρχειοθήκη"
   },

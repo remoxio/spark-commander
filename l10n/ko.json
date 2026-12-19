@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "동영상은 아직 Linux, macOS, Windows에서만 재생됩니다"
   },
+  "media.no_lyrics": {
+    "message": "가사 없음"
+  },
+  "media.no_lyrics_hint": {
+    "message": "같은 이름의 .lrc 파일을 노래 옆에 두거나 가사를 태그에 넣으세요."
+  },
   "menu.archive": {
     "message": "압축 파일"
   },

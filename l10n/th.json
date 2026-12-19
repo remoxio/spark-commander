@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "ขณะนี้เล่นวิดีโอได้เฉพาะบน Linux, macOS และ Windows"
   },
+  "media.no_lyrics": {
+    "message": "ไม่มีเนื้อเพลง"
+  },
+  "media.no_lyrics_hint": {
+    "message": "วางไฟล์ .lrc ที่มีชื่อเดียวกันไว้ข้างเพลง หรือใส่เนื้อเพลงในแท็กของเพลง"
+  },
   "menu.archive": {
     "message": "ไฟล์บีบอัด"
   },

@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "deocamdată video se redă doar pe Linux, macOS și Windows"
   },
+  "media.no_lyrics": {
+    "message": "Fără versuri"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Pune lângă melodie un fișier .lrc cu același nume sau scrie versurile în etichetele ei."
+  },
   "menu.archive": {
     "message": "Arhivă"
   },

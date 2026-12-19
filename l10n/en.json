@@ -3043,6 +3043,14 @@
     "description": "Why video cannot play on another system; starts lowercase.",
     "message": "video is played only on Linux, macOS and Windows yet"
   },
+  "media.no_lyrics": {
+    "description": "Music in the viewer: in the empty box where a song's words (lyrics) would be shown, when it has none.",
+    "message": "No lyrics"
+  },
+  "media.no_lyrics_hint": {
+    "description": "Under \"No lyrics\", smaller: how to get them shown. .lrc is a file type (keep it as it is).",
+    "message": "Put a .lrc file with the same name beside the song, or the words in its tags."
+  },
   "menu.archive": {
     "description": "Submenu of Files.",
     "message": "Archive"

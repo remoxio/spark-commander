@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video pagaidām tiek atskaņots tikai Linux, macOS un Windows sistēmās"
   },
+  "media.no_lyrics": {
+    "message": "Nav dziesmas vārdu"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Novietojiet blakus dziesmai .lrc failu ar tādu pašu nosaukumu vai ierakstiet vārdus tās birkās."
+  },
   "menu.archive": {
     "message": "Arhīvs"
   },

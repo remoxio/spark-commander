@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "Video wird bisher nur unter Linux, macOS und Windows abgespielt"
   },
+  "media.no_lyrics": {
+    "message": "Kein Liedtext"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Lege eine .lrc-Datei mit demselben Namen neben das Lied oder schreibe den Text in seine Tags."
+  },
   "menu.archive": {
     "message": "Archiv"
   },

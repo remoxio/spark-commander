@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "videota voi toistaa toistaiseksi vain Linuxissa, macOS:ssä ja Windowsissa"
   },
+  "media.no_lyrics": {
+    "message": "Ei sanoituksia"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Laita kappaleen viereen samanniminen .lrc-tiedosto tai lisää sanat sen tageihin."
+  },
   "menu.archive": {
     "message": "Arkisto"
   },

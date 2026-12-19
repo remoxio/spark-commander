@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "відео поки відтворюється лише в Linux, macOS і Windows"
   },
+  "media.no_lyrics": {
+    "message": "Немає тексту пісні"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Покладіть поруч із піснею файл .lrc з такою самою назвою або додайте текст у її теги."
+  },
   "menu.archive": {
     "message": "Архів"
   },

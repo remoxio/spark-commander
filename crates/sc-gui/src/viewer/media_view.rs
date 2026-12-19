@@ -403,10 +403,16 @@ impl MediaView {
         });
         let lyrics = song.as_ref().and_then(|song| song.lyrics.as_ref()).map(|lyrics| self.render_lyrics(lyrics, state.position, cx));
         let header = h_flex().flex_none().items_start().gap_4().children(names).children(format);
-        let side = v_flex().flex_1().min_w_0().h_full().gap_4().child(header).when_some(lyrics, |el, lyrics| {
-            let scrollbar = div().absolute().inset_0().child(Scrollbar::vertical(&self.lyrics_scroll));
-            el.child(frame(div().relative().flex_1().min_h_0().flex().flex_col()).child(lyrics).child(scrollbar))
+        let words = frame(div().relative().flex_1().min_h_0().flex().flex_col()).map(|el| match lyrics {
+            Some(lyrics) => el.child(lyrics).child(div().absolute().inset_0().child(Scrollbar::vertical(&self.lyrics_scroll))),
+            // Said only once the tags are read, so it does not flash before the words come.
+            None => el.items_center().justify_center().gap_2().text_color(theme.muted_foreground).when(song.is_some(), |el| {
+                el.child(Icon::new(Lucide::Music).size_8())
+                    .child(div().text_lg().child(sc_core::t!("media.no_lyrics")))
+                    .child(div().text_sm().text_center().px_6().child(sc_core::t!("media.no_lyrics_hint")))
+            }),
         });
+        let side = v_flex().flex_1().min_w_0().h_full().gap_4().child(header).child(words);
         h_flex().size_full().p_4().gap_6().child(left).child(side)
     }
 

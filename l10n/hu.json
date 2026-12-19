@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "videót egyelőre csak Linuxon, macOS-en és Windowson lehet lejátszani"
   },
+  "media.no_lyrics": {
+    "message": "Nincs dalszöveg"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Tegyél egy azonos nevű .lrc fájlt a dal mellé, vagy írd a szöveget a címkéibe."
+  },
   "menu.archive": {
     "message": "Archívum"
   },

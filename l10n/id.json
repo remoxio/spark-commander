@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "untuk saat ini video hanya dapat diputar di Linux, macOS, dan Windows"
   },
+  "media.no_lyrics": {
+    "message": "Tidak ada lirik"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Taruh file .lrc dengan nama yang sama di samping lagu, atau masukkan lirik ke tagnya."
+  },
   "menu.archive": {
     "message": "Arsip"
   },

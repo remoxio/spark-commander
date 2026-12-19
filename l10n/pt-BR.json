@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "por enquanto, vídeos só são reproduzidos no Linux, macOS e Windows"
   },
+  "media.no_lyrics": {
+    "message": "Sem letra"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Coloque um arquivo .lrc com o mesmo nome ao lado da música, ou a letra nas tags dela."
+  },
   "menu.archive": {
     "message": "Compactação"
   },

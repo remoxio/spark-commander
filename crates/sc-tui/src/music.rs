@@ -212,6 +212,13 @@ pub fn draw(frame: &mut Frame, body: Rect, viewer: &mut Viewer) {
         let row = if beside { area.y } else { area.y + area.height };
         frame.render_widget(Paragraph::new(about).style(dim).right_aligned(), Rect { y: row, height: 1, ..area });
     }
+    if let (Some(area), None) = (parts.lyrics, &song.lyrics) {
+        let mid = area.y + area.height.saturating_sub(2) / 2;
+        let lines = vec![Line::raw(t!("media.no_lyrics")), Line::styled(t!("media.no_lyrics_hint"), dim)];
+        frame.render_widget(frame_of(), area);
+        let inner = Rect::new(area.x + 2, mid, area.width.saturating_sub(4), area.bottom().saturating_sub(mid + 1));
+        frame.render_widget(Paragraph::new(lines).centered().wrap(Wrap { trim: true }), inner);
+    }
     if let (Some(area), Some(lyrics)) = (parts.lyrics, &song.lyrics) {
         let sung = lyrics.line_at(state.position);
         let high = area.height.saturating_sub(2) as usize;

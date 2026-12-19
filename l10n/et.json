@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "videot saab praegu esitada ainult Linuxis, macOS-is ja Windowsis"
   },
+  "media.no_lyrics": {
+    "message": "Laulusõnu pole"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Pane laulu kõrvale sama nimega .lrc-fail või kirjuta sõnad selle siltidesse."
+  },
   "menu.archive": {
     "message": "Arhiiv"
   },

@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video afspilles indtil videre kun på Linux, macOS og Windows"
   },
+  "media.no_lyrics": {
+    "message": "Ingen sangtekst"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Læg en .lrc-fil med samme navn ved siden af sangen, eller skriv teksten i dens tags."
+  },
   "menu.archive": {
     "message": "Arkiv"
   },

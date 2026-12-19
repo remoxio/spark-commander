@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "de moment, el vídeo només es reprodueix a Linux, macOS i Windows"
   },
+  "media.no_lyrics": {
+    "message": "Sense lletra"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Posa un fitxer .lrc amb el mateix nom al costat de la cançó, o la lletra a les seves etiquetes."
+  },
   "menu.archive": {
     "message": "Arxiu"
   },

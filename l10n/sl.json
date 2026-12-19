@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video se zaenkrat predvaja le v sistemih Linux, macOS in Windows"
   },
+  "media.no_lyrics": {
+    "message": "Ni besedila"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Poleg skladbe postavite datoteko .lrc z enakim imenom ali besedilo vpišite v njene oznake."
+  },
   "menu.archive": {
     "message": "Arhiv"
   },

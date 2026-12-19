@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "動画は現在 Linux、macOS、Windows でのみ再生できます"
   },
+  "media.no_lyrics": {
+    "message": "歌詞がありません"
+  },
+  "media.no_lyrics_hint": {
+    "message": "曲と同じ名前の .lrc ファイルを曲の隣に置くか、歌詞をタグに入れてください。"
+  },
   "menu.archive": {
     "message": "アーカイブ"
   },

@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "wideo jest na razie odtwarzane tylko w systemach Linux, macOS i Windows"
   },
+  "media.no_lyrics": {
+    "message": "Brak tekstu"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Umieść obok utworu plik .lrc o tej samej nazwie albo wpisz tekst do jego tagów."
+  },
   "menu.archive": {
     "message": "Archiwum"
   },

@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video spelas än så länge bara upp på Linux, macOS och Windows"
   },
+  "media.no_lyrics": {
+    "message": "Ingen låttext"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Lägg en .lrc-fil med samma namn bredvid låten, eller skriv texten i dess taggar."
+  },
   "menu.archive": {
     "message": "Arkiv"
   },

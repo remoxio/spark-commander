@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "hiện chỉ phát được video trên Linux, macOS và Windows"
   },
+  "media.no_lyrics": {
+    "message": "Không có lời bài hát"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Đặt một tệp .lrc cùng tên bên cạnh bài hát, hoặc ghi lời vào thẻ của bài hát."
+  },
   "menu.archive": {
     "message": "Tệp nén"
   },

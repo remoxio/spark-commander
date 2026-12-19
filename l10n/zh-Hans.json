@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "目前仅在 Linux、macOS 和 Windows 上支持播放视频"
   },
+  "media.no_lyrics": {
+    "message": "没有歌词"
+  },
+  "media.no_lyrics_hint": {
+    "message": "在歌曲旁放一个同名的 .lrc 文件，或把歌词写入它的标签。"
+  },
   "menu.archive": {
     "message": "压缩包"
   },

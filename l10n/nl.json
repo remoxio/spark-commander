@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video wordt voorlopig alleen afgespeeld op Linux, macOS en Windows"
   },
+  "media.no_lyrics": {
+    "message": "Geen songtekst"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Zet een .lrc-bestand met dezelfde naam naast het nummer, of de tekst in de tags."
+  },
   "menu.archive": {
     "message": "Archief"
   },

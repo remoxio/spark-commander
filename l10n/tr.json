@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video şimdilik yalnızca Linux, macOS ve Windows’ta oynatılır"
   },
+  "media.no_lyrics": {
+    "message": "Şarkı sözü yok"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Şarkının yanına aynı adlı bir .lrc dosyası koyun veya sözleri etiketlerine ekleyin."
+  },
   "menu.archive": {
     "message": "Arşiv"
   },

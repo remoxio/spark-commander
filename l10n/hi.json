@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "वीडियो अभी सिर्फ़ Linux, macOS और Windows पर चलता है"
   },
+  "media.no_lyrics": {
+    "message": "कोई गीत के बोल नहीं"
+  },
+  "media.no_lyrics_hint": {
+    "message": "गाने के पास उसी नाम की .lrc फ़ाइल रखें, या बोल उसके टैग में डालें।"
+  },
   "menu.archive": {
     "message": "आर्काइव"
   },

@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "la vidéo n’est lue pour l’instant que sous Linux, macOS et Windows"
   },
+  "media.no_lyrics": {
+    "message": "Pas de paroles"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Placez un fichier .lrc du même nom à côté de la chanson, ou les paroles dans ses balises."
+  },
   "menu.archive": {
     "message": "Archive"
   },

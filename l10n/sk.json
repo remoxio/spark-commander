@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "video sa zatiaľ prehráva iba v systémoch Linux, macOS a Windows"
   },
+  "media.no_lyrics": {
+    "message": "Žiadny text piesne"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Dajte vedľa skladby súbor .lrc s rovnakým názvom alebo vložte text do jej tagov."
+  },
   "menu.archive": {
     "message": "Archív"
   },

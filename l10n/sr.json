@@ -2282,6 +2282,12 @@
   "media.error.unsupported_system": {
     "message": "видео се за сада репродукује само на Linux-у, macOS-у и Windows-у"
   },
+  "media.no_lyrics": {
+    "message": "Нема текста песме"
+  },
+  "media.no_lyrics_hint": {
+    "message": "Ставите .lrc датотеку истог назива поред песме или текст у њене ознаке."
+  },
   "menu.archive": {
     "message": "Архива"
   },
