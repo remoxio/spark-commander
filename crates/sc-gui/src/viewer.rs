@@ -158,7 +158,7 @@ pub fn bind_keys(cx: &mut App) {
         KeyBinding::new(secondary!("c"), CopyText, keys),
         KeyBinding::new(secondary!("shift-c"), CopyHex, keys),
         KeyBinding::new(secondary!("a"), SelectAll, keys),
-        KeyBinding::new("f7", Find, keys),
+        KeyBinding::new(secondary!("f"), Find, keys),
         KeyBinding::new("f5", FindNext, keys),
         KeyBinding::new("shift-f5", FindPrevious, keys),
         // + is Shift and = on most keyboards; the keypad's too.

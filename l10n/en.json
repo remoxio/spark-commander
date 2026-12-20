@@ -548,7 +548,7 @@
     "message": "Filter"
   },
   "button.find": {
-    "description": "Button of the viewer's Find dialog (F7): starts the search. Keep it short.",
+    "description": "Button of the viewer's Find dialog (Ctrl+F): starts the search. Keep it short.",
     "message": "Find"
   },
   "button.go": {
@@ -2456,35 +2456,35 @@
     "message": "{count, plural, =1 {Assign tags to “{name}”} other {Assign tags to # Items}}"
   },
   "find.backwards": {
-    "description": "Viewer's Find dialog (F7 in the viewer): checkbox: search from the cursor towards the start.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): checkbox: search from the cursor towards the start.",
     "message": "Search backwards"
   },
   "find.cancel": {
-    "description": "Viewer's Find dialog (F7 in the viewer): button that closes the dialog. Keep it short.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): button that closes the dialog. Keep it short.",
     "message": "Cancel"
   },
   "find.case_sensitive": {
-    "description": "Viewer's Find dialog (F7 in the viewer): checkbox: upper and lower case must match.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): checkbox: upper and lower case must match.",
     "message": "Case sensitive"
   },
   "find.hex": {
-    "description": "Viewer's Find dialog (F7 in the viewer): checkbox: the text is hexadecimal bytes, e.g. 48 65 6c.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): checkbox: the text is hexadecimal bytes, e.g. 48 65 6c.",
     "message": "Search hex string"
   },
   "find.regex": {
-    "description": "Viewer's Find dialog (F7 in the viewer): checkbox: the text is a regular expression. Usually kept as RegEx. Keep it short.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): checkbox: the text is a regular expression. Usually kept as RegEx. Keep it short.",
     "message": "RegEx"
   },
   "find.text.label": {
-    "description": "Viewer's Find dialog (F7 in the viewer): label above the text field.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): label above the text field.",
     "message": "Enter search text"
   },
   "find.title": {
-    "description": "Viewer's Find dialog (F7 in the viewer): the dialog's title. Keep it short.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): the dialog's title. Keep it short.",
     "message": "Find"
   },
   "find.whole_words": {
-    "description": "Viewer's Find dialog (F7 in the viewer): checkbox.",
+    "description": "Viewer's Find dialog (Ctrl+F in the viewer): checkbox.",
     "message": "Whole words only"
   },
   "in_use.end": {

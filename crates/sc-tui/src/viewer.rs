@@ -268,7 +268,7 @@ impl App {
             KeyCode::Char('n') => viewer.step(1),
             KeyCode::Char('p') => viewer.step(-1),
             KeyCode::F(2) => viewer.reload(),
-            KeyCode::F(7) => return self.open_find(),
+            KeyCode::Char('f') if key.modifiers.contains(KeyModifiers::CONTROL) => return self.open_find(),
             KeyCode::F(3) | KeyCode::F(5) => return self.find_next(shift),
             _ => Ok(()),
         };
@@ -566,6 +566,10 @@ mod tests {
         let viewer = app.viewer.as_ref().unwrap();
         assert_eq!(viewer.selection.end - viewer.selection.start, 8);
 
+        app.key(KeyEvent::new(KeyCode::Char('f'), KeyModifiers::CONTROL));
+        assert!(app.form.is_some());
+        app.key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
+        assert!(app.form.is_none() && app.viewer.is_some());
         app.key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
         assert!(app.viewer.is_none());
         std::fs::remove_dir_all(&root).unwrap();
