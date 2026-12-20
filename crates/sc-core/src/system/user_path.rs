@@ -17,6 +17,10 @@ pub fn bundled() -> Option<PathBuf> {
 
 /// A terminal's `scmd` is the app's own.
 pub fn ready(scmd: &Path) -> bool {
+    // The Store package's aliases put the commands on the PATH.
+    if super::packaged() {
+        return true;
+    }
     #[cfg(windows)]
     if scmd.parent().is_some_and(|dir| with_dir(&read().unwrap_or_default(), &dir.to_string_lossy(), true).is_none()) {
         return true;

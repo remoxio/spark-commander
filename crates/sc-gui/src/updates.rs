@@ -18,7 +18,7 @@ pub fn init(cx: &mut App) {
             cx.background_executor().timer(wait).await;
             wait = DAY;
             cx.update(|cx| {
-                if crate::current_settings(cx).is_some_and(|settings| settings.update_check) {
+                if crate::current_settings(cx).is_some_and(|settings| settings.update_check) && !sc_core::system::packaged() {
                     check(false, cx);
                 }
             });
@@ -29,6 +29,10 @@ pub fn init(cx: &mut App) {
 
 /// Asks GitHub; `asked` from the menu, which also says when this is the newest or asking failed.
 pub fn check(asked: bool, cx: &mut App) {
+    // The Store updates its copies: its Downloads page, not GitHub's.
+    if sc_core::system::packaged() {
+        return cx.open_url("ms-windows-store://downloadsandupdates");
+    }
     let found = cx.background_spawn(async { sc_core::update::newer() });
     cx.spawn(async move |cx| {
         let found = found.await;

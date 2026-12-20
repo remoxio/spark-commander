@@ -24,3 +24,17 @@ pub mod user_path;
 pub use desktop_look::theme;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub use desktop_look::toolkit_style;
+
+/// Installed from the Microsoft Store (an MSIX package), which updates it and puts scmd on the PATH.
+#[cfg(windows)]
+pub fn packaged() -> bool {
+    use windows::Win32::Foundation::APPMODEL_ERROR_NO_PACKAGE;
+    let mut length = 0;
+    let found = unsafe { windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(&mut length, None) };
+    found != APPMODEL_ERROR_NO_PACKAGE
+}
+
+#[cfg(not(windows))]
+pub fn packaged() -> bool {
+    false
+}
