@@ -3,7 +3,7 @@
 A twin-panel file manager for Linux, Windows and macOS, in the tradition of
 Total Commander, Krusader and Midnight Commander. It comes in two forms that
 share one core: **Spark Commander**, the desktop app, and **scmd**, the same
-file manager in a text terminal. Written in Rust; free software under the
+file manager in a text terminal. Written in Rust; open source software under the
 GPL.
 
 ![Spark Commander: a project folder on the left, photos as thumbnails on the right](docs/screenshots/linux/kde/main-dark.png)
