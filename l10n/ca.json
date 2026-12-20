@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Versió de terminal..."
+  },
   "command.test_archives": {
     "message": "Prova els arxius"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» no és vàlid per a aquesta etiqueta."
   },
+  "terminal.add": {
+    "message": "Afegeix al PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Enllaça scmd, scview i scedit a ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Enllaça scmd, scview i scedit a /usr/local/bin. El macOS us demana la contrasenya."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Afegeix la carpeta de l'aplicació al vostre PATH."
+  },
+  "terminal.added": {
+    "message": "Afegit. Obriu una finestra de terminal nova per fer-los servir."
+  },
   "terminal.busy": {
     "message": "Hi ha un programa en execució al terminal: executa l’ordre quan acabi."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "No s’ha pogut iniciar l’intèrpret d’ordres: {err}"
   },
+  "terminal.file": {
+    "message": "fitxer"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander al terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd és aquest gestor de fitxers en un terminal de text: els dos plafons, les mateixes tecles, el visualitzador i l'editor. Pràctic per SSH en un servidor, o quan el teclat és més ràpid que el ratolí."
+  },
   "terminal.jump_to_bottom": {
     "message": "Vés al final (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Enganxa"
+  },
+  "terminal.move_first": {
+    "message": "Primer moveu Spark Commander a Aplicacions i torneu-ho a provar."
+  },
+  "terminal.ready": {
+    "message": "A punt: escriviu scmd a qualsevol terminal."
+  },
+  "terminal.scedit": {
+    "message": "Només l'editor."
+  },
+  "terminal.scmd": {
+    "message": "Els dos plafons, amb les pestanyes que vau deixar obertes."
+  },
+  "terminal.scview": {
+    "message": "Només el visualitzador."
+  },
+  "terminal.title": {
+    "message": "Versió de terminal"
   },
   "toolbar.customize": {
     "message": "Personalitza la barra d’eines…"

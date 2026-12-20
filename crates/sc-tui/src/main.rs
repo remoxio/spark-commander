@@ -146,7 +146,7 @@ enum Foreground {
 }
 
 /// The window's own: scmd has one shell, Ctrl+O's; its sidebar's sections open in the active panel.
-const NOT_HERE: [Command; 4] = [Command::NewTerminal, Command::OpenTerminal, Command::ToggleSidebar, Command::ThumbnailView];
+const NOT_HERE: [Command; 5] = [Command::NewTerminal, Command::OpenTerminal, Command::ToggleSidebar, Command::ThumbnailView, Command::TerminalVersion];
 
 /// What scmd cannot do yet: its message's `what` (see `not_yet`); F9's menus dim these.
 fn lacks(command: Command) -> Option<&'static str> {

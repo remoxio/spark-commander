@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "終端機"
   },
+  "command.terminal_version": {
+    "message": "終端機版本..."
+  },
   "command.test_archives": {
     "message": "測試壓縮檔"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}：「{value}」不符合此標籤的格式。"
   },
+  "terminal.add": {
+    "message": "加入 PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "在 ~/.local/bin 中建立 scmd、scview 和 scedit 的連結。"
+  },
+  "terminal.add_hint_macos": {
+    "message": "在 /usr/local/bin 中建立 scmd、scview 和 scedit 的連結。macOS 會要求輸入你的密碼。"
+  },
+  "terminal.add_hint_windows": {
+    "message": "將應用程式的資料夾加入你的 PATH。"
+  },
+  "terminal.added": {
+    "message": "已加入。開啟新的終端機視窗即可使用。"
+  },
   "terminal.busy": {
     "message": "終端機中有程式正在執行：請在它結束後再執行命令。"
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "無法啟動 Shell：{err}"
   },
+  "terminal.file": {
+    "message": "檔案"
+  },
+  "terminal.heading": {
+    "message": "終端機中的 Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd 是這個檔案管理員的文字終端機版：同樣的雙面板、同樣的按鍵，還有檢視器和編輯器。透過 SSH 登入伺服器時，或在鍵盤比滑鼠更快時，都很方便。"
+  },
   "terminal.jump_to_bottom": {
     "message": "跳到底部 (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "貼上"
+  },
+  "terminal.move_first": {
+    "message": "請先將 Spark Commander 移到「應用程式」中，然後再試一次。"
+  },
+  "terminal.ready": {
+    "message": "已就緒：在任何終端機中輸入 scmd 即可。"
+  },
+  "terminal.scedit": {
+    "message": "僅編輯器。"
+  },
+  "terminal.scmd": {
+    "message": "雙面板，保留你上次開啟的分頁。"
+  },
+  "terminal.scview": {
+    "message": "僅檢視器。"
+  },
+  "terminal.title": {
+    "message": "終端機版本"
   },
   "toolbar.customize": {
     "message": "自訂工具列…"

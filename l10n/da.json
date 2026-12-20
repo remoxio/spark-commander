@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminalversion..."
+  },
   "command.test_archives": {
     "message": "Test arkiv(er)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: »{value}« passer ikke til dette tag."
   },
+  "terminal.add": {
+    "message": "Føj til PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Linker scmd, scview og scedit i ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Linker scmd, scview og scedit i /usr/local/bin. macOS beder om din adgangskode."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Føjer appens mappe til din PATH."
+  },
+  "terminal.added": {
+    "message": "Tilføjet. Åbn et nyt terminalvindue for at bruge dem."
+  },
   "terminal.busy": {
     "message": "Et program kører i terminalen: kør kommandoen, når det er færdigt."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Kunne ikke starte skallen: {err}"
   },
+  "terminal.file": {
+    "message": "fil"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander i terminalen"
+  },
+  "terminal.intro": {
+    "message": "scmd er denne filhåndtering i en tekstterminal: begge paneler, de samme taster, fremviseren og editoren. Praktisk over SSH på en server, eller når tastaturet er hurtigere end musen."
+  },
   "terminal.jump_to_bottom": {
     "message": "Gå til bunden (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Indsæt"
+  },
+  "terminal.move_first": {
+    "message": "Flyt først Spark Commander til Programmer, og prøv så igen."
+  },
+  "terminal.ready": {
+    "message": "Klar: skriv scmd i en hvilken som helst terminal."
+  },
+  "terminal.scedit": {
+    "message": "Kun editoren."
+  },
+  "terminal.scmd": {
+    "message": "Begge paneler, med de faner du lod være åbne."
+  },
+  "terminal.scview": {
+    "message": "Kun fremviseren."
+  },
+  "terminal.title": {
+    "message": "Terminalversion"
   },
   "toolbar.customize": {
     "message": "Tilpas værktøjslinje…"

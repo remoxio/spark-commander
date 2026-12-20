@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Versiunea pentru terminal..."
+  },
   "command.test_archives": {
     "message": "Testați arhivele"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nu se potrivește acestei etichete."
   },
+  "terminal.add": {
+    "message": "Adaugă în PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Creează legăturile scmd, scview și scedit în ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Creează legăturile scmd, scview și scedit în /usr/local/bin. macOS îți cere parola."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Adaugă dosarul aplicației în PATH-ul tău."
+  },
+  "terminal.added": {
+    "message": "Adăugat. Deschide o fereastră nouă de terminal pentru a le folosi."
+  },
   "terminal.busy": {
     "message": "Un program rulează în terminal: rulați comanda după ce se termină."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Shell-ul nu a putut fi pornit: {err}"
   },
+  "terminal.file": {
+    "message": "fișier"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander în terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd este acest manager de fișiere într-un terminal text: ambele panouri, aceleași taste, vizualizatorul și editorul. Util prin SSH pe un server sau când tastatura e mai rapidă decât mouse-ul."
+  },
   "terminal.jump_to_bottom": {
     "message": "Salt la final (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Lipiți"
+  },
+  "terminal.move_first": {
+    "message": "Mută mai întâi Spark Commander în Aplicații, apoi încearcă din nou."
+  },
+  "terminal.ready": {
+    "message": "Gata: tastează scmd în orice terminal."
+  },
+  "terminal.scedit": {
+    "message": "Doar editorul."
+  },
+  "terminal.scmd": {
+    "message": "Ambele panouri, cu filele lăsate deschise."
+  },
+  "terminal.scview": {
+    "message": "Doar vizualizatorul."
+  },
+  "terminal.title": {
+    "message": "Versiunea pentru terminal"
   },
   "toolbar.customize": {
     "message": "Personalizați bara de instrumente…"

@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminalversion..."
+  },
   "command.test_archives": {
     "message": "Testa arkiv"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: ”{value}” passar inte den här taggen."
   },
+  "terminal.add": {
+    "message": "Lägg till i PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Länkar scmd, scview och scedit i ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Länkar scmd, scview och scedit i /usr/local/bin. macOS ber om ditt lösenord."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Lägger appens mapp i din PATH."
+  },
+  "terminal.added": {
+    "message": "Tillagt. Öppna ett nytt terminalfönster för att använda dem."
+  },
   "terminal.busy": {
     "message": "Ett program körs i terminalen: kör kommandot när det är klart."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Det gick inte att starta skalet: {err}"
   },
+  "terminal.file": {
+    "message": "fil"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander i terminalen"
+  },
+  "terminal.intro": {
+    "message": "scmd är den här filhanteraren i en textterminal: båda panelerna, samma tangenter, visaren och redigeraren. Praktiskt över SSH på en server, eller när tangentbordet går snabbare än musen."
+  },
   "terminal.jump_to_bottom": {
     "message": "Hoppa till slutet (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Klistra in"
+  },
+  "terminal.move_first": {
+    "message": "Flytta först Spark Commander till Program och försök sedan igen."
+  },
+  "terminal.ready": {
+    "message": "Klart: skriv scmd i valfri terminal."
+  },
+  "terminal.scedit": {
+    "message": "Bara redigeraren."
+  },
+  "terminal.scmd": {
+    "message": "Båda panelerna, med flikarna du lämnade öppna."
+  },
+  "terminal.scview": {
+    "message": "Bara visaren."
+  },
+  "terminal.title": {
+    "message": "Terminalversion"
   },
   "toolbar.customize": {
     "message": "Anpassa verktygsfält…"

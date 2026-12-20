@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminalversie..."
+  },
   "command.test_archives": {
     "message": "Archieven testen"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” past niet bij deze tag."
   },
+  "terminal.add": {
+    "message": "Aan PATH toevoegen"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Koppelt scmd, scview en scedit in ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Koppelt scmd, scview en scedit in /usr/local/bin. macOS vraagt om je wachtwoord."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Zet de map van de app in je PATH."
+  },
+  "terminal.added": {
+    "message": "Toegevoegd. Open een nieuw terminalvenster om ze te gebruiken."
+  },
   "terminal.busy": {
     "message": "Er draait een programma in de terminal: voer de opdracht uit zodra het klaar is."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Kan de shell niet starten: {err}"
   },
+  "terminal.file": {
+    "message": "bestand"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander in de terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd is deze bestandsbeheerder in een tekstterminal: beide panelen, dezelfde toetsen, de viewer en de editor. Handig via SSH op een server, of wanneer het toetsenbord sneller is dan de muis."
+  },
   "terminal.jump_to_bottom": {
     "message": "Naar onderen (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Plakken"
+  },
+  "terminal.move_first": {
+    "message": "Zet Spark Commander eerst in Apps en probeer het dan opnieuw."
+  },
+  "terminal.ready": {
+    "message": "Klaar: typ scmd in een willekeurige terminal."
+  },
+  "terminal.scedit": {
+    "message": "Alleen de editor."
+  },
+  "terminal.scmd": {
+    "message": "Beide panelen, met de tabbladen die je open liet."
+  },
+  "terminal.scview": {
+    "message": "Alleen de viewer."
+  },
+  "terminal.title": {
+    "message": "Terminalversie"
   },
   "toolbar.customize": {
     "message": "Werkbalk aanpassen…"

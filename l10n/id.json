@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Versi terminal..."
+  },
   "command.test_archives": {
     "message": "Uji arsip"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” tidak sesuai untuk tag ini."
   },
+  "terminal.add": {
+    "message": "Tambahkan ke PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Menautkan scmd, scview, dan scedit di ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Menautkan scmd, scview, dan scedit di /usr/local/bin. macOS meminta kata sandi Anda."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Menambahkan folder aplikasi ke PATH Anda."
+  },
+  "terminal.added": {
+    "message": "Ditambahkan. Buka jendela terminal baru untuk menggunakannya."
+  },
   "terminal.busy": {
     "message": "Ada program yang berjalan di terminal: jalankan perintah setelah program itu selesai."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Tidak dapat memulai shell: {err}"
   },
+  "terminal.file": {
+    "message": "berkas"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander di terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd adalah pengelola berkas ini di terminal teks: kedua panel, tombol yang sama, penampil, dan penyunting. Berguna lewat SSH di server, atau saat papan ketik lebih cepat daripada tetikus."
+  },
   "terminal.jump_to_bottom": {
     "message": "Ke bawah (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Tempel"
+  },
+  "terminal.move_first": {
+    "message": "Pindahkan Spark Commander ke Aplikasi terlebih dahulu, lalu coba lagi."
+  },
+  "terminal.ready": {
+    "message": "Siap: ketik scmd di terminal mana pun."
+  },
+  "terminal.scedit": {
+    "message": "Hanya penyunting."
+  },
+  "terminal.scmd": {
+    "message": "Kedua panel, dengan tab yang Anda biarkan terbuka."
+  },
+  "terminal.scview": {
+    "message": "Hanya penampil."
+  },
+  "terminal.title": {
+    "message": "Versi terminal"
   },
   "toolbar.customize": {
     "message": "Sesuaikan bilah alat…"

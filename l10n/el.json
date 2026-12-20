@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Τερματικό"
   },
+  "command.terminal_version": {
+    "message": "Έκδοση τερματικού..."
+  },
   "command.test_archives": {
     "message": "Έλεγχος αρχειοθηκών"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: το «{value}» δεν ταιριάζει σε αυτήν την ετικέτα."
   },
+  "terminal.add": {
+    "message": "Προσθήκη στο PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Δημιουργεί συνδέσμους scmd, scview και scedit στο ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Δημιουργεί συνδέσμους scmd, scview και scedit στο /usr/local/bin. Το macOS ζητά τον κωδικό σας."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Προσθέτει τον φάκελο της εφαρμογής στο PATH σας."
+  },
+  "terminal.added": {
+    "message": "Προστέθηκε. Ανοίξτε νέο παράθυρο τερματικού για να τα χρησιμοποιήσετε."
+  },
   "terminal.busy": {
     "message": "Ένα πρόγραμμα εκτελείται στο τερματικό: εκτελέστε την εντολή όταν τελειώσει."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Δεν ήταν δυνατή η εκκίνηση του κελύφους: {err}"
   },
+  "terminal.file": {
+    "message": "αρχείο"
+  },
+  "terminal.heading": {
+    "message": "Το Spark Commander στο τερματικό"
+  },
+  "terminal.intro": {
+    "message": "Το scmd είναι αυτός ο διαχειριστής αρχείων σε τερματικό κειμένου: και τα δύο πάνελ, τα ίδια πλήκτρα, η προβολή και ο επεξεργαστής. Χρήσιμο μέσω SSH σε διακομιστή ή όταν το πληκτρολόγιο είναι πιο γρήγορο από το ποντίκι."
+  },
   "terminal.jump_to_bottom": {
     "message": "Μετάβαση στο τέλος (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Επικόλληση"
+  },
+  "terminal.move_first": {
+    "message": "Μετακινήστε πρώτα το Spark Commander στις Εφαρμογές και δοκιμάστε ξανά."
+  },
+  "terminal.ready": {
+    "message": "Έτοιμο: πληκτρολογήστε scmd σε οποιοδήποτε τερματικό."
+  },
+  "terminal.scedit": {
+    "message": "Μόνο ο επεξεργαστής."
+  },
+  "terminal.scmd": {
+    "message": "Και τα δύο πάνελ, με τις καρτέλες που αφήσατε ανοιχτές."
+  },
+  "terminal.scview": {
+    "message": "Μόνο η προβολή."
+  },
+  "terminal.title": {
+    "message": "Έκδοση τερματικού"
   },
   "toolbar.customize": {
     "message": "Προσαρμογή γραμμής εργαλείων…"

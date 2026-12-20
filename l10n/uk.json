@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Термінал"
   },
+  "command.terminal_version": {
+    "message": "Термінальна версія..."
+  },
   "command.test_archives": {
     "message": "Перевірити архів(и)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» не підходить для цього тегу."
   },
+  "terminal.add": {
+    "message": "Додати до PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Створює посилання scmd, scview і scedit у ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Створює посилання scmd, scview і scedit у /usr/local/bin. macOS попросить ваш пароль."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Додає теку застосунку до вашого PATH."
+  },
+  "terminal.added": {
+    "message": "Додано. Відкрийте нове вікно термінала, щоб ними користуватися."
+  },
   "terminal.busy": {
     "message": "У терміналі виконується програма: запустіть команду, коли вона завершиться."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Не вдалося запустити оболонку: {err}"
   },
+  "terminal.file": {
+    "message": "файл"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander у терміналі"
+  },
+  "terminal.intro": {
+    "message": "scmd — це цей файловий менеджер у текстовому терміналі: обидві панелі, ті самі клавіші, переглядач і редактор. Зручно через SSH на сервері або коли клавіатура швидша за мишу."
+  },
   "terminal.jump_to_bottom": {
     "message": "До кінця (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Вставити"
+  },
+  "terminal.move_first": {
+    "message": "Спершу перемістіть Spark Commander до «Програм», потім спробуйте ще раз."
+  },
+  "terminal.ready": {
+    "message": "Готово: введіть scmd у будь-якому терміналі."
+  },
+  "terminal.scedit": {
+    "message": "Лише редактор."
+  },
+  "terminal.scmd": {
+    "message": "Обидві панелі з вкладками, що лишилися відкритими."
+  },
+  "terminal.scview": {
+    "message": "Лише переглядач."
+  },
+  "terminal.title": {
+    "message": "Термінальна версія"
   },
   "toolbar.customize": {
     "message": "Налаштувати панель інструментів…"

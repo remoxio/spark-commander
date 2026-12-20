@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Phiên bản terminal..."
+  },
   "command.test_archives": {
     "message": "Kiểm tra tệp nén"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” không phù hợp với thẻ này."
   },
+  "terminal.add": {
+    "message": "Thêm vào PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Tạo liên kết scmd, scview và scedit trong ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Tạo liên kết scmd, scview và scedit trong /usr/local/bin. macOS sẽ hỏi mật khẩu của bạn."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Thêm thư mục của ứng dụng vào PATH của bạn."
+  },
+  "terminal.added": {
+    "message": "Đã thêm. Mở một cửa sổ terminal mới để dùng chúng."
+  },
   "terminal.busy": {
     "message": "Một chương trình đang chạy trong terminal: hãy chạy lệnh khi chương trình kết thúc."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Không khởi động được shell: {err}"
   },
+  "terminal.file": {
+    "message": "tệp"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander trong terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd là trình quản lý tệp này trong terminal văn bản: cả hai khung, cùng các phím, trình xem và trình soạn thảo. Tiện khi dùng SSH trên máy chủ, hoặc khi bàn phím nhanh hơn chuột."
+  },
   "terminal.jump_to_bottom": {
     "message": "Xuống cuối (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Dán"
+  },
+  "terminal.move_first": {
+    "message": "Hãy chuyển Spark Commander vào Ứng dụng trước, rồi thử lại."
+  },
+  "terminal.ready": {
+    "message": "Sẵn sàng: gõ scmd trong bất kỳ terminal nào."
+  },
+  "terminal.scedit": {
+    "message": "Chỉ trình soạn thảo."
+  },
+  "terminal.scmd": {
+    "message": "Cả hai khung, với các thẻ bạn để mở."
+  },
+  "terminal.scview": {
+    "message": "Chỉ trình xem."
+  },
+  "terminal.title": {
+    "message": "Phiên bản terminal"
   },
   "toolbar.customize": {
     "message": "Tùy chỉnh thanh công cụ…"

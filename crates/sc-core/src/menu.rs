@@ -146,6 +146,8 @@ pub enum Command {
     // Help
     Website,
     CheckForUpdates,
+    /// scmd, scview and scedit: what they are and putting them on the PATH (the GUI's).
+    TerminalVersion,
     About,
     // Button bar
     View,
@@ -463,7 +465,7 @@ pub const MENUS: &[Menu] = &[
     },
     Menu {
         label: "Help",
-        items: &[cmd("Spark Commander Website", Website), cmd("Check for Updates", CheckForUpdates), SEP, cmd("About Spark Commander", About)],
+        items: &[cmd("Spark Commander Website", Website), cmd("Terminal Version...", TerminalVersion), cmd("Check for Updates", CheckForUpdates), SEP, cmd("About Spark Commander", About)],
     },
 ];
 

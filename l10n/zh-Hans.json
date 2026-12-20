@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "终端"
   },
+  "command.terminal_version": {
+    "message": "终端版本..."
+  },
   "command.test_archives": {
     "message": "测试压缩包"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}：“{value}”不符合此标签的格式。"
   },
+  "terminal.add": {
+    "message": "添加到 PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "在 ~/.local/bin 中创建 scmd、scview 和 scedit 的链接。"
+  },
+  "terminal.add_hint_macos": {
+    "message": "在 /usr/local/bin 中创建 scmd、scview 和 scedit 的链接。macOS 会要求输入你的密码。"
+  },
+  "terminal.add_hint_windows": {
+    "message": "将应用的文件夹添加到你的 PATH。"
+  },
+  "terminal.added": {
+    "message": "已添加。打开新的终端窗口即可使用。"
+  },
   "terminal.busy": {
     "message": "终端中有程序正在运行：请在其结束后再运行命令。"
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "无法启动 Shell：{err}"
   },
+  "terminal.file": {
+    "message": "文件"
+  },
+  "terminal.heading": {
+    "message": "终端中的 Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd 是这个文件管理器的文本终端版：同样的双面板、同样的按键，还有查看器和编辑器。通过 SSH 登录服务器时，或在键盘比鼠标更快时，都很方便。"
+  },
   "terminal.jump_to_bottom": {
     "message": "跳到底部（Ctrl+End）↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "粘贴"
+  },
+  "terminal.move_first": {
+    "message": "请先将 Spark Commander 移到“应用程序”中，然后重试。"
+  },
+  "terminal.ready": {
+    "message": "已就绪：在任意终端中输入 scmd 即可。"
+  },
+  "terminal.scedit": {
+    "message": "仅编辑器。"
+  },
+  "terminal.scmd": {
+    "message": "双面板，保留你上次打开的标签页。"
+  },
+  "terminal.scview": {
+    "message": "仅查看器。"
+  },
+  "terminal.title": {
+    "message": "终端版本"
   },
   "toolbar.customize": {
     "message": "自定义工具栏…"

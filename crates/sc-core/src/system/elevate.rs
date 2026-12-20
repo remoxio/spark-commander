@@ -14,6 +14,9 @@ pub enum Action {
     Link { kind: crate::ops::links::Kind, items: Vec<(PathBuf, PathBuf)> },
     /// `from`'s bytes into `to`, keeping its owner, permissions and ACL (the editor saving hosts).
     Write { from: PathBuf, to: PathBuf },
+    /// Each `(program, link)`, in a folder made when missing, replacing links there: the Terminal's commands.
+    #[cfg(unix)]
+    Commands(Vec<(PathBuf, PathBuf)>),
 }
 
 /// Blocks while the system asks the password; declined, it fails as `Interrupted`.
@@ -59,6 +62,13 @@ pub(crate) fn script(action: &Action) -> String {
             })
             .collect(),
         Action::Write { from, to } => vec![format!("cat -- {} > {}", quote(from), quote(to))],
+        Action::Commands(items) => items
+            .iter()
+            .flat_map(|(program, link)| {
+                let folder = link.parent().unwrap_or(std::path::Path::new("/"));
+                [format!("mkdir -p -- {}", quote(folder)), format!("ln -sf -- {} {}", quote(program), quote(link))]
+            })
+            .collect(),
     };
     format!("set -e\n{}\n", lines.join("\n"))
 }
@@ -322,6 +332,11 @@ mod tests {
         run_here(&Action::Write { from: dir.join("staged"), to: dir.join("hosts") });
         assert_eq!(fs::read_to_string(dir.join("hosts")).unwrap(), "new hosts");
         assert_eq!(fs::metadata(dir.join("hosts")).unwrap().permissions().mode() & 0o777, 0o640);
+        // Linked in a folder made for them, again over the links there.
+        let commands = Action::Commands(vec![(dir.join("hosts"), dir.join("bin/scmd")), (dir.join("hosts"), dir.join("bin/scview"))]);
+        run_here(&commands);
+        run_here(&commands);
+        assert_eq!(fs::read_to_string(dir.join("bin/scview")).unwrap(), "new hosts");
         fs::remove_dir_all(&dir).unwrap();
     }
 }

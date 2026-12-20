@@ -38,6 +38,9 @@ The installer needs no administrator: it puts the app in
 `%LocalAppData%\Remoxio.SparkCommander` (not `SparkCommander`: the app's data is
 in `%LocalAppData%\sparkcommander`, which uninstalling would delete), with shortcuts on the desktop and in the Start
 menu, and Settings > Apps removes it. The app calls Velopack first thing
-(`velopack::VelopackApp` in `main`), which answers the installer's calls.
+(`velopack::VelopackApp` in `main`), which answers the installer's calls: installed
+or updated, it puts its folder (`…\current`) on the user's PATH, for `scmd`, `scview` and
+`scedit` in any terminal; uninstalled, it takes it off. From the zip, Help > Terminal Version
+does it.
 
 Or unzip the zip anywhere and run `sparkcommander.exe`; nothing is installed.

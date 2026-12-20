@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Pääte"
   },
+  "command.terminal_version": {
+    "message": "Pääteversio..."
+  },
   "command.test_archives": {
     "message": "Testaa arkisto(t)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: ”{value}” ei sovi tähän tunnisteeseen."
   },
+  "terminal.add": {
+    "message": "Lisää PATHiin"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Linkittää scmd:n, scview:n ja scedit:n kansioon ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Linkittää scmd:n, scview:n ja scedit:n kansioon /usr/local/bin. macOS kysyy salasanaasi."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Lisää sovelluksen kansion PATHiisi."
+  },
+  "terminal.added": {
+    "message": "Lisätty. Avaa uusi pääteikkuna käyttääksesi niitä."
+  },
   "terminal.busy": {
     "message": "Päätteessä on käynnissä ohjelma: suorita komento, kun se päättyy."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Komentotulkkia ei voitu käynnistää: {err}"
   },
+  "terminal.file": {
+    "message": "tiedosto"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander päätteessä"
+  },
+  "terminal.intro": {
+    "message": "scmd on tämä tiedostonhallinta tekstipäätteessä: molemmat paneelit, samat näppäimet, katselin ja editori. Kätevä SSH:n yli palvelimella tai aina, kun näppäimistö on hiirtä nopeampi."
+  },
   "terminal.jump_to_bottom": {
     "message": "Siirry loppuun (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Liitä"
+  },
+  "terminal.move_first": {
+    "message": "Siirrä Spark Commander ensin Ohjelmat-kansioon ja yritä sitten uudelleen."
+  },
+  "terminal.ready": {
+    "message": "Valmis: kirjoita scmd missä tahansa päätteessä."
+  },
+  "terminal.scedit": {
+    "message": "Vain editori."
+  },
+  "terminal.scmd": {
+    "message": "Molemmat paneelit, auki jätetyillä välilehdillä."
+  },
+  "terminal.scview": {
+    "message": "Vain katselin."
+  },
+  "terminal.title": {
+    "message": "Pääteversio"
   },
   "toolbar.customize": {
     "message": "Mukauta työkaluriviä…"

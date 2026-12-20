@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminalas"
   },
+  "command.terminal_version": {
+    "message": "Terminalo versija..."
+  },
   "command.test_archives": {
     "message": "Tikrinti archyvą (-us)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ netinka šiai žymai."
   },
+  "terminal.add": {
+    "message": "Įtraukti į PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Sukuria scmd, scview ir scedit nuorodas aplanke ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Sukuria scmd, scview ir scedit nuorodas aplanke /usr/local/bin. macOS paprašys jūsų slaptažodžio."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Įtraukia programos aplanką į jūsų PATH."
+  },
+  "terminal.added": {
+    "message": "Įtraukta. Norėdami jas naudoti, atverkite naują terminalo langą."
+  },
   "terminal.busy": {
     "message": "Terminale vykdoma programa: paleiskite komandą, kai ji baigsis."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Nepavyko paleisti apvalkalo: {err}"
   },
+  "terminal.file": {
+    "message": "failas"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander terminale"
+  },
+  "terminal.intro": {
+    "message": "scmd – tai ši failų tvarkyklė tekstiniame terminale: abu skydeliai, tie patys klavišai, peržiūros programa ir redaktorius. Patogu per SSH serveryje arba kai klaviatūra greitesnė už pelę."
+  },
   "terminal.jump_to_bottom": {
     "message": "Į apačią (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Įklijuoti"
+  },
+  "terminal.move_first": {
+    "message": "Pirmiausia perkelkite Spark Commander į aplanką Programos ir bandykite dar kartą."
+  },
+  "terminal.ready": {
+    "message": "Paruošta: bet kuriame terminale įveskite scmd."
+  },
+  "terminal.scedit": {
+    "message": "Tik redaktorius."
+  },
+  "terminal.scmd": {
+    "message": "Abu skydeliai su paliktomis atvertomis kortelėmis."
+  },
+  "terminal.scview": {
+    "message": "Tik peržiūros programa."
+  },
+  "terminal.title": {
+    "message": "Terminalo versija"
   },
   "toolbar.customize": {
     "message": "Tinkinti įrankių juostą…"

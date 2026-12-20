@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "터미널"
   },
+  "command.terminal_version": {
+    "message": "터미널 버전..."
+  },
   "command.test_archives": {
     "message": "압축 파일 테스트"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}”은(는) 이 태그에 맞지 않는 값입니다."
   },
+  "terminal.add": {
+    "message": "PATH에 추가"
+  },
+  "terminal.add_hint_linux": {
+    "message": "scmd, scview, scedit 링크를 ~/.local/bin에 만듭니다."
+  },
+  "terminal.add_hint_macos": {
+    "message": "scmd, scview, scedit 링크를 /usr/local/bin에 만듭니다. macOS가 암호를 묻습니다."
+  },
+  "terminal.add_hint_windows": {
+    "message": "앱 폴더를 사용자 PATH에 추가합니다."
+  },
+  "terminal.added": {
+    "message": "추가했습니다. 새 터미널 창을 열어 사용하세요."
+  },
   "terminal.busy": {
     "message": "터미널에서 프로그램이 실행 중입니다. 프로그램이 끝난 후 명령을 실행하세요."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "셸을 시작하지 못했습니다: {err}"
   },
+  "terminal.file": {
+    "message": "파일"
+  },
+  "terminal.heading": {
+    "message": "터미널에서 쓰는 Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd는 텍스트 터미널에서 쓰는 이 파일 관리자입니다. 두 패널, 같은 키, 뷰어와 편집기를 그대로 씁니다. 서버에 SSH로 접속했을 때나 마우스보다 키보드가 빠를 때 유용합니다."
+  },
   "terminal.jump_to_bottom": {
     "message": "맨 아래로 이동(Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "붙여넣기"
+  },
+  "terminal.move_first": {
+    "message": "먼저 Spark Commander를 응용 프로그램 폴더로 옮긴 뒤 다시 시도하세요."
+  },
+  "terminal.ready": {
+    "message": "준비됨: 아무 터미널에서나 scmd를 입력하세요."
+  },
+  "terminal.scedit": {
+    "message": "편집기만 엽니다."
+  },
+  "terminal.scmd": {
+    "message": "두 패널을 지난번에 열어 둔 탭과 함께 엽니다."
+  },
+  "terminal.scview": {
+    "message": "뷰어만 엽니다."
+  },
+  "terminal.title": {
+    "message": "터미널 버전"
   },
   "toolbar.customize": {
     "message": "도구 모음 사용자 지정…"

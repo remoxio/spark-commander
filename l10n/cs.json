@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminál"
   },
+  "command.terminal_version": {
+    "message": "Terminálová verze..."
+  },
   "command.test_archives": {
     "message": "Otestovat archivy"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ se k tomuto tagu nehodí."
   },
+  "terminal.add": {
+    "message": "Přidat do PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Vytvoří odkazy scmd, scview a scedit ve složce ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Vytvoří odkazy scmd, scview a scedit ve složce /usr/local/bin. macOS si vyžádá vaše heslo."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Přidá složku aplikace do vaší proměnné PATH."
+  },
+  "terminal.added": {
+    "message": "Přidáno. Pro jejich použití otevřete nové okno terminálu."
+  },
   "terminal.busy": {
     "message": "V terminálu běží program: příkaz spusťte, až skončí."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Shell nelze spustit: {err}"
   },
+  "terminal.file": {
+    "message": "soubor"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander v terminálu"
+  },
+  "terminal.intro": {
+    "message": "scmd je tento správce souborů v textovém terminálu: oba panely, stejné klávesy, prohlížeč i editor. Hodí se přes SSH na serveru nebo kdykoli je klávesnice rychlejší než myš."
+  },
   "terminal.jump_to_bottom": {
     "message": "Na konec (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Vložit"
+  },
+  "terminal.move_first": {
+    "message": "Nejprve přesuňte Spark Commander do složky Aplikace a zkuste to znovu."
+  },
+  "terminal.ready": {
+    "message": "Hotovo: napište scmd v libovolném terminálu."
+  },
+  "terminal.scedit": {
+    "message": "Jen editor."
+  },
+  "terminal.scmd": {
+    "message": "Oba panely s naposledy otevřenými kartami."
+  },
+  "terminal.scview": {
+    "message": "Jen prohlížeč."
+  },
+  "terminal.title": {
+    "message": "Terminálová verze"
   },
   "toolbar.customize": {
     "message": "Přizpůsobit panel nástrojů…"

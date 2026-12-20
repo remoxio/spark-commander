@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Versión de terminal..."
+  },
   "command.test_archives": {
     "message": "Comprobar archivo(s) comprimido(s)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» no es válido para esta etiqueta."
   },
+  "terminal.add": {
+    "message": "Añadir al PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Enlaza scmd, scview y scedit en ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Enlaza scmd, scview y scedit en /usr/local/bin. macOS te pide la contraseña."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Añade la carpeta de la aplicación a tu PATH."
+  },
+  "terminal.added": {
+    "message": "Añadido. Abre una nueva ventana de terminal para usarlos."
+  },
   "terminal.busy": {
     "message": "Hay un programa en ejecución en el terminal: ejecuta el comando cuando termine."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "No se pudo iniciar el shell: {err}"
   },
+  "terminal.file": {
+    "message": "archivo"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander en el terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd es este gestor de archivos en un terminal de texto: los dos paneles, las mismas teclas, el visor y el editor. Útil por SSH en un servidor, o cuando el teclado es más rápido que el ratón."
+  },
   "terminal.jump_to_bottom": {
     "message": "Ir al final (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Pegar"
+  },
+  "terminal.move_first": {
+    "message": "Primero mueve Spark Commander a Aplicaciones y vuelve a intentarlo."
+  },
+  "terminal.ready": {
+    "message": "Listo: escribe scmd en cualquier terminal."
+  },
+  "terminal.scedit": {
+    "message": "Solo el editor."
+  },
+  "terminal.scmd": {
+    "message": "Los dos paneles, con las pestañas que dejaste abiertas."
+  },
+  "terminal.scview": {
+    "message": "Solo el visor."
+  },
+  "terminal.title": {
+    "message": "Versión de terminal"
   },
   "toolbar.customize": {
     "message": "Personalizar barra de herramientas…"

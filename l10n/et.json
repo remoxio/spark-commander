@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminaliversioon..."
+  },
   "command.test_archives": {
     "message": "Testi arhiivi(e)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ ei sobi sellele sildile."
   },
+  "terminal.add": {
+    "message": "Lisa PATH-i"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Lingib scmd, scview ja scedit kausta ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Lingib scmd, scview ja scedit kausta /usr/local/bin. macOS küsib sinu parooli."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Lisab rakenduse kausta sinu PATH-i."
+  },
+  "terminal.added": {
+    "message": "Lisatud. Nende kasutamiseks ava uus terminaliaken."
+  },
   "terminal.busy": {
     "message": "Terminalis töötab programm: käivita käsk, kui see lõpeb."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Kesta ei õnnestunud käivitada: {err}"
   },
+  "terminal.file": {
+    "message": "fail"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander terminalis"
+  },
+  "terminal.intro": {
+    "message": "scmd on see failihaldur tekstiterminalis: mõlemad paneelid, samad klahvid, vaatur ja redaktor. Kasulik SSH kaudu serveris või siis, kui klaviatuur on hiirest kiirem."
+  },
   "terminal.jump_to_bottom": {
     "message": "Mine lõppu (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Kleebi"
+  },
+  "terminal.move_first": {
+    "message": "Tõsta Spark Commander esmalt kausta Rakendused ja proovi siis uuesti."
+  },
+  "terminal.ready": {
+    "message": "Valmis: tipi scmd mis tahes terminalis."
+  },
+  "terminal.scedit": {
+    "message": "Ainult redaktor."
+  },
+  "terminal.scmd": {
+    "message": "Mõlemad paneelid, lahti jäetud kaartidega."
+  },
+  "terminal.scview": {
+    "message": "Ainult vaatur."
+  },
+  "terminal.title": {
+    "message": "Terminaliversioon"
   },
   "toolbar.customize": {
     "message": "Kohanda tööriistariba…"

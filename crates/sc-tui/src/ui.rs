@@ -344,7 +344,9 @@ impl Columns {
     fn new(width: u16) -> Self {
         let width = width as usize;
         let size = 10;
-        let date = if width >= 52 { 16 } else { 0 };
+        // As wide as the user's date format needs (Windows' US one: 12/28/2026 10:58 PM).
+        let widest = sc_core::dates::widest().width();
+        let date = if width >= 36 + widest { widest } else { 0 };
         let name = width.saturating_sub(size + date + 1 + usize::from(date > 0));
         let mut lines = vec![name as u16];
         if date > 0 {

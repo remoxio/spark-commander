@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Version terminal..."
+  },
   "command.test_archives": {
     "message": "Tester les archives"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag} : « {value} » ne convient pas à ce tag."
   },
+  "terminal.add": {
+    "message": "Ajouter au PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Crée des liens scmd, scview et scedit dans ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Crée des liens scmd, scview et scedit dans /usr/local/bin. macOS demande votre mot de passe."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Ajoute le dossier de l'application à votre PATH."
+  },
+  "terminal.added": {
+    "message": "Ajouté. Ouvrez une nouvelle fenêtre de terminal pour les utiliser."
+  },
   "terminal.busy": {
     "message": "Un programme s’exécute dans le terminal : lancez la commande une fois qu’il est terminé."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Impossible de démarrer le shell : {err}"
   },
+  "terminal.file": {
+    "message": "fichier"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander dans le terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd, c'est ce gestionnaire de fichiers dans un terminal texte : les deux panneaux, les mêmes touches, la visionneuse et l'éditeur. Pratique en SSH sur un serveur, ou quand le clavier va plus vite que la souris."
+  },
   "terminal.jump_to_bottom": {
     "message": "Aller en bas (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Coller"
+  },
+  "terminal.move_first": {
+    "message": "Déplacez d'abord Spark Commander dans Applications, puis réessayez."
+  },
+  "terminal.ready": {
+    "message": "Prêt : tapez scmd dans n'importe quel terminal."
+  },
+  "terminal.scedit": {
+    "message": "Seulement l'éditeur."
+  },
+  "terminal.scmd": {
+    "message": "Les deux panneaux, avec les onglets laissés ouverts."
+  },
+  "terminal.scview": {
+    "message": "Seulement la visionneuse."
+  },
+  "terminal.title": {
+    "message": "Version terminal"
   },
   "toolbar.customize": {
     "message": "Personnaliser la barre d’outils…"

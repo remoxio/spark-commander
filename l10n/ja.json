@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "ターミナル"
   },
+  "command.terminal_version": {
+    "message": "ターミナル版..."
+  },
   "command.test_archives": {
     "message": "アーカイブのテスト"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}：「{value}」はこのタグの値として使えません。"
   },
+  "terminal.add": {
+    "message": "PATH に追加"
+  },
+  "terminal.add_hint_linux": {
+    "message": "scmd、scview、scedit のリンクを ~/.local/bin に作成します。"
+  },
+  "terminal.add_hint_macos": {
+    "message": "scmd、scview、scedit のリンクを /usr/local/bin に作成します。macOS がパスワードを求めます。"
+  },
+  "terminal.add_hint_windows": {
+    "message": "アプリのフォルダーをユーザーの PATH に追加します。"
+  },
+  "terminal.added": {
+    "message": "追加しました。使うには新しいターミナルウインドウを開いてください。"
+  },
   "terminal.busy": {
     "message": "ターミナルでプログラムが実行中です。終了してからコマンドを実行してください。"
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "シェルを起動できませんでした：{err}"
   },
+  "terminal.file": {
+    "message": "ファイル"
+  },
+  "terminal.heading": {
+    "message": "ターミナルで使う Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd はこのファイルマネージャーのテキストターミナル版です。2 つのパネル、同じキー、ビューアーとエディターを備えています。サーバーに SSH で接続したときや、マウスよりキーボードが速いときに便利です。"
+  },
   "terminal.jump_to_bottom": {
     "message": "最下部へ移動 (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "貼り付け"
+  },
+  "terminal.move_first": {
+    "message": "先に Spark Commander を「アプリケーション」に移動してから、もう一度お試しください。"
+  },
+  "terminal.ready": {
+    "message": "準備完了: どのターミナルでも scmd と入力できます。"
+  },
+  "terminal.scedit": {
+    "message": "エディターのみ。"
+  },
+  "terminal.scmd": {
+    "message": "2 つのパネルを、前回開いていたタブのまま表示します。"
+  },
+  "terminal.scview": {
+    "message": "ビューアーのみ。"
+  },
+  "terminal.title": {
+    "message": "ターミナル版"
   },
   "toolbar.customize": {
     "message": "ツールバーのカスタマイズ…"

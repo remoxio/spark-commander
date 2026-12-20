@@ -22,13 +22,14 @@ for vendored in 7zip/$PLATFORM/7zz:fetch.sh pdfium/$PLATFORM/libpdfium.dylib:fet
 done
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
 
-cargo build --release --locked -p sc-gui --target "$TRIPLE"
+cargo build --release --locked -p sc-gui -p sc-tui --target "$TRIPLE"
 
 # Programs in MacOS, libraries in Frameworks (sc-core's bundled.rs looks there), the rest in Resources.
 APP="$OUT/Spark Commander.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources/licenses/PDFium"
-cp "$OUT/sparkcommander" "vendor/7zip/$PLATFORM/7zz" "$APP/Contents/MacOS/"
+# scmd too: Help > Terminal Version links it into /usr/local/bin (as scview and scedit as well).
+cp "$OUT/sparkcommander" "$OUT/scmd" "vendor/7zip/$PLATFORM/7zz" "$APP/Contents/MacOS/"
 cp "vendor/pdfium/$PLATFORM/libpdfium.dylib" "$APP/Contents/Frameworks/"
 LICENSES="$APP/Contents/Resources/licenses"
 cp LICENSE "$LICENSES/Spark Commander.txt"
@@ -106,7 +107,7 @@ EOF
 SIGN=${SIGN_IDENTITY:--}
 set -- --force --sign "$SIGN"
 [ "$SIGN" = - ] || set -- "$@" --options runtime --timestamp
-codesign "$@" "$APP"/Contents/Frameworks/*.dylib "$APP/Contents/MacOS/7zz"
+codesign "$@" "$APP"/Contents/Frameworks/*.dylib "$APP/Contents/MacOS/7zz" "$APP/Contents/MacOS/scmd"
 codesign "$@" "$APP"
 codesign --verify --strict "$APP"
 

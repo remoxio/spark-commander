@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminal sürümü..."
+  },
   "command.test_archives": {
     "message": "Arşivleri test et"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” bu etikete uymuyor."
   },
+  "terminal.add": {
+    "message": "PATH'e ekle"
+  },
+  "terminal.add_hint_linux": {
+    "message": "scmd, scview ve scedit bağlantılarını ~/.local/bin içine koyar."
+  },
+  "terminal.add_hint_macos": {
+    "message": "scmd, scview ve scedit bağlantılarını /usr/local/bin içine koyar. macOS parolanızı sorar."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Uygulamanın klasörünü PATH'inize ekler."
+  },
+  "terminal.added": {
+    "message": "Eklendi. Kullanmak için yeni bir terminal penceresi açın."
+  },
   "terminal.busy": {
     "message": "Terminalde bir program çalışıyor: komutu program bitince çalıştırın."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Kabuk başlatılamadı: {err}"
   },
+  "terminal.file": {
+    "message": "dosya"
+  },
+  "terminal.heading": {
+    "message": "Terminalde Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd, bu dosya yöneticisinin metin terminalindeki hâlidir: iki panel, aynı tuşlar, görüntüleyici ve düzenleyici. Bir sunucuda SSH üzerinden ya da klavyenin fareden hızlı olduğu her an işe yarar."
+  },
   "terminal.jump_to_bottom": {
     "message": "En alta git (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Yapıştır"
+  },
+  "terminal.move_first": {
+    "message": "Önce Spark Commander'ı Uygulamalar'a taşıyın, sonra yeniden deneyin."
+  },
+  "terminal.ready": {
+    "message": "Hazır: herhangi bir terminalde scmd yazın."
+  },
+  "terminal.scedit": {
+    "message": "Yalnızca düzenleyici."
+  },
+  "terminal.scmd": {
+    "message": "İki panel, açık bıraktığınız sekmelerle."
+  },
+  "terminal.scview": {
+    "message": "Yalnızca görüntüleyici."
+  },
+  "terminal.title": {
+    "message": "Terminal sürümü"
   },
   "toolbar.customize": {
     "message": "Araç çubuğunu özelleştir…"

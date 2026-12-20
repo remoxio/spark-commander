@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Wersja terminalowa..."
+  },
   "command.test_archives": {
     "message": "Testuj archiwa"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nie pasuje do tego tagu."
   },
+  "terminal.add": {
+    "message": "Dodaj do PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Tworzy dowiązania scmd, scview i scedit w ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Tworzy dowiązania scmd, scview i scedit w /usr/local/bin. macOS poprosi o hasło."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Dodaje folder aplikacji do Twojej zmiennej PATH."
+  },
+  "terminal.added": {
+    "message": "Dodano. Otwórz nowe okno terminala, aby ich używać."
+  },
   "terminal.busy": {
     "message": "W terminalu działa program: uruchom polecenie, gdy się zakończy."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Nie udało się uruchomić powłoki: {err}"
   },
+  "terminal.file": {
+    "message": "plik"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander w terminalu"
+  },
+  "terminal.intro": {
+    "message": "scmd to ten menedżer plików w terminalu tekstowym: oba panele, te same klawisze, podgląd i edytor. Przydaje się przez SSH na serwerze albo gdy klawiatura jest szybsza niż mysz."
+  },
   "terminal.jump_to_bottom": {
     "message": "Przejdź na dół (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Wklej"
+  },
+  "terminal.move_first": {
+    "message": "Najpierw przenieś Spark Commander do folderu Aplikacje, a potem spróbuj ponownie."
+  },
+  "terminal.ready": {
+    "message": "Gotowe: wpisz scmd w dowolnym terminalu."
+  },
+  "terminal.scedit": {
+    "message": "Tylko edytor."
+  },
+  "terminal.scmd": {
+    "message": "Oba panele, z kartami pozostawionymi otwarte."
+  },
+  "terminal.scview": {
+    "message": "Tylko podgląd."
+  },
+  "terminal.title": {
+    "message": "Wersja terminalowa"
   },
   "toolbar.customize": {
     "message": "Dostosuj pasek narzędzi…"

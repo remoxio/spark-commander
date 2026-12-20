@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Терминал"
   },
+  "command.terminal_version": {
+    "message": "Терминална версия..."
+  },
   "command.test_archives": {
     "message": "Проверка на архив(и)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ не е подходяща стойност за този таг."
   },
+  "terminal.add": {
+    "message": "Добавяне към PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Създава връзки scmd, scview и scedit в ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Създава връзки scmd, scview и scedit в /usr/local/bin. macOS ще поиска паролата ви."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Добавя папката на приложението към вашия PATH."
+  },
+  "terminal.added": {
+    "message": "Добавено. Отворете нов прозорец на терминала, за да ги използвате."
+  },
   "terminal.busy": {
     "message": "В терминала работи програма: изпълнете командата, след като тя приключи."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Обвивката не можа да се стартира: {err}"
   },
+  "terminal.file": {
+    "message": "файл"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander в терминала"
+  },
+  "terminal.intro": {
+    "message": "scmd е този файлов мениджър в текстов терминал: двата панела, същите клавиши, визуализаторът и редакторът. Удобен през SSH на сървър или когато клавиатурата е по-бърза от мишката."
+  },
   "terminal.jump_to_bottom": {
     "message": "Към края (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Поставяне"
+  },
+  "terminal.move_first": {
+    "message": "Първо преместете Spark Commander в „Програми“, после опитайте отново."
+  },
+  "terminal.ready": {
+    "message": "Готово: въведете scmd във всеки терминал."
+  },
+  "terminal.scedit": {
+    "message": "Само редакторът."
+  },
+  "terminal.scmd": {
+    "message": "Двата панела, с разделите, които сте оставили отворени."
+  },
+  "terminal.scview": {
+    "message": "Само визуализаторът."
+  },
+  "terminal.title": {
+    "message": "Терминална версия"
   },
   "toolbar.customize": {
     "message": "Персонализиране на лентата с инструменти…"

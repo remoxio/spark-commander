@@ -31,6 +31,8 @@ pub struct Session {
     pub sync_browsing: bool,
     /// The command line's last lines, the latest first.
     pub commands: Vec<String>,
+    /// The app's starts: the third tells of scmd.
+    pub launches: u32,
 }
 
 /// Where the main window was, in logical pixels; maximized, its size before.

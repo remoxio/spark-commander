@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminālis"
   },
+  "command.terminal_version": {
+    "message": "Termināļa versija..."
+  },
   "command.test_archives": {
     "message": "Pārbaudīt arhīvu(s)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” neder šim tagam."
   },
+  "terminal.add": {
+    "message": "Pievienot PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Izveido scmd, scview un scedit saites mapē ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Izveido scmd, scview un scedit saites mapē /usr/local/bin. macOS prasīs tavu paroli."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Pievieno lietotnes mapi tavam PATH."
+  },
+  "terminal.added": {
+    "message": "Pievienots. Lai tos lietotu, atver jaunu termināļa logu."
+  },
   "terminal.busy": {
     "message": "Terminālī darbojas programma: palaidiet komandu, kad tā beigsies."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Neizdevās palaist čaulu: {err}"
   },
+  "terminal.file": {
+    "message": "fails"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander terminālī"
+  },
+  "terminal.intro": {
+    "message": "scmd ir šis failu pārvaldnieks teksta terminālī: abi paneļi, tie paši taustiņi, skatītājs un redaktors. Noderīgs, strādājot serverī caur SSH vai kad tastatūra ir ātrāka par peli."
+  },
   "terminal.jump_to_bottom": {
     "message": "Uz beigām (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Ielīmēt"
+  },
+  "terminal.move_first": {
+    "message": "Vispirms pārvieto Spark Commander uz mapi Programmas un mēģini vēlreiz."
+  },
+  "terminal.ready": {
+    "message": "Gatavs: ieraksti scmd jebkurā terminālī."
+  },
+  "terminal.scedit": {
+    "message": "Tikai redaktors."
+  },
+  "terminal.scmd": {
+    "message": "Abi paneļi ar atvērtajām cilnēm."
+  },
+  "terminal.scview": {
+    "message": "Tikai skatītājs."
+  },
+  "terminal.title": {
+    "message": "Termināļa versija"
   },
   "toolbar.customize": {
     "message": "Pielāgot rīkjoslu…"

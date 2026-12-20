@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Терминал"
   },
+  "command.terminal_version": {
+    "message": "Терминалска верзија..."
+  },
   "command.test_archives": {
     "message": "Тестирај архиве"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ не одговара овој ознаци."
   },
+  "terminal.add": {
+    "message": "Додај у PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Прави везе scmd, scview и scedit у ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Прави везе scmd, scview и scedit у /usr/local/bin. macOS тражи вашу лозинку."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Додаје фасциклу апликације у ваш PATH."
+  },
+  "terminal.added": {
+    "message": "Додато. Отворите нови прозор терминала да бисте их користили."
+  },
   "terminal.busy": {
     "message": "У терминалу ради програм: покрените команду када се он заврши."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Није могуће покренути љуску: {err}"
   },
+  "terminal.file": {
+    "message": "датотека"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander у терминалу"
+  },
+  "terminal.intro": {
+    "message": "scmd је овај менаџер датотека у текстуалном терминалу: оба панела, исти тастери, прегледач и уређивач. Згодно преко SSH на серверу или кад је тастатура бржа од миша."
+  },
   "terminal.jump_to_bottom": {
     "message": "На дно (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Налепи"
+  },
+  "terminal.move_first": {
+    "message": "Прво преместите Spark Commander у Апликације, па покушајте поново."
+  },
+  "terminal.ready": {
+    "message": "Спремно: укуцајте scmd у било ком терминалу."
+  },
+  "terminal.scedit": {
+    "message": "Само уређивач."
+  },
+  "terminal.scmd": {
+    "message": "Оба панела, са картицама које сте оставили отворене."
+  },
+  "terminal.scview": {
+    "message": "Само прегледач."
+  },
+  "terminal.title": {
+    "message": "Терминалска верзија"
   },
   "toolbar.customize": {
     "message": "Прилагоди траку са алаткама…"

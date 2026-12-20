@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminál"
   },
+  "command.terminal_version": {
+    "message": "Terminálos változat..."
+  },
   "command.test_archives": {
     "message": "Archívum(ok) tesztelése"
   },
@@ -4850,6 +4853,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nem illik ehhez a címkéhez."
   },
+  "terminal.add": {
+    "message": "Hozzáadás a PATH-hoz"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Az scmd, scview és scedit linkje a ~/.local/bin mappába kerül."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Az scmd, scview és scedit linkje a /usr/local/bin mappába kerül. A macOS kéri a jelszavadat."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Az alkalmazás mappája a PATH-odba kerül."
+  },
+  "terminal.added": {
+    "message": "Hozzáadva. Nyiss egy új terminálablakot a használatukhoz."
+  },
   "terminal.busy": {
     "message": "Egy program fut a terminálban: a parancsot akkor futtasd, ha befejeződött."
   },
@@ -4868,6 +4886,15 @@
   "terminal.error.start_shell": {
     "message": "Nem sikerült elindítani a parancsértelmezőt: {err}"
   },
+  "terminal.file": {
+    "message": "fájl"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander a terminálban"
+  },
+  "terminal.intro": {
+    "message": "Az scmd ez a fájlkezelő szöveges terminálban: mindkét panel, ugyanazok a billentyűk, a nézőke és a szerkesztő. Jól jön SSH-n egy szerveren, vagy amikor a billentyűzet gyorsabb az egérnél."
+  },
   "terminal.jump_to_bottom": {
     "message": "Ugrás az aljára (Ctrl+End) ↓"
   },
@@ -4876,6 +4903,24 @@
   },
   "terminal.menu.paste": {
     "message": "Beillesztés"
+  },
+  "terminal.move_first": {
+    "message": "Előbb tedd a Spark Commandert az Alkalmazások közé, aztán próbáld újra."
+  },
+  "terminal.ready": {
+    "message": "Kész: írd be egy terminálba, hogy scmd."
+  },
+  "terminal.scedit": {
+    "message": "Csak a szerkesztő."
+  },
+  "terminal.scmd": {
+    "message": "Mindkét panel, a legutóbb nyitva hagyott fülekkel."
+  },
+  "terminal.scview": {
+    "message": "Csak a nézőke."
+  },
+  "terminal.title": {
+    "message": "Terminálos változat"
   },
   "toolbar.customize": {
     "message": "Eszköztár testreszabása…"

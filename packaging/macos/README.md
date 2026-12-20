@@ -16,6 +16,7 @@ packaging/macos/bundle.sh x86_64
 | In the app | From |
 |---|---|
 | `Contents/MacOS/sparkcommander` | `cargo build --release -p sc-gui --target <arch>-apple-darwin` |
+| `Contents/MacOS/scmd` | `cargo build --release -p sc-tui --target <arch>-apple-darwin`; Help › Terminal Version links it into /usr/local/bin |
 | `Contents/MacOS/7zz` | `vendor/7zip` |
 | `Contents/Frameworks/libpdfium.dylib` | `vendor/pdfium` |
 | `Contents/Resources/SparkCommander.icns` | the app's icon, beside this file |

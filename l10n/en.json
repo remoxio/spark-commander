@@ -1139,6 +1139,10 @@
     "description": "Menu item: View. \"...\" means a dialog opens.",
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "description": "Menu item: Help. \"...\" means a dialog opens. Opens a window about scmd, the app in a text terminal.",
+    "message": "Terminal Version..."
+  },
   "command.test_archives": {
     "description": "Menu item: Files › Archive. \"...\" means a dialog opens.",
     "message": "Test Archive(s)"
@@ -6467,6 +6471,26 @@
     "message": "{tag}: “{value}” does not fit this tag.",
     "description": "Tag Editor error: an EXIF tag's value is not of its kind (a number, a fraction, a date like 2024:05:31 14:20:00). {tag} is the tag's name, {value} what was typed."
   },
+  "terminal.add": {
+    "description": "Help › Terminal Version: button that makes the commands work in any terminal. PATH is the system's list of program folders; keep \"PATH\".",
+    "message": "Add to PATH"
+  },
+  "terminal.add_hint_linux": {
+    "description": "Help › Terminal Version, Linux: what the Add to PATH button does. Keep the command names and the folder as they are.",
+    "message": "Links scmd, scview and scedit in ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "description": "Help › Terminal Version, macOS: what the Add to PATH button does. Keep the command names and the folder as they are.",
+    "message": "Links scmd, scview and scedit in /usr/local/bin. macOS asks for your password."
+  },
+  "terminal.add_hint_windows": {
+    "description": "Help › Terminal Version, Windows: what the Add to PATH button does. Keep \"PATH\".",
+    "message": "Puts the app's folder on your PATH."
+  },
+  "terminal.added": {
+    "description": "Help › Terminal Version: after Add to PATH worked.",
+    "message": "Added. Open a new terminal window to use them."
+  },
   "terminal.busy": {
     "description": "Warning notification when a command typed in the command line cannot be sent to the built-in terminal because a program is still running in it.",
     "message": "A program is running in the terminal: run the command once it ends."
@@ -6491,6 +6515,18 @@
     "description": "Error notification when the built-in terminal cannot start the shell. {err} is the system's own error text, e.g. \"No such file or directory (os error 2)\".",
     "message": "Could not start the shell: {err}"
   },
+  "terminal.file": {
+    "description": "Help › Terminal Version: placeholder after a command, as in \"scview file\": a file name to type. One short lowercase word.",
+    "message": "file"
+  },
+  "terminal.heading": {
+    "description": "Heading of Help › Terminal Version.",
+    "message": "Spark Commander in the terminal"
+  },
+  "terminal.intro": {
+    "description": "Help › Terminal Version: what scmd is, under the heading. \"scmd\" stays as is.",
+    "message": "scmd is this file manager in a text terminal: both panels, the same keys, the viewer and the editor. Handy over SSH on a server, or whenever the keyboard is quicker than the mouse."
+  },
   "terminal.jump_to_bottom": {
     "description": "Button shown over the built-in terminal while the user is scrolled back in its history; it brings the newest lines back. Ctrl+End is the key, keep it as is; keep it short.",
     "message": "Jump to bottom (Ctrl+End) ↓"
@@ -6502,6 +6538,30 @@
   "terminal.menu.paste": {
     "description": "Right-click menu of the built-in terminal: pastes the clipboard's text into the terminal.",
     "message": "Paste"
+  },
+  "terminal.move_first": {
+    "description": "Help › Terminal Version, macOS: the app runs from its disk image (or a temporary copy), so the commands cannot be linked to it.",
+    "message": "Move Spark Commander to Applications first, then try again."
+  },
+  "terminal.ready": {
+    "description": "Help › Terminal Version: the commands already run in a terminal. \"scmd\" stays as is.",
+    "message": "Ready: type scmd in any terminal."
+  },
+  "terminal.scedit": {
+    "description": "Help › Terminal Version: what the command \"scedit file\" does (shown beside it).",
+    "message": "Only the editor."
+  },
+  "terminal.scmd": {
+    "description": "Help › Terminal Version: what the command scmd does (shown beside it).",
+    "message": "Both panels, with the tabs you left open."
+  },
+  "terminal.scview": {
+    "description": "Help › Terminal Version: what the command \"scview file\" does (shown beside it).",
+    "message": "Only the viewer."
+  },
+  "terminal.title": {
+    "description": "Title of Help › Terminal Version: the window about scmd, the app in a text terminal.",
+    "message": "Terminal Version"
   },
   "toolbar.customize": {
     "description": "Item of the toolbar's right-click menu: opens Settings › Toolbar. \"…\" means a dialog opens.",

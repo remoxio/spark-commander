@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "टर्मिनल"
   },
+  "command.terminal_version": {
+    "message": "टर्मिनल संस्करण..."
+  },
   "command.test_archives": {
     "message": "आर्काइव जांचें"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” इस टैग के लिए सही नहीं है।"
   },
+  "terminal.add": {
+    "message": "PATH में जोड़ें"
+  },
+  "terminal.add_hint_linux": {
+    "message": "scmd, scview और scedit के लिंक ~/.local/bin में बनाता है।"
+  },
+  "terminal.add_hint_macos": {
+    "message": "scmd, scview और scedit के लिंक /usr/local/bin में बनाता है। macOS आपका पासवर्ड माँगेगा।"
+  },
+  "terminal.add_hint_windows": {
+    "message": "ऐप का फ़ोल्डर आपके PATH में जोड़ता है।"
+  },
+  "terminal.added": {
+    "message": "जोड़ दिया गया। इन्हें इस्तेमाल करने के लिए नई टर्मिनल विंडो खोलें।"
+  },
   "terminal.busy": {
     "message": "टर्मिनल में एक प्रोग्राम चल रहा है: उसके खत्म होने के बाद कमांड चलाएं।"
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "शेल शुरू नहीं हो सका: {err}"
   },
+  "terminal.file": {
+    "message": "फ़ाइल"
+  },
+  "terminal.heading": {
+    "message": "टर्मिनल में Spark Commander"
+  },
+  "terminal.intro": {
+    "message": "scmd टेक्स्ट टर्मिनल में यही फ़ाइल मैनेजर है: दोनों पैनल, वही कुंजियाँ, व्यूअर और एडिटर। सर्वर पर SSH से काम करते समय, या जब कीबोर्ड माउस से तेज़ हो, तब काम आता है।"
+  },
   "terminal.jump_to_bottom": {
     "message": "नीचे जाएं (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "पेस्ट करें"
+  },
+  "terminal.move_first": {
+    "message": "पहले Spark Commander को Applications में ले जाएँ, फिर दोबारा कोशिश करें।"
+  },
+  "terminal.ready": {
+    "message": "तैयार: किसी भी टर्मिनल में scmd लिखें।"
+  },
+  "terminal.scedit": {
+    "message": "सिर्फ़ एडिटर।"
+  },
+  "terminal.scmd": {
+    "message": "दोनों पैनल, उन टैब के साथ जो आपने खुले छोड़े थे।"
+  },
+  "terminal.scview": {
+    "message": "सिर्फ़ व्यूअर।"
+  },
+  "terminal.title": {
+    "message": "टर्मिनल संस्करण"
   },
   "toolbar.customize": {
     "message": "टूलबार कस्टमाइज़ करें…"

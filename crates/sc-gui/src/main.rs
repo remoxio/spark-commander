@@ -256,9 +256,20 @@ struct SplitDrag;
 fn main() {
     #[cfg(target_os = "macos")]
     name_the_app();
-    // Velopack's installer runs the app with its hook's arguments, which end it here.
+    // Velopack's installer runs the app with its hook's arguments, which end it here; scmd goes on the user's PATH.
     #[cfg(windows)]
-    velopack::VelopackApp::build().run();
+    {
+        let on_path = |on| {
+            if let Some(dir) = std::env::current_exe().ok().as_deref().and_then(std::path::Path::parent) {
+                let _ = sc_core::system::user_path::set(dir, on);
+            }
+        };
+        velopack::VelopackApp::build()
+            .on_after_install_fast_callback(move |_| on_path(true))
+            .on_after_update_fast_callback(move |_| on_path(true))
+            .on_before_uninstall_fast_callback(move |_| on_path(false))
+            .run();
+    }
     #[cfg(windows)]
     sc_core::system::elevate::hand_volume();
     use futures::StreamExt as _;
@@ -689,6 +700,7 @@ struct Commander {
     panel_list: Option<(usize, Entity<PopupMenu>, Subscription)>,
     /// The command line's last lines, the latest first, and their list when shown.
     commands: Vec<String>,
+    launches: u32,
     command_list: Option<(Entity<PopupMenu>, Subscription)>,
     /// A side whose path is being typed.
     path_edit: Option<(usize, Entity<InputState>, Subscription)>,
@@ -788,6 +800,10 @@ impl Commander {
                 let text = problems.join("\n");
                 window.push_notification(Notification::error(text).autohide(false), cx)
             });
+        }
+        // By the third start the app is the user's: then scmd is shown once.
+        if session.launches == 2 {
+            window.defer(cx, |window, cx| dialogs::terminal_version::open(window, cx));
         }
         cx.set_global(appearance::FixedFont(settings.fixed_font.clone()));
         let colors = appearance::apply(&palette(&settings, window), cx);
@@ -918,6 +934,7 @@ impl Commander {
             colors,
             panel_list: None,
             commands: session.commands.clone(),
+            launches: session.launches.saturating_add(1),
             command_list: None,
             path_edit: None,
             renaming: None,
@@ -2144,6 +2161,7 @@ impl Commander {
             sync_browsing: self.sync_browsing,
             window: Some(window_place(self.bounds, self.display.clone())),
             commands: self.commands.clone(),
+            launches: self.launches,
         }
     }
 
@@ -3277,6 +3295,7 @@ impl Render for Commander {
                     }
                     Command::MenuBar => this.menu_bar.update(cx, |bar, cx| bar.open_first(window, cx)),
                     Command::About => dialogs::about::open(window, cx),
+                    Command::TerminalVersion => dialogs::terminal_version::open(window, cx),
                     Command::Website => cx.open_url(sc_core::about::WEBSITE),
                     Command::CheckForUpdates => updates::check(true, cx),
                     Command::OnlySelectedFiles => {

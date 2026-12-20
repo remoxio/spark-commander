@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminál"
   },
+  "command.terminal_version": {
+    "message": "Terminálová verzia..."
+  },
   "command.test_archives": {
     "message": "Otestovať archív(y)"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ nezodpovedá tejto značke."
   },
+  "terminal.add": {
+    "message": "Pridať do PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Vytvorí odkazy scmd, scview a scedit v priečinku ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Vytvorí odkazy scmd, scview a scedit v priečinku /usr/local/bin. macOS si vypýta vaše heslo."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Pridá priečinok aplikácie do vašej premennej PATH."
+  },
+  "terminal.added": {
+    "message": "Pridané. Na ich použitie otvorte nové okno terminálu."
+  },
   "terminal.busy": {
     "message": "V termináli beží program: príkaz spustite, keď skončí."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Shell sa nepodarilo spustiť: {err}"
   },
+  "terminal.file": {
+    "message": "súbor"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander v termináli"
+  },
+  "terminal.intro": {
+    "message": "scmd je tento správca súborov v textovom termináli: oba panely, rovnaké klávesy, prehliadač aj editor. Hodí sa cez SSH na serveri alebo vždy, keď je klávesnica rýchlejšia ako myš."
+  },
   "terminal.jump_to_bottom": {
     "message": "Na koniec (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Vložiť"
+  },
+  "terminal.move_first": {
+    "message": "Najprv presuňte Spark Commander do priečinka Aplikácie a skúste to znova."
+  },
+  "terminal.ready": {
+    "message": "Hotovo: napíšte scmd v ľubovoľnom termináli."
+  },
+  "terminal.scedit": {
+    "message": "Len editor."
+  },
+  "terminal.scmd": {
+    "message": "Oba panely s naposledy otvorenými kartami."
+  },
+  "terminal.scview": {
+    "message": "Len prehliadač."
+  },
+  "terminal.title": {
+    "message": "Terminálová verzia"
   },
   "toolbar.customize": {
     "message": "Prispôsobiť panel nástrojov…"

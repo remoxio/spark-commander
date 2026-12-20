@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "เทอร์มินัล"
   },
+  "command.terminal_version": {
+    "message": "เวอร์ชันเทอร์มินัล..."
+  },
   "command.test_archives": {
     "message": "ทดสอบไฟล์บีบอัด"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” ไม่ตรงกับรูปแบบของแท็กนี้"
   },
+  "terminal.add": {
+    "message": "เพิ่มใน PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "สร้างลิงก์ scmd, scview และ scedit ใน ~/.local/bin"
+  },
+  "terminal.add_hint_macos": {
+    "message": "สร้างลิงก์ scmd, scview และ scedit ใน /usr/local/bin macOS จะขอรหัสผ่านของคุณ"
+  },
+  "terminal.add_hint_windows": {
+    "message": "เพิ่มโฟลเดอร์ของแอปลงใน PATH ของคุณ"
+  },
+  "terminal.added": {
+    "message": "เพิ่มแล้ว เปิดหน้าต่างเทอร์มินัลใหม่เพื่อใช้งาน"
+  },
   "terminal.busy": {
     "message": "มีโปรแกรมทำงานอยู่ในเทอร์มินัล: เรียกใช้คำสั่งเมื่อโปรแกรมนั้นจบแล้ว"
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "เริ่มเชลล์ไม่ได้: {err}"
   },
+  "terminal.file": {
+    "message": "ไฟล์"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander ในเทอร์มินัล"
+  },
+  "terminal.intro": {
+    "message": "scmd คือตัวจัดการไฟล์นี้ในเทอร์มินัลแบบข้อความ: ทั้งสองแผง ปุ่มลัดเดิม ตัวดูและตัวแก้ไข สะดวกเมื่อใช้ SSH บนเซิร์ฟเวอร์ หรือเมื่อแป้นพิมพ์เร็วกว่าเมาส์"
+  },
   "terminal.jump_to_bottom": {
     "message": "ไปที่ด้านล่างสุด (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "วาง"
+  },
+  "terminal.move_first": {
+    "message": "ย้าย Spark Commander ไปไว้ในแอปพลิเคชันก่อน แล้วลองอีกครั้ง"
+  },
+  "terminal.ready": {
+    "message": "พร้อมแล้ว: พิมพ์ scmd ในเทอร์มินัลใดก็ได้"
+  },
+  "terminal.scedit": {
+    "message": "เฉพาะตัวแก้ไข"
+  },
+  "terminal.scmd": {
+    "message": "ทั้งสองแผง พร้อมแท็บที่คุณเปิดค้างไว้"
+  },
+  "terminal.scview": {
+    "message": "เฉพาะตัวดู"
+  },
+  "terminal.title": {
+    "message": "เวอร์ชันเทอร์มินัล"
   },
   "toolbar.customize": {
     "message": "ปรับแต่งแถบเครื่องมือ…"

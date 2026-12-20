@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminalska različica..."
+  },
   "command.test_archives": {
     "message": "Preizkusi arhive"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ ne ustreza tej oznaki."
   },
+  "terminal.add": {
+    "message": "Dodaj v PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Ustvari povezave scmd, scview in scedit v ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Ustvari povezave scmd, scview in scedit v /usr/local/bin. macOS vas vpraša za geslo."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Doda mapo aplikacije v vaš PATH."
+  },
+  "terminal.added": {
+    "message": "Dodano. Za uporabo odprite novo okno terminala."
+  },
   "terminal.busy": {
     "message": "V terminalu se izvaja program: ukaz zaženite, ko se konča."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Lupine ni bilo mogoče zagnati: {err}"
   },
+  "terminal.file": {
+    "message": "datoteka"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander v terminalu"
+  },
+  "terminal.intro": {
+    "message": "scmd je ta upravitelj datotek v besedilnem terminalu: obe plošči, iste tipke, pregledovalnik in urejevalnik. Priročen prek SSH na strežniku ali kadar je tipkovnica hitrejša od miške."
+  },
   "terminal.jump_to_bottom": {
     "message": "Skoči na dno (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Prilepi"
+  },
+  "terminal.move_first": {
+    "message": "Najprej premaknite Spark Commander v Aplikacije, nato poskusite znova."
+  },
+  "terminal.ready": {
+    "message": "Pripravljeno: v katerem koli terminalu vtipkajte scmd."
+  },
+  "terminal.scedit": {
+    "message": "Samo urejevalnik."
+  },
+  "terminal.scmd": {
+    "message": "Obe plošči z zavihki, ki ste jih pustili odprte."
+  },
+  "terminal.scview": {
+    "message": "Samo pregledovalnik."
+  },
+  "terminal.title": {
+    "message": "Terminalska različica"
   },
   "toolbar.customize": {
     "message": "Prilagodi orodno vrstico …"

@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminal-Version..."
+  },
   "command.test_archives": {
     "message": "Archiv(e) testen"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ passt nicht zu diesem Tag."
   },
+  "terminal.add": {
+    "message": "Zum PATH hinzufügen"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Verlinkt scmd, scview und scedit in ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Verlinkt scmd, scview und scedit in /usr/local/bin. macOS fragt nach deinem Passwort."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Fügt den Ordner der App deinem PATH hinzu."
+  },
+  "terminal.added": {
+    "message": "Hinzugefügt. Öffne ein neues Terminalfenster, um sie zu nutzen."
+  },
   "terminal.busy": {
     "message": "Im Terminal läuft ein Programm: Führe den Befehl aus, sobald es beendet ist."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Die Shell konnte nicht gestartet werden: {err}"
   },
+  "terminal.file": {
+    "message": "datei"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander im Terminal"
+  },
+  "terminal.intro": {
+    "message": "scmd ist dieser Dateimanager in einem Textterminal: beide Panels, dieselben Tasten, Betrachter und Editor. Praktisch per SSH auf einem Server oder immer dann, wenn die Tastatur schneller ist als die Maus."
+  },
   "terminal.jump_to_bottom": {
     "message": "Zum Ende springen (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Einfügen"
+  },
+  "terminal.move_first": {
+    "message": "Verschiebe Spark Commander zuerst in die Programme und versuche es dann erneut."
+  },
+  "terminal.ready": {
+    "message": "Bereit: Tippe scmd in einem beliebigen Terminal."
+  },
+  "terminal.scedit": {
+    "message": "Nur der Editor."
+  },
+  "terminal.scmd": {
+    "message": "Beide Panels, mit den zuletzt offenen Tabs."
+  },
+  "terminal.scview": {
+    "message": "Nur der Betrachter."
+  },
+  "terminal.title": {
+    "message": "Terminal-Version"
   },
   "toolbar.customize": {
     "message": "Symbolleiste anpassen…"

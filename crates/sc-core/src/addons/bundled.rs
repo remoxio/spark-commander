@@ -20,6 +20,9 @@ pub fn builtin(dir: &str, name: impl AsRef<Path>) -> Option<PathBuf> {
 fn shipped(dir: &str, name: &Path) -> Option<PathBuf> {
     let library = name.extension().is_some_and(|extension| extension == "dylib");
     let exe = std::env::current_exe().ok()?;
+    // macOS gives a link's own path (scmd from /usr/local/bin), not the app's behind it.
+    #[cfg(target_os = "macos")]
+    let exe = exe.canonicalize().ok()?;
     let beside = exe.parent()?;
     let path = match app_contents(beside) {
         Some(contents) if library => contents.join("Frameworks").join(name),

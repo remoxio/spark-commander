@@ -854,6 +854,9 @@
   "command.terminal_panel": {
     "message": "Terminal"
   },
+  "command.terminal_version": {
+    "message": "Terminalska verzija..."
+  },
   "command.test_archives": {
     "message": "Testiraj arhive"
   },
@@ -4841,6 +4844,21 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ ne odgovara ovoj oznaci."
   },
+  "terminal.add": {
+    "message": "Dodaj u PATH"
+  },
+  "terminal.add_hint_linux": {
+    "message": "Stvara poveznice scmd, scview i scedit u ~/.local/bin."
+  },
+  "terminal.add_hint_macos": {
+    "message": "Stvara poveznice scmd, scview i scedit u /usr/local/bin. macOS traži vašu lozinku."
+  },
+  "terminal.add_hint_windows": {
+    "message": "Dodaje mapu aplikacije u vaš PATH."
+  },
+  "terminal.added": {
+    "message": "Dodano. Otvorite novi prozor terminala da biste ih koristili."
+  },
   "terminal.busy": {
     "message": "U terminalu se izvodi program: pokrenite naredbu kad on završi."
   },
@@ -4859,6 +4877,15 @@
   "terminal.error.start_shell": {
     "message": "Ljusku nije moguće pokrenuti: {err}"
   },
+  "terminal.file": {
+    "message": "datoteka"
+  },
+  "terminal.heading": {
+    "message": "Spark Commander u terminalu"
+  },
+  "terminal.intro": {
+    "message": "scmd je ovaj upravitelj datoteka u tekstnom terminalu: obje ploče, iste tipke, preglednik i uređivač. Zgodno preko SSH-a na poslužitelju ili kad je tipkovnica brža od miša."
+  },
   "terminal.jump_to_bottom": {
     "message": "Skoči na dno (Ctrl+End) ↓"
   },
@@ -4867,6 +4894,24 @@
   },
   "terminal.menu.paste": {
     "message": "Zalijepi"
+  },
+  "terminal.move_first": {
+    "message": "Najprije premjestite Spark Commander u Aplikacije pa pokušajte ponovno."
+  },
+  "terminal.ready": {
+    "message": "Spremno: upišite scmd u bilo kojem terminalu."
+  },
+  "terminal.scedit": {
+    "message": "Samo uređivač."
+  },
+  "terminal.scmd": {
+    "message": "Obje ploče, s karticama koje ste ostavili otvorene."
+  },
+  "terminal.scview": {
+    "message": "Samo preglednik."
+  },
+  "terminal.title": {
+    "message": "Terminalska verzija"
   },
   "toolbar.customize": {
     "message": "Prilagodi alatnu traku…"
