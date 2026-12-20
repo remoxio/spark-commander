@@ -183,9 +183,9 @@ colour, the menus in the menu bar.
 ## Windows
 
 On Windows 11 (24H2), with its controls, accent colour and menu bar; Settings
-opens over the window, as Windows 11's dialogs do. Taken in a virtual machine
-without a graphics card, where Windows draws the corners square and the
-see-through sidebar solid.
+opens over the window, as Windows 11's dialogs do. Most were taken in a
+virtual machine without a graphics card, where Windows draws the corners square
+and the see-through sidebar solid; the sidebar pair on Windows 11 on ARM with one.
 
 ![A project folder on the left, photos as thumbnails on the right, in the dark look](screenshots/windows/main-dark.png)
 
@@ -195,5 +195,7 @@ see-through sidebar solid.
 | Inside a zip archive, with the terminal open | The viewer |
 | ![The editor with a style sheet, line numbers and the minimap, in the light look](screenshots/windows/editor.png) | ![The Multi-Rename Tool previewing new names for eight photos](screenshots/windows/multi-rename.png) |
 | The editor | The Multi-Rename Tool |
+| ![The sidebar and the terminal letting the desktop through, blurred, in the dark look](screenshots/windows/sidebar-dark.png) | ![The sidebar and the terminal letting the desktop through, blurred, in the light look](screenshots/windows/sidebar-light.png) |
+| The sidebar and the terminal see-through, blurred | The same in the light look |
 | ![Settings on its Add-ons page, each add-on with its website and versions](screenshots/windows/settings.png) | |
 | Settings › Add-ons | |
