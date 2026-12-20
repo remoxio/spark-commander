@@ -29,7 +29,7 @@ fi
 # Each tool's folder, its license inside, beside the programs: where sc-core's bundled.rs looks.
 DIR=target/release/spark-commander-$VERSION-linux-$ARCH
 rm -rf "$DIR"
-mkdir -p "$DIR/share/applications" "$DIR/share/icons"
+mkdir -p "$DIR/share/applications" "$DIR/share/icons" "$DIR/share/metainfo"
 cp "$BIN/sparkcommander" "$BIN/scmd" "$DIR/"
 # scmd's viewer and editor alone, as mc's mcview and mcedit are mc by other names.
 ln -s scmd "$DIR/scview"
@@ -53,6 +53,8 @@ done
 cp LICENSE "$DIR/"
 cp packaging/linux/sparkcommander.desktop "$DIR/share/applications/"
 cp -R packaging/linux/hicolor "$DIR/share/icons/"
+# The software centre's page for the .deb and .rpm: icon, name, description.
+cp packaging/linux/sparkcommander.metainfo.xml "$DIR/share/metainfo/io.github.remoxio.SparkCommander.metainfo.xml"
 
 tar -czf "$DIR.tar.gz" -C target/release "$(basename "$DIR")"
 echo "$DIR"

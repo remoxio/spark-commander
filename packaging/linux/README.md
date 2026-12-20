@@ -20,7 +20,7 @@ packaging/linux/package.sh
 | `7zip/` | `vendor/7zip`, with its license |
 | `pdfium/` | `vendor/pdfium`, with its licenses |
 | `rclone/` | `vendor/rclone` (built from source; needs Go), with its license |
-| `share/applications`, `share/icons` | the menu entry and icons, beside this file |
+| `share/applications`, `share/icons`, `share/metainfo` | the menu entry, icons and the software centre's page (AppStream), beside this file |
 
 Video and sound play through libmpv: the add-on (Settings > Add-ons, our
 build: `vendor/mpv/build.sh`), else the system's (`libmpv2` on Debian and

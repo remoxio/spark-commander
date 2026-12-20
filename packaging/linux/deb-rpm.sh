@@ -87,6 +87,7 @@ cp -a "$ROOT"/. %{buildroot}/
 /usr/bin/scedit
 /usr/share/applications/sparkcommander.desktop
 /usr/share/icons/hicolor/*/apps/sparkcommander.png
+/usr/share/metainfo/io.github.remoxio.SparkCommander.metainfo.xml
 EOF
     rpmbuild -bb --quiet --target "$ARCH" --define "_topdir $WORK/rpmbuild" --define "_rpmdir $OUT" \
         --define "_build_name_fmt %{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm" --define "_rpmformat 4" \

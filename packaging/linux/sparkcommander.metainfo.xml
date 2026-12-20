@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What GNOME Software and Discover show for the .deb and .rpm: the icon, name and description. -->
+<component type="desktop-application">
+  <id>io.github.remoxio.SparkCommander</id>
+  <launchable type="desktop-id">sparkcommander.desktop</launchable>
+  <name>Spark Commander</name>
+  <summary>Twin-panel file manager</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.remoxio">
+    <name>remoxio</name>
+  </developer>
+  <icon type="stock">sparkcommander</icon>
+  <description>
+    <p>
+      A twin-panel file manager in the tradition of Total Commander, Krusader and Midnight Commander:
+      tabs, archives, servers and online storage, a viewer and an editor, Multi-Rename and folder compare.
+    </p>
+    <p>
+      scmd is the same file manager in a text terminal, with scview and scedit, its viewer and editor alone.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/remoxio/spark-commander</url>
+  <url type="bugtracker">https://github.com/remoxio/spark-commander/issues</url>
+  <categories>
+    <category>System</category>
+    <category>FileTools</category>
+    <category>FileManager</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>
