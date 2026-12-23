@@ -681,7 +681,7 @@
     "message": "Zarządzaj obszarami roboczymi..."
   },
   "command.mark_in_place": {
-    "message": "Zaznacz / odznacz w miejscu, z pomiarem folderu"
+    "message": "Zaznacz / odznacz bez przesuwania kursora, z pomiarem folderu"
   },
   "command.mark_newer_hide_same": {
     "message": "Zaznacz nowsze, ukryj identyczne pliki"
@@ -690,7 +690,7 @@
     "message": "Przenieś..."
   },
   "command.multi_rename_tool": {
-    "message": "Wielokrotna zmiana nazw..."
+    "message": "Zbiorcza zmiana nazw..."
   },
   "command.name_to_command_line": {
     "message": "Nazwa do wiersza poleceń"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Powłoka"
+  },
+  "settings.sidebar.button": {
+    "message": "Przycisk panelu bocznego:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Na pasku tytułu (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na pasku narzędzi"
   },
   "settings.sidebar.horizontal": {
     "message": "Poziomo: ich ikony w rzędzie u góry"

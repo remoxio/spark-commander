@@ -431,12 +431,14 @@ mod tests {
         assert!(missing.is_empty(), "not in l10n/en.json:\n{}", missing.join("\n"));
     }
 
-    /// Every language's keys are English's, with its arguments.
+    /// Every language has exactly English's keys, with its arguments.
     #[test]
     fn translations_match_english() {
         let english = catalog("en");
         for (tag, _) in FILES {
             let own = catalog(tag);
+            let missing: Vec<_> = english.keys().filter(|key| !own.contains_key(*key)).collect();
+            assert!(missing.is_empty(), "{tag}: not translated: {missing:?}");
             for (key, message) in own.iter() {
                 let source = english.get(key).unwrap_or_else(|| panic!("{tag}: {key} is not in en.json"));
                 let (wanted, have) = (arguments(source), arguments(message));

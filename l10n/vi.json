@@ -681,7 +681,7 @@
     "message": "Quản lý không gian làm việc..."
   },
   "command.mark_in_place": {
-    "message": "Đánh dấu / bỏ đánh dấu tại chỗ, có tính kích thước thư mục"
+    "message": "Đánh dấu / bỏ đánh dấu mà không di chuyển con trỏ, có tính kích thước thư mục"
   },
   "command.mark_newer_hide_same": {
     "message": "Đánh dấu tệp mới hơn, ẩn tệp giống nhau"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Nút thanh bên:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Trên thanh tiêu đề (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Trên thanh công cụ"
   },
   "settings.sidebar.horizontal": {
     "message": "Ngang: biểu tượng xếp thành hàng ở trên cùng"

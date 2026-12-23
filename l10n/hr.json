@@ -681,7 +681,7 @@
     "message": "Upravljaj radnim prostorima..."
   },
   "command.mark_in_place": {
-    "message": "Označi / odznači bez pomicanja, uz izračun veličine mape"
+    "message": "Označi / odznači bez pomicanja kursora, uz izračun veličine mape"
   },
   "command.mark_newer_hide_same": {
     "message": "Označi novije, sakrij iste datoteke"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Ljuska"
+  },
+  "settings.sidebar.button": {
+    "message": "Gumb bočne trake:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Na naslovnoj traci (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na alatnoj traci"
   },
   "settings.sidebar.horizontal": {
     "message": "Vodoravno: njihove ikone u retku na vrhu"

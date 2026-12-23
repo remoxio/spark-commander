@@ -681,7 +681,7 @@
     "message": "Керувати робочими просторами..."
   },
   "command.mark_in_place": {
-    "message": "Виділити / зняти виділення на місці, з розміром теки"
+    "message": "Виділити / зняти виділення без переміщення курсора, з розміром теки"
   },
   "command.mark_newer_hide_same": {
     "message": "Виділити новіші, приховати однакові файли"
@@ -858,7 +858,7 @@
     "message": "Термінальна версія..."
   },
   "command.test_archives": {
-    "message": "Перевірити архів(и)"
+    "message": "Перевірити архіви"
   },
   "command.thumbnail_view": {
     "message": "Ескізи"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Оболонка"
+  },
+  "settings.sidebar.button": {
+    "message": "Кнопка бічної панелі:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "У рядку заголовка (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "На панелі інструментів"
   },
   "settings.sidebar.horizontal": {
     "message": "Горизонтально: їхні піктограми рядком угорі"

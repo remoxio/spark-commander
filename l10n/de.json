@@ -4289,6 +4289,15 @@
   "settings.shell.title": {
     "message": "Shell"
   },
+  "settings.sidebar.button": {
+    "message": "Seitenleisten-Schaltfläche:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "In der Titelleiste (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "In der Symbolleiste"
+  },
   "settings.sidebar.horizontal": {
     "message": "Horizontal: ihre Symbole in einer Reihe oben"
   },

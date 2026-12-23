@@ -681,7 +681,7 @@
     "message": "Administrar espacios de trabajo..."
   },
   "command.mark_in_place": {
-    "message": "Marcar / desmarcar sin avanzar, midiendo la carpeta"
+    "message": "Marcar / desmarcar sin mover el cursor, midiendo la carpeta"
   },
   "command.mark_newer_hide_same": {
     "message": "Marcar más recientes, ocultar archivos iguales"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Botón de la barra lateral:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "En la barra de título (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "En la barra de herramientas"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontal: sus iconos en una fila arriba"

@@ -681,7 +681,7 @@
     "message": "Werkruimten beheren..."
   },
   "command.mark_in_place": {
-    "message": "Markeren / demarkeren ter plekke, map gemeten"
+    "message": "Markeren / demarkeren zonder de cursor te verplaatsen, map gemeten"
   },
   "command.mark_newer_hide_same": {
     "message": "Nieuwere markeren, gelijke bestanden verbergen"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Knop van de zijbalk:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "In de titelbalk (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "In de werkbalk"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontaal: hun pictogrammen op een rij bovenaan"

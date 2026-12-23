@@ -681,7 +681,7 @@
     "message": "Gérer les espaces de travail..."
   },
   "command.mark_in_place": {
-    "message": "Marquer / démarquer sur place, dossier mesuré"
+    "message": "Marquer / démarquer sans déplacer le curseur, dossier mesuré"
   },
   "command.mark_newer_hide_same": {
     "message": "Marquer les plus récents, masquer les fichiers identiques"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Bouton de la barre latérale :"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Dans la barre de titre (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Dans la barre d’outils"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontal : leurs icônes alignées en haut"

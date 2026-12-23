@@ -681,7 +681,7 @@
     "message": "Spravovat pracovní prostory..."
   },
   "command.mark_in_place": {
-    "message": "Označit / odznačit na místě, se změřením složky"
+    "message": "Označit / odznačit bez posunu kurzoru, se změřením složky"
   },
   "command.mark_newer_hide_same": {
     "message": "Označit novější, skrýt shodné soubory"
@@ -870,7 +870,7 @@
     "message": "Zobrazit postranní panel"
   },
   "command.undo": {
-    "message": "Zpět"
+    "message": "Vrátit zpět"
   },
   "command.unpack_specific_files": {
     "message": "Rozbalit jen některé soubory..."
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Tlačítko postranního panelu:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "V záhlaví okna (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na panelu nástrojů"
   },
   "settings.sidebar.horizontal": {
     "message": "Vodorovně: jejich ikony v řadě nahoře"

@@ -690,7 +690,7 @@
     "message": "Flytt..."
   },
   "command.multi_rename_tool": {
-    "message": "Verktøy for masseomdøping..."
+    "message": "Gi flere filer nytt navn..."
   },
   "command.name_to_command_line": {
     "message": "Navn til kommandolinjen"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Skall"
+  },
+  "settings.sidebar.button": {
+    "message": "Knapp for sidepanelet:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "I tittellinjen (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "I verktøylinjen"
   },
   "settings.sidebar.horizontal": {
     "message": "Vannrett: ikonene på rad øverst"

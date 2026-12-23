@@ -681,7 +681,7 @@
     "message": "Pārvaldīt darbvietas..."
   },
   "command.mark_in_place": {
-    "message": "Iezīmēt / noņemt iezīmi uz vietas, aprēķinot mapes lielumu"
+    "message": "Iezīmēt / noņemt iezīmi, nepārvietojot kursoru, aprēķinot mapes lielumu"
   },
   "command.mark_newer_hide_same": {
     "message": "Iezīmēt jaunākos, paslēpt vienādos failus"
@@ -858,7 +858,7 @@
     "message": "Termināļa versija..."
   },
   "command.test_archives": {
-    "message": "Pārbaudīt arhīvu(s)"
+    "message": "Pārbaudīt arhīvus"
   },
   "command.thumbnail_view": {
     "message": "Sīktēlu skats"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Čaula"
+  },
+  "settings.sidebar.button": {
+    "message": "Sānjoslas poga:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Virsrakstjoslā (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Rīkjoslā"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontāli: to ikonas rindā augšā"

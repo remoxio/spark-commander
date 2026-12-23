@@ -2460,13 +2460,13 @@
     "message": "ऑपरेशन कतार की सेटिंग"
   },
   "operations.stop.button": {
-    "message": "रोकें"
+    "message": "बंद करें"
   },
   "operations.stop.question": {
-    "message": "“{title}” रोकें?"
+    "message": "“{title}” बंद करें?"
   },
   "operations.stop.title": {
-    "message": "ऑपरेशन रोकें"
+    "message": "ऑपरेशन बंद करें"
   },
   "operations.summary.failed": {
     "message": "{count, plural, one {# विफल} other {# विफल}}"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "शेल"
+  },
+  "settings.sidebar.button": {
+    "message": "साइडबार बटन:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "टाइटल बार में (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "टूलबार में"
   },
   "settings.sidebar.horizontal": {
     "message": "क्षैतिज: उनके आइकन ऊपर एक पंक्ति में"

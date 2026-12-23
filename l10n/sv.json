@@ -681,7 +681,7 @@
     "message": "Hantera arbetsytor..."
   },
   "command.mark_in_place": {
-    "message": "Markera / avmarkera på plats, med mappens storlek"
+    "message": "Markera / avmarkera utan att flytta markören, med mappens storlek"
   },
   "command.mark_newer_hide_same": {
     "message": "Markera nyare, dölj lika filer"
@@ -690,7 +690,7 @@
     "message": "Flytta..."
   },
   "command.multi_rename_tool": {
-    "message": "Massnamnbyte..."
+    "message": "Byt namn på flera filer..."
   },
   "command.name_to_command_line": {
     "message": "Namn till kommandoraden"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Skal"
+  },
+  "settings.sidebar.button": {
+    "message": "Sidopanelens knapp:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "I namnlisten (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "I verktygsfältet"
   },
   "settings.sidebar.horizontal": {
     "message": "Vågrätt: deras ikoner på en rad överst"

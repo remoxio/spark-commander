@@ -681,7 +681,7 @@
     "message": "Управление на работните пространства..."
   },
   "command.mark_in_place": {
-    "message": "Маркиране / размаркиране на място, с измерване на папката"
+    "message": "Маркиране / размаркиране без преместване на курсора, с измерване на папката"
   },
   "command.mark_newer_hide_same": {
     "message": "Маркиране на по-новите, скриване на еднаквите"
@@ -858,7 +858,7 @@
     "message": "Терминална версия..."
   },
   "command.test_archives": {
-    "message": "Проверка на архив(и)"
+    "message": "Проверка на архиви"
   },
   "command.thumbnail_view": {
     "message": "Изглед с миниатюри"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Обвивка"
+  },
+  "settings.sidebar.button": {
+    "message": "Бутон на страничната лента:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "В заглавната лента (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "В лентата с инструменти"
   },
   "settings.sidebar.horizontal": {
     "message": "Хоризонтално: иконите им в ред най-горе"

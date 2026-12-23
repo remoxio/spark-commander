@@ -681,7 +681,7 @@
     "message": "Управљај радним просторима..."
   },
   "command.mark_in_place": {
-    "message": "Означи / уклони ознаку на месту, уз мерење фасцикле"
+    "message": "Означи / уклони ознаку без померања курсора, уз мерење фасцикле"
   },
   "command.mark_newer_hide_same": {
     "message": "Означи новије, сакриј исте датотеке"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Љуска"
+  },
+  "settings.sidebar.button": {
+    "message": "Дугме бочне траке:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "На насловној траци (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "На траци са алаткама"
   },
   "settings.sidebar.horizontal": {
     "message": "Водоравно: њихове иконе у реду на врху"

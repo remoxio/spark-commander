@@ -681,7 +681,7 @@
     "message": "Çalışma alanlarını yönet..."
   },
   "command.mark_in_place": {
-    "message": "Yerinde işaretle / işareti kaldır, klasörün boyutu ölçülür"
+    "message": "İmleci kaydırmadan işaretle / işareti kaldır, klasörün boyutu ölçülür"
   },
   "command.mark_newer_hide_same": {
     "message": "Daha yenileri işaretle, aynı dosyaları gizle"
@@ -2667,7 +2667,7 @@
     "message": "Yalnızca şu dosyalar:"
   },
   "pack.unpack.overwrite": {
-    "message": "Var olan dosyaların üzerine yaz (yoksa korunurlar)"
+    "message": "Var olan dosyaların üzerine yaz (kapalıysa dosyalar korunur)"
   },
   "pack.unpack.password": {
     "message": "Parola:"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Kabuk"
+  },
+  "settings.sidebar.button": {
+    "message": "Kenar çubuğu düğmesi:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Başlık çubuğunda (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Araç çubuğunda"
   },
   "settings.sidebar.horizontal": {
     "message": "Yatay: simgeleri üstte bir sırada"

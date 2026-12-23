@@ -909,7 +909,7 @@
   },
   "command.mark_in_place": {
     "description": "A command on no menu: its name in the Shortcuts dialog and Quick Open.",
-    "message": "Mark / Unmark in place, a folder measured"
+    "message": "Mark / Unmark without moving the cursor, measuring a folder"
   },
   "command.mark_newer_hide_same": {
     "description": "Menu item: Mark › Compare Directories. \"...\" means a dialog opens.",
@@ -5721,7 +5721,7 @@
   },
   "settings.sidebar.button": {
     "description": "Settings › Layout › Sidebar (Windows only): the label over the two places of the button that shows or hides the sidebar.",
-    "message": "Its button:"
+    "message": "Sidebar button:"
   },
   "settings.sidebar.button_title_bar": {
     "description": "Settings › Layout › Sidebar (Windows only): a choice; the three-line navigation button in the title bar, before the app's icon, as WinUI's apps have it (the default).",

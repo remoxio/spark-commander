@@ -3252,7 +3252,7 @@
     "message": "Connecta i recorda"
   },
   "remote.unknown_host.text": {
-    "message": "El servidor {host} encara no és conegut. La seva empremta {key_type} és\n\n{fingerprint}\n\nConnecta’t només si és el servidor que vols; el seu administrador pot confirmar l’empremta."
+    "message": "{key_type, select, TLS {El servidor {host} encara no és conegut. L’empremta digital del seu certificat TLS és} other {El servidor {host} encara no és conegut. La seva empremta {key_type} és}}\n\n{fingerprint}\n\nConnecta’t només si és el servidor que vols; el seu administrador pot confirmar l’empremta."
   },
   "remote.unknown_host.title": {
     "message": "Servidor desconegut"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Intèrpret d’ordres"
+  },
+  "settings.sidebar.button": {
+    "message": "Botó de la barra lateral:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "A la barra de títol (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "A la barra d’eines"
   },
   "settings.sidebar.horizontal": {
     "message": "Horitzontal: les icones en una fila a dalt"

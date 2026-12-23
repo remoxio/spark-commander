@@ -681,7 +681,7 @@
     "message": "Διαχείριση χώρων εργασίας..."
   },
   "command.mark_in_place": {
-    "message": "Επιλογή / αποεπιλογή επί τόπου, με μέτρηση φακέλου"
+    "message": "Επιλογή / αποεπιλογή χωρίς μετακίνηση του δρομέα, με μέτρηση φακέλου"
   },
   "command.mark_newer_hide_same": {
     "message": "Επιλογή νεότερων, απόκρυψη ίδιων αρχείων"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Κέλυφος"
+  },
+  "settings.sidebar.button": {
+    "message": "Κουμπί πλευρικής στήλης:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Στη γραμμή τίτλου (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Στη γραμμή εργαλείων"
   },
   "settings.sidebar.horizontal": {
     "message": "Οριζόντια: τα εικονίδιά τους σε μια σειρά στην κορυφή"

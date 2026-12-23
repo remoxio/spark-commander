@@ -681,7 +681,7 @@
     "message": "Spravovať pracovné priestory..."
   },
   "command.mark_in_place": {
-    "message": "Označiť / odznačiť bez posunu, s výpočtom veľkosti priečinka"
+    "message": "Označiť / odznačiť bez posunu kurzora, s výpočtom veľkosti priečinka"
   },
   "command.mark_newer_hide_same": {
     "message": "Označiť novšie, skryť rovnaké súbory"
@@ -858,7 +858,7 @@
     "message": "Terminálová verzia..."
   },
   "command.test_archives": {
-    "message": "Otestovať archív(y)"
+    "message": "Otestovať archívy"
   },
   "command.thumbnail_view": {
     "message": "Zobrazenie miniatúr"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Tlačidlo bočného panela:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "V záhlaví okna (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na paneli nástrojov"
   },
   "settings.sidebar.horizontal": {
     "message": "Vodorovne: ich ikony v rade hore"

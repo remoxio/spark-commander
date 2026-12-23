@@ -681,7 +681,7 @@
     "message": "管理工作區..."
   },
   "command.mark_in_place": {
-    "message": "原地標記/取消標記，並計算資料夾大小"
+    "message": "不移動游標標記/取消標記，並計算資料夾大小"
   },
   "command.mark_newer_hide_same": {
     "message": "標記較新的檔案，隱藏相同的檔案"
@@ -3864,7 +3864,7 @@
     "message": "使用 NTFS 索引（系統管理員）"
   },
   "search.names.label": {
-    "message": "搜尋名稱："
+    "message": "搜尋檔名："
   },
   "search.names.placeholder": {
     "message": "*.txt *.md | backup*  （留空表示全部）"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "側邊欄按鈕："
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "在標題列（☰）"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "在工具列"
   },
   "settings.sidebar.horizontal": {
     "message": "水平：圖示在頂部排成一列"

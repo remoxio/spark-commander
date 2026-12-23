@@ -681,7 +681,7 @@
     "message": "Tvarkyti darbo sritis..."
   },
   "command.mark_in_place": {
-    "message": "Pažymėti / atžymėti vietoje, išmatavus aplanką"
+    "message": "Pažymėti / atžymėti nejudinant žymeklio, išmatavus aplanką"
   },
   "command.mark_newer_hide_same": {
     "message": "Pažymėti naujesnius, slėpti vienodus failus"
@@ -3252,7 +3252,7 @@
     "message": "Prisijungti ir įsiminti"
   },
   "remote.unknown_host.text": {
-    "message": "Serveris {host} dar nežinomas. Jo {key_type} kontrolinis kodas:\n\n{fingerprint}\n\nJunkitės tik tada, jei tai tas serveris, kurio norite; kontrolinį kodą gali patvirtinti jo administratorius."
+    "message": "{key_type, select, TLS {Serveris {host} dar nežinomas. Jo TLS sertifikato kontrolinis kodas:} other {Serveris {host} dar nežinomas. Jo {key_type} kontrolinis kodas:}}\n\n{fingerprint}\n\nJunkitės tik tada, jei tai tas serveris, kurio norite; kontrolinį kodą gali patvirtinti jo administratorius."
   },
   "remote.unknown_host.title": {
     "message": "Nežinomas serveris"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Apvalkalas"
+  },
+  "settings.sidebar.button": {
+    "message": "Šoninės juostos mygtukas:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Pavadinimo juostoje (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Įrankių juostoje"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontaliai: jų piktogramos eilute viršuje"

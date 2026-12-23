@@ -681,7 +681,7 @@
     "message": "Hallitse työtiloja..."
   },
   "command.mark_in_place": {
-    "message": "Merkitse / poista merkintä paikallaan, kansion koko laskien"
+    "message": "Merkitse / poista merkintä kohdistinta siirtämättä, kansion koko laskien"
   },
   "command.mark_newer_hide_same": {
     "message": "Merkitse uudemmat, piilota samat tiedostot"
@@ -858,7 +858,7 @@
     "message": "Pääteversio..."
   },
   "command.test_archives": {
-    "message": "Testaa arkisto(t)"
+    "message": "Testaa arkistot"
   },
   "command.thumbnail_view": {
     "message": "Pikkukuvanäkymä"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Komentotulkki"
+  },
+  "settings.sidebar.button": {
+    "message": "Sivupaneelin painike:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Otsikkorivillä (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Työkalurivillä"
   },
   "settings.sidebar.horizontal": {
     "message": "Vaakasuora: niiden kuvakkeet rivissä ylhäällä"

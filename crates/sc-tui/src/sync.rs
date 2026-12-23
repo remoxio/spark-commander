@@ -189,7 +189,8 @@ pub fn draw(frame: &mut Frame, view: &mut SyncView) {
     let name = width.saturating_sub(sides * 2 + 3);
     let place = |root: &Root| sync_dirs::place(root);
     buf.set_string(area.x, area.y, clip(&format!(" {} ↔ {}", tilde(&place(&view.left)), tilde(&place(&view.right))), width), skin().header);
-    let rows = area.height.saturating_sub(2) as usize;
+    // header, then the counts and the keys on their own lines so the keys fit 80 columns
+    let rows = area.height.saturating_sub(3) as usize;
     view.page = rows;
     let shown = view.shown();
     view.at = view.at.min(shown.len().saturating_sub(1));
@@ -209,8 +210,8 @@ pub fn draw(frame: &mut Frame, view: &mut SyncView) {
     let equal = view.items.iter().filter(|item| item.state == State::Equal).count();
     let alone = view.items.iter().filter(|item| item.action == Action::Nothing && item.state != State::Equal).count();
     let counts = t!("sync.status.counts", right = count(Action::ToRight), left = count(Action::ToLeft), delete = count(Action::DeleteLeft) + count(Action::DeleteRight), equal = equal, alone = alone);
-    let foot = format!("{counts}   {}", t!("scmd.sync.keys"));
-    buf.set_string(area.x, area.bottom().saturating_sub(1), clip(&foot, width), Style::new());
+    buf.set_string(area.x, area.bottom().saturating_sub(2), clip(&counts, width), Style::new());
+    buf.set_string(area.x, area.bottom().saturating_sub(1), clip(&t!("scmd.sync.keys"), width), Style::new());
 }
 
 #[cfg(test)]

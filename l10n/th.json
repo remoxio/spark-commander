@@ -4289,6 +4289,15 @@
   "settings.shell.title": {
     "message": "เชลล์"
   },
+  "settings.sidebar.button": {
+    "message": "ปุ่มแถบด้านข้าง:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "ในแถบชื่อเรื่อง (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "ในแถบเครื่องมือ"
+  },
   "settings.sidebar.horizontal": {
     "message": "แนวนอน: ไอคอนเรียงเป็นแถวด้านบน"
   },

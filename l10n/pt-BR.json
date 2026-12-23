@@ -681,7 +681,7 @@
     "message": "Gerenciar espaços de trabalho..."
   },
   "command.mark_in_place": {
-    "message": "Marcar/desmarcar sem avançar, medindo a pasta"
+    "message": "Marcar/desmarcar sem mover o cursor, medindo a pasta"
   },
   "command.mark_newer_hide_same": {
     "message": "Marcar mais recentes, ocultar arquivos iguais"
@@ -858,7 +858,7 @@
     "message": "Versão de terminal..."
   },
   "command.test_archives": {
-    "message": "Testar arquivo(s) compactado(s)"
+    "message": "Testar arquivos compactados"
   },
   "command.thumbnail_view": {
     "message": "Miniaturas"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Botão da barra lateral:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Na barra de título (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na barra de ferramentas"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontal: os ícones em uma fileira no topo"

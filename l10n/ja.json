@@ -681,7 +681,7 @@
     "message": "ワークスペースの管理..."
   },
   "command.mark_in_place": {
-    "message": "その場で選択/選択解除（フォルダーはサイズを計算）"
+    "message": "カーソルを動かさずに選択/選択解除（フォルダーはサイズを計算）"
   },
   "command.mark_newer_hide_same": {
     "message": "新しいファイルを選択し、同じファイルを非表示"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "シェル"
+  },
+  "settings.sidebar.button": {
+    "message": "サイドバーのボタン："
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "タイトルバー（☰）"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "ツールバー"
   },
   "settings.sidebar.horizontal": {
     "message": "横：アイコンを上部に一列に並べる"

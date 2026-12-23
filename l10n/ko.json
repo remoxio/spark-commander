@@ -681,7 +681,7 @@
     "message": "작업 공간 관리..."
   },
   "command.mark_in_place": {
-    "message": "제자리에서 선택/선택 해제(폴더 크기 계산)"
+    "message": "커서를 움직이지 않고 선택/선택 해제(폴더 크기 계산)"
   },
   "command.mark_newer_hide_same": {
     "message": "더 새로운 파일 선택, 같은 파일 숨기기"
@@ -3252,7 +3252,7 @@
     "message": "연결하고 기억"
   },
   "remote.unknown_host.text": {
-    "message": "알 수 없는 서버입니다: {host}. {key_type} 지문:\n\n{fingerprint}\n\n의도한 서버가 맞는 경우에만 연결하세요. 지문은 서버 관리자에게 확인할 수 있습니다."
+    "message": "{key_type, select, TLS {알 수 없는 서버입니다: {host}. TLS 인증서 지문:} other {알 수 없는 서버입니다: {host}. {key_type} 지문:}}\n\n{fingerprint}\n\n의도한 서버가 맞는 경우에만 연결하세요. 지문은 서버 관리자에게 확인할 수 있습니다."
   },
   "remote.unknown_host.title": {
     "message": "알 수 없는 서버"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "셸"
+  },
+  "settings.sidebar.button": {
+    "message": "사이드바 버튼:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "제목 표시줄(☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "도구 모음"
   },
   "settings.sidebar.horizontal": {
     "message": "가로: 아이콘을 위쪽에 한 줄로"

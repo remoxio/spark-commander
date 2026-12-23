@@ -681,7 +681,7 @@
     "message": "Halda tööruume..."
   },
   "command.mark_in_place": {
-    "message": "Märgi / tühista märge paigal, kausta suurus mõõdetakse"
+    "message": "Märgi / tühista märge kursorit liigutamata, kausta suurus mõõdetakse"
   },
   "command.mark_newer_hide_same": {
     "message": "Märgi uuemad, peida samad failid"
@@ -2493,7 +2493,7 @@
     "message": "Viska {count, plural, one {# üksus} other {# üksust}} kaustast {folder} prügikasti"
   },
   "ops.delete.trash_title_one": {
-    "message": "Viska „{name}“ prügikasti"
+    "message": "Teisalda „{name}“ prügikasti"
   },
   "ops.error.file_in_the_way": {
     "message": "selle nimega fail on ees"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Kest"
+  },
+  "settings.sidebar.button": {
+    "message": "Külgriba nupp:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Tiitliribal (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Tööriistaribal"
   },
   "settings.sidebar.horizontal": {
     "message": "Horisontaalne: nende ikoonid reas üleval"

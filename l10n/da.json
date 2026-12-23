@@ -681,7 +681,7 @@
     "message": "Administrer arbejdsområder..."
   },
   "command.mark_in_place": {
-    "message": "Markér / fjern markering på stedet, mappen måles"
+    "message": "Markér / fjern markering uden at flytte markøren, mappen måles"
   },
   "command.mark_newer_hide_same": {
     "message": "Markér nyere, skjul ens filer"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Skal"
+  },
+  "settings.sidebar.button": {
+    "message": "Sidebjælkens knap:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "I titellinjen (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "På værktøjslinjen"
   },
   "settings.sidebar.horizontal": {
     "message": "Vandret: deres ikoner på en række øverst"

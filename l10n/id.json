@@ -681,7 +681,7 @@
     "message": "Kelola ruang kerja..."
   },
   "command.mark_in_place": {
-    "message": "Tandai / batal tandai di tempat, folder diukur"
+    "message": "Tandai / batal tandai tanpa memindahkan kursor, folder diukur"
   },
   "command.mark_newer_hide_same": {
     "message": "Tandai yang lebih baru, sembunyikan berkas yang sama"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Tombol bilah sisi:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Di bilah judul (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Di bilah alat"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontal: ikonnya berjajar di atas"

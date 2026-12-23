@@ -681,7 +681,7 @@
     "message": "管理工作区..."
   },
   "command.mark_in_place": {
-    "message": "原地标记/取消标记，并计算文件夹大小"
+    "message": "不移动光标标记/取消标记，并计算文件夹大小"
   },
   "command.mark_newer_hide_same": {
     "message": "标记较新文件，隐藏相同文件"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "侧边栏按钮："
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "在标题栏（☰）"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "在工具栏"
   },
   "settings.sidebar.horizontal": {
     "message": "水平：图标在顶部排成一行"

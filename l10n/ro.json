@@ -681,7 +681,7 @@
     "message": "Gestionați spațiile de lucru..."
   },
   "command.mark_in_place": {
-    "message": "Marcați / demarcați pe loc, măsurând folderul"
+    "message": "Marcați / demarcați fără a muta cursorul, măsurând folderul"
   },
   "command.mark_newer_hide_same": {
     "message": "Marcați fișierele mai noi, ascundeți fișierele identice"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Butonul barei laterale:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "În bara de titlu (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "În bara de instrumente"
   },
   "settings.sidebar.horizontal": {
     "message": "Orizontal: pictogramele lor pe un rând sus"

@@ -681,7 +681,7 @@
     "message": "Gestisci aree di lavoro..."
   },
   "command.mark_in_place": {
-    "message": "Seleziona/Deseleziona sul posto, misurando la cartella"
+    "message": "Seleziona/Deseleziona senza spostare il cursore, misurando la cartella"
   },
   "command.mark_newer_hide_same": {
     "message": "Seleziona i più recenti, nascondi i file uguali"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Pulsante della barra laterale:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Nella barra del titolo (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Nella barra degli strumenti"
   },
   "settings.sidebar.horizontal": {
     "message": "Orizzontale: le loro icone in fila in alto"

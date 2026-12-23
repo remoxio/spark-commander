@@ -681,7 +681,7 @@
     "message": "Upravljaj delovne prostore..."
   },
   "command.mark_in_place": {
-    "message": "Označi / odznači na mestu, z izmero mape"
+    "message": "Označi / odznači brez premikanja kazalke, z izmero mape"
   },
   "command.mark_newer_hide_same": {
     "message": "Označi novejše, skrij enake datoteke"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Lupina"
+  },
+  "settings.sidebar.button": {
+    "message": "Gumb stranske vrstice:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "V naslovni vrstici (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "V orodni vrstici"
   },
   "settings.sidebar.horizontal": {
     "message": "Vodoravno: njihove ikone v vrsti na vrhu"

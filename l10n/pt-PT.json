@@ -690,7 +690,7 @@
     "message": "Mover..."
   },
   "command.multi_rename_tool": {
-    "message": "Ferramenta de mudança de nome múltipla..."
+    "message": "Mudar o nome de vários ficheiros..."
   },
   "command.name_to_command_line": {
     "message": "Nome para a linha de comandos"
@@ -4288,6 +4288,15 @@
   },
   "settings.shell.title": {
     "message": "Shell"
+  },
+  "settings.sidebar.button": {
+    "message": "Botão da barra lateral:"
+  },
+  "settings.sidebar.button_title_bar": {
+    "message": "Na barra de título (☰)"
+  },
+  "settings.sidebar.button_toolbar": {
+    "message": "Na barra de ferramentas"
   },
   "settings.sidebar.horizontal": {
     "message": "Horizontal: os ícones numa fila no topo"
