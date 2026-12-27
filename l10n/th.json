@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "เล่นไม่ได้: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "เล่นไม่ได้: {err} กด 1 เพื่อแสดงเป็นข้อความ"
-  },
-  "media.continuing": {
-    "message": "เล่นต่อที่ {time}"
-  },
   "media.no_lyrics": {
     "message": "ไม่มีเนื้อเพลง"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "อัปโหลด {path} แล้ว"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "แสดง PDF นี้ไม่ได้: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "กำลังโหลด..."
-  },
-  "viewer.pdf.page": {
-    "message": "หน้า {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "แสดงภาพนี้ไม่ได้ กด 1 เพื่อแสดงเป็นข้อความ"

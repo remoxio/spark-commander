@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "재생할 수 없습니다: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "재생할 수 없습니다: {err}. 1을 누르면 텍스트로 표시합니다."
-  },
-  "media.continuing": {
-    "message": "{time}부터 이어서 재생"
-  },
   "media.no_lyrics": {
     "message": "가사 없음"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} 업로드됨"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "이 PDF를 표시할 수 없습니다: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "불러오는 중..."
-  },
-  "viewer.pdf.page": {
-    "message": "페이지 {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "이 이미지를 표시할 수 없습니다. 1을 누르면 텍스트로 표시합니다."

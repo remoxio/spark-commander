@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Не вдається відтворити: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Не вдається відтворити: {err}. Клавіша 1 покаже це як текст."
-  },
-  "media.continuing": {
-    "message": "Продовження з {time}"
-  },
   "media.no_lyrics": {
     "message": "Немає тексту пісні"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Вивантажено {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Не вдається показати цей PDF: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Завантаження..."
-  },
-  "viewer.pdf.page": {
-    "message": "Сторінка {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Не вдається показати це зображення; клавіша 1 покаже його як текст."

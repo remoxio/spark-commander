@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "इसे चलाया नहीं जा सकता: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "इसे चलाया नहीं जा सकता: {err}। 1 दबाने पर यह टेक्स्ट के रूप में दिखेगा।"
-  },
-  "media.continuing": {
-    "message": "{time} से जारी"
-  },
   "media.no_lyrics": {
     "message": "कोई गीत के बोल नहीं"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} अपलोड किया गया"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "यह PDF दिखाई नहीं जा सकती: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "लोड हो रहा है..."
-  },
-  "viewer.pdf.page": {
-    "message": "पेज {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "यह तस्वीर दिखाई नहीं जा सकती; 1 दबाने पर यह टेक्स्ट के रूप में दिखेगी।"

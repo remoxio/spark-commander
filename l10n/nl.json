@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Dit kan niet worden afgespeeld: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Dit kan niet worden afgespeeld: {err}. 1 toont het als tekst."
-  },
-  "media.continuing": {
-    "message": "Verder bij {time}"
-  },
   "media.no_lyrics": {
     "message": "Geen songtekst"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} geüpload"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Deze PDF kan niet worden getoond: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Laden..."
-  },
-  "viewer.pdf.page": {
-    "message": "Pagina {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Deze afbeelding kan niet worden getoond; 1 toont het als tekst."

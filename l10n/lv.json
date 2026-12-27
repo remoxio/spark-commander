@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Šo nevar atskaņot: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Šo nevar atskaņot: {err}. Taustiņš 1 to parāda kā tekstu."
-  },
-  "media.continuing": {
-    "message": "Turpina no {time}"
-  },
   "media.no_lyrics": {
     "message": "Nav dziesmas vārdu"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Augšupielādēts {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Šo PDF nevar parādīt: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Ielādē..."
-  },
-  "viewer.pdf.page": {
-    "message": "Lapa {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Šo attēlu nevar parādīt; taustiņš 1 to parāda kā tekstu."

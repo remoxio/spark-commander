@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "無法播放：{err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "無法播放：{err}。按 1 以文字顯示。"
-  },
-  "media.continuing": {
-    "message": "從 {time} 繼續播放"
-  },
   "media.no_lyrics": {
     "message": "沒有歌詞"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "已上傳 {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "無法顯示此 PDF：{err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "正在載入..."
-  },
-  "viewer.pdf.page": {
-    "message": "第 {page} / {pages} 頁"
   },
   "viewer.picture.cannot_show": {
     "message": "無法顯示此圖片；按 1 以文字顯示。"

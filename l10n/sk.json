@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Nedá sa prehrať: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Nedá sa prehrať: {err}. Kláves 1 ho zobrazí ako text."
-  },
-  "media.continuing": {
-    "message": "Pokračuje sa od {time}"
-  },
   "media.no_lyrics": {
     "message": "Žiadny text piesne"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Nahrané: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Toto PDF sa nedá zobraziť: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Načítava sa..."
-  },
-  "viewer.pdf.page": {
-    "message": "Strana {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Tento obrázok sa nedá zobraziť; kláves 1 ho zobrazí ako text."

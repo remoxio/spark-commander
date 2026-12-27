@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Nelze přehrát: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Nelze přehrát: {err}. Klávesa 1 to zobrazí jako text."
-  },
-  "media.continuing": {
-    "message": "Pokračování od {time}"
-  },
   "media.no_lyrics": {
     "message": "Žádný text písně"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Nahráno: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Toto PDF nelze zobrazit: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Načítání..."
-  },
-  "viewer.pdf.page": {
-    "message": "Strana {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Tento obrázek nelze zobrazit; klávesa 1 ho zobrazí jako text."

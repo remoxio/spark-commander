@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Δεν είναι δυνατή η αναπαραγωγή: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Δεν είναι δυνατή η αναπαραγωγή: {err}. Το 1 το εμφανίζει ως κείμενο."
-  },
-  "media.continuing": {
-    "message": "Συνέχεια από {time}"
-  },
   "media.no_lyrics": {
     "message": "Χωρίς στίχους"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Αποστάλθηκε το {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Δεν είναι δυνατή η εμφάνιση αυτού του PDF: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Φόρτωση..."
-  },
-  "viewer.pdf.page": {
-    "message": "Σελίδα {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Δεν είναι δυνατή η εμφάνιση αυτής της εικόνας· το 1 την εμφανίζει ως κείμενο."

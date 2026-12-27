@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Não é possível reproduzir isto: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Não é possível reproduzir isto: {err}. 1 mostra como texto."
-  },
-  "media.continuing": {
-    "message": "Continuando em {time}"
-  },
   "media.no_lyrics": {
     "message": "Sem letra"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} enviado"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Não é possível mostrar este PDF: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Carregando..."
-  },
-  "viewer.pdf.page": {
-    "message": "Página {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Não é possível mostrar esta imagem; 1 a mostra como texto."

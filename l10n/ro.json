@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Nu poate fi redat: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Nu poate fi redat: {err}. Tasta 1 îl afișează ca text."
-  },
-  "media.continuing": {
-    "message": "Se continuă de la {time}"
-  },
   "media.no_lyrics": {
     "message": "Fără versuri"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} a fost încărcat"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Acest PDF nu poate fi afișat: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Se încarcă..."
-  },
-  "viewer.pdf.page": {
-    "message": "Pagina {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Această imagine nu poate fi afișată; tasta 1 o afișează ca text."

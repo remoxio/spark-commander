@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Nem játszható le: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Nem játszható le: {err}. Az 1-es billentyű szövegként mutatja."
-  },
-  "media.continuing": {
-    "message": "Folytatás innen: {time}"
-  },
   "media.no_lyrics": {
     "message": "Nincs dalszöveg"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Feltöltve: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Ez a PDF nem jeleníthető meg: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Betöltés..."
-  },
-  "viewer.pdf.page": {
-    "message": "Oldal: {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Ez a kép nem jeleníthető meg; az 1-es billentyű szövegként mutatja."

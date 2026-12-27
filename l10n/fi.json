@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Tätä ei voi toistaa: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Tätä ei voi toistaa: {err}. 1 näyttää sen tekstinä."
-  },
-  "media.continuing": {
-    "message": "Jatketaan kohdasta {time}"
-  },
   "media.no_lyrics": {
     "message": "Ei sanoituksia"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Lähetetty {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Tätä PDF-tiedostoa ei voi näyttää: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Ladataan..."
-  },
-  "viewer.pdf.page": {
-    "message": "Sivu {page}/{pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Tätä kuvaa ei voi näyttää; 1 näyttää sen tekstinä."

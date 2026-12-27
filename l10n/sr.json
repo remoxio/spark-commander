@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Ово не може да се репродукује: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Ово не може да се репродукује: {err}. Тастер 1 га приказује као текст."
-  },
-  "media.continuing": {
-    "message": "Наставља се од {time}"
-  },
   "media.no_lyrics": {
     "message": "Нема текста песме"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Отпремљено: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Овај PDF не може да се прикаже: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Учитавање..."
-  },
-  "viewer.pdf.page": {
-    "message": "Страница {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Ова слика не може да се прикаже; тастер 1 је приказује као текст."

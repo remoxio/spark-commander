@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "No es pot reproduir: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "No es pot reproduir: {err}. Amb 1 es mostra com a text."
-  },
-  "media.continuing": {
-    "message": "Continua a {time}"
-  },
   "media.no_lyrics": {
     "message": "Sense lletra"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "S’ha pujat {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Aquest PDF no es pot mostrar: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "S’està carregant..."
-  },
-  "viewer.pdf.page": {
-    "message": "Pàgina {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Aquesta imatge no es pot mostrar; amb 1 es mostra com a text."

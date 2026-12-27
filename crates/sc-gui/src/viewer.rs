@@ -1,7 +1,7 @@
 pub mod compare_view;
-pub mod media_view;
-pub mod pdf_view;
 pub mod quick_view;
+
+pub use file_viewer_gpui::{media_view, pdf_view};
 
 use std::cell::{Cell, RefCell};
 use std::io;

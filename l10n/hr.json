@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Ovo se ne može reproducirati: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Ovo se ne može reproducirati: {err}. Tipka 1 prikazuje sadržaj kao tekst."
-  },
-  "media.continuing": {
-    "message": "Nastavak od {time}"
-  },
   "media.no_lyrics": {
     "message": "Nema teksta pjesme"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Preneseno: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Ovaj se PDF ne može prikazati: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Učitavanje..."
-  },
-  "viewer.pdf.page": {
-    "message": "Stranica {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Ova se slika ne može prikazati; tipka 1 prikazuje je kao tekst."

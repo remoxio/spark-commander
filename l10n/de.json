@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Kann nicht abgespielt werden: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Kann nicht abgespielt werden: {err}. 1 zeigt es als Text."
-  },
-  "media.continuing": {
-    "message": "Weiter bei {time}"
-  },
   "media.no_lyrics": {
     "message": "Kein Liedtext"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} hochgeladen"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Dieses PDF kann nicht angezeigt werden: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Wird geladen..."
-  },
-  "viewer.pdf.page": {
-    "message": "Seite {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Dieses Bild kann nicht angezeigt werden; 1 zeigt es als Text."

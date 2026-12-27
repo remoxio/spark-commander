@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Nie można tego odtworzyć: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Nie można tego odtworzyć: {err}. Klawisz 1 pokaże to jako tekst."
-  },
-  "media.continuing": {
-    "message": "Kontynuacja od {time}"
-  },
   "media.no_lyrics": {
     "message": "Brak tekstu"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Wysłano {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Nie można pokazać tego pliku PDF: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Wczytywanie..."
-  },
-  "viewer.pdf.page": {
-    "message": "Strona {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Nie można pokazać tego obrazu; klawisz 1 pokaże go jako tekst."

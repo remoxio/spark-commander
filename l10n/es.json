@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "No se puede reproducir: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "No se puede reproducir: {err}. 1 lo muestra como texto."
-  },
-  "media.continuing": {
-    "message": "Continuando en {time}"
-  },
   "media.no_lyrics": {
     "message": "Sin letra"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Se ha subido {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "No se puede mostrar este PDF: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Cargando..."
-  },
-  "viewer.pdf.page": {
-    "message": "Página {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "No se puede mostrar esta imagen; 1 la muestra como texto."

@@ -2309,7 +2309,7 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 [[package]]
 name = "file-icons"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/remoxio-shared?rev=f58df1ef841c628b69f0d008603419cd07e9c541#f58df1ef841c628b69f0d008603419cd07e9c541"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
 dependencies = [
  "serde_json",
 ]
@@ -2317,7 +2317,7 @@ dependencies = [
 [[package]]
 name = "file-viewer"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/remoxio-shared?rev=f58df1ef841c628b69f0d008603419cd07e9c541#f58df1ef841c628b69f0d008603419cd07e9c541"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
 dependencies = [
  "base64 0.22.1",
  "dirs 6.0.0",
@@ -2340,6 +2340,17 @@ dependencies = [
  "serde",
  "serde_json",
  "windows 0.62.2",
+]
+
+[[package]]
+name = "file-viewer-gpui"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
+dependencies = [
+ "file-viewer",
+ "futures",
+ "gpui-kit",
+ "image",
 ]
 
 [[package]]
@@ -7980,6 +7991,7 @@ version = "1.1.1"
 dependencies = [
  "alacritty_terminal",
  "block2 0.6.2",
+ "file-viewer-gpui",
  "futures",
  "gpui-kit",
  "gpui-look",

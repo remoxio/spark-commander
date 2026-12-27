@@ -14,9 +14,10 @@ sc-core = { path = "crates/sc-core" }
 # The desktop's look, and it on GPUI Kit.
 desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "305ae033b68a4b8e59d6fe684469674791d8b9c7" }
 gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "305ae033b68a4b8e59d6fe684469674791d8b9c7" }
-# File icons (the Material Icon Theme) and the viewer, shared with Sirona Mail.
-file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "f58df1ef841c628b69f0d008603419cd07e9c541" }
-file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "f58df1ef841c628b69f0d008603419cd07e9c541" }
+# File icons (the Material Icon Theme), the viewer and its PDF and media views, shared with Sirona Mail.
+file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
+file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
+file-viewer-gpui = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 
 # GPUI Kit and GPUI's Linux backend with Spark Commander's patches, from gpui-helper (its README
 # lists them, and how a .cargo/config.toml points these at a checkout beside this one).

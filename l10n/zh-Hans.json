@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "无法播放：{err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "无法播放：{err}。按 1 以文本形式显示。"
-  },
-  "media.continuing": {
-    "message": "从 {time} 继续播放"
-  },
   "media.no_lyrics": {
     "message": "没有歌词"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "已上传 {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "无法显示此 PDF：{err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "正在加载..."
-  },
-  "viewer.pdf.page": {
-    "message": "第 {page} / {pages} 页"
   },
   "viewer.picture.cannot_show": {
     "message": "无法显示此图片；按 1 以文本形式显示。"

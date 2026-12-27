@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Tega ni mogoče predvajati: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Tega ni mogoče predvajati: {err}. Tipka 1 to prikaže kot besedilo."
-  },
-  "media.continuing": {
-    "message": "Nadaljevanje pri {time}"
-  },
   "media.no_lyrics": {
     "message": "Ni besedila"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Naloženo: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Tega PDF-ja ni mogoče prikazati: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Nalaganje..."
-  },
-  "viewer.pdf.page": {
-    "message": "Stran {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Te slike ni mogoče prikazati; tipka 1 jo prikaže kot besedilo."

@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Negalima paleisti: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Negalima paleisti: {err}. Klavišas 1 parodo kaip tekstą."
-  },
-  "media.continuing": {
-    "message": "Tęsiama nuo {time}"
-  },
   "media.no_lyrics": {
     "message": "Dainos žodžių nėra"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Įkelta: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Šio PDF negalima parodyti: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Įkeliama..."
-  },
-  "viewer.pdf.page": {
-    "message": "Psl. {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Šio paveikslėlio negalima parodyti; 1 parodo jį kaip tekstą."

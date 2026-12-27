@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Seda ei saa esitada: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Seda ei saa esitada: {err}. 1 näitab seda tekstina."
-  },
-  "media.continuing": {
-    "message": "Jätkub kohalt {time}"
-  },
   "media.no_lyrics": {
     "message": "Laulusõnu pole"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} üles laaditud"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Seda PDF-i ei saa näidata: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Laadimine..."
-  },
-  "viewer.pdf.page": {
-    "message": "Lk {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Seda pilti ei saa näidata; 1 näitab seda tekstina."

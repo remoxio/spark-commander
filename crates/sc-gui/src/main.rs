@@ -583,10 +583,8 @@ fn unsaved_editor(cx: &mut App) -> Option<(AnyWindowHandle, Entity<editor::TextE
     })
 }
 
-/// The setting, for windows that render while the main window updates.
-struct ShowMinimap(bool);
-
-impl Global for ShowMinimap {}
+/// The setting, for windows that render while the main window updates; the PDF view reads it too.
+use file_viewer_gpui::ShowMinimap;
 
 /// Whether the Viewer and the Editor show their minimap.
 fn minimap_shown(cx: &App) -> bool {

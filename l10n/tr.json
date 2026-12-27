@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Bu oynatılamıyor: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Bu oynatılamıyor: {err}. 1 tuşu metin olarak gösterir."
-  },
-  "media.continuing": {
-    "message": "{time} konumundan devam ediliyor"
-  },
   "media.no_lyrics": {
     "message": "Şarkı sözü yok"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} karşıya yüklendi"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Bu PDF gösterilemiyor: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Yükleniyor..."
-  },
-  "viewer.pdf.page": {
-    "message": "Sayfa {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Bu resim gösterilemiyor; 1 tuşu metin olarak gösterir."

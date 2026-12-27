@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Това не може да се възпроизведе: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Това не може да се възпроизведе: {err}. 1 го показва като текст."
-  },
-  "media.continuing": {
-    "message": "Продължава от {time}"
-  },
   "media.no_lyrics": {
     "message": "Няма текст"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "Качен: {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Този PDF не може да се покаже: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Зареждане..."
-  },
-  "viewer.pdf.page": {
-    "message": "Страница {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Това изображение не може да се покаже; 1 го показва като текст."

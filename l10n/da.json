@@ -2258,12 +2258,6 @@
   "media.cannot_play": {
     "message": "Dette kan ikke afspilles: {err}"
   },
-  "media.cannot_play_as_text": {
-    "message": "Dette kan ikke afspilles: {err}. 1 viser det som tekst."
-  },
-  "media.continuing": {
-    "message": "Fortsætter ved {time}"
-  },
   "media.no_lyrics": {
     "message": "Ingen sangtekst"
   },
@@ -5287,15 +5281,6 @@
   },
   "viewer.origin.uploaded": {
     "message": "{path} er uploadet"
-  },
-  "viewer.pdf.cannot_show": {
-    "message": "Denne PDF kan ikke vises: {err}"
-  },
-  "viewer.pdf.loading": {
-    "message": "Indlæser..."
-  },
-  "viewer.pdf.page": {
-    "message": "Side {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "message": "Dette billede kan ikke vises; 1 viser det som tekst."

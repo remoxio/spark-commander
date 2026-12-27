@@ -3011,14 +3011,6 @@
     "description": "Video or sound in the viewer, over the picture; err = why, often from libmpv.",
     "message": "This cannot be played: {err}"
   },
-  "media.cannot_play_as_text": {
-    "description": "Video or sound in the viewer, in place of the player; err = why, often from libmpv. 1 is the key that switches the viewer to plain text.",
-    "message": "This cannot be played: {err}. 1 shows it as text."
-  },
-  "media.continuing": {
-    "description": "Video in the viewer, a badge for a few seconds when it goes on where it was left; time = the position, e.g. 1:02:05.",
-    "message": "Continuing at {time}"
-  },
   "media.no_lyrics": {
     "description": "Music in the viewer: in the empty box where a song's words (lyrics) would be shown, when it has none.",
     "message": "No lyrics"
@@ -7050,18 +7042,6 @@
   "viewer.origin.uploaded": {
     "description": "Notification after an edited file went back to its server; path = the file on the server, e.g. /var/www/index.html.",
     "message": "Uploaded {path}"
-  },
-  "viewer.pdf.cannot_show": {
-    "description": "Viewer, in place of a PDF; err = why, from PDFium or the system.",
-    "message": "This PDF cannot be shown: {err}"
-  },
-  "viewer.pdf.loading": {
-    "description": "Viewer's status bar while a PDF opens.",
-    "message": "Loading..."
-  },
-  "viewer.pdf.page": {
-    "description": "Viewer's status bar for a PDF; page = the page at the top, pages = how many there are, e.g. Page 3 / 12. Keep it short.",
-    "message": "Page {page} / {pages}"
   },
   "viewer.picture.cannot_show": {
     "description": "Viewer, in place of a picture it cannot draw. 1 is the key that switches the viewer to plain text.",
