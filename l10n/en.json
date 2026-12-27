@@ -3015,37 +3015,9 @@
     "description": "Video or sound in the viewer, in place of the player; err = why, often from libmpv. 1 is the key that switches the viewer to plain text.",
     "message": "This cannot be played: {err}. 1 shows it as text."
   },
-  "media.channels.many": {
-    "description": "A song's format in the viewer, beside its codec and sample rate; count = its channels, 3 or more (5.1 sound is 6).",
-    "message": "{count} channels"
-  },
-  "media.channels.mono": {
-    "description": "A song's format in the viewer, beside its codec and sample rate: one channel.",
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "description": "A song's format in the viewer, beside its codec and sample rate: two channels.",
-    "message": "stereo"
-  },
   "media.continuing": {
     "description": "Video in the viewer, a badge for a few seconds when it goes on where it was left; time = the position, e.g. 1:02:05.",
     "message": "Continuing at {time}"
-  },
-  "media.error.missing": {
-    "description": "Why video or sound cannot play; Settings > Add-ons is the Settings dialog's page, use their translated names; script = a build script's name, e.g. build.sh.",
-    "message": "libmpv is missing: Settings > Add-ons downloads it (a source build: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "description": "Why video or sound cannot play.",
-    "message": "libmpv could not start"
-  },
-  "media.error.too_long": {
-    "description": "Why a HEIC/AVIF picture or a video's frame could not be drawn; path = the file, e.g. /home/anna/IMG_0001.heic.",
-    "message": "{path}: mpv took too long"
-  },
-  "media.error.unsupported_system": {
-    "description": "Why video cannot play on another system; starts lowercase.",
-    "message": "video is played only on Linux, macOS and Windows yet"
   },
   "media.no_lyrics": {
     "description": "Music in the viewer: in the empty box where a song's words (lyrics) would be shown, when it has none.",
@@ -6903,57 +6875,9 @@
     "description": "Viewer, a badge for a few seconds when a book opens where it was left; percent = how far in, e.g. 38%.",
     "message": "Continuing at {percent}"
   },
-  "viewer.book.error.compression": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. compression = the format's number, e.g. 17480.",
-    "message": "compressed in a way not read yet ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase.",
-    "message": "a damaged book"
-  },
-  "viewer.book.error.damaged_zip": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. An EPUB is a zip file.",
-    "message": "a damaged zip"
-  },
-  "viewer.book.error.drm": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. Kindle is Amazon's reader: not translated.",
-    "message": "DRM-protected: only Kindle can read it"
-  },
-  "viewer.book.error.huffman": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. HUFF/CDIC is the format's name.",
-    "message": "compressed as Amazon's own books are (HUFF/CDIC), which is not read yet"
-  },
-  "viewer.book.error.missing_part": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. name = a file inside the EPUB, e.g. OEBPS/chapter1.xhtml.",
-    "message": "{name} is not in the book"
-  },
-  "viewer.book.error.no_package": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. The package file is the EPUB's list of contents (content.opf).",
-    "message": "no package file in the book"
-  },
-  "viewer.book.error.no_text": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase.",
-    "message": "the book has no text"
-  },
-  "viewer.book.error.not_zip": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. An EPUB is a zip file.",
-    "message": "not a zip: a damaged or a DRM-protected book?"
-  },
-  "viewer.book.error.too_big": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. Its parts unpack to more than the viewer takes; megabytes = the limit, e.g. 256.",
-    "message": "over {megabytes} MB unpacked"
-  },
-  "viewer.book.error.zip_method": {
-    "description": "Viewer: why a book cannot be read, shown after \"This book cannot be read:\"; starts lowercase. name = a file inside the EPUB, e.g. OEBPS/chapter1.xhtml; method = the zip compression's number, e.g. 14.",
-    "message": "{name}: compressed as zip cannot read here ({method})"
-  },
   "viewer.cannot_show": {
     "description": "Quick View, when the file under the other panel's cursor cannot be opened; err = the system's reason.",
     "message": "Cannot show it: {err}"
-  },
-  "viewer.convert.failed": {
-    "description": "Viewer, why an office document is not shown; tool = the converter, e.g. WordCraft; status = the program's exit status in the system's words, e.g. exit status: 1.",
-    "message": "{tool} could not convert it ({status})"
   },
   "viewer.converting": {
     "description": "Viewer, while an office document is turned into PDF; tool = the converter, e.g. WordCraft.",
@@ -6963,93 +6887,9 @@
     "description": "Viewer, notification on Copy; megabytes = the limit, e.g. 64.",
     "message": "Selections over {megabytes} MB are not copied."
   },
-  "viewer.encoding.cp1250": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Eastern Europe (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Cyrillic Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Western Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Greek (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Turkish (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Hebrew (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Arabic (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Baltic (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Vietnamese (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Cyrillic KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "DOS Central Europe (852)"
-  },
-  "viewer.encoding.cp866": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "DOS Cyrillic (866)"
-  },
-  "viewer.encoding.cp874": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Japanese (932)"
-  },
-  "viewer.encoding.cp936": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Chinese Main Land (936)"
-  },
-  "viewer.encoding.cp949": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Korean (949)"
-  },
-  "viewer.encoding.cp950": {
-    "description": "Viewer › Encoding menu: a code page, as Total Commander's Lister names it; keep the number in brackets.",
-    "message": "Chinese Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "description": "Viewer › Find, notification; text = what was searched for.",
     "message": "Not found: {text}"
-  },
-  "viewer.find.not_hex": {
-    "description": "Viewer › Find with Hex on, when the text is not hexadecimal bytes; text = what was typed, e.g. 4G 1F.",
-    "message": "Not a hex string: {text}"
-  },
-  "viewer.find.nothing": {
-    "description": "Viewer › Find, when the search text is empty.",
-    "message": "Nothing to find."
   },
   "viewer.find.save_failed": {
     "description": "Viewer › Find, notification when the search history cannot be written; err = the system's reason.",
@@ -7194,38 +7034,6 @@
   "viewer.menu.wrap": {
     "description": "Viewer (F3) menu bar, Options, a check item; columns = the line length set in Settings, e.g. 80.",
     "message": "Wrap text ({columns, plural, one {# column} other {# columns}})"
-  },
-  "viewer.mode.binary": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode and its code page; page = the code page's number, e.g. 1250. Keep it short.",
-    "message": "Binary · {page}"
-  },
-  "viewer.mode.book": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode. Keep it short.",
-    "message": "Book"
-  },
-  "viewer.mode.hex": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode and its code page; page = the code page's number, e.g. 1250. Keep it short.",
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode. Keep it short.",
-    "message": "HTML text"
-  },
-  "viewer.mode.image": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode. Keep it short.",
-    "message": "Image"
-  },
-  "viewer.mode.multimedia": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode. Keep it short.",
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "description": "Viewer's status bar: an office document shown as PDF; tool = the converter, e.g. WordCraft.",
-    "message": "PDF by {tool}"
-  },
-  "viewer.mode.text": {
-    "description": "Viewer's status bar (and scmd's): the viewing mode and its code page; page = the code page's number, e.g. 1250. Keep it short.",
-    "message": "Text · {page}"
   },
   "viewer.origin.not_editable": {
     "description": "Error on F4 Edit of a file inside an archive that cannot be updated; starts lowercase, it follows the file's name.",

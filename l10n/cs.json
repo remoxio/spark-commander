@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Nelze přehrát: {err}. Klávesa 1 to zobrazí jako text."
   },
-  "media.channels.many": {
-    "message": "{count} kanálů"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Pokračování od {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv chybí: stáhnete ho v Nastavení > Doplňky (při sestavení ze zdrojů: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv se nepodařilo spustit"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv trvalo příliš dlouho"
-  },
-  "media.error.unsupported_system": {
-    "message": "video se zatím přehrává jen v systémech Linux, macOS a Windows"
   },
   "media.no_lyrics": {
     "message": "Žádný text písně"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Pokračování od {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "komprimováno způsobem, který zatím není podporován ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "poškozená kniha"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "poškozený zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "chráněno DRM: přečte ji jen Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "komprimováno jako vlastní knihy Amazonu (HUFF/CDIC), což zatím není podporováno"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} v knize není"
-  },
-  "viewer.book.error.no_package": {
-    "message": "kniha neobsahuje soubor balíčku"
-  },
-  "viewer.book.error.no_text": {
-    "message": "kniha neobsahuje text"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "není to zip: poškozená kniha, nebo kniha chráněná DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "po rozbalení přes {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: komprimováno metodou zip, kterou zde nelze přečíst ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Nelze zobrazit: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} nedokázal dokument převést ({status})"
   },
   "viewer.converting": {
     "message": "Převod pomocí {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Výběry nad {megabytes} MB se nekopírují."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Střední Evropa (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cyrilice Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Západní Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Řečtina (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turečtina (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hebrejština (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabština (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltské jazyky (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamština (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cyrilice KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Střední Evropa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Cyrilice (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thajština (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japonština (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Čínština – pevnina (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korejština (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Čínština – Tchaj-wan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Nenalezeno: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Není hexadecimální řetězec: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Není co hledat."
   },
   "viewer.find.save_failed": {
     "message": "Historii hledání nelze uložit: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Zalamovat text ({columns, plural, one {# sloupec} few {# sloupce} other {# sloupců}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binárně · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Kniha"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Text HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Obrázek"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimédia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF pomocí {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Text · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "upravovat lze jen soubory v archivech 7z, zip, jar a tar"

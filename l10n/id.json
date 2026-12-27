@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Tidak dapat diputar: {err}. 1 menampilkannya sebagai teks."
   },
-  "media.channels.many": {
-    "message": "{count} kanal"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Melanjutkan dari {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv tidak ada: Pengaturan > Pengaya mengunduhnya (build dari sumber: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv tidak dapat dimulai"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv terlalu lama"
-  },
-  "media.error.unsupported_system": {
-    "message": "untuk saat ini video hanya dapat diputar di Linux, macOS, dan Windows"
   },
   "media.no_lyrics": {
     "message": "Tidak ada lirik"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Melanjutkan dari {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "dikompresi dengan cara yang belum dapat dibaca ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "buku rusak"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "zip rusak"
-  },
-  "viewer.book.error.drm": {
-    "message": "dilindungi DRM: hanya Kindle yang dapat membacanya"
-  },
-  "viewer.book.error.huffman": {
-    "message": "dikompresi seperti buku milik Amazon sendiri (HUFF/CDIC), yang belum dapat dibaca"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} tidak ada di dalam buku"
-  },
-  "viewer.book.error.no_package": {
-    "message": "tidak ada berkas paket di dalam buku"
-  },
-  "viewer.book.error.no_text": {
-    "message": "buku ini tidak berisi teks"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "bukan zip: buku rusak atau dilindungi DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "lebih dari {megabytes} MB setelah diekstrak"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: dikompresi dengan cara zip yang tidak dapat dibaca di sini ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Tidak dapat menampilkannya: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} tidak dapat mengonversinya ({status})"
   },
   "viewer.converting": {
     "message": "Mengonversi dengan {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Pilihan lebih dari {megabytes} MB tidak disalin."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Eropa Timur (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Sirilik Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Latin1 Barat (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Yunani (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turki (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Ibrani (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arab (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltik (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnam (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Sirilik KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Eropa Tengah (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Sirilik (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Jepang (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Tionghoa Daratan (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korea (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Tionghoa Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Tidak ditemukan: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Bukan string heksa: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Tidak ada yang dicari."
   },
   "viewer.find.save_failed": {
     "message": "Tidak dapat menyimpan pencarian: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Bungkus teks ({columns, plural, other {# kolom}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Biner · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Buku"
-  },
-  "viewer.mode.hex": {
-    "message": "Heksa · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Teks HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Gambar"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF oleh {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Teks · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "hanya berkas di dalam arsip 7z, zip, jar, dan tar yang dapat diedit"

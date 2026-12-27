@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Dit kan niet worden afgespeeld: {err}. 1 toont het als tekst."
   },
-  "media.channels.many": {
-    "message": "{count} kanalen"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Verder bij {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv ontbreekt: Instellingen > Add-ons downloadt het (een build vanuit de broncode: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv kon niet starten"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv deed er te lang over"
-  },
-  "media.error.unsupported_system": {
-    "message": "video wordt voorlopig alleen afgespeeld op Linux, macOS en Windows"
   },
   "media.no_lyrics": {
     "message": "Geen songtekst"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Verder bij {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "gecomprimeerd op een manier die nog niet wordt gelezen ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "een beschadigd boek"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "een beschadigde zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "beveiligd met DRM: alleen Kindle kan het lezen"
-  },
-  "viewer.book.error.huffman": {
-    "message": "gecomprimeerd zoals Amazons eigen boeken (HUFF/CDIC), wat nog niet wordt gelezen"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} staat niet in het boek"
-  },
-  "viewer.book.error.no_package": {
-    "message": "geen pakketbestand in het boek"
-  },
-  "viewer.book.error.no_text": {
-    "message": "het boek heeft geen tekst"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "geen zip: een beschadigd of met DRM beveiligd boek?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "uitgepakt groter dan {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: gecomprimeerd op een manier die zip hier niet kan lezen ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Kan het niet tonen: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} kon het niet converteren ({status})"
   },
   "viewer.converting": {
     "message": "Converteren met {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Selecties groter dan {megabytes} MB worden niet gekopieerd."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Oost-Europees (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cyrillisch Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "West-Europees Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Grieks (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turks (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hebreeuws (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabisch (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltisch (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamees (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cyrillisch KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Centraal-Europees (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Cyrillisch (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japans (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Chinees vasteland (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Koreaans (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Chinees Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Niet gevonden: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Geen hexadecimale reeks: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Niets om te zoeken."
   },
   "viewer.find.save_failed": {
     "message": "Kan de zoekopdrachten niet opslaan: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Tekstterugloop ({columns, plural, one {# kolom} other {# kolommen}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binair · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Boek"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML-tekst"
-  },
-  "viewer.mode.image": {
-    "message": "Afbeelding"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF door {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Tekst · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "alleen bestanden in 7z-, zip-, jar- en tar-archieven kunnen worden bewerkt"

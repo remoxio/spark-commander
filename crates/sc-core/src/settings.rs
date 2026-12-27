@@ -285,54 +285,7 @@ impl Default for EditorSettings {
     }
 }
 
-/// Lister's: what F3 shows a file as at first.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum StartMode {
-    Text,
-    Binary,
-    Hex,
-    #[default]
-    Auto,
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum StartFont {
-    Ansi,
-    Ascii,
-    Variable,
-    #[default]
-    Auto,
-}
-
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ViewerSettings {
-    pub start: StartMode,
-    pub font: StartFont,
-    pub wrap: bool,
-    /// Characters a row of wrapped text, and of Binary.
-    pub text_width: usize,
-    pub binary_width: usize,
-    /// Beside the Viewer and the Editor.
-    pub minimap: bool,
-    /// Code in its language's colours (`viewer::source`).
-    pub syntax: bool,
-}
-
-/// Lister's defaults.
-impl Default for ViewerSettings {
-    fn default() -> Self {
-        Self {
-            start: StartMode::Auto,
-            font: StartFont::Auto,
-            wrap: true,
-            text_width: 81,
-            binary_width: 75,
-            minimap: true,
-            syntax: true,
-        }
-    }
-}
+pub use file_viewer::{StartFont, StartMode, ViewerSettings};
 
 /// The settings dialog's pages.
 pub const PAGES: &[&str] = &["Layout", "Toolbar", "Display", "Font", "Date", "Language", "Edit/View", "Terminal", "Operations", "Profile", "Add-ons"];
@@ -396,6 +349,7 @@ impl Settings {
         crate::ops::set_download_limit(self.queue.download_limit_kb.saturating_mul(1024));
         crate::ops::set_copy_limit(self.queue.copy_limit_kb.saturating_mul(1024));
         crate::l10n::set_language(self.language.as_deref());
+        crate::viewer::init();
     }
 
     /// On the first start, the bookmarks it starts with.

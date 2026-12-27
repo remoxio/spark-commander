@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Tega ni mogoče predvajati: {err}. Tipka 1 to prikaže kot besedilo."
   },
-  "media.channels.many": {
-    "message": "kanali: {count}"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Nadaljevanje pri {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv manjka: prenesete ga v Nastavitve > Dodatki (gradnja iz izvorne kode: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv se ni mogel zagnati"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv je potreboval predolgo"
-  },
-  "media.error.unsupported_system": {
-    "message": "video se zaenkrat predvaja le v sistemih Linux, macOS in Windows"
   },
   "media.no_lyrics": {
     "message": "Ni besedila"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Nadaljevanje pri {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "stisnjena na način, ki se še ne bere ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "poškodovana knjiga"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "poškodovan zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "zaščitena z DRM: brati jo je mogoče le v Kindlu"
-  },
-  "viewer.book.error.huffman": {
-    "message": "stisnjena kot Amazonove lastne knjige (HUFF/CDIC), kar se še ne bere"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} ni v knjigi"
-  },
-  "viewer.book.error.no_package": {
-    "message": "v knjigi ni datoteke paketa"
-  },
-  "viewer.book.error.no_text": {
-    "message": "knjiga nima besedila"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "ni zip: poškodovana ali z DRM zaščitena knjiga?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "razpakirano več kot {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: stisnjeno z načinom zip, ki ga tukaj ni mogoče brati ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Ni mogoče prikazati: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} ga ni mogel pretvoriti ({status})"
   },
   "viewer.converting": {
     "message": "Pretvarjanje s programom {tool} …"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Izbori, večji od {megabytes} MB, se ne kopirajo."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Vzhodna Evropa (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cirilica Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Zahodna Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Grščina (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turščina (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hebrejščina (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabščina (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltski jeziki (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamščina (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cirilica KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Srednja Evropa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS cirilica (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Tajščina (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japonščina (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Kitajščina, celinska (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korejščina (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Kitajščina, Tajvan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Ni najdeno: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Ni šestnajstiški niz: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Ničesar ni za iskanje."
   },
   "viewer.find.save_failed": {
     "message": "Iskanj ni bilo mogoče shraniti: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Prelomi besedilo ({columns, plural, one {# stolpec} two {# stolpca} few {# stolpci} other {# stolpcev}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binarno · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Knjiga"
-  },
-  "viewer.mode.hex": {
-    "message": "Šestnajstiško · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Besedilo HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Slika"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Večpredstavnost"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF s programom {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Besedilo · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "urejati je mogoče le datoteke v arhivih 7z, zip, jar in tar"

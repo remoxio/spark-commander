@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Šo nevar atskaņot: {err}. Taustiņš 1 to parāda kā tekstu."
   },
-  "media.channels.many": {
-    "message": "kanāli: {count}"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Turpina no {time}"
-  },
-  "media.error.missing": {
-    "message": "Trūkst libmpv: to var lejupielādēt sadaļā Iestatījumi > Papildinājumi (būvējot no pirmkoda: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv neizdevās palaist"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv strādāja pārāk ilgi"
-  },
-  "media.error.unsupported_system": {
-    "message": "video pagaidām tiek atskaņots tikai Linux, macOS un Windows sistēmās"
   },
   "media.no_lyrics": {
     "message": "Nav dziesmas vārdu"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Turpina no {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "saspiesta vēl neatbalstītā veidā ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "bojāta grāmata"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "bojāts zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "aizsargāta ar DRM: to var lasīt tikai Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "saspiesta tāpat kā Amazon grāmatas (HUFF/CDIC), kas vēl netiek atbalstīts"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "grāmatā nav {name}"
-  },
-  "viewer.book.error.no_package": {
-    "message": "grāmatā nav pakotnes faila"
-  },
-  "viewer.book.error.no_text": {
-    "message": "grāmatā nav teksta"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "nav zip: bojāta vai ar DRM aizsargāta grāmata?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "atarhivēts pārsniedz {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: saspiests veidā, ko šeit nevar nolasīt ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Nevar parādīt: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} nevarēja to pārveidot ({status})"
   },
   "viewer.converting": {
     "message": "Pārveido ar {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Atlases, kas lielākas par {megabytes} MB, netiek kopētas."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Austrumeiropas (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kirilica Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Rietumu Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Grieķu (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turku (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Ivrits (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arābu (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltijas (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vjetnamiešu (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kirilica KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Centrāleiropas (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS kirilica (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Taju (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japāņu (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Ķīniešu, kontinentālā (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korejiešu (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Ķīniešu, Taivāna (950)"
-  },
   "viewer.find.not_found": {
     "message": "Nav atrasts: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Nav heksadecimāla virkne: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Nav ko meklēt."
   },
   "viewer.find.save_failed": {
     "message": "Neizdevās saglabāt meklējumus: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Aplauzt tekstu ({columns, plural, zero {# kolonnu} one {# kolonna} other {# kolonnas}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binārs · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Grāmata"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML teksts"
-  },
-  "viewer.mode.image": {
-    "message": "Attēls"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multivide"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF, izmantojot {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Teksts · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "rediģēt var tikai failus 7z, zip, jar un tar arhīvos"

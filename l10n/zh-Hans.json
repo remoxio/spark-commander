@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "无法播放：{err}。按 1 以文本形式显示。"
   },
-  "media.channels.many": {
-    "message": "{count} 声道"
-  },
-  "media.channels.mono": {
-    "message": "单声道"
-  },
-  "media.channels.stereo": {
-    "message": "立体声"
-  },
   "media.continuing": {
     "message": "从 {time} 继续播放"
-  },
-  "media.error.missing": {
-    "message": "缺少 libmpv：可在“设置 > 附加组件”中下载（源码构建：vendor/mpv/{script}）"
-  },
-  "media.error.not_started": {
-    "message": "libmpv 无法启动"
-  },
-  "media.error.too_long": {
-    "message": "{path}：mpv 耗时过长"
-  },
-  "media.error.unsupported_system": {
-    "message": "目前仅在 Linux、macOS 和 Windows 上支持播放视频"
   },
   "media.no_lyrics": {
     "message": "没有歌词"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "从 {percent} 处继续"
   },
-  "viewer.book.error.compression": {
-    "message": "使用了暂不支持的压缩方式（{compression}）"
-  },
-  "viewer.book.error.damaged": {
-    "message": "书籍已损坏"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "zip 已损坏"
-  },
-  "viewer.book.error.drm": {
-    "message": "受 DRM 保护：只能用 Kindle 阅读"
-  },
-  "viewer.book.error.huffman": {
-    "message": "使用了亚马逊自有书籍的压缩方式（HUFF/CDIC），暂不支持"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "书中没有 {name}"
-  },
-  "viewer.book.error.no_package": {
-    "message": "书中没有包文件"
-  },
-  "viewer.book.error.no_text": {
-    "message": "书中没有文本"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "不是 zip 文件：书籍可能已损坏或受 DRM 保护？"
-  },
-  "viewer.book.error.too_big": {
-    "message": "解压后超过 {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}：使用了此处无法读取的 zip 压缩方式（{method}）"
-  },
   "viewer.cannot_show": {
     "message": "无法显示：{err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} 无法转换（{status}）"
   },
   "viewer.converting": {
     "message": "正在使用 {tool} 转换…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "超过 {megabytes} MB 的选定内容不会被复制。"
   },
-  "viewer.encoding.cp1250": {
-    "message": "中欧（1250）"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "西里尔文 Windows（1251）"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "西欧 Latin1（1252）"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "希腊文（1253）"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "土耳其文（1254）"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "希伯来文（1255）"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "阿拉伯文（1256）"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "波罗的海文（1257）"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "越南文（1258）"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "西里尔文 KOI8-R（20866）"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-美国（437）"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1（850）"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS 中欧（852）"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS 西里尔文（866）"
-  },
-  "viewer.encoding.cp874": {
-    "message": "泰文（874）"
-  },
-  "viewer.encoding.cp932": {
-    "message": "日文（932）"
-  },
-  "viewer.encoding.cp936": {
-    "message": "简体中文（936）"
-  },
-  "viewer.encoding.cp949": {
-    "message": "韩文（949）"
-  },
-  "viewer.encoding.cp950": {
-    "message": "繁体中文（950）"
-  },
   "viewer.find.not_found": {
     "message": "未找到：{text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "不是十六进制字符串：{text}"
-  },
-  "viewer.find.nothing": {
-    "message": "没有要查找的内容。"
   },
   "viewer.find.save_failed": {
     "message": "无法保存搜索记录：{err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "自动换行（{columns, plural, other {# 列}}）"
-  },
-  "viewer.mode.binary": {
-    "message": "二进制 · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "电子书"
-  },
-  "viewer.mode.hex": {
-    "message": "十六进制 · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML 文本"
-  },
-  "viewer.mode.image": {
-    "message": "图像"
-  },
-  "viewer.mode.multimedia": {
-    "message": "多媒体"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF（由 {tool} 转换）"
-  },
-  "viewer.mode.text": {
-    "message": "文本 · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "只能编辑 7z、zip、jar 和 tar 压缩包中的文件"

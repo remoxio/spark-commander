@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "재생할 수 없습니다: {err}. 1을 누르면 텍스트로 표시합니다."
   },
-  "media.channels.many": {
-    "message": "{count}채널"
-  },
-  "media.channels.mono": {
-    "message": "모노"
-  },
-  "media.channels.stereo": {
-    "message": "스테레오"
-  },
   "media.continuing": {
     "message": "{time}부터 이어서 재생"
-  },
-  "media.error.missing": {
-    "message": "libmpv가 없습니다: 설정 > 추가 기능에서 다운로드하세요(소스 빌드: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv를 시작할 수 없습니다"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv가 너무 오래 걸렸습니다"
-  },
-  "media.error.unsupported_system": {
-    "message": "동영상은 아직 Linux, macOS, Windows에서만 재생됩니다"
   },
   "media.no_lyrics": {
     "message": "가사 없음"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "{percent}부터 이어서 읽기"
   },
-  "viewer.book.error.compression": {
-    "message": "아직 읽을 수 없는 방식으로 압축됨({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "손상된 책"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "손상된 zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM으로 보호됨: Kindle에서만 읽을 수 있음"
-  },
-  "viewer.book.error.huffman": {
-    "message": "Amazon 전용 책 방식(HUFF/CDIC)으로 압축되어 아직 읽을 수 없음"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "책에 {name}이(가) 없음"
-  },
-  "viewer.book.error.no_package": {
-    "message": "책에 패키지 파일이 없음"
-  },
-  "viewer.book.error.no_text": {
-    "message": "책에 텍스트가 없음"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "zip이 아님: 손상되었거나 DRM으로 보호된 책일 수 있음"
-  },
-  "viewer.book.error.too_big": {
-    "message": "압축을 풀면 {megabytes}MB 초과"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: 여기서 읽을 수 없는 zip 압축 방식({method})"
-  },
   "viewer.cannot_show": {
     "message": "표시할 수 없습니다: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool}에서 변환하지 못했습니다({status})"
   },
   "viewer.converting": {
     "message": "{tool}(으)로 변환 중…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "{megabytes}MB를 넘는 선택 영역은 복사되지 않습니다."
   },
-  "viewer.encoding.cp1250": {
-    "message": "동유럽어(1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "키릴 자모 Windows(1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "서유럽어 Latin1(1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "그리스어(1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "터키어(1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "히브리어(1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "아랍어(1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "발트어(1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "베트남어(1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "키릴 자모 KOI8-R(20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA(437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1(850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS 중부 유럽어(852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS 키릴 자모(866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "태국어(874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "일본어(932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "중국어 간체(936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "한국어(949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "중국어 번체(950)"
-  },
   "viewer.find.not_found": {
     "message": "찾을 수 없음: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "16진수 문자열이 아님: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "찾을 내용이 없습니다."
   },
   "viewer.find.save_failed": {
     "message": "검색 기록을 저장하지 못했습니다: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "자동 줄 바꿈({columns, plural, other {#열}})"
-  },
-  "viewer.mode.binary": {
-    "message": "바이너리 · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "책"
-  },
-  "viewer.mode.hex": {
-    "message": "16진수 · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML 텍스트"
-  },
-  "viewer.mode.image": {
-    "message": "이미지"
-  },
-  "viewer.mode.multimedia": {
-    "message": "멀티미디어"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF({tool} 변환)"
-  },
-  "viewer.mode.text": {
-    "message": "텍스트 · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "7z, zip, jar, tar 압축 파일 안의 파일만 편집할 수 있음"

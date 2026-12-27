@@ -87,6 +87,7 @@ pub fn set_language(choice: Option<&str>) {
     let plurals = locale.and_then(|locale| PluralRules::try_new_cardinal(locale.into()).ok());
     let current = Current { tag, own: catalog(tag), english: catalog("en"), plurals };
     *CURRENT.write().unwrap() = Some(Arc::new(current));
+    file_viewer::l10n::set_language(tag);
 }
 
 fn current() -> Arc<Current> {

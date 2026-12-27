@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Tätä ei voi toistaa: {err}. 1 näyttää sen tekstinä."
   },
-  "media.channels.many": {
-    "message": "{count} kanavaa"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Jatketaan kohdasta {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv puuttuu: Asetukset > Lisäosat lataa sen (lähdekoodista käännetyssä: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv ei käynnistynyt"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv:ltä kesti liian kauan"
-  },
-  "media.error.unsupported_system": {
-    "message": "videota voi toistaa toistaiseksi vain Linuxissa, macOS:ssä ja Windowsissa"
   },
   "media.no_lyrics": {
     "message": "Ei sanoituksia"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Jatketaan kohdasta {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "pakattu tavalla, jota ei vielä osata lukea ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "vioittunut kirja"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "vioittunut zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM-suojattu: vain Kindle voi lukea sen"
-  },
-  "viewer.book.error.huffman": {
-    "message": "pakattu kuten Amazonin omat kirjat (HUFF/CDIC), mitä ei vielä osata lukea"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} ei ole kirjassa"
-  },
-  "viewer.book.error.no_package": {
-    "message": "kirjassa ei ole pakettitiedostoa"
-  },
-  "viewer.book.error.no_text": {
-    "message": "kirjassa ei ole tekstiä"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "ei zip: vioittunut tai DRM-suojattu kirja?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "purettuna yli {megabytes} Mt"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: pakattu tavalla, jota zip-lukija ei täällä osaa ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Ei voi näyttää: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} ei voinut muuntaa sitä ({status})"
   },
   "viewer.converting": {
     "message": "Muunnetaan työkalulla {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Yli {megabytes} Mt:n valintoja ei kopioida."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Itä-Eurooppa (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kyrillinen Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Länsi-Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Kreikka (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turkki (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Heprea (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabia (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltia (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnam (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kyrillinen KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Keski-Eurooppa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS kyrillinen (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japani (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Kiina, Manner-Kiina (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korea (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Kiina, Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Ei löytynyt: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Ei heksamerkkijono: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Ei mitään etsittävää."
   },
   "viewer.find.save_failed": {
     "message": "Hakuja ei voitu tallentaa: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Rivitä teksti ({columns, plural, one {# sarake} other {# saraketta}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binääri · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Kirja"
-  },
-  "viewer.mode.hex": {
-    "message": "Heksa · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML-teksti"
-  },
-  "viewer.mode.image": {
-    "message": "Kuva"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF ({tool})"
-  },
-  "viewer.mode.text": {
-    "message": "Teksti · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "vain 7z-, zip-, jar- ja tar-arkistoissa olevia tiedostoja voi muokata"

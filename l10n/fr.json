@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Lecture impossible : {err}. 1 l’affiche en texte."
   },
-  "media.channels.many": {
-    "message": "{count} canaux"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stéréo"
-  },
   "media.continuing": {
     "message": "Reprise à {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv est absent : Réglages > Modules complémentaires le télécharge (compilation depuis les sources : vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv n’a pas pu démarrer"
-  },
-  "media.error.too_long": {
-    "message": "{path} : mpv a mis trop de temps"
-  },
-  "media.error.unsupported_system": {
-    "message": "la vidéo n’est lue pour l’instant que sous Linux, macOS et Windows"
   },
   "media.no_lyrics": {
     "message": "Pas de paroles"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Reprise à {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "compressé d’une manière pas encore prise en charge ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "un livre endommagé"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "un zip endommagé"
-  },
-  "viewer.book.error.drm": {
-    "message": "protégé par DRM : seul Kindle peut le lire"
-  },
-  "viewer.book.error.huffman": {
-    "message": "compressé comme les livres propres à Amazon (HUFF/CDIC), ce qui n’est pas encore pris en charge"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} n’est pas dans le livre"
-  },
-  "viewer.book.error.no_package": {
-    "message": "aucun fichier de paquetage dans le livre"
-  },
-  "viewer.book.error.no_text": {
-    "message": "le livre ne contient aucun texte"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "ce n’est pas un zip : un livre endommagé ou protégé par DRM ?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "plus de {megabytes} Mo une fois décompressé"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name} : compressé d’une manière que zip ne peut pas lire ici ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Impossible de l’afficher : {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} n’a pas pu le convertir ({status})"
   },
   "viewer.converting": {
     "message": "Conversion avec {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Les sélections de plus de {megabytes} Mo ne sont pas copiées."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Europe de l’Est (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cyrillique Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Latin1 occidental (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Grec (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turc (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hébreu (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabe (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Balte (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamien (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cyrillique KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Europe centrale (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS cyrillique (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thaï (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japonais (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Chinois continental (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Coréen (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Chinois Taïwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Introuvable : {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Pas une chaîne hexadécimale : {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Rien à rechercher."
   },
   "viewer.find.save_failed": {
     "message": "Impossible d’enregistrer les recherches : {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Retour à la ligne ({columns, plural, one {# colonne} other {# colonnes}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binaire · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Livre"
-  },
-  "viewer.mode.hex": {
-    "message": "Hexa · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Texte HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Image"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimédia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF par {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Texte · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "seuls les fichiers des archives 7z, zip, jar et tar peuvent être modifiés"

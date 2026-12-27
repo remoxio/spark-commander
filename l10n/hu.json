@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Nem játszható le: {err}. Az 1-es billentyű szövegként mutatja."
   },
-  "media.channels.many": {
-    "message": "{count} csatorna"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "sztereó"
-  },
   "media.continuing": {
     "message": "Folytatás innen: {time}"
-  },
-  "media.error.missing": {
-    "message": "A libmpv hiányzik: a Beállítások > Bővítmények oldalon letölthető (forrásból fordítva: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "A libmpv nem tudott elindulni"
-  },
-  "media.error.too_long": {
-    "message": "{path}: az mpv túl sokáig dolgozott"
-  },
-  "media.error.unsupported_system": {
-    "message": "videót egyelőre csak Linuxon, macOS-en és Windowson lehet lejátszani"
   },
   "media.no_lyrics": {
     "message": "Nincs dalszöveg"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Folytatás innen: {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "még nem támogatott tömörítéssel készült ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "sérült könyv"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "sérült zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM-védett: csak a Kindle tudja olvasni"
-  },
-  "viewer.book.error.huffman": {
-    "message": "az Amazon saját könyveinek tömörítésével készült (HUFF/CDIC), ami még nem támogatott"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "nincs a könyvben: {name}"
-  },
-  "viewer.book.error.no_package": {
-    "message": "nincs csomagfájl a könyvben"
-  },
-  "viewer.book.error.no_text": {
-    "message": "a könyvben nincs szöveg"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "nem zip: sérült vagy DRM-védett könyv?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "kicsomagolva nagyobb, mint {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: itt nem olvasható zip-tömörítés ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Nem jeleníthető meg: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool}: az átalakítás nem sikerült ({status})"
   },
   "viewer.converting": {
     "message": "Átalakítás ezzel: {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "{megabytes} MB-nál nagyobb kijelölés nem másolható."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Közép-európai (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cirill Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Nyugati Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Görög (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Török (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Héber (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arab (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Balti (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnami (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cirill KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS közép-európai (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS cirill (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japán (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Kínai, szárazföldi (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Koreai (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Kínai, tajvani (950)"
-  },
   "viewer.find.not_found": {
     "message": "Nem található: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Nem hexadecimális karakterlánc: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Nincs mit keresni."
   },
   "viewer.find.save_failed": {
     "message": "Nem sikerült menteni a kereséseket: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Sortörés ({columns, plural, one {# oszlop} other {# oszlop}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Bináris · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Könyv"
-  },
-  "viewer.mode.hex": {
-    "message": "Hexa · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML-szöveg"
-  },
-  "viewer.mode.image": {
-    "message": "Kép"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimédia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF ({tool})"
-  },
-  "viewer.mode.text": {
-    "message": "Szöveg · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "csak 7z, zip, jar és tar archívumokban lévő fájlok szerkeszthetők"

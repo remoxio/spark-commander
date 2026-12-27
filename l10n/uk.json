@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Не вдається відтворити: {err}. Клавіша 1 покаже це як текст."
   },
-  "media.channels.many": {
-    "message": "каналів: {count}"
-  },
-  "media.channels.mono": {
-    "message": "моно"
-  },
-  "media.channels.stereo": {
-    "message": "стерео"
-  },
   "media.continuing": {
     "message": "Продовження з {time}"
-  },
-  "media.error.missing": {
-    "message": "Немає libmpv: його можна завантажити в «Параметри > Доповнення» (збирання з коду: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "не вдалося запустити libmpv"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv працював надто довго"
-  },
-  "media.error.unsupported_system": {
-    "message": "відео поки відтворюється лише в Linux, macOS і Windows"
   },
   "media.no_lyrics": {
     "message": "Немає тексту пісні"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Продовження з {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "стиснено способом, який поки не підтримується ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "пошкоджена книжка"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "пошкоджений zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "захищено DRM: прочитати можна лише в Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "стиснено так, як власні книжки Amazon (HUFF/CDIC), а це поки не підтримується"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} немає в книжці"
-  },
-  "viewer.book.error.no_package": {
-    "message": "у книжці немає файлу пакета"
-  },
-  "viewer.book.error.no_text": {
-    "message": "у книжці немає тексту"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "не zip: пошкоджена книжка чи захищена DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "після розпакування понад {megabytes} МБ"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: стиснено методом zip, який тут не прочитати ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Не вдається показати: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} не вдалося перетворити документ ({status})"
   },
   "viewer.converting": {
     "message": "Перетворення за допомогою {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Виділення понад {megabytes} МБ не копіюються."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Східна Європа (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Кирилиця Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Західна Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Грецька (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Турецька (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Іврит (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Арабська (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Балтійська (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "В’єтнамська (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Кирилиця KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Центральна Європа (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Кирилиця (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Тайська (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Японська (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Китайська, материк (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Корейська (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Китайська, Тайвань (950)"
-  },
   "viewer.find.not_found": {
     "message": "Не знайдено: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Не шістнадцятковий рядок: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Нічого шукати."
   },
   "viewer.find.save_failed": {
     "message": "Не вдалося зберегти пошуки: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Переносити текст ({columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Двійковий · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Книжка"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Текст HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Зображення"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Мультимедіа"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF через {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Текст · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "редагувати можна лише файли в архівах 7z, zip, jar і tar"

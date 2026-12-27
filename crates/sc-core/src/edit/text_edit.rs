@@ -1,7 +1,6 @@
 //! The editor's text commands, as VS Code's: language by name, indentation, lines and case.
 
 use std::ops::Range;
-use std::path::Path;
 
 /// The Language menu: GPUI Kit's highlighters by name, and XML's, which the app adds.
 pub const LANGUAGES: &[(&str, &str)] = &[
@@ -44,56 +43,7 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("Zig", "zig"),
 ];
 
-/// The language a file is highlighted as, by its name: "text" for none.
-pub fn language_of(path: &Path) -> &'static str {
-    let lower = |s: Option<&std::ffi::OsStr>| s.map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
-    match lower(path.file_name()).as_str() {
-        "makefile" | "gnumakefile" => return "make",
-        "cmakelists.txt" => return "cmake",
-        ".bashrc" | ".bash_profile" | ".bash_aliases" | ".profile" | ".zshrc" | "pkgbuild" => return "bash",
-        _ => {}
-    }
-    match lower(path.extension()).as_str() {
-        "astro" => "astro",
-        "sh" | "bash" | "zsh" | "ksh" => "bash",
-        "c" | "h" => "c",
-        "cs" => "csharp",
-        "cpp" | "cc" | "cxx" | "c++" | "hpp" | "hh" | "hxx" | "ino" => "cpp",
-        "cmake" => "cmake",
-        "css" | "scss" => "css",
-        "diff" | "patch" => "diff",
-        "ejs" => "ejs",
-        "ex" | "exs" => "elixir",
-        "erb" => "erb",
-        "go" => "go",
-        "graphql" | "gql" => "graphql",
-        "html" | "htm" | "xhtml" => "html",
-        "java" => "java",
-        "js" | "mjs" | "cjs" | "jsx" => "javascript",
-        "json" | "jsonc" | "geojson" | "ipynb" => "json",
-        "kt" | "kts" => "kotlin",
-        "lua" => "lua",
-        "mk" | "mak" => "make",
-        "md" | "markdown" | "mdx" => "markdown",
-        "php" | "phtml" => "php",
-        "proto" => "proto",
-        "py" | "pyi" | "pyw" => "python",
-        "rb" | "rake" | "gemspec" => "ruby",
-        "rs" => "rust",
-        "scala" | "sc" => "scala",
-        "sql" => "sql",
-        "svelte" => "svelte",
-        "swift" => "swift",
-        "toml" => "toml",
-        "tsx" => "tsx",
-        "ts" | "mts" | "cts" => "typescript",
-        "xml" | "xsd" | "xsl" | "xslt" | "svg" | "plist" | "rss" | "atom" | "wsdl" | "kml" | "gpx" | "xaml" | "resx"
-        | "csproj" | "vbproj" | "fsproj" | "vcxproj" | "props" | "targets" | "nuspec" | "xlf" => "xml",
-        "yaml" | "yml" => "yaml",
-        "zig" => "zig",
-        _ => "text",
-    }
-}
+pub use file_viewer::language_of;
 
 /// What starts a line comment in `language`; none where it has only block comments.
 pub fn line_comment(language: &str) -> Option<&'static str> {
@@ -379,6 +329,7 @@ pub fn outdent_lines(text: &str, selection: Range<usize>, size: usize) -> Option
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::Path;
 
     #[test]
     fn indents_and_outdents_lines() {

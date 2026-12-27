@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Seda ei saa esitada: {err}. 1 näitab seda tekstina."
   },
-  "media.channels.many": {
-    "message": "{count} kanalit"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Jätkub kohalt {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv puudub: Seaded > Lisamoodulid laadib selle alla (lähtekoodist ehitades: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv ei käivitunud"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv-l kulus liiga kaua"
-  },
-  "media.error.unsupported_system": {
-    "message": "videot saab praegu esitada ainult Linuxis, macOS-is ja Windowsis"
   },
   "media.no_lyrics": {
     "message": "Laulusõnu pole"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Jätkub kohalt {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "tihendatud viisil, mida veel ei loeta ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "rikutud raamat"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "rikutud zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM-kaitstud: seda saab lugeda ainult Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "tihendatud nagu Amazoni enda raamatud (HUFF/CDIC), mida veel ei loeta"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} pole raamatus"
-  },
-  "viewer.book.error.no_package": {
-    "message": "raamatus pole paketifaili"
-  },
-  "viewer.book.error.no_text": {
-    "message": "raamatus pole teksti"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "pole zip: rikutud või DRM-kaitstud raamat?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "lahtipakituna üle {megabytes} MB"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: tihendatud viisil, mida zip siin lugeda ei saa ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Ei saa näidata: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} ei suutnud seda teisendada ({status})"
   },
   "viewer.converting": {
     "message": "Teisendamine tööriistaga {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Üle {megabytes} MB valikuid ei kopeerita."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Ida-Euroopa (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kirillitsa Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Lääne Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Kreeka (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Türgi (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Heebrea (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Araabia (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Balti (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnami (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kirillitsa KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Kesk-Euroopa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS kirillitsa (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Tai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Jaapani (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Hiina, Mandri-Hiina (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korea (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Hiina, Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Ei leitud: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Pole kuueteistkümnendstring: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Pole midagi otsida."
   },
   "viewer.find.save_failed": {
     "message": "Otsinguid ei õnnestunud salvestada: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Murra tekst ({columns, plural, one {# veerg} other {# veergu}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binaarne · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Raamat"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML-tekst"
-  },
-  "viewer.mode.image": {
-    "message": "Pilt"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimeedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF ({tool})"
-  },
-  "viewer.mode.text": {
-    "message": "Tekst · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "redigeerida saab ainult 7z-, zip-, jar- ja tar-arhiivides olevaid faile"

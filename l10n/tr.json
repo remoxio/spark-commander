@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Bu oynatılamıyor: {err}. 1 tuşu metin olarak gösterir."
   },
-  "media.channels.many": {
-    "message": "{count} kanal"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "{time} konumundan devam ediliyor"
-  },
-  "media.error.missing": {
-    "message": "libmpv eksik: Ayarlar > Eklentiler sayfasından indirilebilir (kaynaktan derleme: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv başlatılamadı"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv çok uzun sürdü"
-  },
-  "media.error.unsupported_system": {
-    "message": "video şimdilik yalnızca Linux, macOS ve Windows’ta oynatılır"
   },
   "media.no_lyrics": {
     "message": "Şarkı sözü yok"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "{percent} konumundan devam ediliyor"
   },
-  "viewer.book.error.compression": {
-    "message": "henüz okunamayan bir biçimde sıkıştırılmış ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "bozuk bir kitap"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "bozuk bir zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM korumalı: yalnızca Kindle okuyabilir"
-  },
-  "viewer.book.error.huffman": {
-    "message": "Amazon’un kendi kitapları gibi sıkıştırılmış (HUFF/CDIC); bu henüz okunamıyor"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} kitapta yok"
-  },
-  "viewer.book.error.no_package": {
-    "message": "kitapta paket dosyası yok"
-  },
-  "viewer.book.error.no_text": {
-    "message": "kitapta metin yok"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "zip değil: bozuk ya da DRM korumalı bir kitap mı?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "açıldığında {megabytes} MB üzerinde"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: burada okunamayan bir zip yöntemiyle sıkıştırılmış ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Gösterilemiyor: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} dönüştüremedi ({status})"
   },
   "viewer.converting": {
     "message": "{tool} ile dönüştürülüyor…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "{megabytes} MB üzerindeki seçimler kopyalanmaz."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Doğu Avrupa (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kiril Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Batı Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Yunanca (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Türkçe (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "İbranice (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arapça (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltık (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamca (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kiril KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-ABD (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Orta Avrupa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Kiril (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Tayca (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japonca (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Çince Anakara (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Korece (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Çince Tayvan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Bulunamadı: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Onaltılık bir dizi değil: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Aranacak bir şey yok."
   },
   "viewer.find.save_failed": {
     "message": "Aramalar kaydedilemedi: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Metni kaydır ({columns, plural, one {# sütun} other {# sütun}})"
-  },
-  "viewer.mode.binary": {
-    "message": "İkili · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Kitap"
-  },
-  "viewer.mode.hex": {
-    "message": "Onaltılık · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML metni"
-  },
-  "viewer.mode.image": {
-    "message": "Resim"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Çoklu ortam"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF ({tool} ile)"
-  },
-  "viewer.mode.text": {
-    "message": "Metin · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "yalnızca 7z, zip, jar ve tar arşivlerindeki dosyalar düzenlenebilir"

@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "เล่นไม่ได้: {err} กด 1 เพื่อแสดงเป็นข้อความ"
   },
-  "media.channels.many": {
-    "message": "{count} ช่องสัญญาณ"
-  },
-  "media.channels.mono": {
-    "message": "โมโน"
-  },
-  "media.channels.stereo": {
-    "message": "สเตอริโอ"
-  },
   "media.continuing": {
     "message": "เล่นต่อที่ {time}"
-  },
-  "media.error.missing": {
-    "message": "ไม่พบ libmpv: ดาวน์โหลดได้ใน การตั้งค่า > ส่วนเสริม (หากสร้างจากซอร์ส: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv เริ่มทำงานไม่ได้"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv ใช้เวลานานเกินไป"
-  },
-  "media.error.unsupported_system": {
-    "message": "ขณะนี้เล่นวิดีโอได้เฉพาะบน Linux, macOS และ Windows"
   },
   "media.no_lyrics": {
     "message": "ไม่มีเนื้อเพลง"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "อ่านต่อที่ {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "บีบอัดด้วยรูปแบบที่ยังอ่านไม่ได้ ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "หนังสือเสียหาย"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "zip เสียหาย"
-  },
-  "viewer.book.error.drm": {
-    "message": "มีการป้องกันด้วย DRM: อ่านได้เฉพาะใน Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "บีบอัดแบบหนังสือของ Amazon (HUFF/CDIC) ซึ่งยังอ่านไม่ได้"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "ไม่มี {name} ในหนังสือ"
-  },
-  "viewer.book.error.no_package": {
-    "message": "ไม่มีไฟล์แพ็กเกจในหนังสือ"
-  },
-  "viewer.book.error.no_text": {
-    "message": "หนังสือไม่มีข้อความ"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "ไม่ใช่ zip: หนังสือเสียหายหรือมีการป้องกันด้วย DRM หรือไม่"
-  },
-  "viewer.book.error.too_big": {
-    "message": "เกิน {megabytes} MB เมื่อแตกไฟล์"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: บีบอัดด้วยวิธี zip ที่อ่านไม่ได้ที่นี่ ({method})"
-  },
   "viewer.cannot_show": {
     "message": "แสดงไม่ได้: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} แปลงไฟล์ไม่ได้ ({status})"
   },
   "viewer.converting": {
     "message": "กำลังแปลงด้วย {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "ไม่คัดลอกส่วนที่เลือกที่เกิน {megabytes} MB"
   },
-  "viewer.encoding.cp1250": {
-    "message": "ยุโรปตะวันออก (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "ซีริลลิก Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "ละตินตะวันตก Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "กรีก (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "ตุรกี (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "ฮีบรู (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "อาหรับ (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "บอลติก (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "เวียดนาม (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "ซีริลลิก KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS ยุโรปกลาง (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS ซีริลลิก (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "ไทย (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "ญี่ปุ่น (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "จีนแผ่นดินใหญ่ (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "เกาหลี (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "จีนไต้หวัน (950)"
-  },
   "viewer.find.not_found": {
     "message": "ไม่พบ: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "ไม่ใช่สตริงฐานสิบหก: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "ไม่มีข้อความให้ค้นหา"
   },
   "viewer.find.save_failed": {
     "message": "บันทึกประวัติการค้นหาไม่ได้: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "ตัดบรรทัด ({columns, plural, other {# คอลัมน์}})"
-  },
-  "viewer.mode.binary": {
-    "message": "ไบนารี · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "หนังสือ"
-  },
-  "viewer.mode.hex": {
-    "message": "ฐานสิบหก · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "ข้อความ HTML"
-  },
-  "viewer.mode.image": {
-    "message": "ภาพ"
-  },
-  "viewer.mode.multimedia": {
-    "message": "มัลติมีเดีย"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF โดย {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "ข้อความ · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "แก้ไขได้เฉพาะไฟล์ในไฟล์บีบอัด 7z, zip, jar และ tar"

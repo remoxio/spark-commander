@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "再生できません：{err}。1 キーでテキストとして表示します。"
   },
-  "media.channels.many": {
-    "message": "{count} チャンネル"
-  },
-  "media.channels.mono": {
-    "message": "モノラル"
-  },
-  "media.channels.stereo": {
-    "message": "ステレオ"
-  },
   "media.continuing": {
     "message": "{time} から再開"
-  },
-  "media.error.missing": {
-    "message": "libmpv がありません：「設定 > アドオン」でダウンロードできます（ソースからビルドする場合：vendor/mpv/{script}）"
-  },
-  "media.error.not_started": {
-    "message": "libmpv を起動できませんでした"
-  },
-  "media.error.too_long": {
-    "message": "{path}：mpv の処理に時間がかかりすぎました"
-  },
-  "media.error.unsupported_system": {
-    "message": "動画は現在 Linux、macOS、Windows でのみ再生できます"
   },
   "media.no_lyrics": {
     "message": "歌詞がありません"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "{percent} から再開"
   },
-  "viewer.book.error.compression": {
-    "message": "まだ対応していない圧縮形式です（{compression}）"
-  },
-  "viewer.book.error.damaged": {
-    "message": "書籍が破損しています"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "zip が破損しています"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM で保護されています。Kindle でのみ読めます"
-  },
-  "viewer.book.error.huffman": {
-    "message": "Amazon 独自の書籍形式 (HUFF/CDIC) で圧縮されており、まだ対応していません"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} が書籍内にありません"
-  },
-  "viewer.book.error.no_package": {
-    "message": "書籍にパッケージファイルがありません"
-  },
-  "viewer.book.error.no_text": {
-    "message": "書籍にテキストがありません"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "zip ではありません。書籍が破損しているか、DRM で保護されていませんか？"
-  },
-  "viewer.book.error.too_big": {
-    "message": "展開すると {megabytes} MB を超えます"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}：ここでは読み込めない zip 圧縮方式です（{method}）"
-  },
   "viewer.cannot_show": {
     "message": "表示できません：{err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} で変換できませんでした（{status}）"
   },
   "viewer.converting": {
     "message": "{tool} で変換しています…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "{megabytes} MB を超える選択範囲はコピーされません。"
   },
-  "viewer.encoding.cp1250": {
-    "message": "東ヨーロッパ (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "キリル文字 Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "西ヨーロッパ Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "ギリシャ語 (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "トルコ語 (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "ヘブライ語 (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "アラビア語 (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "バルト語 (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "ベトナム語 (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "キリル文字 KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS 中央ヨーロッパ (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS キリル文字 (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "タイ語 (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "日本語 (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "中国語 簡体字 (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "韓国語 (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "中国語 繁体字 (950)"
-  },
   "viewer.find.not_found": {
     "message": "見つかりません：{text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "16 進数の文字列ではありません：{text}"
-  },
-  "viewer.find.nothing": {
-    "message": "検索する文字列がありません。"
   },
   "viewer.find.save_failed": {
     "message": "検索履歴を保存できませんでした：{err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "テキストを折り返す（{columns, plural, other {# 桁}}）"
-  },
-  "viewer.mode.binary": {
-    "message": "バイナリ · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "書籍"
-  },
-  "viewer.mode.hex": {
-    "message": "16 進数 · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML テキスト"
-  },
-  "viewer.mode.image": {
-    "message": "画像"
-  },
-  "viewer.mode.multimedia": {
-    "message": "マルチメディア"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF（{tool} で変換）"
-  },
-  "viewer.mode.text": {
-    "message": "テキスト · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "編集できるのは 7z、zip、jar、tar アーカイブ内のファイルだけです"

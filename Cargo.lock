@@ -2309,9 +2309,37 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 [[package]]
 name = "file-icons"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/remoxio-shared?rev=0a3cfb50af67adaac9d45c389cdb5dc9f3a3780d#0a3cfb50af67adaac9d45c389cdb5dc9f3a3780d"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=f58df1ef841c628b69f0d008603419cd07e9c541#f58df1ef841c628b69f0d008603419cd07e9c541"
 dependencies = [
  "serde_json",
+]
+
+[[package]]
+name = "file-viewer"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=f58df1ef841c628b69f0d008603419cd07e9c541#f58df1ef841c628b69f0d008603419cd07e9c541"
+dependencies = [
+ "base64 0.22.1",
+ "dirs 6.0.0",
+ "encoding_rs",
+ "flate2",
+ "glow",
+ "html5ever",
+ "icu_locale_core",
+ "icu_plurals",
+ "icu_provider",
+ "khronos-egl",
+ "libc",
+ "libloading",
+ "markup5ever_rcdom",
+ "memchr",
+ "pdfium-render",
+ "regex",
+ "ring",
+ "roxmltree 0.21.1",
+ "serde",
+ "serde_json",
+ "windows 0.62.2",
 ]
 
 [[package]]
@@ -7909,27 +7937,21 @@ dependencies = [
  "dirs 6.0.0",
  "encoding_rs",
  "file-icons",
- "flate2",
- "glow",
- "html5ever",
+ "file-viewer",
  "icu_locale_core",
  "icu_plurals",
  "icu_provider",
  "imagesize 0.14.0",
  "keyring",
- "khronos-egl",
  "libc",
- "libloading",
  "little_exif",
  "lofty",
- "markup5ever_rcdom",
  "md-5",
  "memchr",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-core-foundation",
  "objc2-foundation 0.3.2",
- "pdfium-render",
  "regex",
  "ring",
  "roxmltree 0.21.1",

@@ -27,10 +27,6 @@ chacha20poly1305 = "0.11"
 zeroize = "1"
 # profile.toml and secrets.toml.
 toml = "1"
-# PDF pages for the viewer, by the bundled PDFium (vendor/pdfium).
-pdfium-render = { version = "0.9", default-features = false, features = ["pdfium_8125", "thread_safe"] }
-# libmpv, loaded when there for video and sound; GPUI builds it already.
-libloading = "0.8"
 # The viewer's Find; GPUI builds it already.
 regex = "1"
 # SFTP in pure Rust: ring, as GPUI has it, rather than a C crypto build.
@@ -44,14 +40,9 @@ icu_locale_core = "2"
 # Thread-safe ICU data, as the language serves every thread.
 icu_provider = { version = "2", features = ["sync"] }
 sys-locale = "0.3"
-# Books for the viewer: an EPUB's zip, its package's and FB2's XML, pictures
-# inline; GPUI builds all three already.
-flate2 = "1"
+# Thunar's custom actions (XML) and saved passwords as text; GPUI builds both already.
 roxmltree = "0.21"
 base64 = "0.22"
-# Their CSS shown on the HTML's elements; GPUI Kit's text view builds both already.
-html5ever = "0.27"
-markup5ever_rcdom = "0.3"
 serde_json = "1"
 # Add-ons' list and downloads: rustls with ring, as the rest has it.
 ureq = { version = "3", default-features = false, features = ["rustls"] }
@@ -68,21 +59,14 @@ ring = "0.17"
 # The desktop's look: colours, fonts, control style, title bars, the icon theme.
 desktop-look.workspace = true
 file-icons.workspace = true
+file-viewer.workspace = true
 
-# mpv draws frames with OpenGL, with no window: by EGL on Linux, by CGL (the
-# system's) on macOS, by WGL on Windows; on Linux wgpu builds both already.
 [target.'cfg(not(target_os = "macos"))'.dependencies]
 # F8 moves to the trash, as each platform keeps one; macOS through its file manager API.
 trash = "5.3.0"
 
-[target.'cfg(target_os = "linux")'.dependencies]
-khronos-egl = { version = "6", features = ["dynamic"] }
-
 [target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
 libc = "0.2"
-
-[target.'cfg(any(target_os = "linux", target_os = "macos", windows))'.dependencies]
-glow = "0.17"
 
 # The trash by the system's call, which says where it put each, for Undo; the trash crate builds it already.
 # NetFS mounts SMB and NFS shares, as Finder does, by CoreFoundation's types.
@@ -101,4 +85,4 @@ x11rb = "0.13"
 
 # Explorer's context menu for files, as Total Commander shows it; GPUI builds it already.
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = ["Wdk_Storage_FileSystem", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Graphics_OpenGL", "Win32_NetworkManagement_WNet", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_DataExchange", "Win32_System_Diagnostics_ToolHelp", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Pipes", "Win32_System_RemoteDesktop", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.62", features = ["Wdk_Storage_FileSystem", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_NetworkManagement_WNet", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_DataExchange", "Win32_System_Diagnostics_ToolHelp", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Pipes", "Win32_System_RemoteDesktop", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }

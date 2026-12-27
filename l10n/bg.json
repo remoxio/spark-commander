@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Това не може да се възпроизведе: {err}. 1 го показва като текст."
   },
-  "media.channels.many": {
-    "message": "{count} канала"
-  },
-  "media.channels.mono": {
-    "message": "моно"
-  },
-  "media.channels.stereo": {
-    "message": "стерео"
-  },
   "media.continuing": {
     "message": "Продължава от {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv липсва: Настройки > Добавки го изтегля (при компилиране от изходен код: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv не можа да стартира"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv отне твърде дълго"
-  },
-  "media.error.unsupported_system": {
-    "message": "засега видео се възпроизвежда само на Linux, macOS и Windows"
   },
   "media.no_lyrics": {
     "message": "Няма текст"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Продължава от {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "компресирана по начин, който все още не се чете ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "повредена книга"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "повреден zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "защитена с DRM: само Kindle може да я прочете"
-  },
-  "viewer.book.error.huffman": {
-    "message": "компресирана като собствените книги на Amazon (HUFF/CDIC), което все още не се чете"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} не е в книгата"
-  },
-  "viewer.book.error.no_package": {
-    "message": "в книгата няма файл на пакета"
-  },
-  "viewer.book.error.no_text": {
-    "message": "книгата няма текст"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "не е zip: повредена или защитена с DRM книга?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "над {megabytes} MB след разархивиране"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: компресиран с метод на zip, който не се чете тук ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Не може да се покаже: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} не можа да го преобразува ({status})"
   },
   "viewer.converting": {
     "message": "Преобразуване с {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Избор над {megabytes} MB не се копира."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Източна Европа (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Кирилица Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Западна Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Гръцки (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Турски (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Иврит (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Арабски (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Балтийски (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Виетнамски (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Кирилица KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Централна Европа (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS кирилица (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Тайландски (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Японски (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Китайски, континентален (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Корейски (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Китайски, Тайван (950)"
-  },
   "viewer.find.not_found": {
     "message": "Не е намерено: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Не е шестнадесетичен низ: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Няма какво да се търси."
   },
   "viewer.find.save_failed": {
     "message": "Търсенията не можаха да се запазят: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Пренасяне на текста ({columns, plural, one {# колона} other {# колони}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Двоичен · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Книга"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML текст"
-  },
-  "viewer.mode.image": {
-    "message": "Изображение"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Мултимедия"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF чрез {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Текст · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "могат да се редактират само файлове в архиви 7z, zip, jar и tar"

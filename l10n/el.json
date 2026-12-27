@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Δεν είναι δυνατή η αναπαραγωγή: {err}. Το 1 το εμφανίζει ως κείμενο."
   },
-  "media.channels.many": {
-    "message": "{count} κανάλια"
-  },
-  "media.channels.mono": {
-    "message": "μονοφωνικό"
-  },
-  "media.channels.stereo": {
-    "message": "στερεοφωνικό"
-  },
   "media.continuing": {
     "message": "Συνέχεια από {time}"
-  },
-  "media.error.missing": {
-    "message": "Το libmpv λείπει: η λήψη του γίνεται από Ρυθμίσεις > Πρόσθετα (για μεταγλώττιση από πηγαίο κώδικα: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "δεν ήταν δυνατή η εκκίνηση του libmpv"
-  },
-  "media.error.too_long": {
-    "message": "{path}: το mpv άργησε πολύ"
-  },
-  "media.error.unsupported_system": {
-    "message": "η αναπαραγωγή βίντεο γίνεται προς το παρόν μόνο σε Linux, macOS και Windows"
   },
   "media.no_lyrics": {
     "message": "Χωρίς στίχους"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Συνέχεια από το {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "συμπίεση που δεν υποστηρίζεται ακόμα ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "κατεστραμμένο βιβλίο"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "κατεστραμμένο zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "προστατεύεται με DRM: μόνο το Kindle μπορεί να το διαβάσει"
-  },
-  "viewer.book.error.huffman": {
-    "message": "συμπιεσμένο όπως τα βιβλία της Amazon (HUFF/CDIC), που δεν υποστηρίζεται ακόμα"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "το {name} δεν υπάρχει στο βιβλίο"
-  },
-  "viewer.book.error.no_package": {
-    "message": "δεν υπάρχει αρχείο πακέτου στο βιβλίο"
-  },
-  "viewer.book.error.no_text": {
-    "message": "το βιβλίο δεν έχει κείμενο"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "δεν είναι zip: κατεστραμμένο βιβλίο ή βιβλίο με DRM;"
-  },
-  "viewer.book.error.too_big": {
-    "message": "άνω των {megabytes} MB μετά την αποσυμπίεση"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: συμπίεση zip που δεν υποστηρίζεται εδώ ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Δεν είναι δυνατή η εμφάνιση: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "Το {tool} δεν μπόρεσε να το μετατρέψει ({status})"
   },
   "viewer.converting": {
     "message": "Μετατροπή με {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Οι επιλογές άνω των {megabytes} MB δεν αντιγράφονται."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Ανατολική Ευρώπη (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Κυριλλικά Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Δυτικά Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Ελληνικά (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Τουρκικά (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Εβραϊκά (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Αραβικά (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Βαλτικά (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Βιετναμικά (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Κυριλλικά KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-ΗΠΑ (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Κεντρική Ευρώπη (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Κυριλλικά (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Ταϊλανδικά (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Ιαπωνικά (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Κινεζικά ηπειρωτικής Κίνας (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Κορεατικά (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Κινεζικά Ταϊβάν (950)"
-  },
   "viewer.find.not_found": {
     "message": "Δεν βρέθηκε: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Μη έγκυρη δεκαεξαδική συμβολοσειρά: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Δεν υπάρχει τίποτα για εύρεση."
   },
   "viewer.find.save_failed": {
     "message": "Δεν ήταν δυνατή η αποθήκευση των αναζητήσεων: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Αναδίπλωση κειμένου ({columns, plural, one {# στήλη} other {# στήλες}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Δυαδικό · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Βιβλίο"
-  },
-  "viewer.mode.hex": {
-    "message": "Δεκαεξαδικό · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Κείμενο HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Εικόνα"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Πολυμέσα"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF από {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Κείμενο · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "μόνο αρχεία σε αρχειοθήκες 7z, zip, jar και tar μπορούν να επεξεργαστούν"

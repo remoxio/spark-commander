@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "इसे चलाया नहीं जा सकता: {err}। 1 दबाने पर यह टेक्स्ट के रूप में दिखेगा।"
   },
-  "media.channels.many": {
-    "message": "{count} चैनल"
-  },
-  "media.channels.mono": {
-    "message": "मोनो"
-  },
-  "media.channels.stereo": {
-    "message": "स्टीरियो"
-  },
   "media.continuing": {
     "message": "{time} से जारी"
-  },
-  "media.error.missing": {
-    "message": "libmpv नहीं मिला: सेटिंग > ऐड-ऑन इसे डाउनलोड करता है (सोर्स बिल्ड: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv शुरू नहीं हो सका"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv ने बहुत ज़्यादा समय लिया"
-  },
-  "media.error.unsupported_system": {
-    "message": "वीडियो अभी सिर्फ़ Linux, macOS और Windows पर चलता है"
   },
   "media.no_lyrics": {
     "message": "कोई गीत के बोल नहीं"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "{percent} से जारी"
   },
-  "viewer.book.error.compression": {
-    "message": "ऐसे तरीके से कंप्रेस है जो अभी पढ़ा नहीं जाता ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "खराब किताब"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "खराब zip"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM से सुरक्षित: इसे सिर्फ़ Kindle पढ़ सकता है"
-  },
-  "viewer.book.error.huffman": {
-    "message": "Amazon की अपनी किताबों की तरह कंप्रेस (HUFF/CDIC), जो अभी पढ़ा नहीं जाता"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} किताब में नहीं है"
-  },
-  "viewer.book.error.no_package": {
-    "message": "किताब में कोई पैकेज फ़ाइल नहीं है"
-  },
-  "viewer.book.error.no_text": {
-    "message": "किताब में कोई टेक्स्ट नहीं है"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "zip नहीं है: खराब या DRM से सुरक्षित किताब?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "खोलने पर {megabytes} MB से बड़ी"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: ऐसे zip कंप्रेशन में है जो यहां पढ़ा नहीं जा सकता ({method})"
-  },
   "viewer.cannot_show": {
     "message": "दिखाया नहीं जा सकता: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} इसे कन्वर्ट नहीं कर सका ({status})"
   },
   "viewer.converting": {
     "message": "{tool} से कन्वर्ट हो रहा है…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "{megabytes} MB से बड़े चयन कॉपी नहीं किए जाते।"
   },
-  "viewer.encoding.cp1250": {
-    "message": "पूर्वी यूरोप (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "सिरिलिक Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "पश्चिमी Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "ग्रीक (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "तुर्की (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "हिब्रू (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "अरबी (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "बाल्टिक (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "वियतनामी (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "सिरिलिक KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS मध्य यूरोप (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS सिरिलिक (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "थाई (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "जापानी (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "चीनी मुख्य भूमि (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "कोरियाई (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "चीनी ताइवान (950)"
-  },
   "viewer.find.not_found": {
     "message": "नहीं मिला: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "हेक्स स्ट्रिंग नहीं है: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "खोजने के लिए कुछ नहीं।"
   },
   "viewer.find.save_failed": {
     "message": "खोजें सेव नहीं हो सकीं: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "टेक्स्ट रैप करें ({columns, plural, one {# कॉलम} other {# कॉलम}})"
-  },
-  "viewer.mode.binary": {
-    "message": "बाइनरी · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "किताब"
-  },
-  "viewer.mode.hex": {
-    "message": "हेक्स · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML टेक्स्ट"
-  },
-  "viewer.mode.image": {
-    "message": "इमेज"
-  },
-  "viewer.mode.multimedia": {
-    "message": "मल्टीमीडिया"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "{tool} द्वारा PDF"
-  },
-  "viewer.mode.text": {
-    "message": "टेक्स्ट · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "सिर्फ़ 7z, zip, jar और tar आर्काइव की फ़ाइलें एडिट की जा सकती हैं"

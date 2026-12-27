@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Nu poate fi redat: {err}. Tasta 1 îl afișează ca text."
   },
-  "media.channels.many": {
-    "message": "{count} canale"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Se continuă de la {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv lipsește: Setări > Suplimente îl descarcă (o versiune compilată din sursă: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv nu a putut porni"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv a durat prea mult"
-  },
-  "media.error.unsupported_system": {
-    "message": "deocamdată video se redă doar pe Linux, macOS și Windows"
   },
   "media.no_lyrics": {
     "message": "Fără versuri"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Se continuă de la {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "comprimată într-un mod încă necitit ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "o carte deteriorată"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "un zip deteriorat"
-  },
-  "viewer.book.error.drm": {
-    "message": "protejată prin DRM: doar Kindle o poate citi"
-  },
-  "viewer.book.error.huffman": {
-    "message": "comprimată ca propriile cărți ale Amazon (HUFF/CDIC), format încă necitit"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} nu există în carte"
-  },
-  "viewer.book.error.no_package": {
-    "message": "niciun fișier de pachet în carte"
-  },
-  "viewer.book.error.no_text": {
-    "message": "cartea nu are text"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "nu este un zip: o carte deteriorată sau protejată prin DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "peste {megabytes} MB dezarhivat"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: comprimat într-un mod zip care nu poate fi citit aici ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Nu poate fi afișat: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} nu l-a putut converti ({status})"
   },
   "viewer.converting": {
     "message": "Se convertește cu {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Selecțiile de peste {megabytes} MB nu se copiază."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Europa de Est (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Chirilic Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Vest Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Greacă (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turcă (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Ebraică (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabă (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltică (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnameză (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Chirilic KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-SUA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Europa Centrală (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Chirilic (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thailandeză (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japoneză (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Chineză continentală (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Coreeană (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Chineză Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Negăsit: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Nu este un șir hexazecimal: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Nimic de căutat."
   },
   "viewer.find.save_failed": {
     "message": "Căutările nu au putut fi salvate: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Încadrare text ({columns, plural, one {# coloană} few {# coloane} other {# de coloane}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binar · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Carte"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Text HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Imagine"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF prin {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Text · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "doar fișierele din arhivele 7z, zip, jar și tar pot fi editate"

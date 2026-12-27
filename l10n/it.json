@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Impossibile riprodurlo: {err}. 1 lo mostra come testo."
   },
-  "media.channels.many": {
-    "message": "{count} canali"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Riprende da {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv non trovato: lo scarica Impostazioni > Componenti aggiuntivi (compilazione dai sorgenti: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv non è riuscito ad avviarsi"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv ha impiegato troppo tempo"
-  },
-  "media.error.unsupported_system": {
-    "message": "per ora i video si riproducono solo su Linux, macOS e Windows"
   },
   "media.no_lyrics": {
     "message": "Nessun testo"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Riprende da {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "compresso in un formato non ancora supportato ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "un libro danneggiato"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "uno zip danneggiato"
-  },
-  "viewer.book.error.drm": {
-    "message": "protetto da DRM: solo Kindle può leggerlo"
-  },
-  "viewer.book.error.huffman": {
-    "message": "compresso come i libri di Amazon (HUFF/CDIC), formato non ancora supportato"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} non è nel libro"
-  },
-  "viewer.book.error.no_package": {
-    "message": "nessun file package nel libro"
-  },
-  "viewer.book.error.no_text": {
-    "message": "il libro non contiene testo"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "non è uno zip: un libro danneggiato o protetto da DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "oltre {megabytes} MB una volta decompresso"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: compresso con un metodo zip non supportato qui ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Impossibile mostrarlo: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} non è riuscito a convertirlo ({status})"
   },
   "viewer.converting": {
     "message": "Conversione con {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Le selezioni oltre {megabytes} MB non vengono copiate."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Europa orientale (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Cirillico Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Europa occidentale Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Greco (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turco (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Ebraico (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabo (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltico (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamita (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Cirillico KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Europa centrale (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Cirillico (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thailandese (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Giapponese (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Cinese continentale (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Coreano (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Cinese Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Non trovato: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Non è una stringa esadecimale: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Niente da cercare."
   },
   "viewer.find.save_failed": {
     "message": "Impossibile salvare le ricerche: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "A capo automatico ({columns, plural, one {# colonna} other {# colonne}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binario · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Libro"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Testo HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Immagine"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF da {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Testo · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "si possono modificare solo i file negli archivi 7z, zip, jar e tar"

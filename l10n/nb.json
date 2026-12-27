@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Dette kan ikke spilles av: {err}. 1 viser det som tekst."
   },
-  "media.channels.many": {
-    "message": "{count} kanaler"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Fortsetter ved {time}"
-  },
-  "media.error.missing": {
-    "message": "libmpv mangler: Innstillinger > Tillegg laster det ned (bygget fra kildekode: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv kunne ikke starte"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv brukte for lang tid"
-  },
-  "media.error.unsupported_system": {
-    "message": "video spilles foreløpig bare av på Linux, macOS og Windows"
   },
   "media.no_lyrics": {
     "message": "Ingen sangtekst"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Fortsetter ved {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "komprimert på en måte som ikke kan leses ennå ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "en skadet bok"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "en skadet zip-fil"
-  },
-  "viewer.book.error.drm": {
-    "message": "DRM-beskyttet: bare Kindle kan lese den"
-  },
-  "viewer.book.error.huffman": {
-    "message": "komprimert slik Amazons egne bøker er (HUFF/CDIC), som ikke kan leses ennå"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} finnes ikke i boken"
-  },
-  "viewer.book.error.no_package": {
-    "message": "ingen pakkefil i boken"
-  },
-  "viewer.book.error.no_text": {
-    "message": "boken har ingen tekst"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "ikke en zip-fil: en skadet eller DRM-beskyttet bok?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "over {megabytes} MB utpakket"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: komprimert på en måte zip-leseren her ikke kan lese ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Kan ikke vise den: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} kunne ikke konvertere den ({status})"
   },
   "viewer.converting": {
     "message": "Konverterer med {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Merket tekst over {megabytes} MB kopieres ikke."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Østeuropeisk (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kyrillisk Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Vesteuropeisk Latin1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Gresk (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Tyrkisk (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hebraisk (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Arabisk (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltisk (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamesisk (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kyrillisk KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Sentral-Europa (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Kyrillisk (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japansk (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Kinesisk, Fastlands-Kina (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Koreansk (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Kinesisk, Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Ikke funnet: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Ikke en heksadesimal streng: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Ingenting å søke etter."
   },
   "viewer.find.save_failed": {
     "message": "Kunne ikke lagre søkene: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Bryt tekst ({columns, plural, one {# kolonne} other {# kolonner}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binær · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Bok"
-  },
-  "viewer.mode.hex": {
-    "message": "Heks · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "HTML-tekst"
-  },
-  "viewer.mode.image": {
-    "message": "Bilde"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimedia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF fra {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Tekst · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "bare filer i 7z-, zip-, jar- og tar-arkiver kan redigeres"

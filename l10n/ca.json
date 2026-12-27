@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "No es pot reproduir: {err}. Amb 1 es mostra com a text."
   },
-  "media.channels.many": {
-    "message": "{count} canals"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "estèreo"
-  },
   "media.continuing": {
     "message": "Continua a {time}"
-  },
-  "media.error.missing": {
-    "message": "Falta libmpv: es baixa a Configuració > Complements (per a una compilació des del codi font: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv no s’ha pogut iniciar"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv ha trigat massa"
-  },
-  "media.error.unsupported_system": {
-    "message": "de moment, el vídeo només es reprodueix a Linux, macOS i Windows"
   },
   "media.no_lyrics": {
     "message": "Sense lletra"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Continua al {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "comprimit d’una manera que encara no es llegeix ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "un llibre malmès"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "un zip malmès"
-  },
-  "viewer.book.error.drm": {
-    "message": "protegit amb DRM: només el pot llegir Kindle"
-  },
-  "viewer.book.error.huffman": {
-    "message": "comprimit com els llibres propis d’Amazon (HUFF/CDIC), que encara no es llegeix"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} no és al llibre"
-  },
-  "viewer.book.error.no_package": {
-    "message": "el llibre no té fitxer de paquet"
-  },
-  "viewer.book.error.no_text": {
-    "message": "el llibre no té text"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "no és un zip: un llibre malmès o protegit amb DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "més de {megabytes} MB descomprimit"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: comprimit d’una manera que aquí no es pot llegir ({method})"
-  },
   "viewer.cannot_show": {
     "message": "No es pot mostrar: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} no l’ha pogut convertir ({status})"
   },
   "viewer.converting": {
     "message": "S’està convertint amb {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Les seleccions de més de {megabytes} MB no es copien."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Europa oriental (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Ciríl·lic Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Llatí occidental 1 (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Grec (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Turc (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Hebreu (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Àrab (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Bàltic (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Vietnamita (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Ciríl·lic KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-EUA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Europa central (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS ciríl·lic (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Tai (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Japonès (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Xinès continental (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Coreà (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Xinès de Taiwan (950)"
-  },
   "viewer.find.not_found": {
     "message": "No s’ha trobat: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "No és una cadena hexadecimal: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "No hi ha res per cercar."
   },
   "viewer.find.save_failed": {
     "message": "No s’han pogut desar les cerques: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Ajusta el text ({columns, plural, one {# columna} other {# columnes}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Binari · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Llibre"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Text HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Imatge"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Multimèdia"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF de {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Text · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "només es poden editar els fitxers dels arxius 7z, zip, jar i tar"

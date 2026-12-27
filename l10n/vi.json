@@ -2261,29 +2261,8 @@
   "media.cannot_play_as_text": {
     "message": "Không phát được: {err}. Phím 1 hiển thị dưới dạng văn bản."
   },
-  "media.channels.many": {
-    "message": "{count} kênh"
-  },
-  "media.channels.mono": {
-    "message": "mono"
-  },
-  "media.channels.stereo": {
-    "message": "stereo"
-  },
   "media.continuing": {
     "message": "Tiếp tục từ {time}"
-  },
-  "media.error.missing": {
-    "message": "Thiếu libmpv: Cài đặt > Tiện ích bổ sung sẽ tải về (bản dựng từ mã nguồn: vendor/mpv/{script})"
-  },
-  "media.error.not_started": {
-    "message": "libmpv không khởi động được"
-  },
-  "media.error.too_long": {
-    "message": "{path}: mpv mất quá nhiều thời gian"
-  },
-  "media.error.unsupported_system": {
-    "message": "hiện chỉ phát được video trên Linux, macOS và Windows"
   },
   "media.no_lyrics": {
     "message": "Không có lời bài hát"
@@ -5177,44 +5156,8 @@
   "viewer.book.continuing": {
     "message": "Tiếp tục từ {percent}"
   },
-  "viewer.book.error.compression": {
-    "message": "được nén theo cách chưa đọc được ({compression})"
-  },
-  "viewer.book.error.damaged": {
-    "message": "sách bị hỏng"
-  },
-  "viewer.book.error.damaged_zip": {
-    "message": "tệp zip bị hỏng"
-  },
-  "viewer.book.error.drm": {
-    "message": "được bảo vệ bằng DRM: chỉ Kindle đọc được"
-  },
-  "viewer.book.error.huffman": {
-    "message": "được nén theo kiểu sách riêng của Amazon (HUFF/CDIC), hiện chưa đọc được"
-  },
-  "viewer.book.error.missing_part": {
-    "message": "{name} không có trong sách"
-  },
-  "viewer.book.error.no_package": {
-    "message": "sách không có tệp gói"
-  },
-  "viewer.book.error.no_text": {
-    "message": "sách không có văn bản"
-  },
-  "viewer.book.error.not_zip": {
-    "message": "không phải tệp zip: sách bị hỏng hoặc được bảo vệ bằng DRM?"
-  },
-  "viewer.book.error.too_big": {
-    "message": "lớn hơn {megabytes} MB khi giải nén"
-  },
-  "viewer.book.error.zip_method": {
-    "message": "{name}: được nén theo kiểu zip chưa đọc được ở đây ({method})"
-  },
   "viewer.cannot_show": {
     "message": "Không hiển thị được: {err}"
-  },
-  "viewer.convert.failed": {
-    "message": "{tool} không chuyển đổi được ({status})"
   },
   "viewer.converting": {
     "message": "Đang chuyển đổi bằng {tool}…"
@@ -5222,71 +5165,8 @@
   "viewer.copy.too_large": {
     "message": "Vùng chọn lớn hơn {megabytes} MB sẽ không được sao chép."
   },
-  "viewer.encoding.cp1250": {
-    "message": "Đông Âu (1250)"
-  },
-  "viewer.encoding.cp1251": {
-    "message": "Kirin Windows (1251)"
-  },
-  "viewer.encoding.cp1252": {
-    "message": "Latin1 Tây Âu (1252)"
-  },
-  "viewer.encoding.cp1253": {
-    "message": "Hy Lạp (1253)"
-  },
-  "viewer.encoding.cp1254": {
-    "message": "Thổ Nhĩ Kỳ (1254)"
-  },
-  "viewer.encoding.cp1255": {
-    "message": "Do Thái (1255)"
-  },
-  "viewer.encoding.cp1256": {
-    "message": "Ả Rập (1256)"
-  },
-  "viewer.encoding.cp1257": {
-    "message": "Baltic (1257)"
-  },
-  "viewer.encoding.cp1258": {
-    "message": "Tiếng Việt (1258)"
-  },
-  "viewer.encoding.cp20866": {
-    "message": "Kirin KOI8-R (20866)"
-  },
-  "viewer.encoding.cp437": {
-    "message": "DOS-USA (437)"
-  },
-  "viewer.encoding.cp850": {
-    "message": "DOS-LATIN1 (850)"
-  },
-  "viewer.encoding.cp852": {
-    "message": "DOS Trung Âu (852)"
-  },
-  "viewer.encoding.cp866": {
-    "message": "DOS Kirin (866)"
-  },
-  "viewer.encoding.cp874": {
-    "message": "Thái (874)"
-  },
-  "viewer.encoding.cp932": {
-    "message": "Nhật (932)"
-  },
-  "viewer.encoding.cp936": {
-    "message": "Trung Quốc đại lục (936)"
-  },
-  "viewer.encoding.cp949": {
-    "message": "Hàn (949)"
-  },
-  "viewer.encoding.cp950": {
-    "message": "Trung Quốc Đài Loan (950)"
-  },
   "viewer.find.not_found": {
     "message": "Không tìm thấy: {text}"
-  },
-  "viewer.find.not_hex": {
-    "message": "Không phải chuỗi hex: {text}"
-  },
-  "viewer.find.nothing": {
-    "message": "Không có gì để tìm."
   },
   "viewer.find.save_failed": {
     "message": "Không lưu được lịch sử tìm kiếm: {err}"
@@ -5395,30 +5275,6 @@
   },
   "viewer.menu.wrap": {
     "message": "Ngắt dòng ({columns, plural, other {# cột}})"
-  },
-  "viewer.mode.binary": {
-    "message": "Nhị phân · {page}"
-  },
-  "viewer.mode.book": {
-    "message": "Sách"
-  },
-  "viewer.mode.hex": {
-    "message": "Hex · {page}"
-  },
-  "viewer.mode.html": {
-    "message": "Văn bản HTML"
-  },
-  "viewer.mode.image": {
-    "message": "Hình ảnh"
-  },
-  "viewer.mode.multimedia": {
-    "message": "Đa phương tiện"
-  },
-  "viewer.mode.pdf_by": {
-    "message": "PDF bằng {tool}"
-  },
-  "viewer.mode.text": {
-    "message": "Văn bản · {page}"
   },
   "viewer.origin.not_editable": {
     "message": "chỉ sửa được tệp trong tệp nén 7z, zip, jar và tar"
