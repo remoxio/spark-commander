@@ -67,6 +67,7 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 ring = "0.17"
 # The desktop's look: colours, fonts, control style, title bars, the icon theme.
 desktop-look.workspace = true
+file-icons.workspace = true
 
 # mpv draws frames with OpenGL, with no window: by EGL on Linux, by CGL (the
 # system's) on macOS, by WGL on Windows; on Linux wgpu builds both already.

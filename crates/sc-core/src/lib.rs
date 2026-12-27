@@ -8,7 +8,7 @@ pub mod dates;
 pub mod details;
 pub mod edit;
 pub mod git;
-pub mod icons;
+pub use file_icons as icons;
 pub mod keymap;
 pub mod l10n;
 pub mod listings;
