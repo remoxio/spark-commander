@@ -698,6 +698,12 @@ impl App {
         let folder = panel.folder().to_owned();
         match panel.rename_entry(&name, &to) {
             Err(err) if denied(&err) => self.offer_admin(t!("panel.admin.renaming", name = to), Action::Rename(folder.join(&name), folder.join(&to)), false),
+            // Taken: asked again, with `name (2)` offered.
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+                let free = panel.free_name(&name, &to);
+                let form = Form::new(t!("context_menu.rename_dialog.title")).text(&t!("panel.rename_taken", name = to.trim(), free = free), &free, Vec::new());
+                self.form = Some((form, Purpose::Ops(Asked::Rename(side, panel.location(), name))));
+            }
             Err(err) => self.say(t!("panel.error.rename", err = err), true),
             Ok(()) => self.reload_folder(&folder),
         }

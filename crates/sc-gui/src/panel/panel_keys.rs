@@ -214,11 +214,26 @@ impl Commander {
             let renamed = move |panel: &mut Panel| panel.rename_entry(&name, &to);
             return self.navigate_on(side, true, renamed, window, cx);
         }
+        self.rename_here(side, name, to, window, cx);
+    }
+
+    /// Renames on this computer; a name taken offers `name (2)`, as Explorer does.
+    pub(crate) fn rename_here(&mut self, side: usize, name: std::ffi::OsString, to: String, window: &mut Window, cx: &mut Context<Self>) {
+        let panel = self.panels[side].tabs.current_mut();
         let folder = panel.folder().to_owned();
         match panel.rename_entry(&name, &to) {
             Err(err) if crate::denied(&err) => {
                 let action = sc_core::system::elevate::Action::Rename(folder.join(&name), folder.join(&to));
                 self.offer_admin(sc_core::t!("panel.admin.renaming", name = to), action, window, cx);
+            }
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+                let free = panel.free_name(&name, &to);
+                let commander = cx.entity().downgrade();
+                let (title, text) = (sc_core::t!("context_menu.rename_dialog.title"), sc_core::t!("panel.rename_taken", name = to.trim(), free = free));
+                crate::dialogs::dialog_window::question(title, text, sc_core::t!("panel.rename_taken.use", free = free), false, window, cx, move |window, cx| {
+                    let (name, free) = (name.clone(), free.clone());
+                    let _ = commander.update(cx, |this, cx| this.rename_here(side, name, free, window, cx));
+                });
             }
             Err(err) => window.push_notification(Notification::error(sc_core::t!("panel.error.rename", err = err)), cx),
             Ok(()) => {}

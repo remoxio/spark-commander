@@ -2,8 +2,8 @@
 
 use std::path::Path;
 
-use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
+#[cfg(windows)]
+use gpui_kit::component::{WindowExt, notification::Notification};
 use gpui_kit::*;
 
 use crate::{Commander, dialogs::name_dialog};
@@ -42,11 +42,7 @@ impl Commander {
                     let renamed = move |panel: &mut sc_core::Panel| panel.rename_entry(&name, &to);
                     return this.navigate_on(side, true, renamed, window, cx);
                 }
-                let folder = panel.folder().to_owned();
-                if let Err(err) = panel.rename_entry(&name, &to) {
-                    window.push_notification(Notification::error(sc_core::t!("context_menu.rename_failed", err = err)), cx);
-                }
-                this.refresh_folder(&folder, cx);
+                this.rename_here(side, name, to, window, cx);
             });
         });
     }

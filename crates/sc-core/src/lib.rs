@@ -1142,6 +1142,13 @@ impl Panel {
     }
 
     /// Renames here or on a server (`name` may be a path, as in search results), cursor on it.
+    /// A free name like `to` beside `name`: `to (2).ext`, offered when `to` is taken.
+    pub fn free_name(&self, name: &OsStr, to: &str) -> String {
+        let (fs, target) = (self.fs(), self.path.join(name).with_file_name(to.trim()));
+        let free = ops::free_name(&target, |path| fs.metadata(path).is_ok());
+        free.file_name().unwrap_or_default().to_string_lossy().into_owned()
+    }
+
     pub fn rename_entry(&mut self, name: &OsStr, to: &str) -> io::Result<()> {
         let to = to.trim();
         if to.is_empty() || to.contains(['/', std::path::MAIN_SEPARATOR]) || to == "." || to == PARENT {
@@ -2158,6 +2165,10 @@ mod tests {
         assert!(root.join("c.txt").is_file() && !root.join("a.txt").exists());
         assert_eq!(panel.current_entry().unwrap().name, "c.txt", "the cursor follows");
         assert!(panel.rename_entry(OsStr::new("c.txt"), "sub").is_err(), "taken");
+        assert_eq!(panel.free_name(OsStr::new("c.txt"), "sub"), "sub (2)");
+        fs::write(root.join("sub (2)"), "").unwrap();
+        assert_eq!(panel.free_name(OsStr::new("c.txt"), " sub "), "sub (3)");
+        assert_eq!(panel.free_name(OsStr::new("sub/b.txt"), "b.txt"), "b (2).txt", "a search result's folder");
         assert!(panel.rename_entry(OsStr::new("c.txt"), "x/y").is_err(), "not a name");
         assert!(panel.rename_entry(OsStr::new("c.txt"), "..").is_err(), "not a name");
         panel.rename_entry(OsStr::new("c.txt"), "C.txt").unwrap();
