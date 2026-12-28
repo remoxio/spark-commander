@@ -18,6 +18,8 @@ pub mod properties_dialog;
 pub mod rename_dialog;
 pub mod settings_dialog;
 pub mod tag_editor;
+#[cfg(not(target_os = "macos"))]
+pub mod tags_dialog;
 pub mod terminal_version;
 pub mod tools_dialog;
 

@@ -113,6 +113,7 @@ impl Commander {
                 Ok(Some(Choice::Open)) => this.enter(window, cx),
                 Ok(Some(Choice::View)) => this.open_file(crate::remote::Open::View, window, cx),
                 Ok(Some(Choice::Pack)) => this.pack(window, cx),
+                Ok(Some(Choice::Tags)) => this.edit_tags(window, cx),
                 Ok(Some(Choice::Rename)) => this.rename_file(window, cx),
                 Ok(Some(Choice::Delete)) => this.confirm_delete(true, window, cx),
                 Ok(Some(Choice::DeletePermanently)) => this.confirm_delete(false, window, cx),

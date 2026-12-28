@@ -3369,6 +3369,10 @@ impl Render for Commander {
         let panels = self.file_menu_actions(panels, cx);
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         let panels = self.desktop_menu_actions(panels, cx);
+        #[cfg(not(target_os = "macos"))]
+        let panels = panels
+            .on_action(cx.listener(|this, _: &dialogs::tags_dialog::EditTags, window, cx| this.edit_tags(window, cx)))
+            .on_action(cx.listener(|this, set: &dialogs::tags_dialog::SetTags, window, cx| this.set_tags(set.add.clone(), set.remove.clone(), window, cx)));
         // In the title bar where there is one, as GNOME's apps; else over the panels.
         let mut toolbar = self.render_toolbar(window, cx);
         let header = self.render_header(&mut toolbar, window, cx);

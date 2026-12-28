@@ -17,6 +17,8 @@ pub struct Typed {
     pub until: Option<SystemTime>,
     /// Some(true) files only, Some(false) folders only.
     pub files: Option<bool>,
+    /// Tags each must have, lower case.
+    pub tags: Vec<String>,
 }
 
 /// Words that are no filter, and a value not understood, stay names; an error says which.
@@ -41,6 +43,7 @@ pub fn parse(text: &str) -> Result<Typed, String> {
                 typed.since = since.or(typed.since);
                 typed.until = until.or(typed.until);
             }
+            "tag" => typed.tags.extend(value.split(',').filter(|tag| !tag.is_empty()).map(str::to_lowercase)),
             "file" if value.is_empty() => typed.files = Some(true),
             "folder" if value.is_empty() => typed.files = Some(false),
             _ => names.push(word),

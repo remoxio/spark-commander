@@ -37,6 +37,8 @@ pub enum Choice {
     Open,
     View,
     Pack,
+    /// The app's Tags… dialog.
+    Tags,
     Rename,
     Delete,
     /// Explorer's Delete with Shift held.
@@ -52,6 +54,7 @@ const NEW_LAST: u32 = 0x7eff;
 const OPEN: u32 = 0x7f00;
 const VIEW: u32 = 0x7f01;
 const PACK: u32 = 0x7f02;
+const TAGS: u32 = 0x7f03;
 
 /// Menu for `paths` (one folder) at the pointer; blocks till its command ran, so call off-thread.
 pub fn show(owner: isize, paths: &[PathBuf], background: bool, header: Option<(&str, bool)>, dark: bool) -> io::Result<Option<Choice>> {
@@ -190,6 +193,7 @@ unsafe fn track(owner: HWND, paths: &[PathBuf], background: bool, header: Option
         (OPEN, _) => return Ok(Some(Choice::Open)),
         (VIEW, _) => return Ok(Some(Choice::View)),
         (PACK, _) => return Ok(Some(Choice::Pack)),
+        (TAGS, _) => return Ok(Some(Choice::Tags)),
         (NEW_FIRST..=NEW_LAST, Some((handler, _))) => (handler, NEW_FIRST),
         _ => (&items, SHELL_FIRST),
     };
@@ -253,6 +257,9 @@ fn own_items(menu: &Menu, items: &IContextMenu, header: Option<(&str, bool)>) ->
     add(view as u32, VIEW, &crate::t!("context_menu.view"))?;
     let pack = position(menu.0, |id| verb(items, id).as_deref() == Some("copy"));
     add(pack.unwrap_or(u32::MAX), PACK, &crate::t!("context_menu.pack_files"))?;
+    // Above Properties, as Explorer's own Tags are on its page.
+    let tags = position(menu.0, |id| verb(items, id).as_deref() == Some("properties"));
+    add(tags.map_or(u32::MAX, |at| at.saturating_sub(1)), TAGS, &crate::t!("context_menu.edit_tags"))?;
     Ok(())
 }
 

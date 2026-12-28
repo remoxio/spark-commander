@@ -991,6 +991,9 @@ impl Run<'_> {
         } else if trashed {
             self.replaced.push(target.to_owned());
         }
+        if written.is_ok() && !server && self.op.to.id() == "local" {
+            crate::system::tags::copy(source, target);
+        }
         written
     }
 

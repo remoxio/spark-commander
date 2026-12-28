@@ -12,7 +12,9 @@ use sc_core::menu::Command;
 use sc_core::{archive, system::properties};
 
 use crate::menus::{CommandEntry, Run};
+use crate::dialogs::tags_dialog::{self, EditTags, SetTags};
 use crate::{Commander, Open, dialogs::name_dialog};
+use sc_core::system::tags::{self, Tag};
 
 actions!(desktop_menu, [OtherApplication, NewFile, OpenTerminalHere, FolderProperties, ShowInFileManager, RenameFile]);
 
@@ -45,6 +47,8 @@ struct Target {
     apps: Vec<App>,
     actions: Vec<DesktopAction>,
     templates: Vec<PathBuf>,
+    /// The colour tags, and whether all, none or some (None) of the chosen have each.
+    tags: Vec<(Tag, Option<bool>)>,
 }
 
 impl Commander {
@@ -97,6 +101,20 @@ impl Commander {
             apps: if local && !folder { desktop::open_with(&paths) } else { Vec::new() },
             actions: if local { desktop::actions(&paths, folder) } else { Vec::new() },
             templates: if folder && !panel.in_archive() { desktop::templates() } else { Vec::new() },
+            tags: match local && !folder {
+                true => {
+                    let of: Vec<Vec<String>> = paths.iter().map(|(path, _)| tags::read(path).into_iter().map(|tag| tag.name).collect()).collect();
+                    tags::colour_tags()
+                        .into_iter()
+                        .map(|tag| {
+                            let stored = of.iter().flatten().find(|name| tags::colour_of(name) == tag.colour).cloned();
+                            let name = stored.unwrap_or(tag.name);
+                            (Tag { colour: tag.colour, name: name.clone() }, tags_dialog::have(&of, &name))
+                        })
+                        .collect()
+                }
+                false => Vec::new(),
+            },
         }
     }
 
@@ -208,7 +226,7 @@ impl Commander {
 
 /// Dolphin's order: open, actions, clipboard, archive, rename and trash, properties.
 fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<PopupMenu>) -> PopupMenu {
-    let Target { folder, local, in_archive, single, archives, apps, actions, templates } = target;
+    let Target { folder, local, in_archive, single, archives, apps, actions, templates, tags } = target;
     if folder {
         let mut menu = menu;
         if !in_archive {
@@ -267,6 +285,22 @@ fn build(menu: PopupMenu, target: Target, window: &mut Window, cx: &mut Context<
         menu = menu.command(sc_core::t!("context_menu.unpack"), Command::UnpackSpecificFiles);
     }
     menu = menu.separator();
+    if !tags.is_empty() {
+        menu = menu.submenu(sc_core::t!("context_menu.tags"), window, cx, move |menu, _, _| {
+            let menu = tags.iter().fold(menu, |menu, (tag, have)| {
+                let set = match have {
+                    Some(true) => SetTags { add: Vec::new(), remove: vec![tag.name.clone()] },
+                    _ => SetTags { add: vec![tag.name.clone()], remove: Vec::new() },
+                };
+                let (name, checked, [r, g, b]) = (SharedString::from(tag.name.clone()), *have != Some(false), tags::rgb(tag.colour).unwrap_or_default());
+                menu.menu_element_with_check(checked, Box::new(set), move |_, _| {
+                    let dot = div().size(px(10.)).rounded_full().bg(rgb(u32::from_be_bytes([0, r, g, b])));
+                    h_flex().gap_2().child(dot).child(name.clone())
+                })
+            });
+            menu.separator().menu(sc_core::t!("context_menu.edit_tags"), Box::new(EditTags))
+        });
+    }
     if single.is_some() && !in_archive {
         menu = menu.action_as(sc_core::t!("context_menu.rename"), Command::RenameInPlace, Box::new(RenameFile));
     }

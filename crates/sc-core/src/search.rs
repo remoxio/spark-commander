@@ -337,6 +337,8 @@ struct Search<'a> {
     extensions: Vec<String>,
     /// Typed `size:`, in bytes: more than, less than.
     typed_size: (Option<u64>, Option<u64>),
+    /// Typed `tag:`s, lower case.
+    tags: Vec<String>,
     /// Typed `file:` (true) or `folder:` (false).
     files: Option<bool>,
     /// Files and folders left out, and folders not looked into.
@@ -435,6 +437,7 @@ impl<'a> Search<'a> {
             words,
             extensions: typed.extensions,
             typed_size: typed.size,
+            tags: typed.tags,
             files: typed.files,
             left_out: masks_regex(&files_out),
             folders_left_out: masks_regex(&folders_out),
@@ -588,7 +591,7 @@ impl<'a> Search<'a> {
             modified: stat.modified,
             mode: stat.mode,
         };
-        if !self.fits(&candidate) {
+        if !self.fits(&candidate) || !self.tagged(path) {
             return None;
         }
         let line = match &self.text {
@@ -619,6 +622,15 @@ impl<'a> Search<'a> {
             false => rank(name, &self.words).is_some(),
         };
         wanted && !left_out.is_some_and(|out| out.is_match(name))
+    }
+
+    /// Has the typed `tag:`s.
+    fn tagged(&self, path: &Path) -> bool {
+        if self.tags.is_empty() {
+            return true;
+        }
+        let have: Vec<String> = crate::system::tags::read(path).into_iter().map(|tag| tag.name.to_lowercase()).collect();
+        self.tags.iter().all(|tag| have.contains(tag))
     }
 
     /// Typed `file:`, `folder:`, `ext:` and `type:`.
@@ -679,7 +691,8 @@ impl<'a> Search<'a> {
 
     /// The archive's files that fit; their text from a copy taken out.
     fn in_archive(&self, path: &Path, out: &mut dyn FnMut(Event)) {
-        let Ok(items) = archive::list(path) else {
+        // An archive's files have no tags.
+        let Ok(items) = archive::list(path).map(|items| if self.tags.is_empty() { items } else { Vec::new() }) else {
             return;
         };
         let fits = items.into_iter().filter(|item| {
@@ -1387,6 +1400,12 @@ mod tests {
         let stop = AtomicBool::new(false);
         assert!(run(&query("size:huge"), &[root.clone()], &stop, &mut |_| {}).is_err());
         assert_eq!(ranked_by(&query("Report ext:pdf | old")), ["report"]);
+        // Tags where the file system keeps them (tmpfs may not).
+        #[cfg(any(target_os = "linux", windows))]
+        if crate::system::tags::change(&[root.join("b.md")], &["Work".into()], &[]).is_ok() {
+            assert_eq!(names(&query("tag:work")), ["b.md"]);
+            assert!(names(&query("tag:work,red")).is_empty());
+        }
         assert!(ranked_by(&query("*.txt")).is_empty());
         fs::remove_dir_all(root).unwrap();
     }

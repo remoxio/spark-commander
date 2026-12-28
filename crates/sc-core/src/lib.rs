@@ -1950,7 +1950,7 @@ fn listed(item: &fs::DirEntry) -> Entry {
     // Windows: a link's own attributes, as Explorer's (hides the profile's "Application Data").
     let (hidden, system, attributes) = attributes(&name, if cfg!(windows) { own.as_ref() } else { meta.as_ref() });
     Entry {
-        tags: if cfg!(target_os = "macos") { system::tags::colours(&item.path()) } else { Vec::new() },
+        tags: system::tags::colours(&item.path()),
         online: meta.as_ref().is_some_and(online_only),
         name,
         is_dir: meta.as_ref().is_some_and(fs::Metadata::is_dir),

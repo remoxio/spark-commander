@@ -1683,6 +1683,10 @@
     "description": "Right-click menu on files and folders (Linux, as Dolphin's): opens the file in the editor, as F4. Keep it short.",
     "message": "Edit"
   },
+  "context_menu.edit_tags": {
+    "description": "Right-click menu on files (Linux: in the Tags submenu; Windows: in Explorer's menu, which the app shows): opens a dialog to tick the files' tags and add new ones. Keep it short.",
+    "message": "Edit Tags…"
+  },
   "context_menu.empty_file": {
     "description": "Right-click menu on files and folders (Linux, as Dolphin's) › Create New: a new empty file; asks its name. Keep it short.",
     "message": "Empty File…"
@@ -1774,6 +1778,10 @@
   "context_menu.show_in_file_manager": {
     "description": "Right-click menu on files and folders (Linux, as Dolphin's): opens the desktop's file manager with the files selected.",
     "message": "Show in File Manager"
+  },
+  "context_menu.tags": {
+    "description": "Right-click menu on files (Linux, as Dolphin's): submenu with the colour tags (Red, Orange…) to put on the files or take off, and Edit Tags…. Keep it short.",
+    "message": "Tags"
   },
   "context_menu.terminal_failed": {
     "description": "Error notification after Open Terminal; err = the reason, e.g. no terminal found.",
@@ -2344,7 +2352,7 @@
     "message": "Exit Spark Commander?"
   },
   "file_menu.change_tags_failed": {
-    "description": "macOS: error notification after changing the files' tags; err = the system's reason, e.g. Permission denied.",
+    "description": "Error notification after changing the files' tags; err = the system's reason, e.g. Permission denied.",
     "message": "Could not change the tags: {err}"
   },
   "file_menu.compress": {
@@ -2452,7 +2460,7 @@
     "message": "Show All…"
   },
   "file_menu.tags_popover.title": {
-    "description": "macOS: title of the Tags… popover (Finder's). count = how many are chosen; with one (=1) its name is shown: name = the file's name, e.g. Report.pdf. Use Finder's wording. Keep it short.",
+    "description": "macOS: title of the Tags… popover (Finder's); Linux and Windows: title of the Edit Tags dialog. count = how many are chosen; with one (=1) its name is shown: name = the file's name, e.g. Report.pdf. Use Finder's wording. Keep it short.",
     "message": "{count, plural, =1 {Assign tags to “{name}”} other {Assign tags to # Items}}"
   },
   "find.backwards": {
@@ -5156,8 +5164,8 @@
     "message": "The names come from Spark Commander's own index of this computer's disks. It is made the first time (this can take a minute), kept in the cache folder, and read again in the background when it is 15 minutes old. Files made since may be missing until then."
   },
   "search.names.help": {
-    "description": "Find Files window (Alt+F7): tooltip of the ? button beside the Search for field, explaining what can be typed there. Keep the examples, masks and filter words (ext:, type:, size:, dm:, file:, folder:, and image, video, audio, document, archive, code, today) exactly as they are; translate only the explanations. Keep the line breaks.",
-    "message": "Words: names with them in, the best fits first, and similar ones (rprt finds report).\nMasks: *.txt *.md | backup* (after | the names left out).\nFilters: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:"
+    "description": "Find Files window (Alt+F7): tooltip of the ? button beside the Search for field, explaining what can be typed there. Keep the examples, masks and filter words (ext:, type:, size:, dm:, file:, folder:, tag:, and image, video, audio, document, archive, code, today) exactly as they are; translate only the explanations. Keep the line breaks.",
+    "message": "Words: names with them in, the best fits first, and similar ones (rprt finds report).\nMasks: *.txt *.md | backup* (after | the names left out).\nFilters: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "description": "Find Files window (Alt+F7), General page: label before the file names or masks field; the label column is narrow (90 px). Keep it short.",
@@ -6478,6 +6486,46 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” does not fit this tag.",
     "description": "Tag Editor error: an EXIF tag's value is not of its kind (a number, a fraction, a date like 2024:05:31 14:20:00). {tag} is the tag's name, {value} what was typed."
+  },
+  "tags.bad_name": {
+    "description": "Error when adding a file tag whose name is empty or has a comma in it.",
+    "message": "A tag's name cannot be empty or have a comma in it."
+  },
+  "tags.blue": {
+    "description": "Name of the blue colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a blue dot. One word.",
+    "message": "Blue"
+  },
+  "tags.green": {
+    "description": "Name of the green colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a green dot. One word.",
+    "message": "Green"
+  },
+  "tags.grey": {
+    "description": "Name of the grey colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a grey dot. One word.",
+    "message": "Grey"
+  },
+  "tags.orange": {
+    "description": "Name of the orange colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a orange dot. One word.",
+    "message": "Orange"
+  },
+  "tags.purple": {
+    "description": "Name of the purple colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a purple dot. One word.",
+    "message": "Purple"
+  },
+  "tags.red": {
+    "description": "Name of the red colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a red dot. One word.",
+    "message": "Red"
+  },
+  "tags.yellow": {
+    "description": "Name of the yellow colour tag on files, as the system's file manager names it (macOS Finder uses the same tag names). A file tagged with this word shows a yellow dot. One word.",
+    "message": "Yellow"
+  },
+  "tags_dialog.add": {
+    "description": "Edit Tags dialog (Linux, Windows): button beside the New tag field; puts the typed tag in the list, ticked. Keep it short.",
+    "message": "Add"
+  },
+  "tags_dialog.new": {
+    "description": "Edit Tags dialog (Linux, Windows): placeholder of the field where a new tag's name is typed, e.g. work.",
+    "message": "New tag"
   },
   "terminal.add": {
     "description": "Help › Terminal Version: button that makes the commands work in any terminal. PATH is the system's list of program folders; keep \"PATH\".",
