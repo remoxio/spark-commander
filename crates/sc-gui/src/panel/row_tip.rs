@@ -27,6 +27,13 @@ impl Commander {
         let path = panel.folder().join(&entry.name);
         let local = panel.remote().is_none() && !panel.in_archive();
         let mut lines = Vec::new();
+        // The trash's items: where they were.
+        if self.shows_trash(ix) && panel.folder() == std::path::Path::new("/") {
+            let was = sc_core::system::trash::originals(std::slice::from_ref(&entry.name));
+            if let Some(parent) = was.first().and_then(|path| path.parent()) {
+                lines.push((sc_core::t!("trash.original"), parent.display().to_string()));
+            }
+        }
         let details = self.details_of(ix, row);
         if let Some(kind) = details.as_ref().map(|details| details.kind.clone()).filter(|kind| !kind.is_empty()) {
             lines.push((sc_core::t!("panel.column.type"), kind));

@@ -5999,6 +5999,10 @@
     "description": "Sidebar section heading (one section open at a time: its name in a list of them, or its icon's tooltip in a row of them). Keep it short. Holds bookmarks, drives, cloud folders, devices and network shares; translate as the desktop's file manager does (Dolphin, Nautilus).",
     "message": "Places"
   },
+  "sidebar.trash": {
+    "description": "Sidebar › Places: the row that shows the system's trash (Recycle Bin on Windows) in the active panel. Use the system's own name for it (Windows: Recycle Bin, Linux desktops: Trash).",
+    "message": "Trash"
+  },
   "sidebar.volume.eject": {
     "description": "Sidebar › Places: the button beside a disk, and its right-click menu, on macOS and Windows: ejects a disk image, stick, card or disc, or on macOS unmounts a share, as Finder's and Explorer's Eject.",
     "message": "Eject"
@@ -6886,6 +6890,50 @@
   "transfer.verify": {
     "description": "Check box in the Copy (F5) and Move (F6) dialogs and in Settings › Operations.",
     "message": "Verify: read each copy back and compare it"
+  },
+  "trash.bar": {
+    "description": "Bar on top of a panel that shows the trash: says what the panel shows. Keep it short.",
+    "message": "Deleted files: put them back or delete them for good."
+  },
+  "trash.delete": {
+    "description": "Button on the trash panel's bar: deletes the chosen files for good. Keep it short.",
+    "message": "Delete Permanently"
+  },
+  "trash.empty": {
+    "description": "Button on the trash panel's bar, and the title and button of the question it asks: deletes everything in the trash for good. Keep it short, as the system's file manager names it.",
+    "message": "Empty Trash"
+  },
+  "trash.empty_failed": {
+    "description": "Error notification when emptying the trash failed; err = the reason, e.g. Permission denied.",
+    "message": "Could not empty the trash: {err}"
+  },
+  "trash.empty_question": {
+    "description": "Question before emptying the trash.",
+    "message": "Delete everything in the trash for good? This cannot be undone."
+  },
+  "trash.gone": {
+    "description": "Error when a file shown in the trash panel is no longer in the trash (emptied or restored meanwhile); name = its name.",
+    "message": "“{name}” is no longer in the trash."
+  },
+  "trash.original": {
+    "description": "In the bubble a row of the trash panel shows when the pointer rests on it: label of the folder the file was deleted from, as the system's file manager names that column. Keep it short.",
+    "message": "Original location"
+  },
+  "trash.read_only": {
+    "description": "Error when something is copied, moved, renamed or made in the trash panel, which only lists the trash.",
+    "message": "Nothing can be put in the trash here: delete files to put them there."
+  },
+  "trash.restore": {
+    "description": "Button on the trash panel's bar: puts the chosen files back where they were deleted from. Keep it short, as the system's file manager names it.",
+    "message": "Restore"
+  },
+  "trash.restore_failed": {
+    "description": "Error notification when putting files back from the trash failed; err = the reason, e.g. Permission denied.",
+    "message": "Could not restore: {err}"
+  },
+  "trash.restore_taken": {
+    "description": "Error when a file cannot be put back from the trash because something of its name is in its place now; path = that place, e.g. /home/me/report.pdf.",
+    "message": "Something is already at {path}: rename or move it first."
   },
   "update.download": {
     "description": "Button in the notification of a newer Spark Commander: opens its release page on GitHub; keep it short.",

@@ -19,6 +19,7 @@ pub mod shell_icon;
 pub mod shell_menu;
 pub mod shells;
 pub mod tags;
+pub mod trash;
 pub mod taskbar;
 pub mod user_path;
 pub use desktop_look::theme;

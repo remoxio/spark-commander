@@ -108,6 +108,18 @@ impl Commander {
     /// shortcut: each tab connects (and may ask) on its own; share one connection per server if several tabs of one are common.
     pub(crate) fn reconnect_tabs(&mut self, side: usize, tabs: Vec<(usize, TabState)>, window: &mut Window, cx: &mut Context<Self>) {
         for (tab, state) in tabs {
+            // The trash is no server: back at once.
+            if state.url.as_deref() == Some(sc_core::system::trash::URL) {
+                let tabs = &mut self.panels[side].tabs;
+                if let Some(mut panel) = tabs.panels().get(tab).cloned() {
+                    let trash = sc_core::system::trash::open();
+                    if panel.go_remote(trash.clone(), state.path.clone()).is_ok() || panel.go_remote(trash, "/".into()).is_ok() {
+                        panel.apply(&state);
+                        tabs.put(tab, panel);
+                    }
+                }
+                continue;
+            }
             let Some(address) = state.url.as_deref().and_then(Address::parse) else {
                 continue;
             };

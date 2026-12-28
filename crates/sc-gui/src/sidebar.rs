@@ -91,6 +91,7 @@ pub(crate) enum Spot {
     Volume(usize),
     Device(String),
     DeviceFolder(String, PathBuf),
+    Trash,
     /// A folder of the Connections list.
     Folder(String),
     SshConfig,
@@ -321,6 +322,9 @@ impl Commander {
             SidebarTab::Tree => self.sidebar.tree.rows().iter().map(|row| Spot::Tree(row.path.to_owned())).collect(),
             SidebarTab::Places => {
                 let mut spots: Vec<Spot> = self.settings.bookmarks.iter().cloned().map(Spot::Bookmark).collect();
+                if sc_core::system::trash::offered() {
+                    spots.push(Spot::Trash);
+                }
                 let [drives, cloud, phones, network] = self.volume_groups();
                 spots.extend(drives.iter().chain(&cloud).chain(&phones).map(|(ix, _)| Spot::Volume(*ix)));
                 for device in &self.sidebar.devices {
@@ -468,6 +472,7 @@ impl Commander {
                 return cx.notify();
             }
             Spot::Server(_, address) => self.connect(self.active, address, window, cx),
+            Spot::Trash => self.open_trash(self.active, window, cx),
             Spot::Job(_) => return,
         }
         window.focus(&self.focus, cx);
@@ -1481,6 +1486,25 @@ impl Commander {
         let here = panel.remote().is_none().then(|| panel.folder().to_owned());
         let mut list = v_flex().id("places").flex_1().min_h_0().overflow_y_scroll().track_scroll(&self.sidebar.list_scroll).px_1();
         list = list.child(self.render_bookmarks(here.as_deref(), cx));
+        if sc_core::system::trash::offered() {
+            let theme = cx.theme();
+            let selected = self.shows_trash(self.active);
+            list = list.child(
+                h_flex()
+                    .id("trash")
+                    .h(ROW + px(2.))
+                    .px_1()
+                    .gap_1p5()
+                    .rounded(theme.radius)
+                    .cursor_pointer()
+                    .when(selected, |el| selected_row(el, &self.colors, cx))
+                    .when(!selected, |el| el.hover(|style| style.bg(theme.foreground.opacity(0.06))))
+                    .child(Icon::new(Lucide::Trash).small().text_color(secondary(selected, cx)))
+                    .child(div().flex_1().min_w_0().truncate().child(t!("sidebar.trash")))
+                    .map(|el| self.sidebar_cursor(el, Spot::Trash, true, cx))
+                    .on_click(cx.listener(|this, _, window, cx| this.open_trash(this.active, window, cx))),
+            );
+        }
         // The deepest volume the active panel is in.
         let inside: Option<PathBuf> = here.as_ref().and_then(|here| {
             let mounted = self.sidebar.volumes.iter().filter_map(|volume| volume.path.as_ref());

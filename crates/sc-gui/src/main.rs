@@ -1408,7 +1408,9 @@ impl Commander {
             [one] => ("file", one.display_name(), 1),
             many => ("other", String::new(), many.len()),
         };
-        let server = panel.remote().map(|remote| remote.url());
+        // The trash's items go for good, as there is no further trash.
+        let server = panel.remote().map(|remote| remote.url()).filter(|url| url != sc_core::system::trash::URL);
+        let to_trash = to_trash && panel.remote().is_none();
         let asked = panel.choice();
         let (title, text) = match to_trash {
             // An archive has no trash.
@@ -1670,6 +1672,10 @@ impl Commander {
         }
         if let Some(address) = Address::parse(typed) {
             self.connect(ix, address, window, cx);
+            return true;
+        }
+        if typed.trim() == sc_core::system::trash::URL && sc_core::system::trash::offered() {
+            self.open_trash(ix, window, cx);
             return true;
         }
         if mounts::is_url(typed) {
@@ -2725,6 +2731,7 @@ impl Commander {
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         let rows = self.with_desktop_menu(ix, rows, cx);
         let crumbs = self.render_crumbs(ix, &panel.location(), cx);
+        let trash_bar = self.render_trash_bar(ix, cx);
         let theme = cx.theme();
         let panel_list = self.panel_list.as_ref().filter(|(side, ..)| *side == ix);
         let ring = theme.ring;
@@ -2821,6 +2828,7 @@ impl Commander {
                     })
                     .into_any_element(),
             })
+            .children(trash_bar)
             .child(column_titles)
             .child(rows)
             .child(

@@ -588,6 +588,9 @@ impl Panel {
             return crate::t!("tabs.search_results");
         }
         let path = self.path();
+        if path.parent().is_none() && self.remote.as_ref().is_some_and(|remote| remote.url() == system::trash::URL) {
+            return crate::t!("sidebar.trash");
+        }
         match path.file_name() {
             Some(name) => name.to_string_lossy().into_owned(),
             None => path.display().to_string(),
