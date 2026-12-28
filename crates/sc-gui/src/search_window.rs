@@ -108,6 +108,8 @@ fn push_size(cx: &App) -> gpui_kit::component::Size {
 /// What the results are listed by: a column's title chooses it.
 #[derive(Clone, Copy, PartialEq)]
 enum SortBy {
+    /// How well the names fit the words typed.
+    Relevance,
     Name,
     Folder,
     Size,
@@ -156,6 +158,12 @@ struct FindFiles {
     at: usize,
     /// F2: the next search looks only at these results.
     in_found: bool,
+    /// The words the results are ranked and marked by.
+    ranked_by: Vec<String>,
+    /// Each name typed: a search starts once typing pauses, unless a newer one came.
+    typed: usize,
+    /// The results are an asked search's, not typing's: kept for <.
+    asked: bool,
     stop: Option<Arc<AtomicBool>>,
     status: String,
     scroll: UniformListScrollHandle,
@@ -201,7 +209,25 @@ impl FindFiles {
                 this.start(window, cx);
             }
         };
+        // Names searched as they are typed, when that is quick: no text, no duplicates.
+        let typing = |this: &mut Self, _: &Entity<InputState>, event: &InputEvent, window: &mut Window, cx: &mut Context<Self>| {
+            if !matches!(event, InputEvent::Change) || this.find_text || this.duplicates_on || this.in_found {
+                return;
+            }
+            this.typed += 1;
+            let typed = this.typed;
+            cx.spawn_in(window, async move |this, cx| {
+                cx.background_executor().timer(Duration::from_millis(300)).await;
+                let _ = this.update_in(cx, |this, window, cx| {
+                    if this.typed == typed && !this.names.read(cx).value().trim().is_empty() {
+                        this.run(false, window, cx);
+                    }
+                });
+            })
+            .detach();
+        };
         let _inputs = vec![
+            cx.subscribe_in(&names, window, typing),
             cx.subscribe_in(&names, window, start),
             cx.subscribe_in(&places, window, start),
             cx.subscribe_in(&text, window, start),
@@ -244,6 +270,9 @@ impl FindFiles {
             earlier: Vec::new(),
             at: 0,
             in_found: false,
+            ranked_by: Vec::new(),
+            typed: 0,
+            asked: false,
             stop: None,
             status: String::new(),
             scroll: UniformListScrollHandle::new(),
@@ -331,6 +360,11 @@ impl FindFiles {
     }
 
     fn start(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.run(true, window, cx);
+    }
+
+    /// `asked`: started by Enter or the button, so remembered and kept for <; typing only shows.
+    fn run(&mut self, asked: bool, window: &mut Window, cx: &mut Context<Self>) {
         self.stop_search();
         let query = match self.read_query(cx) {
             Ok(query) => query,
@@ -341,21 +375,31 @@ impl FindFiles {
             (false, true) => self.chosen.clone(),
             (false, false) => search::places(&query.places),
         };
-        let saved = &mut self.saved;
-        Saved::remember(&mut saved.names, &query.names);
-        Saved::remember(&mut saved.places, &query.places);
-        if let Some(text) = &query.text {
-            Saved::remember(&mut saved.texts, &text.text);
+        if asked {
+            let saved = &mut self.saved;
+            Saved::remember(&mut saved.names, &query.names);
+            Saved::remember(&mut saved.places, &query.places);
+            if let Some(text) = &query.text {
+                Saved::remember(&mut saved.texts, &text.text);
+            }
+            if let Err(err) = saved.save() {
+                window.push_notification(Notification::error(t!("search.error.keep", err = err)), cx);
+            }
         }
-        if let Err(err) = saved.save() {
-            window.push_notification(Notification::error(t!("search.error.keep", err = err)), cx);
-        }
-        // The results shown go to the history.
+        // The results shown go to the history; while typing, the results of a word half typed do not.
         self.earlier.truncate(self.at);
-        if !self.results.is_empty() {
-            self.earlier.push(std::mem::take(&mut self.results));
+        let results = std::mem::take(&mut self.results);
+        if self.asked && !results.is_empty() {
+            self.earlier.push(results);
         }
+        self.asked = asked;
         self.at = self.earlier.len();
+        self.ranked_by = search::ranked_by(&query);
+        if !self.ranked_by.is_empty() {
+            self.sort = (SortBy::Relevance, false);
+        } else if self.sort.0 == SortBy::Relevance {
+            self.sort = (SortBy::Folder, false);
+        }
         self.cursor = None;
         self.in_found = false;
         let stop = Arc::new(AtomicBool::new(false));
@@ -395,7 +439,12 @@ impl FindFiles {
             return true;
         }
         let mut progress = progress.lock().unwrap();
+        let came = !progress.found.is_empty();
         self.results.append(&mut progress.found);
+        // Ranked: the best stay on top as more come.
+        if came && self.sort.0 == SortBy::Relevance {
+            self.sort_results(self.cursor == Some(0));
+        }
         if self.cursor.is_none() && !self.results.is_empty() {
             self.cursor = Some(0);
         }
@@ -423,15 +472,23 @@ impl FindFiles {
     fn sort_results(&mut self, top_stays: bool) {
         let on = self.current().filter(|_| !top_stays || self.cursor != Some(0)).map(Found::shown);
         let (by, descending) = self.sort;
+        let words = &self.ranked_by;
         self.results.sort_by_cached_key(|hit| {
+            let shown = PathBuf::from(hit.shown());
             let path = PathBuf::from(hit.shown().to_lowercase());
             let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
             let folder = path.parent().unwrap_or(&path).to_string_lossy().into_owned();
+            // The name as it is: its case tells camelCase words apart; one not fitting last.
+            let fit = || {
+                let own = shown.file_name().unwrap_or_default().to_string_lossy();
+                Some(search::rank(&own, words).map_or((search::Fit::Similar, usize::MAX, 0), |rank| rank.key(&own)))
+            };
             match by {
-                SortBy::Name => (None, 0, name, folder),
-                SortBy::Folder => (None, 0, folder, name),
-                SortBy::Size => (None, hit.size, folder, name),
-                SortBy::Modified => (hit.modified, 0, folder, name),
+                SortBy::Relevance => (fit(), None, 0, folder.len(), name, folder),
+                SortBy::Name => (None, None, 0, 0, name, folder),
+                SortBy::Folder => (None, None, 0, 0, folder, name),
+                SortBy::Size => (None, None, hit.size, 0, folder, name),
+                SortBy::Modified => (None, hit.modified, 0, 0, folder, name),
             }
         });
         if descending {
@@ -769,7 +826,8 @@ impl FindFiles {
                     .gap_1()
                     .child(label(t!("search.names.label")))
                     .child(div().flex_1().child(Input::new(&self.names).small()))
-                    .child(self.history("names-history", &self.names, &self.saved.names)),
+                    .child(self.history("names-history", &self.names, &self.saved.names))
+                    .child(Button::new("names-help").small().ghost().label("?").tooltip(t!("search.names.help"))),
             )
             .child(
                 h_flex()
@@ -1003,6 +1061,11 @@ impl FindFiles {
         let shown = PathBuf::from(found.shown());
         let name = shown.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let folder = shown.parent().unwrap_or(&shown).display().to_string();
+        // On the cursor's row the accent is the background: bold alone.
+        let color = (self.cursor != Some(at)).then_some(theme.primary);
+        let mark = HighlightStyle { color, font_weight: Some(FontWeight::BOLD), ..Default::default() };
+        let matched = search::rank(&name, &self.ranked_by).map(|rank| rank.matched).unwrap_or_default();
+        let name = StyledText::new(name).with_highlights(matched.into_iter().map(|range| (range, mark)));
         let line = found.line.as_ref().map(|(number, line)| format!("{number}: {line}")).unwrap_or_default();
         h_flex()
             .id(("found", at))

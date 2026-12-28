@@ -17,6 +17,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::{archive, viewer::codepage, settings};
 
+mod rank;
+mod typed;
+
+pub use rank::{Fit, Rank, rank};
+
 /// What to look for; Load/Save keeps it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -328,6 +333,14 @@ struct Search<'a> {
     stop: &'a AtomicBool,
     /// The names searched for; none: all.
     names: Option<Regex>,
+    /// Plain words instead, lower case: found as rank finds them, similar ones too.
+    words: Vec<String>,
+    /// Typed `ext:` and `type:`: lower case, files only.
+    extensions: Vec<String>,
+    /// Typed `size:`, in bytes: more than, less than.
+    typed_size: (Option<u64>, Option<u64>),
+    /// Typed `file:` (true) or `folder:` (false).
+    files: Option<bool>,
     /// Files and folders left out, and folders not looked into.
     left_out: Option<Regex>,
     folders_left_out: Option<Regex>,
@@ -376,9 +389,15 @@ const LONGEST: usize = 16 << 20;
 
 impl<'a> Search<'a> {
     fn new(query: &Query, stop: &'a AtomicBool) -> Result<Self, String> {
-        // A regular expression's `|` is its own.
+        // A regular expression's `|` and `:` are its own.
         let split = query.names.split_once('|').filter(|_| !query.regex);
         let (wanted, left_out) = split.unwrap_or((&query.names, ""));
+        let typed = match query.regex {
+            true => typed::Typed { names: wanted.to_owned(), ..Default::default() },
+            false => typed::parse(wanted)?,
+        };
+        let wanted = typed.names.as_str();
+        let words = plain_words(wanted, query.regex);
         let (mut files_out, mut folders_out) = (Vec::new(), Vec::new());
         for mask in left_out.split([' ', ';']).filter(|mask| !mask.is_empty()) {
             match mask.strip_suffix(['/', '\\']) {
@@ -416,9 +435,19 @@ impl<'a> Search<'a> {
             until = Some(until.map_or(to, |until| until.min(to)));
         }
         let text = query.text.as_ref().map(TextSearch::new).transpose()?;
+        if let Some(more) = typed.since {
+            since = Some(since.map_or(more, |since| since.max(more)));
+        }
+        if let Some(less) = typed.until {
+            until = Some(until.map_or(less, |until| until.min(less)));
+        }
         Ok(Search {
             stop,
-            names,
+            names: if words.is_empty() { names } else { None },
+            words,
+            extensions: typed.extensions,
+            typed_size: typed.size,
+            files: typed.files,
             left_out: masks_regex(&files_out),
             folders_left_out: masks_regex(&folders_out),
             depth: query.depth,
@@ -599,7 +628,11 @@ impl<'a> Search<'a> {
             Some(false) => self.left_out.as_ref(),
             None => None,
         };
-        self.names.as_ref().is_none_or(|names| names.is_match(name)) && !left_out.is_some_and(|out| out.is_match(name))
+        let wanted = match self.words.is_empty() {
+            true => self.names.as_ref().is_none_or(|names| names.is_match(name)),
+            false => rank(name, &self.words).is_some(),
+        };
+        wanted && !left_out.is_some_and(|out| out.is_match(name))
     }
 
     /// All but the text.
@@ -607,8 +640,22 @@ impl<'a> Search<'a> {
         if !self.named(candidate.name, Some(candidate.is_dir)) {
             return false;
         }
-        // Folders have no text, nor a size to compare.
-        if candidate.is_dir && (self.text.is_some() || self.size.is_some()) {
+        // Folders have no text, size or extension to compare.
+        let typed_size = self.typed_size != (None, None);
+        if candidate.is_dir && (self.text.is_some() || self.size.is_some() || typed_size || !self.extensions.is_empty()) {
+            return false;
+        }
+        if self.files.is_some_and(|files| files == candidate.is_dir) {
+            return false;
+        }
+        if !self.extensions.is_empty() {
+            let extension = candidate.name.rsplit_once('.').map(|(_, extension)| extension.to_lowercase());
+            if !extension.is_some_and(|extension| self.extensions.contains(&extension)) {
+                return false;
+            }
+        }
+        let (more, less) = self.typed_size;
+        if more.is_some_and(|more| candidate.size <= more) || less.is_some_and(|less| candidate.size >= less) {
             return false;
         }
         let modified = candidate.modified;
@@ -1006,6 +1053,24 @@ fn masks_regex(masks: &[String]) -> Option<Regex> {
     (!each.is_empty()).then(|| Regex::new(&format!("(?is)^(?:{})$", each.join("|"))).expect("escaped"))
 }
 
+/// The words typed, lower case, when they are plain: no wildcards, no regular expression.
+fn plain_words(wanted: &str, regex: bool) -> Vec<String> {
+    let words: Vec<String> = wanted.split([' ', ';']).filter(|word| !word.is_empty()).map(str::to_lowercase).collect();
+    match regex || words.iter().any(|word| word.contains(['*', '?'])) {
+        true => Vec::new(),
+        false => words,
+    }
+}
+
+/// What a search's results are ranked by: its plain words, typed filters left out; none to rank by.
+pub fn ranked_by(query: &Query) -> Vec<String> {
+    let wanted = query.names.split_once('|').filter(|_| !query.regex).map_or(query.names.as_str(), |(wanted, _)| wanted);
+    match query.regex {
+        true => Vec::new(),
+        false => typed::parse(wanted).map(|typed| plain_words(&typed.names, false)).unwrap_or_default(),
+    }
+}
+
 /// A name without wildcards is any name with it in.
 fn contains(mask: &str) -> String {
     match mask.contains(['*', '?']) {
@@ -1177,9 +1242,12 @@ fn utf16(bytes: &[u8], big_endian: bool) -> String {
     encoding.decode_without_bom_handling(bytes).0.into_owned()
 }
 
-/// The text of an Office or OpenDocument file; None for other files.
+/// The text of an Office, OpenDocument or PDF file; None for other files.
 fn office_text(path: &Path) -> Option<String> {
     let extension = path.extension()?.to_str()?.to_ascii_lowercase();
+    if extension == "pdf" {
+        return crate::viewer::pdf::available().then(|| crate::viewer::pdf::text(path).ok()).flatten();
+    }
     let parts: &[&str] = match extension.as_str() {
         "docx" | "docm" | "dotx" => &["word/document.xml", "word/header*.xml", "word/footer*.xml"],
         "xlsx" | "xlsm" => &["xl/sharedStrings.xml", "xl/worksheets/*.xml"],
@@ -1429,6 +1497,25 @@ mod tests {
     }
 
     #[test]
+    fn finds_similar_names_and_by_typed_filters() {
+        let root = tree();
+        let query = |names: &str| Query { names: names.into(), places: root.display().to_string(), ..Query::default() };
+        // Letters in order: `bkp` is backup.
+        assert_eq!(names(&query("bkp")), ["backup"]);
+        assert_eq!(names(&query("ext:md")), ["b.md"]);
+        assert_eq!(names(&query("ext:txt size:>11")), ["a.txt", "backup/e.txt", "copy/a.txt", "other/a.txt", "sub/c.txt", "wide.txt"]);
+        assert_eq!(names(&query("a file:")), ["a.txt", "copy/a.txt", "other/a.txt"]);
+        assert_eq!(names(&query("deep folder:")), ["sub/deeper"]);
+        assert_eq!(names(&query("ext:txt dm:1d")).len(), 7);
+        assert_eq!(names(&query("ext:txt dm:2001")), Vec::<String>::new());
+        let stop = AtomicBool::new(false);
+        assert!(run(&query("size:huge"), &[root.clone()], &stop, &mut |_| {}).is_err());
+        assert_eq!(ranked_by(&query("Report ext:pdf | old")), ["report"]);
+        assert!(ranked_by(&query("*.txt")).is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
     fn finds_by_text() {
         let root = tree();
         let query = |text: Text| Query {
@@ -1598,7 +1685,9 @@ mod tests {
         assert_eq!(found, ["a.txt", "pack.zip/sub/deeper/d.txt"]);
         let office = Text { text: "quarterly report".into(), office: true, ..Text::default() };
         assert_eq!(names(&query("*.docx", Some(office.clone()))), ["report.docx"]);
-        assert!(names(&query("*.docx", Some(Text { office: false, ..office }))).is_empty());
+        assert!(names(&query("*.docx", Some(Text { office: false, ..office.clone() }))).is_empty());
+        fs::write(root.join("report.pdf"), crate::viewer::pdf::tests::pdf("Quarterly report 2026")).unwrap();
+        assert_eq!(names(&query("*.pdf", Some(office))), ["report.pdf"]);
         fs::remove_dir_all(root).unwrap();
     }
 

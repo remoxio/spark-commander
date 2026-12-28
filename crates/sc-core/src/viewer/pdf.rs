@@ -189,11 +189,11 @@ fn render_page(document: &PdfDocument, page: usize, width: u32) -> io::Result<Bi
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// A one-page PDF saying `text`, 200 by 100 points, its left 20 pure blue.
-    fn pdf(text: &str) -> Vec<u8> {
+    pub(crate) fn pdf(text: &str) -> Vec<u8> {
         let stream = format!("0 0 1 rg 0 0 20 100 re f 0 g BT /F1 24 Tf 30 40 Td ({text}) Tj ET");
         let objects = [
             "<< /Type /Catalog /Pages 2 0 R >>".to_string(),

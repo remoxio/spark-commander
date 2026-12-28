@@ -5131,6 +5131,10 @@
     "description": "Find Files window (Alt+F7): error when the Find text field, with RegEx on, is no valid regular expression. {err}: what is wrong with it, e.g. unclosed group.",
     "message": "The text's regular expression: {err}"
   },
+  "search.error.typed": {
+    "description": "Find Files window (Alt+F7): error when a filter typed into the Search for field cannot be read, e.g. size:big or dm:soon. {text} is the filter as typed. The filter words (ext:, type:, size:, dm:, file:, folder:) stay English.",
+    "message": "This filter is not understood: {text}"
+  },
   "search.feed": {
     "description": "Find Files window (Alt+F7): button under the results: the panel lists all files found, as Total Commander's Feed to listbox. Keep it short.",
     "message": "Feed to listbox"
@@ -5150,6 +5154,10 @@
   "search.locate.ntfs": {
     "description": "Find Files window (Alt+F7), General page, on Windows: checkbox: take the names from the drive's NTFS index (its master file table) instead of reading the folders, as fast as Everything; it works only when the app runs as administrator. NTFS is a name; keep it.",
     "message": "From the NTFS index (administrator)"
+  },
+  "search.names.help": {
+    "description": "Find Files window (Alt+F7): tooltip of the ? button beside the Search for field, explaining what can be typed there. Keep the examples, masks and filter words (ext:, type:, size:, dm:, file:, folder:, and image, video, audio, document, archive, code, today) exactly as they are; translate only the explanations. Keep the line breaks.",
+    "message": "Words: names with them in, the best fits first, and similar ones (rprt finds report).\nMasks: *.txt *.md | backup* (after | the names left out).\nFilters: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:"
   },
   "search.names.label": {
     "description": "Find Files window (Alt+F7), General page: label before the file names or masks field; the label column is narrow (90 px). Keep it short.",
@@ -5284,8 +5292,8 @@
     "message": "Find files NOT containing the text"
   },
   "search.text.office": {
-    "description": "Find Files window (Alt+F7), General page: checkbox under Find text: search the text of Office and OpenDocument files. Keep the file extensions.",
-    "message": "Office files (docx, xlsx, pptx, odt…)"
+    "description": "Find Files window (Alt+F7), General page: checkbox under Find text: search the text of Office, OpenDocument and PDF files. Keep the file extensions.",
+    "message": "Office and PDF files (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "description": "Find Files window (Alt+F7), General page: grey hint in the Find text field.",
