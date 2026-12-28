@@ -574,7 +574,7 @@ pub const OTHER: &[Item] = &[
     cmd("Path to the command line", PathToCommandLine),
     cmd("Name to the command line", NameToCommandLine),
     cmd("Path and name to the command line", PathAndNameToCommandLine),
-    cmd("Mark / Unmark in place, a folder measured", MarkInPlace),
+    cmd("Mark / Unmark without moving the cursor, measuring a folder", MarkInPlace),
     cmd("Open Workspace 1", Workspace1),
     cmd("Open Workspace 2", Workspace2),
     cmd("Open Workspace 3", Workspace3),
