@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "แก้ไข"
   },
+  "context_menu.edit_tags": {
+    "message": "แก้ไขแท็ก…"
+  },
   "context_menu.empty_file": {
     "message": "ไฟล์เปล่า…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "เปลี่ยนชื่อ"
   },
-  "context_menu.rename_failed": {
-    "message": "เปลี่ยนชื่อไม่ได้: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "เมนู: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "แสดงในตัวจัดการไฟล์"
+  },
+  "context_menu.tags": {
+    "message": "แท็ก"
   },
   "context_menu.terminal_failed": {
     "message": "เปิดเทอร์มินัลไม่ได้: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "ไปยังชื่อที่พิมพ์ Escape เพื่อจบ"
   },
+  "panel.rename_taken": {
+    "message": "มีชื่อ “{name}” อยู่แล้วที่นี่ เปลี่ยนชื่อเป็น “{free}” หรือไม่"
+  },
+  "panel.rename_taken.use": {
+    "message": "เปลี่ยนชื่อเป็น “{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "เรียกดูแบบซิงค์ (คลิกเพื่อหยุด)"
+  },
+  "panel.tip.version": {
+    "message": "เวอร์ชัน"
   },
   "panel.type.ext": {
     "message": "ไฟล์ {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "นิพจน์ทั่วไปของข้อความ: {err}"
   },
+  "search.error.typed": {
+    "message": "ไม่เข้าใจตัวกรองนี้: {text}"
+  },
   "search.feed": {
     "message": "ส่งไปยังแผง"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 ค้นหาในไฟล์ที่พบ"
   },
   "search.locate": {
-    "message": "จากดัชนีของ locate"
+    "message": "จากดัชนี (เร็ว)"
   },
-  "search.locate.ntfs": {
-    "message": "จากดัชนี NTFS (ผู้ดูแลระบบ)"
+  "search.locate.tip": {
+    "message": "ชื่อไฟล์มาจากดัชนีดิสก์ของคอมพิวเตอร์เครื่องนี้ที่ Spark Commander สร้างเอง ดัชนีจะถูกสร้างในครั้งแรก (อาจใช้เวลาราวหนึ่งนาที) เก็บไว้ในโฟลเดอร์แคช และอ่านใหม่ในเบื้องหลังเมื่อมีอายุครบ 15 นาที ไฟล์ที่สร้างขึ้นหลังจากนั้นอาจยังไม่ปรากฏจนกว่าจะถึงตอนนั้น"
+  },
+  "search.names.help": {
+    "message": "คำ: ชื่อที่มีคำเหล่านั้น เรียงจากที่ตรงที่สุดก่อน รวมถึงชื่อที่คล้ายกัน (rprt พบ report)\nมาสก์: *.txt *.md | backup* (ชื่อที่อยู่หลัง | จะถูกตัดออก)\nตัวกรอง: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "ค้นหา:"
@@ -3963,7 +3981,7 @@
     "message": "ค้นหาไฟล์ที่ “ไม่มี” ข้อความนี้"
   },
   "search.text.office": {
-    "message": "ไฟล์ Office (docx, xlsx, pptx, odt…)"
+    "message": "ไฟล์ Office และ PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "ข้อความที่จะค้นหา"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "ตำแหน่ง"
   },
+  "sidebar.trash": {
+    "message": "ถังขยะ"
+  },
   "sidebar.volume.eject": {
     "message": "นำออก"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” ไม่ตรงกับรูปแบบของแท็กนี้"
   },
+  "tags.bad_name": {
+    "message": "ชื่อแท็กต้องไม่ว่างและต้องไม่มีเครื่องหมายจุลภาค"
+  },
+  "tags.blue": {
+    "message": "น้ำเงิน"
+  },
+  "tags.green": {
+    "message": "เขียว"
+  },
+  "tags.grey": {
+    "message": "เทา"
+  },
+  "tags.orange": {
+    "message": "ส้ม"
+  },
+  "tags.purple": {
+    "message": "ม่วง"
+  },
+  "tags.red": {
+    "message": "แดง"
+  },
+  "tags.yellow": {
+    "message": "เหลือง"
+  },
+  "tags_dialog.add": {
+    "message": "เพิ่ม"
+  },
+  "tags_dialog.new": {
+    "message": "แท็กใหม่"
+  },
   "terminal.add": {
     "message": "เพิ่มใน PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "ตรวจสอบ: อ่านสำเนาแต่ละไฟล์กลับมาและเปรียบเทียบ"
+  },
+  "trash.bar": {
+    "message": "ไฟล์ที่ลบแล้ว: นำกลับคืนหรือลบถาวร"
+  },
+  "trash.delete": {
+    "message": "ลบถาวร"
+  },
+  "trash.empty": {
+    "message": "ล้างถังขยะ"
+  },
+  "trash.empty_failed": {
+    "message": "ล้างถังขยะไม่ได้: {err}"
+  },
+  "trash.empty_question": {
+    "message": "ลบทุกอย่างในถังขยะอย่างถาวรหรือไม่ การดำเนินการนี้เลิกทำไม่ได้"
+  },
+  "trash.gone": {
+    "message": "“{name}” ไม่อยู่ในถังขยะแล้ว"
+  },
+  "trash.original": {
+    "message": "ตำแหน่งเดิม"
+  },
+  "trash.read_only": {
+    "message": "ใส่สิ่งใดลงในถังขยะจากที่นี่ไม่ได้: ลบไฟล์เพื่อย้ายไฟล์ไปไว้ในถังขยะ"
+  },
+  "trash.restore": {
+    "message": "กู้คืน"
+  },
+  "trash.restore_failed": {
+    "message": "กู้คืนไม่ได้: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "มีบางอย่างอยู่ที่ {path} แล้ว: เปลี่ยนชื่อหรือย้ายออกไปก่อน"
   },
   "update.download": {
     "message": "ดาวน์โหลด"

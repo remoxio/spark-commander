@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Redigeeri"
   },
+  "context_menu.edit_tags": {
+    "message": "Muuda silte…"
+  },
   "context_menu.empty_file": {
     "message": "Tühi fail…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Nimeta ümber"
   },
-  "context_menu.rename_failed": {
-    "message": "Ümbernimetamine ebaõnnestus: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menüü: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Näita failihalduris"
+  },
+  "context_menu.tags": {
+    "message": "Sildid"
   },
   "context_menu.terminal_failed": {
     "message": "Terminali ei õnnestunud avada: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "liigub trükitud nimele; Escape lõpetab"
   },
+  "panel.rename_taken": {
+    "message": "„{name}“ on siin juba kasutusel. Kas nimetada ümber nimeks „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Nimeta ümber: „{free}“"
+  },
   "panel.size.app": {
     "message": "<RAKENDUS>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sünkroonitud sirvimine (klõpsa peatamiseks)"
+  },
+  "panel.tip.version": {
+    "message": "Versioon"
   },
   "panel.type.ext": {
     "message": "{ext}-fail"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Teksti regulaaravaldis: {err}"
   },
+  "search.error.typed": {
+    "message": "Seda filtrit ei mõisteta: {text}"
+  },
   "search.feed": {
     "message": "Saada paneeli"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Otsi leitud failidest"
   },
   "search.locate": {
-    "message": "Programmi locate indeksist"
+    "message": "Indeksist (kiire)"
   },
-  "search.locate.ntfs": {
-    "message": "NTFS-i indeksist (administraator)"
+  "search.locate.tip": {
+    "message": "Nimed tulevad Spark Commanderi enda indeksist selle arvuti ketaste kohta. See luuakse esimesel korral (see võib võtta minuti), hoitakse vahemälukaustas ja loetakse taustal uuesti, kui see on 15 minutit vana. Seni võivad vahepeal loodud failid puududa."
+  },
+  "search.names.help": {
+    "message": "Sõnad: nimed, milles need on, parimad vasted eespool, ja sarnased (rprt leiab report).\nMaskid: *.txt *.md | backup* (pärast | olevad nimed jäetakse välja).\nFiltrid: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Otsi faile:"
@@ -3963,7 +3981,7 @@
     "message": "Otsi faile, mis EI sisalda teksti"
   },
   "search.text.office": {
-    "message": "Kontorifailid (docx, xlsx, pptx, odt…)"
+    "message": "Office’i ja PDF-failid (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Otsitav tekst"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Asukohad"
   },
+  "sidebar.trash": {
+    "message": "Prügikast"
+  },
   "sidebar.volume.eject": {
     "message": "Väljuta"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ ei sobi sellele sildile."
   },
+  "tags.bad_name": {
+    "message": "Sildi nimi ei tohi olla tühi ega sisaldada koma."
+  },
+  "tags.blue": {
+    "message": "Sinine"
+  },
+  "tags.green": {
+    "message": "Roheline"
+  },
+  "tags.grey": {
+    "message": "Hall"
+  },
+  "tags.orange": {
+    "message": "Oranž"
+  },
+  "tags.purple": {
+    "message": "Lilla"
+  },
+  "tags.red": {
+    "message": "Punane"
+  },
+  "tags.yellow": {
+    "message": "Kollane"
+  },
+  "tags_dialog.add": {
+    "message": "Lisa"
+  },
+  "tags_dialog.new": {
+    "message": "Uus silt"
+  },
   "terminal.add": {
     "message": "Lisa PATH-i"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Kontrolli: loe iga koopia uuesti ja võrdle"
+  },
+  "trash.bar": {
+    "message": "Kustutatud failid: taasta need või kustuta jäädavalt."
+  },
+  "trash.delete": {
+    "message": "Kustuta jäädavalt"
+  },
+  "trash.empty": {
+    "message": "Tühjenda prügikast"
+  },
+  "trash.empty_failed": {
+    "message": "Prügikasti tühjendamine nurjus: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Kas kustutada kõik prügikastis olev jäädavalt? Seda ei saa tagasi võtta."
+  },
+  "trash.gone": {
+    "message": "„{name}“ pole enam prügikastis."
+  },
+  "trash.original": {
+    "message": "Algne asukoht"
+  },
+  "trash.read_only": {
+    "message": "Siin ei saa midagi prügikasti panna: kustuta failid, et need sinna viia."
+  },
+  "trash.restore": {
+    "message": "Taasta"
+  },
+  "trash.restore_failed": {
+    "message": "Taastamine nurjus: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Asukohas {path} on juba midagi: nimeta see esmalt ümber või teisalda."
   },
   "update.download": {
     "message": "Laadi alla"

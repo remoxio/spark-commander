@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Rediģēt"
   },
+  "context_menu.edit_tags": {
+    "message": "Rediģēt tagus…"
+  },
   "context_menu.empty_file": {
     "message": "Tukšs fails…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Pārdēvēt"
   },
-  "context_menu.rename_failed": {
-    "message": "Neizdevās pārdēvēt: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Izvēlne: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Rādīt failu pārvaldniekā"
+  },
+  "context_menu.tags": {
+    "message": "Tagi"
   },
   "context_menu.terminal_failed": {
     "message": "Neizdevās atvērt termināli: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "pāriet uz ierakstīto nosaukumu; Escape beidz"
   },
+  "panel.rename_taken": {
+    "message": "„{name}” šeit jau ir aizņemts. Vai pārdēvēt par „{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Pārdēvēt par „{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinhronizēta pārlūkošana (noklikšķiniet, lai apturētu)"
+  },
+  "panel.tip.version": {
+    "message": "Versija"
   },
   "panel.type.ext": {
     "message": "{ext} fails"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Teksta regulārā izteiksme: {err}"
   },
+  "search.error.typed": {
+    "message": "Šis filtrs nav saprotams: {text}"
+  },
   "search.feed": {
     "message": "Rādīt panelī"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Meklēt atrastajos failos"
   },
   "search.locate": {
-    "message": "No locate indeksa"
+    "message": "No indeksa (ātri)"
   },
-  "search.locate.ntfs": {
-    "message": "No NTFS indeksa (administrators)"
+  "search.locate.tip": {
+    "message": "Nosaukumi tiek ņemti no Spark Commander paša indeksa par šī datora diskiem. Tas tiek izveidots pirmajā reizē (tas var aizņemt minūti), glabāts kešatmiņas mapē un fonā nolasīts no jauna, kad tam ir 15 minūtes. Kopš tā laika izveidotie faili līdz tam var nebūt redzami."
+  },
+  "search.names.help": {
+    "message": "Vārdi: nosaukumi, kuros tie ir, vispirms labākās atbilstības, un līdzīgi (rprt atrod report).\nMaskas: *.txt *.md | backup* (pēc | – izslēdzamie nosaukumi).\nFiltri: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Meklēt:"
@@ -3963,7 +3981,7 @@
     "message": "Atrast failus, kas NESATUR tekstu"
   },
   "search.text.office": {
-    "message": "Biroja faili (docx, xlsx, pptx, odt…)"
+    "message": "Biroja un PDF faili (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Meklējamais teksts"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Vietas"
   },
+  "sidebar.trash": {
+    "message": "Atkritne"
+  },
   "sidebar.volume.eject": {
     "message": "Izgrūst"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” neder šim tagam."
   },
+  "tags.bad_name": {
+    "message": "Taga nosaukums nevar būt tukšs vai saturēt komatu."
+  },
+  "tags.blue": {
+    "message": "Zils"
+  },
+  "tags.green": {
+    "message": "Zaļš"
+  },
+  "tags.grey": {
+    "message": "Pelēks"
+  },
+  "tags.orange": {
+    "message": "Oranžs"
+  },
+  "tags.purple": {
+    "message": "Violets"
+  },
+  "tags.red": {
+    "message": "Sarkans"
+  },
+  "tags.yellow": {
+    "message": "Dzeltens"
+  },
+  "tags_dialog.add": {
+    "message": "Pievienot"
+  },
+  "tags_dialog.new": {
+    "message": "Jauns tags"
+  },
   "terminal.add": {
     "message": "Pievienot PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Pārbaudīt: nolasīt katru kopiju vēlreiz un salīdzināt"
+  },
+  "trash.bar": {
+    "message": "Dzēstie faili: atjaunot vai dzēst neatgriezeniski."
+  },
+  "trash.delete": {
+    "message": "Dzēst neatgriezeniski"
+  },
+  "trash.empty": {
+    "message": "Iztukšot atkritni"
+  },
+  "trash.empty_failed": {
+    "message": "Neizdevās iztukšot atkritni: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Vai neatgriezeniski dzēst visu atkritnē? To nevar atsaukt."
+  },
+  "trash.gone": {
+    "message": "„{name}” vairs nav atkritnē."
+  },
+  "trash.original": {
+    "message": "Sākotnējā atrašanās vieta"
+  },
+  "trash.read_only": {
+    "message": "Šeit atkritnē neko nevar ielikt: lai ievietotu failus atkritnē, izdzēsiet tos."
+  },
+  "trash.restore": {
+    "message": "Atjaunot"
+  },
+  "trash.restore_failed": {
+    "message": "Neizdevās atjaunot: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Vietā {path} jau kaut kas atrodas: vispirms pārdēvējiet vai pārvietojiet to."
   },
   "update.download": {
     "message": "Lejupielādēt"

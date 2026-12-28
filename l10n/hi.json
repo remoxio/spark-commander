@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "एडिट करें"
   },
+  "context_menu.edit_tags": {
+    "message": "टैग बदलें…"
+  },
   "context_menu.empty_file": {
     "message": "खाली फ़ाइल…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "नाम बदलें"
   },
-  "context_menu.rename_failed": {
-    "message": "नाम नहीं बदला जा सका: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "मेन्यू: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "फ़ाइल मैनेजर में दिखाएं"
+  },
+  "context_menu.tags": {
+    "message": "टैग"
   },
   "context_menu.terminal_failed": {
     "message": "टर्मिनल नहीं खुल सका: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "टाइप किए गए नाम पर जाता है; Escape समाप्त करता है"
   },
+  "panel.rename_taken": {
+    "message": "“{name}” नाम यहां पहले से इस्तेमाल में है। इसका नाम बदलकर “{free}” करें?"
+  },
+  "panel.rename_taken.use": {
+    "message": "नाम “{free}” करें"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "सिंक्रोनाइज़्ड ब्राउज़िंग (रोकने के लिए क्लिक करें)"
+  },
+  "panel.tip.version": {
+    "message": "वर्शन"
   },
   "panel.type.ext": {
     "message": "{ext} फ़ाइल"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "टेक्स्ट का रेगुलर एक्सप्रेशन: {err}"
   },
+  "search.error.typed": {
+    "message": "यह फ़िल्टर समझ में नहीं आया: {text}"
+  },
   "search.feed": {
     "message": "पैनल में भेजें"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 मिली फ़ाइलों में खोजें"
   },
   "search.locate": {
-    "message": "locate इंडेक्स से"
+    "message": "इंडेक्स से (तेज़)"
   },
-  "search.locate.ntfs": {
-    "message": "NTFS इंडेक्स से (एडमिनिस्ट्रेटर)"
+  "search.locate.tip": {
+    "message": "नाम Spark Commander के अपने इंडेक्स से आते हैं, जिसमें इस कंप्यूटर की डिस्कें दर्ज हैं। यह पहली बार में बनता है (इसमें एक मिनट लग सकता है), कैश फ़ोल्डर में रखा जाता है, और 15 मिनट पुराना होने पर बैकग्राउंड में फिर से पढ़ा जाता है। तब तक, उसके बाद बनी फ़ाइलें छूट सकती हैं।"
+  },
+  "search.names.help": {
+    "message": "शब्द: जिन नामों में ये हों, सबसे अच्छे मिलान पहले, और मिलते-जुलते नाम भी (rprt से report मिलता है)।\nमास्क: *.txt *.md | backup* (| के बाद वाले नाम छोड़ दिए जाते हैं)।\nफ़िल्टर: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "खोजें:"
@@ -3963,7 +3981,7 @@
     "message": "ऐसी फ़ाइलें खोजें जिनमें यह टेक्स्ट नहीं है"
   },
   "search.text.office": {
-    "message": "ऑफ़िस फ़ाइलें (docx, xlsx, pptx, odt…)"
+    "message": "ऑफ़िस और PDF फ़ाइलें (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "खोजने के लिए टेक्स्ट"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "स्थान"
   },
+  "sidebar.trash": {
+    "message": "ट्रैश"
+  },
   "sidebar.volume.eject": {
     "message": "बाहर निकालें"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” इस टैग के लिए सही नहीं है।"
   },
+  "tags.bad_name": {
+    "message": "टैग का नाम खाली नहीं हो सकता और उसमें कॉमा नहीं हो सकता।"
+  },
+  "tags.blue": {
+    "message": "नीला"
+  },
+  "tags.green": {
+    "message": "हरा"
+  },
+  "tags.grey": {
+    "message": "ग्रे"
+  },
+  "tags.orange": {
+    "message": "नारंगी"
+  },
+  "tags.purple": {
+    "message": "बैंगनी"
+  },
+  "tags.red": {
+    "message": "लाल"
+  },
+  "tags.yellow": {
+    "message": "पीला"
+  },
+  "tags_dialog.add": {
+    "message": "जोड़ें"
+  },
+  "tags_dialog.new": {
+    "message": "नया टैग"
+  },
   "terminal.add": {
     "message": "PATH में जोड़ें"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "जांचें: हर कॉपी को दोबारा पढ़कर मिलाएं"
+  },
+  "trash.bar": {
+    "message": "डिलीट की गई फ़ाइलें: इन्हें वापस लाएं या हमेशा के लिए डिलीट करें।"
+  },
+  "trash.delete": {
+    "message": "हमेशा के लिए डिलीट करें"
+  },
+  "trash.empty": {
+    "message": "ट्रैश खाली करें"
+  },
+  "trash.empty_failed": {
+    "message": "ट्रैश खाली नहीं किया जा सका: {err}"
+  },
+  "trash.empty_question": {
+    "message": "ट्रैश में सब कुछ हमेशा के लिए डिलीट करें? इसे पहले जैसा नहीं किया जा सकता।"
+  },
+  "trash.gone": {
+    "message": "“{name}” अब ट्रैश में नहीं है।"
+  },
+  "trash.original": {
+    "message": "मूल स्थान"
+  },
+  "trash.read_only": {
+    "message": "यहां ट्रैश में कुछ नहीं डाला जा सकता: फ़ाइलें ट्रैश में डालने के लिए उन्हें डिलीट करें।"
+  },
+  "trash.restore": {
+    "message": "वापस लाएं"
+  },
+  "trash.restore_failed": {
+    "message": "वापस नहीं लाया जा सका: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "{path} पर पहले से कुछ मौजूद है: पहले उसका नाम बदलें या उसे कहीं और ले जाएं।"
   },
   "update.download": {
     "message": "डाउनलोड करें"

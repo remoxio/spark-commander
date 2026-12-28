@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Bewerken"
   },
+  "context_menu.edit_tags": {
+    "message": "Tags bewerken…"
+  },
   "context_menu.empty_file": {
     "message": "Leeg bestand…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Naam wijzigen"
   },
-  "context_menu.rename_failed": {
-    "message": "Kan de naam niet wijzigen: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Het menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Tonen in bestandsbeheerder"
+  },
+  "context_menu.tags": {
+    "message": "Tags"
   },
   "context_menu.terminal_failed": {
     "message": "Kan geen terminal openen: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "gaat naar de getypte naam; Escape stopt"
   },
+  "panel.rename_taken": {
+    "message": "“{name}” is hier al in gebruik. De naam wijzigen in “{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Wijzigen in “{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Gesynchroniseerd bladeren (klik om te stoppen)"
+  },
+  "panel.tip.version": {
+    "message": "Versie"
   },
   "panel.type.ext": {
     "message": "{ext}-bestand"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "De reguliere expressie van de tekst: {err}"
   },
+  "search.error.typed": {
+    "message": "Dit filter wordt niet begrepen: {text}"
+  },
   "search.feed": {
     "message": "Naar paneel"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Zoeken in gevonden bestanden"
   },
   "search.locate": {
-    "message": "Uit de locate-index"
+    "message": "Uit de index (snel)"
   },
-  "search.locate.ntfs": {
-    "message": "Uit de NTFS-index (administrator)"
+  "search.locate.tip": {
+    "message": "De namen komen uit de eigen index van Spark Commander van de schijven van deze computer. Die wordt de eerste keer gemaakt (dat kan een minuut duren), in de cachemap bewaard en op de achtergrond opnieuw ingelezen als hij 15 minuten oud is. Bestanden die sindsdien zijn gemaakt, kunnen tot dan ontbreken."
+  },
+  "search.names.help": {
+    "message": "Woorden: namen waarin ze voorkomen, de beste treffers eerst, en vergelijkbare (rprt vindt report).\nMaskers: *.txt *.md | backup* (na | de uitgesloten namen).\nFilters: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Zoeken naar:"
@@ -3963,7 +3981,7 @@
     "message": "Bestanden zoeken die de tekst NIET bevatten"
   },
   "search.text.office": {
-    "message": "Office-bestanden (docx, xlsx, pptx, odt…)"
+    "message": "Office- en PDF-bestanden (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Te zoeken tekst"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Plaatsen"
   },
+  "sidebar.trash": {
+    "message": "Prullenbak"
+  },
   "sidebar.volume.eject": {
     "message": "Werp uit"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” past niet bij deze tag."
   },
+  "tags.bad_name": {
+    "message": "De naam van een tag mag niet leeg zijn en geen komma bevatten."
+  },
+  "tags.blue": {
+    "message": "Blauw"
+  },
+  "tags.green": {
+    "message": "Groen"
+  },
+  "tags.grey": {
+    "message": "Grijs"
+  },
+  "tags.orange": {
+    "message": "Oranje"
+  },
+  "tags.purple": {
+    "message": "Paars"
+  },
+  "tags.red": {
+    "message": "Rood"
+  },
+  "tags.yellow": {
+    "message": "Geel"
+  },
+  "tags_dialog.add": {
+    "message": "Toevoegen"
+  },
+  "tags_dialog.new": {
+    "message": "Nieuwe tag"
+  },
   "terminal.add": {
     "message": "Aan PATH toevoegen"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verifiëren: elke kopie teruglezen en vergelijken"
+  },
+  "trash.bar": {
+    "message": "Verwijderde bestanden: zet ze terug of verwijder ze definitief."
+  },
+  "trash.delete": {
+    "message": "Definitief verwijderen"
+  },
+  "trash.empty": {
+    "message": "Prullenbak legen"
+  },
+  "trash.empty_failed": {
+    "message": "Kan de prullenbak niet legen: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Alles in de prullenbak definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
+  },
+  "trash.gone": {
+    "message": "“{name}” staat niet meer in de prullenbak."
+  },
+  "trash.original": {
+    "message": "Oorspronkelijke locatie"
+  },
+  "trash.read_only": {
+    "message": "Hier kan niets in de prullenbak worden gezet: verwijder bestanden om ze daarheen te verplaatsen."
+  },
+  "trash.restore": {
+    "message": "Terugzetten"
+  },
+  "trash.restore_failed": {
+    "message": "Kan niet terugzetten: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Er staat al iets op {path}: wijzig eerst de naam of verplaats het."
   },
   "update.download": {
     "message": "Downloaden"

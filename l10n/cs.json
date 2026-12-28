@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Upravit"
   },
+  "context_menu.edit_tags": {
+    "message": "Upravit štítky…"
+  },
   "context_menu.empty_file": {
     "message": "Prázdný soubor…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Přejmenovat"
   },
-  "context_menu.rename_failed": {
-    "message": "Nelze přejmenovat: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Nabídka: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Zobrazit ve správci souborů"
+  },
+  "context_menu.tags": {
+    "message": "Štítky"
   },
   "context_menu.terminal_failed": {
     "message": "Terminál nelze otevřít: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "přejde na napsaný název; Escape ukončí"
   },
+  "panel.rename_taken": {
+    "message": "Název „{name}“ už je zde použitý. Přejmenovat na „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Přejmenovat na „{free}“"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synchronizované procházení (kliknutím zastavíte)"
+  },
+  "panel.tip.version": {
+    "message": "Verze"
   },
   "panel.type.ext": {
     "message": "Soubor {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Regulární výraz textu: {err}"
   },
+  "search.error.typed": {
+    "message": "Tento filtr nelze rozpoznat: {text}"
+  },
   "search.feed": {
     "message": "Výsledky do panelu"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Hledat v nalezených souborech"
   },
   "search.locate": {
-    "message": "Z indexu locate"
+    "message": "Z indexu (rychlé)"
   },
-  "search.locate.ntfs": {
-    "message": "Z indexu NTFS (správce)"
+  "search.locate.tip": {
+    "message": "Názvy pocházejí z vlastního indexu disků tohoto počítače, který vytváří Spark Commander. Vytvoří se napoprvé (může to trvat minutu), uloží se do složky mezipaměti a na pozadí se znovu načte, když je starý 15 minut. Do té doby mohou chybět soubory vytvořené mezitím."
+  },
+  "search.names.help": {
+    "message": "Slova: názvy, které je obsahují, nejlepší shody první, i podobné (rprt najde report).\nMasky: *.txt *.md | backup* (názvy za | se vynechají).\nFiltry: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Hledat:"
@@ -3963,7 +3981,7 @@
     "message": "Hledat soubory, které text NEOBSAHUJÍ"
   },
   "search.text.office": {
-    "message": "Kancelářské soubory (docx, xlsx, pptx, odt…)"
+    "message": "Soubory Office a PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Hledaný text"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Místa"
   },
+  "sidebar.trash": {
+    "message": "Koš"
+  },
   "sidebar.volume.eject": {
     "message": "Vysunout"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ se k tomuto tagu nehodí."
   },
+  "tags.bad_name": {
+    "message": "Název štítku nesmí být prázdný ani obsahovat čárku."
+  },
+  "tags.blue": {
+    "message": "Modrá"
+  },
+  "tags.green": {
+    "message": "Zelená"
+  },
+  "tags.grey": {
+    "message": "Šedá"
+  },
+  "tags.orange": {
+    "message": "Oranžová"
+  },
+  "tags.purple": {
+    "message": "Fialová"
+  },
+  "tags.red": {
+    "message": "Červená"
+  },
+  "tags.yellow": {
+    "message": "Žlutá"
+  },
+  "tags_dialog.add": {
+    "message": "Přidat"
+  },
+  "tags_dialog.new": {
+    "message": "Nový štítek"
+  },
   "terminal.add": {
     "message": "Přidat do PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Ověřit: každou kopii znovu načíst a porovnat"
+  },
+  "trash.bar": {
+    "message": "Smazané soubory: obnovte je, nebo je smažte trvale."
+  },
+  "trash.delete": {
+    "message": "Smazat trvale"
+  },
+  "trash.empty": {
+    "message": "Vysypat koš"
+  },
+  "trash.empty_failed": {
+    "message": "Koš se nepodařilo vysypat: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Trvale smazat vše v koši? Tuto akci nelze vrátit zpět."
+  },
+  "trash.gone": {
+    "message": "„{name}“ už v koši není."
+  },
+  "trash.original": {
+    "message": "Původní umístění"
+  },
+  "trash.read_only": {
+    "message": "Sem nelze nic vložit do koše: soubory se do koše dostanou smazáním."
+  },
+  "trash.restore": {
+    "message": "Obnovit"
+  },
+  "trash.restore_failed": {
+    "message": "Obnovení se nezdařilo: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Na místě {path} už něco je: nejprve to přejmenujte nebo přesuňte."
   },
   "update.download": {
     "message": "Stáhnout"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Editar"
   },
+  "context_menu.edit_tags": {
+    "message": "Editar etiquetas…"
+  },
   "context_menu.empty_file": {
     "message": "Arquivo vazio…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Renomear"
   },
-  "context_menu.rename_failed": {
-    "message": "Não foi possível renomear: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "O menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Mostrar no gerenciador de arquivos"
+  },
+  "context_menu.tags": {
+    "message": "Etiquetas"
   },
   "context_menu.terminal_failed": {
     "message": "Não foi possível abrir um terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "vai até o nome digitado; Escape encerra"
   },
+  "panel.rename_taken": {
+    "message": "“{name}” já está em uso aqui. Renomear para “{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Renomear para “{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navegação sincronizada (clique para parar)"
+  },
+  "panel.tip.version": {
+    "message": "Versão"
   },
   "panel.type.ext": {
     "message": "Arquivo {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "A expressão regular do texto: {err}"
   },
+  "search.error.typed": {
+    "message": "Este filtro não foi entendido: {text}"
+  },
   "search.feed": {
     "message": "Listar no painel"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Pesquisar nos arquivos encontrados"
   },
   "search.locate": {
-    "message": "Do índice do locate"
+    "message": "Do índice (rápido)"
   },
-  "search.locate.ntfs": {
-    "message": "Do índice NTFS (administrador)"
+  "search.locate.tip": {
+    "message": "Os nomes vêm do índice próprio do Spark Commander com os discos deste computador. Ele é criado na primeira vez (isso pode levar um minuto), mantido na pasta de cache e lido novamente em segundo plano quando tem 15 minutos. Arquivos criados depois podem não aparecer até lá."
+  },
+  "search.names.help": {
+    "message": "Palavras: nomes que as contêm, os mais adequados primeiro, e semelhantes (rprt encontra report).\nMáscaras: *.txt *.md | backup* (depois de |, os nomes excluídos).\nFiltros: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Pesquisar:"
@@ -3963,7 +3981,7 @@
     "message": "Localizar arquivos que NÃO contêm o texto"
   },
   "search.text.office": {
-    "message": "Arquivos do Office (docx, xlsx, pptx, odt…)"
+    "message": "Arquivos do Office e PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Texto a localizar"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Locais"
   },
+  "sidebar.trash": {
+    "message": "Lixeira"
+  },
   "sidebar.volume.eject": {
     "message": "Ejetar"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” não é válido para esta tag."
   },
+  "tags.bad_name": {
+    "message": "O nome de uma etiqueta não pode ficar vazio nem conter vírgula."
+  },
+  "tags.blue": {
+    "message": "Azul"
+  },
+  "tags.green": {
+    "message": "Verde"
+  },
+  "tags.grey": {
+    "message": "Cinza"
+  },
+  "tags.orange": {
+    "message": "Laranja"
+  },
+  "tags.purple": {
+    "message": "Roxo"
+  },
+  "tags.red": {
+    "message": "Vermelho"
+  },
+  "tags.yellow": {
+    "message": "Amarelo"
+  },
+  "tags_dialog.add": {
+    "message": "Adicionar"
+  },
+  "tags_dialog.new": {
+    "message": "Nova etiqueta"
+  },
   "terminal.add": {
     "message": "Adicionar ao PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Conferir: ler cada cópia de novo e compará-la"
+  },
+  "trash.bar": {
+    "message": "Arquivos excluídos: restaure-os ou exclua-os permanentemente."
+  },
+  "trash.delete": {
+    "message": "Excluir permanentemente"
+  },
+  "trash.empty": {
+    "message": "Esvaziar Lixeira"
+  },
+  "trash.empty_failed": {
+    "message": "Não foi possível esvaziar a Lixeira: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Excluir permanentemente tudo o que está na Lixeira? Não é possível desfazer."
+  },
+  "trash.gone": {
+    "message": "“{name}” não está mais na Lixeira."
+  },
+  "trash.original": {
+    "message": "Local original"
+  },
+  "trash.read_only": {
+    "message": "Nada pode ser colocado na Lixeira aqui: exclua os arquivos para enviá-los para lá."
+  },
+  "trash.restore": {
+    "message": "Restaurar"
+  },
+  "trash.restore_failed": {
+    "message": "Não foi possível restaurar: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Já existe algo em {path}: renomeie ou mova primeiro."
   },
   "update.download": {
     "message": "Baixar"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Редагувати"
   },
+  "context_menu.edit_tags": {
+    "message": "Змінити теги…"
+  },
   "context_menu.empty_file": {
     "message": "Порожній файл…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Перейменувати"
   },
-  "context_menu.rename_failed": {
-    "message": "Не вдалося перейменувати: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Меню: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Показати в менеджері файлів"
+  },
+  "context_menu.tags": {
+    "message": "Теги"
   },
   "context_menu.terminal_failed": {
     "message": "Не вдалося відкрити термінал: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "переходить до введеної назви; Escape завершує"
   },
+  "panel.rename_taken": {
+    "message": "Назва «{name}» тут уже зайнята. Перейменувати на «{free}»?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Перейменувати на «{free}»"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Синхронна навігація (клацніть, щоб зупинити)"
+  },
+  "panel.tip.version": {
+    "message": "Версія"
   },
   "panel.type.ext": {
     "message": "Файл {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Регулярний вираз тексту: {err}"
   },
+  "search.error.typed": {
+    "message": "Цей фільтр не розпізнано: {text}"
+  },
   "search.feed": {
     "message": "Файли в панель"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Шукати в знайдених файлах"
   },
   "search.locate": {
-    "message": "З індексу locate"
+    "message": "З індексу (швидко)"
   },
-  "search.locate.ntfs": {
-    "message": "З індексу NTFS (адміністратор)"
+  "search.locate.tip": {
+    "message": "Імена беруться з власного індексу дисків цього комп’ютера, який веде Spark Commander. Він створюється першого разу (це може тривати хвилину), зберігається в теці кешу й перечитується у фоні, коли йому виповнюється 15 хвилин. Файли, створені відтоді, до того часу можуть бути відсутні."
+  },
+  "search.names.help": {
+    "message": "Слова: імена, що їх містять, найкращі збіги спершу, а також схожі (rprt знаходить report).\nМаски: *.txt *.md | backup* (імена після | виключаються).\nФільтри: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Шукати:"
@@ -3963,7 +3981,7 @@
     "message": "Шукати файли, які НЕ містять тексту"
   },
   "search.text.office": {
-    "message": "Офісні файли (docx, xlsx, pptx, odt…)"
+    "message": "Офісні та PDF-файли (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Текст для пошуку"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Місця"
   },
+  "sidebar.trash": {
+    "message": "Смітник"
+  },
   "sidebar.volume.eject": {
     "message": "Вилучити"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» не підходить для цього тегу."
   },
+  "tags.bad_name": {
+    "message": "Назва тегу не може бути порожньою або містити кому."
+  },
+  "tags.blue": {
+    "message": "Синій"
+  },
+  "tags.green": {
+    "message": "Зелений"
+  },
+  "tags.grey": {
+    "message": "Сірий"
+  },
+  "tags.orange": {
+    "message": "Помаранчевий"
+  },
+  "tags.purple": {
+    "message": "Фіолетовий"
+  },
+  "tags.red": {
+    "message": "Червоний"
+  },
+  "tags.yellow": {
+    "message": "Жовтий"
+  },
+  "tags_dialog.add": {
+    "message": "Додати"
+  },
+  "tags_dialog.new": {
+    "message": "Новий тег"
+  },
   "terminal.add": {
     "message": "Додати до PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Перевіряти: повторно читати кожну копію й порівнювати її"
+  },
+  "trash.bar": {
+    "message": "Видалені файли: відновіть їх або видаліть остаточно."
+  },
+  "trash.delete": {
+    "message": "Видалити остаточно"
+  },
+  "trash.empty": {
+    "message": "Очистити смітник"
+  },
+  "trash.empty_failed": {
+    "message": "Не вдалося очистити смітник: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Остаточно видалити все зі смітника? Цю дію неможливо скасувати."
+  },
+  "trash.gone": {
+    "message": "«{name}» уже немає в смітнику."
+  },
+  "trash.original": {
+    "message": "Початкове розташування"
+  },
+  "trash.read_only": {
+    "message": "Тут нічого не можна додати до смітника: щоб перемістити файли туди, видаліть їх."
+  },
+  "trash.restore": {
+    "message": "Відновити"
+  },
+  "trash.restore_failed": {
+    "message": "Не вдалося відновити: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "За адресою {path} уже щось є: спершу перейменуйте або перемістіть це."
   },
   "update.download": {
     "message": "Завантажити"

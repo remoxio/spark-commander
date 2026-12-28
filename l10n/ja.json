@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "編集"
   },
+  "context_menu.edit_tags": {
+    "message": "タグを編集…"
+  },
   "context_menu.empty_file": {
     "message": "空のファイル…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "名前の変更"
   },
-  "context_menu.rename_failed": {
-    "message": "名前を変更できませんでした：{err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "メニュー：{err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "ファイルマネージャーで表示"
+  },
+  "context_menu.tags": {
+    "message": "タグ"
   },
   "context_menu.terminal_failed": {
     "message": "ターミナルを開けませんでした：{err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "入力した名前へ移動。Escape で終了"
   },
+  "panel.rename_taken": {
+    "message": "「{name}」はここですでに使われています。「{free}」に名前を変更しますか？"
+  },
+  "panel.rename_taken.use": {
+    "message": "「{free}」に名前を変更"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同期ブラウズ（クリックで停止）"
+  },
+  "panel.tip.version": {
+    "message": "バージョン"
   },
   "panel.type.ext": {
     "message": "{ext} ファイル"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "テキストの正規表現：{err}"
   },
+  "search.error.typed": {
+    "message": "このフィルターは認識できません：{text}"
+  },
   "search.feed": {
     "message": "パネルに出力"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 検索結果の中を検索"
   },
   "search.locate": {
-    "message": "locate のインデックスから検索"
+    "message": "インデックスから（高速）"
   },
-  "search.locate.ntfs": {
-    "message": "NTFS のインデックスから検索（管理者）"
+  "search.locate.tip": {
+    "message": "名前は Spark Commander 独自の、このコンピューターのディスクのインデックスから取得します。インデックスは初回に作成され（1 分ほどかかることがあります）、キャッシュフォルダーに保存され、作成から 15 分たつとバックグラウンドで読み直されます。それまでは、その後に作成されたファイルが含まれないことがあります。"
+  },
+  "search.names.help": {
+    "message": "単語：その語を含む名前を一致度の高い順に、似た名前も表示（rprt で report が見つかります）。\nマスク：*.txt *.md | backup*（| の後の名前は除外）。\nフィルター：ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "ファイル名："
@@ -3963,7 +3981,7 @@
     "message": "テキストを「含まない」ファイルを検索"
   },
   "search.text.office": {
-    "message": "Office ファイル（docx、xlsx、pptx、odt…）"
+    "message": "Office と PDF ファイル（docx、xlsx、pdf、odt…）"
   },
   "search.text.placeholder": {
     "message": "検索するテキスト"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "場所"
   },
+  "sidebar.trash": {
+    "message": "ごみ箱"
+  },
   "sidebar.volume.eject": {
     "message": "取り出す"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}：「{value}」はこのタグの値として使えません。"
   },
+  "tags.bad_name": {
+    "message": "タグ名は空にできず、カンマも使えません。"
+  },
+  "tags.blue": {
+    "message": "ブルー"
+  },
+  "tags.green": {
+    "message": "グリーン"
+  },
+  "tags.grey": {
+    "message": "グレイ"
+  },
+  "tags.orange": {
+    "message": "オレンジ"
+  },
+  "tags.purple": {
+    "message": "パープル"
+  },
+  "tags.red": {
+    "message": "レッド"
+  },
+  "tags.yellow": {
+    "message": "イエロー"
+  },
+  "tags_dialog.add": {
+    "message": "追加"
+  },
+  "tags_dialog.new": {
+    "message": "新しいタグ"
+  },
   "terminal.add": {
     "message": "PATH に追加"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "検証：各コピーを読み直して比較する"
+  },
+  "trash.bar": {
+    "message": "削除したファイル：元に戻すか、完全に削除できます。"
+  },
+  "trash.delete": {
+    "message": "完全に削除"
+  },
+  "trash.empty": {
+    "message": "ごみ箱を空にする"
+  },
+  "trash.empty_failed": {
+    "message": "ごみ箱を空にできませんでした：{err}"
+  },
+  "trash.empty_question": {
+    "message": "ごみ箱の中身をすべて完全に削除しますか？この操作は取り消せません。"
+  },
+  "trash.gone": {
+    "message": "「{name}」はもうごみ箱にありません。"
+  },
+  "trash.original": {
+    "message": "元の場所"
+  },
+  "trash.read_only": {
+    "message": "ここではごみ箱に何も入れられません。ごみ箱に入れるにはファイルを削除してください。"
+  },
+  "trash.restore": {
+    "message": "元に戻す"
+  },
+  "trash.restore_failed": {
+    "message": "元に戻せませんでした：{err}"
+  },
+  "trash.restore_taken": {
+    "message": "{path} にはすでに別の項目があります。先に名前を変更するか移動してください。"
   },
   "update.download": {
     "message": "ダウンロード"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Düzenle"
   },
+  "context_menu.edit_tags": {
+    "message": "Etiketleri düzenle…"
+  },
   "context_menu.empty_file": {
     "message": "Boş dosya…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Yeniden adlandır"
   },
-  "context_menu.rename_failed": {
-    "message": "Yeniden adlandırılamadı: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menü: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Dosya yöneticisinde göster"
+  },
+  "context_menu.tags": {
+    "message": "Etiketler"
   },
   "context_menu.terminal_failed": {
     "message": "Terminal açılamadı: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "yazılan ada gider; Escape bitirir"
   },
+  "panel.rename_taken": {
+    "message": "“{name}” adı burada zaten kullanılıyor. “{free}” olarak yeniden adlandırılsın mı?"
+  },
+  "panel.rename_taken.use": {
+    "message": "“{free}” olarak adlandır"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Eşzamanlı gezinme (durdurmak için tıklayın)"
+  },
+  "panel.tip.version": {
+    "message": "Sürüm"
   },
   "panel.type.ext": {
     "message": "{ext} dosyası"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Metnin normal ifadesi: {err}"
   },
+  "search.error.typed": {
+    "message": "Bu filtre anlaşılamadı: {text}"
+  },
   "search.feed": {
     "message": "Listeye aktar"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Bulunan dosyalarda ara"
   },
   "search.locate": {
-    "message": "locate veritabanından"
+    "message": "Dizinden (hızlı)"
   },
-  "search.locate.ntfs": {
-    "message": "NTFS indeksinden (yönetici)"
+  "search.locate.tip": {
+    "message": "Adlar, Spark Commander’ın bu bilgisayarın diskleri için tuttuğu kendi dizininden gelir. Dizin ilk seferde oluşturulur (bu bir dakika sürebilir), önbellek klasöründe saklanır ve 15 dakikalık olduğunda arka planda yeniden okunur. Sonradan oluşturulan dosyalar o zamana kadar eksik olabilir."
+  },
+  "search.names.help": {
+    "message": "Sözcükler: bunları içeren adlar, en iyi eşleşenler önce, benzerleri de (rprt, report’u bulur).\nMaskeler: *.txt *.md | backup* (| sonrasındaki adlar hariç tutulur).\nFiltreler: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Aranacak:"
@@ -3963,7 +3981,7 @@
     "message": "Metni İÇERMEYEN dosyaları bul"
   },
   "search.text.office": {
-    "message": "Office dosyaları (docx, xlsx, pptx, odt…)"
+    "message": "Office ve PDF dosyaları (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Bulunacak metin"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Yerler"
   },
+  "sidebar.trash": {
+    "message": "Çöp kutusu"
+  },
   "sidebar.volume.eject": {
     "message": "Çıkar"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” bu etikete uymuyor."
   },
+  "tags.bad_name": {
+    "message": "Etiket adı boş olamaz ve virgül içeremez."
+  },
+  "tags.blue": {
+    "message": "Mavi"
+  },
+  "tags.green": {
+    "message": "Yeşil"
+  },
+  "tags.grey": {
+    "message": "Gri"
+  },
+  "tags.orange": {
+    "message": "Turuncu"
+  },
+  "tags.purple": {
+    "message": "Mor"
+  },
+  "tags.red": {
+    "message": "Kırmızı"
+  },
+  "tags.yellow": {
+    "message": "Sarı"
+  },
+  "tags_dialog.add": {
+    "message": "Ekle"
+  },
+  "tags_dialog.new": {
+    "message": "Yeni etiket"
+  },
   "terminal.add": {
     "message": "PATH'e ekle"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Doğrula: her kopyayı geri okuyup karşılaştır"
+  },
+  "trash.bar": {
+    "message": "Silinen dosyalar: geri yükleyin veya kalıcı olarak silin."
+  },
+  "trash.delete": {
+    "message": "Kalıcı olarak sil"
+  },
+  "trash.empty": {
+    "message": "Çöp kutusunu boşalt"
+  },
+  "trash.empty_failed": {
+    "message": "Çöp kutusu boşaltılamadı: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Çöp kutusundaki her şey kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+  },
+  "trash.gone": {
+    "message": "“{name}” artık çöp kutusunda değil."
+  },
+  "trash.original": {
+    "message": "Özgün konum"
+  },
+  "trash.read_only": {
+    "message": "Buradan çöp kutusuna bir şey konamaz: dosyaları oraya göndermek için silin."
+  },
+  "trash.restore": {
+    "message": "Geri yükle"
+  },
+  "trash.restore_failed": {
+    "message": "Geri yüklenemedi: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "{path} konumunda zaten bir şey var: önce onu yeniden adlandırın veya taşıyın."
   },
   "update.download": {
     "message": "İndir"

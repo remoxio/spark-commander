@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Modifica"
   },
+  "context_menu.edit_tags": {
+    "message": "Modifica tag…"
+  },
   "context_menu.empty_file": {
     "message": "File vuoto…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Rinomina"
   },
-  "context_menu.rename_failed": {
-    "message": "Impossibile rinominare: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Il menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Mostra nel gestore di file"
+  },
+  "context_menu.tags": {
+    "message": "Tag"
   },
   "context_menu.terminal_failed": {
     "message": "Impossibile aprire un terminale: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "va al nome digitato; Escape termina"
   },
+  "panel.rename_taken": {
+    "message": "«{name}» è già usato qui. Rinominarlo in «{free}»?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Rinomina in «{free}»"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navigazione sincronizzata (clic per interrompere)"
+  },
+  "panel.tip.version": {
+    "message": "Versione"
   },
   "panel.type.ext": {
     "message": "File {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "L’espressione regolare del testo: {err}"
   },
+  "search.error.typed": {
+    "message": "Filtro non riconosciuto: {text}"
+  },
   "search.feed": {
     "message": "Mostra nel pannello"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Cerca nei file trovati"
   },
   "search.locate": {
-    "message": "Dall’indice di locate"
+    "message": "Dall’indice (veloce)"
   },
-  "search.locate.ntfs": {
-    "message": "Dall’indice NTFS (amministratore)"
+  "search.locate.tip": {
+    "message": "I nomi provengono dall’indice dei dischi di questo computer creato da Spark Commander stesso. Viene creato la prima volta (può richiedere un minuto), conservato nella cartella della cache e riletto in background quando ha 15 minuti. Fino ad allora i file creati nel frattempo possono mancare."
+  },
+  "search.names.help": {
+    "message": "Parole: i nomi che le contengono, prima i più pertinenti, e anche quelli simili (rprt trova report).\nMaschere: *.txt *.md | backup* (i nomi dopo | sono esclusi).\nFiltri: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Cerca:"
@@ -3963,7 +3981,7 @@
     "message": "Trova file che NON contengono il testo"
   },
   "search.text.office": {
-    "message": "File Office (docx, xlsx, pptx, odt…)"
+    "message": "File Office e PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Testo da trovare"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Risorse"
   },
+  "sidebar.trash": {
+    "message": "Cestino"
+  },
   "sidebar.volume.eject": {
     "message": "Espelli"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» non è adatto a questo tag."
   },
+  "tags.bad_name": {
+    "message": "Il nome di un tag non può essere vuoto né contenere virgole."
+  },
+  "tags.blue": {
+    "message": "Blu"
+  },
+  "tags.green": {
+    "message": "Verde"
+  },
+  "tags.grey": {
+    "message": "Grigio"
+  },
+  "tags.orange": {
+    "message": "Arancione"
+  },
+  "tags.purple": {
+    "message": "Viola"
+  },
+  "tags.red": {
+    "message": "Rosso"
+  },
+  "tags.yellow": {
+    "message": "Giallo"
+  },
+  "tags_dialog.add": {
+    "message": "Aggiungi"
+  },
+  "tags_dialog.new": {
+    "message": "Nuovo tag"
+  },
   "terminal.add": {
     "message": "Aggiungi al PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verifica: rileggi ogni copia e confrontala"
+  },
+  "trash.bar": {
+    "message": "File eliminati: si possono ripristinare o eliminare definitivamente."
+  },
+  "trash.delete": {
+    "message": "Elimina definitivamente"
+  },
+  "trash.empty": {
+    "message": "Svuota cestino"
+  },
+  "trash.empty_failed": {
+    "message": "Impossibile svuotare il cestino: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Eliminare definitivamente tutto il contenuto del cestino? L’operazione non può essere annullata."
+  },
+  "trash.gone": {
+    "message": "«{name}» non è più nel cestino."
+  },
+  "trash.original": {
+    "message": "Posizione originale"
+  },
+  "trash.read_only": {
+    "message": "Qui non si può mettere nulla nel cestino: i file finiscono nel cestino quando vengono eliminati."
+  },
+  "trash.restore": {
+    "message": "Ripristina"
+  },
+  "trash.restore_failed": {
+    "message": "Impossibile ripristinare: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "C’è già qualcosa in {path}: va prima rinominato o spostato."
   },
   "update.download": {
     "message": "Scarica"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Redigera"
   },
+  "context_menu.edit_tags": {
+    "message": "Redigera taggar…"
+  },
   "context_menu.empty_file": {
     "message": "Tom fil…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Byt namn"
   },
-  "context_menu.rename_failed": {
-    "message": "Det gick inte att byta namn: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menyn: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Visa i filhanteraren"
+  },
+  "context_menu.tags": {
+    "message": "Taggar"
   },
   "context_menu.terminal_failed": {
     "message": "Det gick inte att öppna en terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "går till det skrivna namnet; Escape avslutar"
   },
+  "panel.rename_taken": {
+    "message": "”{name}” används redan här. Vill du byta namn till ”{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Byt namn till ”{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synkroniserad bläddring (klicka för att stoppa)"
+  },
+  "panel.tip.version": {
+    "message": "Version"
   },
   "panel.type.ext": {
     "message": "{ext}-fil"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Textens reguljära uttryck: {err}"
   },
+  "search.error.typed": {
+    "message": "Filtret går inte att tolka: {text}"
+  },
   "search.feed": {
     "message": "Lista i panelen"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Sök i hittade filer"
   },
   "search.locate": {
-    "message": "Från locate-indexet"
+    "message": "Från indexet (snabbt)"
   },
-  "search.locate.ntfs": {
-    "message": "Från NTFS-indexet (administratör)"
+  "search.locate.tip": {
+    "message": "Namnen hämtas från Spark Commanders eget index över datorns diskar. Det skapas första gången (det kan ta en minut), sparas i cachemappen och läses in på nytt i bakgrunden när det är 15 minuter gammalt. Filer som skapats sedan dess kan saknas tills dess."
+  },
+  "search.names.help": {
+    "message": "Ord: namn som innehåller dem, bästa träffarna först, och liknande (rprt hittar report).\nMasker: *.txt *.md | backup* (namn efter | utesluts).\nFilter: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Sök efter:"
@@ -3963,7 +3981,7 @@
     "message": "Sök filer som INTE innehåller texten"
   },
   "search.text.office": {
-    "message": "Office-filer (docx, xlsx, pptx, odt…)"
+    "message": "Office- och PDF-filer (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Text att söka efter"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Platser"
   },
+  "sidebar.trash": {
+    "message": "Papperskorgen"
+  },
   "sidebar.volume.eject": {
     "message": "Mata ut"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: ”{value}” passar inte den här taggen."
   },
+  "tags.bad_name": {
+    "message": "En taggs namn får inte vara tomt eller innehålla kommatecken."
+  },
+  "tags.blue": {
+    "message": "Blå"
+  },
+  "tags.green": {
+    "message": "Grön"
+  },
+  "tags.grey": {
+    "message": "Grå"
+  },
+  "tags.orange": {
+    "message": "Orange"
+  },
+  "tags.purple": {
+    "message": "Lila"
+  },
+  "tags.red": {
+    "message": "Röd"
+  },
+  "tags.yellow": {
+    "message": "Gul"
+  },
+  "tags_dialog.add": {
+    "message": "Lägg till"
+  },
+  "tags_dialog.new": {
+    "message": "Ny tagg"
+  },
   "terminal.add": {
     "message": "Lägg till i PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verifiera: läs tillbaka varje kopia och jämför den"
+  },
+  "trash.bar": {
+    "message": "Borttagna filer: återställ dem eller ta bort dem permanent."
+  },
+  "trash.delete": {
+    "message": "Ta bort permanent"
+  },
+  "trash.empty": {
+    "message": "Töm papperskorgen"
+  },
+  "trash.empty_failed": {
+    "message": "Det gick inte att tömma papperskorgen: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Vill du ta bort allt i papperskorgen permanent? Det går inte att ångra."
+  },
+  "trash.gone": {
+    "message": "”{name}” finns inte längre i papperskorgen."
+  },
+  "trash.original": {
+    "message": "Ursprunglig plats"
+  },
+  "trash.read_only": {
+    "message": "Här kan inget läggas i papperskorgen: ta bort filer för att lägga dem där."
+  },
+  "trash.restore": {
+    "message": "Återställ"
+  },
+  "trash.restore_failed": {
+    "message": "Det gick inte att återställa: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Något finns redan på {path}: byt namn på det eller flytta det först."
   },
   "update.download": {
     "message": "Hämta"

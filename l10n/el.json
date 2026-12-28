@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Επεξεργασία"
   },
+  "context_menu.edit_tags": {
+    "message": "Επεξεργασία ετικετών…"
+  },
   "context_menu.empty_file": {
     "message": "Κενό αρχείο…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Μετονομασία"
   },
-  "context_menu.rename_failed": {
-    "message": "Δεν ήταν δυνατή η μετονομασία: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Το μενού: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Εμφάνιση στη διαχείριση αρχείων"
+  },
+  "context_menu.tags": {
+    "message": "Ετικέτες"
   },
   "context_menu.terminal_failed": {
     "message": "Δεν ήταν δυνατό το άνοιγμα τερματικού: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "πηγαίνει στο όνομα που πληκτρολογείται· το Escape τερματίζει"
   },
+  "panel.rename_taken": {
+    "message": "Το «{name}» χρησιμοποιείται ήδη εδώ. Μετονομασία σε «{free}»;"
+  },
+  "panel.rename_taken.use": {
+    "message": "Μετονομασία σε «{free}»"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Συγχρονισμένη περιήγηση (κάντε κλικ για διακοπή)"
+  },
+  "panel.tip.version": {
+    "message": "Έκδοση"
   },
   "panel.type.ext": {
     "message": "Αρχείο {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Η κανονική έκφραση του κειμένου: {err}"
   },
+  "search.error.typed": {
+    "message": "Αυτό το φίλτρο δεν αναγνωρίζεται: {text}"
+  },
   "search.feed": {
     "message": "Στο πάνελ"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Αναζήτηση στα αρχεία που βρέθηκαν"
   },
   "search.locate": {
-    "message": "Από το ευρετήριο του locate"
+    "message": "Από το ευρετήριο (γρήγορα)"
   },
-  "search.locate.ntfs": {
-    "message": "Από το ευρετήριο NTFS (διαχειριστής)"
+  "search.locate.tip": {
+    "message": "Τα ονόματα προέρχονται από το δικό ευρετήριο του Spark Commander για τους δίσκους αυτού του υπολογιστή. Δημιουργείται την πρώτη φορά (μπορεί να διαρκέσει ένα λεπτό), φυλάσσεται στον φάκελο cache και διαβάζεται ξανά στο παρασκήνιο όταν γίνει 15 λεπτών. Μέχρι τότε μπορεί να λείπουν αρχεία που δημιουργήθηκαν στο μεταξύ."
+  },
+  "search.names.help": {
+    "message": "Λέξεις: ονόματα που τις περιέχουν, πρώτα τα καλύτερα ταιριάσματα, και παρόμοια (το rprt βρίσκει το report).\nΜάσκες: *.txt *.md | backup* (τα ονόματα μετά το | εξαιρούνται).\nΦίλτρα: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Αναζήτηση:"
@@ -3963,7 +3981,7 @@
     "message": "Εύρεση αρχείων που ΔΕΝ περιέχουν το κείμενο"
   },
   "search.text.office": {
-    "message": "Αρχεία Office (docx, xlsx, pptx, odt…)"
+    "message": "Αρχεία Office και PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Κείμενο προς εύρεση"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Τοποθεσίες"
   },
+  "sidebar.trash": {
+    "message": "Κάδος απορριμμάτων"
+  },
   "sidebar.volume.eject": {
     "message": "Εξαγωγή"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: το «{value}» δεν ταιριάζει σε αυτήν την ετικέτα."
   },
+  "tags.bad_name": {
+    "message": "Το όνομα μιας ετικέτας δεν μπορεί να είναι κενό ή να περιέχει κόμμα."
+  },
+  "tags.blue": {
+    "message": "Μπλε"
+  },
+  "tags.green": {
+    "message": "Πράσινο"
+  },
+  "tags.grey": {
+    "message": "Γκρι"
+  },
+  "tags.orange": {
+    "message": "Πορτοκαλί"
+  },
+  "tags.purple": {
+    "message": "Μοβ"
+  },
+  "tags.red": {
+    "message": "Κόκκινο"
+  },
+  "tags.yellow": {
+    "message": "Κίτρινο"
+  },
+  "tags_dialog.add": {
+    "message": "Προσθήκη"
+  },
+  "tags_dialog.new": {
+    "message": "Νέα ετικέτα"
+  },
   "terminal.add": {
     "message": "Προσθήκη στο PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Επαλήθευση: κάθε αντίγραφο διαβάζεται ξανά και συγκρίνεται"
+  },
+  "trash.bar": {
+    "message": "Διαγραμμένα αρχεία: επαναφέρετέ τα ή διαγράψτε τα οριστικά."
+  },
+  "trash.delete": {
+    "message": "Οριστική διαγραφή"
+  },
+  "trash.empty": {
+    "message": "Άδειασμα κάδου"
+  },
+  "trash.empty_failed": {
+    "message": "Δεν ήταν δυνατό το άδειασμα του κάδου απορριμμάτων: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Οριστική διαγραφή όλων όσων βρίσκονται στον κάδο απορριμμάτων; Αυτό δεν αναιρείται."
+  },
+  "trash.gone": {
+    "message": "Το «{name}» δεν βρίσκεται πια στον κάδο απορριμμάτων."
+  },
+  "trash.original": {
+    "message": "Αρχική τοποθεσία"
+  },
+  "trash.read_only": {
+    "message": "Εδώ δεν μπορεί να μπει τίποτα στον κάδο απορριμμάτων: διαγράψτε αρχεία για να πάνε εκεί."
+  },
+  "trash.restore": {
+    "message": "Επαναφορά"
+  },
+  "trash.restore_failed": {
+    "message": "Δεν ήταν δυνατή η επαναφορά: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Υπάρχει ήδη κάτι στο {path}: μετονομάστε ή μετακινήστε το πρώτα."
   },
   "update.download": {
     "message": "Λήψη"

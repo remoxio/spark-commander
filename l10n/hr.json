@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Uredi"
   },
+  "context_menu.edit_tags": {
+    "message": "Uredi oznake…"
+  },
   "context_menu.empty_file": {
     "message": "Prazna datoteka…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Preimenuj"
   },
-  "context_menu.rename_failed": {
-    "message": "Nije moguće preimenovati: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Izbornik: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Prikaži u upravitelju datoteka"
+  },
+  "context_menu.tags": {
+    "message": "Oznake"
   },
   "context_menu.terminal_failed": {
     "message": "Terminal nije moguće otvoriti: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "ide na upisano ime; Escape završava"
   },
+  "panel.rename_taken": {
+    "message": "Naziv „{name}“ ovdje je već zauzet. Preimenovati u „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Preimenuj u „{free}“"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinkronizirano pregledavanje (kliknite za zaustavljanje)"
+  },
+  "panel.tip.version": {
+    "message": "Verzija"
   },
   "panel.type.ext": {
     "message": "Datoteka {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Regularni izraz teksta: {err}"
   },
+  "search.error.typed": {
+    "message": "Ovaj filtar nije razumljiv: {text}"
+  },
   "search.feed": {
     "message": "Prenesi u ploču"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Traži u pronađenim datotekama"
   },
   "search.locate": {
-    "message": "Iz indeksa programa locate"
+    "message": "Iz indeksa (brzo)"
   },
-  "search.locate.ntfs": {
-    "message": "Iz NTFS indeksa (administrator)"
+  "search.locate.tip": {
+    "message": "Nazivi dolaze iz vlastitog indeksa diskova ovog računala koji vodi Spark Commander. Izrađuje se prvi put (to može potrajati minutu), čuva se u mapi predmemorije i ponovno čita u pozadini kad je star 15 minuta. Datoteke stvorene u međuvremenu dotad mogu nedostajati."
+  },
+  "search.names.help": {
+    "message": "Riječi: nazivi koji ih sadrže, najbolja podudaranja prva, i slični nazivi (rprt pronalazi report).\nMaske: *.txt *.md | backup* (nazivi iza | se izostavljaju).\nFiltri: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Traži:"
@@ -3963,7 +3981,7 @@
     "message": "Pronađi datoteke koje NE sadrže tekst"
   },
   "search.text.office": {
-    "message": "Uredske datoteke (docx, xlsx, pptx, odt…)"
+    "message": "Uredske i PDF datoteke (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Tekst za pretraživanje"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Mjesta"
   },
+  "sidebar.trash": {
+    "message": "Smeće"
+  },
   "sidebar.volume.eject": {
     "message": "Izbaci"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ ne odgovara ovoj oznaci."
   },
+  "tags.bad_name": {
+    "message": "Naziv oznake ne smije biti prazan niti sadržavati zarez."
+  },
+  "tags.blue": {
+    "message": "Plava"
+  },
+  "tags.green": {
+    "message": "Zelena"
+  },
+  "tags.grey": {
+    "message": "Siva"
+  },
+  "tags.orange": {
+    "message": "Narančasta"
+  },
+  "tags.purple": {
+    "message": "Ljubičasta"
+  },
+  "tags.red": {
+    "message": "Crvena"
+  },
+  "tags.yellow": {
+    "message": "Žuta"
+  },
+  "tags_dialog.add": {
+    "message": "Dodaj"
+  },
+  "tags_dialog.new": {
+    "message": "Nova oznaka"
+  },
   "terminal.add": {
     "message": "Dodaj u PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Provjeri: ponovno pročitaj svaku kopiju i usporedi je"
+  },
+  "trash.bar": {
+    "message": "Izbrisane datoteke: mogu se vratiti ili trajno izbrisati."
+  },
+  "trash.delete": {
+    "message": "Trajno izbriši"
+  },
+  "trash.empty": {
+    "message": "Isprazni smeće"
+  },
+  "trash.empty_failed": {
+    "message": "Smeće nije moguće isprazniti: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Trajno izbrisati sve iz smeća? To se ne može poništiti."
+  },
+  "trash.gone": {
+    "message": "„{name}“ više nije u smeću."
+  },
+  "trash.original": {
+    "message": "Izvorna lokacija"
+  },
+  "trash.read_only": {
+    "message": "Ovdje se ništa ne može staviti u smeće: datoteke dospijevaju u smeće brisanjem."
+  },
+  "trash.restore": {
+    "message": "Vrati"
+  },
+  "trash.restore_failed": {
+    "message": "Vraćanje nije uspjelo: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Na mjestu {path} već nešto postoji: najprije to treba preimenovati ili premjestiti."
   },
   "update.download": {
     "message": "Preuzmi"

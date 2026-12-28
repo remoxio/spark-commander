@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Szerkesztés"
   },
+  "context_menu.edit_tags": {
+    "message": "Címkék szerkesztése…"
+  },
   "context_menu.empty_file": {
     "message": "Üres fájl…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Átnevezés"
   },
-  "context_menu.rename_failed": {
-    "message": "Nem sikerült átnevezni: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "A menü: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Megjelenítés a fájlkezelőben"
+  },
+  "context_menu.tags": {
+    "message": "Címkék"
   },
   "context_menu.terminal_failed": {
     "message": "Nem sikerült megnyitni a terminált: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "a beírt névre ugrik; az Escape befejezi"
   },
+  "panel.rename_taken": {
+    "message": "Itt már van ilyen nevű elem: „{name}”. Átnevezed erre: „{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Átnevezés erre: „{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Szinkronizált böngészés (kattints a leállításhoz)"
+  },
+  "panel.tip.version": {
+    "message": "Verzió"
   },
   "panel.type.ext": {
     "message": "{ext}-fájl"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "A szöveg reguláris kifejezése: {err}"
   },
+  "search.error.typed": {
+    "message": "Nem értelmezhető szűrő: {text}"
+  },
   "search.feed": {
     "message": "Lista a panelre"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Keresés a találatokban"
   },
   "search.locate": {
-    "message": "A locate indexéből"
+    "message": "Az indexből (gyors)"
   },
-  "search.locate.ntfs": {
-    "message": "Az NTFS-indexből (rendszergazda)"
+  "search.locate.tip": {
+    "message": "A nevek a Spark Commander saját indexéből jönnek, amely a gép lemezeit tartja nyilván. Első alkalommal készül el (ez eltarthat egy percig), a gyorsítótár-mappában tárolódik, és a háttérben frissül, ha 15 percnél régebbi. Az azóta létrehozott fájlok addig hiányozhatnak."
+  },
+  "search.names.help": {
+    "message": "Szavak: az ezeket tartalmazó nevek, a legjobb találatok elöl, és a hasonlók is (az rprt megtalálja a report nevet).\nMaszkok: *.txt *.md | backup* (a | utáni nevek kimaradnak).\nSzűrők: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Fájlnév:"
@@ -3963,7 +3981,7 @@
     "message": "A szöveget NEM tartalmazó fájlok keresése"
   },
   "search.text.office": {
-    "message": "Office-fájlok (docx, xlsx, pptx, odt…)"
+    "message": "Office- és PDF-fájlok (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Keresendő szöveg"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Helyek"
   },
+  "sidebar.trash": {
+    "message": "Kuka"
+  },
   "sidebar.volume.eject": {
     "message": "Kiadás"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nem illik ehhez a címkéhez."
   },
+  "tags.bad_name": {
+    "message": "A címke neve nem lehet üres, és nem lehet benne vessző."
+  },
+  "tags.blue": {
+    "message": "Kék"
+  },
+  "tags.green": {
+    "message": "Zöld"
+  },
+  "tags.grey": {
+    "message": "Szürke"
+  },
+  "tags.orange": {
+    "message": "Narancssárga"
+  },
+  "tags.purple": {
+    "message": "Lila"
+  },
+  "tags.red": {
+    "message": "Piros"
+  },
+  "tags.yellow": {
+    "message": "Sárga"
+  },
+  "tags_dialog.add": {
+    "message": "Hozzáadás"
+  },
+  "tags_dialog.new": {
+    "message": "Új címke"
+  },
   "terminal.add": {
     "message": "Hozzáadás a PATH-hoz"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Ellenőrzés: minden másolat visszaolvasása és összevetése"
+  },
+  "trash.bar": {
+    "message": "Törölt fájlok: visszaállíthatod vagy véglegesen törölheted őket."
+  },
+  "trash.delete": {
+    "message": "Végleges törlés"
+  },
+  "trash.empty": {
+    "message": "Kuka ürítése"
+  },
+  "trash.empty_failed": {
+    "message": "Nem sikerült üríteni a Kukát: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Véglegesen törlöd a Kuka teljes tartalmát? Ez nem vonható vissza."
+  },
+  "trash.gone": {
+    "message": "„{name}” már nincs a Kukában."
+  },
+  "trash.original": {
+    "message": "Eredeti hely"
+  },
+  "trash.read_only": {
+    "message": "Itt semmit nem lehet a Kukába tenni: a fájlok törléssel kerülnek oda."
+  },
+  "trash.restore": {
+    "message": "Visszaállítás"
+  },
+  "trash.restore_failed": {
+    "message": "Nem sikerült visszaállítani: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Ezen a helyen már van valami: {path}. Előbb nevezd át vagy helyezd át."
   },
   "update.download": {
     "message": "Letöltés"

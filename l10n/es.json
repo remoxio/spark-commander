@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Editar"
   },
+  "context_menu.edit_tags": {
+    "message": "Editar etiquetas…"
+  },
   "context_menu.empty_file": {
     "message": "Archivo vacío…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Cambiar nombre"
   },
-  "context_menu.rename_failed": {
-    "message": "No se pudo cambiar el nombre: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "El menú: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Mostrar en el gestor de archivos"
+  },
+  "context_menu.tags": {
+    "message": "Etiquetas"
   },
   "context_menu.terminal_failed": {
     "message": "No se pudo abrir un terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "va al nombre escrito; Escape termina"
   },
+  "panel.rename_taken": {
+    "message": "«{name}» ya existe aquí. ¿Cambiar el nombre a «{free}»?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Cambiar nombre a «{free}»"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navegación sincronizada (haz clic para detenerla)"
+  },
+  "panel.tip.version": {
+    "message": "Versión"
   },
   "panel.type.ext": {
     "message": "Archivo {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "La expresión regular del texto: {err}"
   },
+  "search.error.typed": {
+    "message": "No se entiende este filtro: {text}"
+  },
   "search.feed": {
     "message": "Enviar a la lista"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Buscar en los archivos encontrados"
   },
   "search.locate": {
-    "message": "Desde el índice de locate"
+    "message": "Desde el índice (rápido)"
   },
-  "search.locate.ntfs": {
-    "message": "Desde el índice NTFS (administrador)"
+  "search.locate.tip": {
+    "message": "Los nombres salen del índice propio de Spark Commander con los discos de este equipo. Se crea la primera vez (puede tardar un minuto), se guarda en la carpeta de caché y se vuelve a leer en segundo plano cuando tiene 15 minutos. Hasta entonces pueden faltar los archivos creados después."
+  },
+  "search.names.help": {
+    "message": "Palabras: nombres que las contienen, primero los que mejor encajan, y otros parecidos (rprt encuentra report).\nMáscaras: *.txt *.md | backup* (los nombres tras | se excluyen).\nFiltros: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Buscar:"
@@ -3963,7 +3981,7 @@
     "message": "Buscar archivos que NO contengan el texto"
   },
   "search.text.office": {
-    "message": "Archivos de Office (docx, xlsx, pptx, odt…)"
+    "message": "Archivos de Office y PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Texto que buscar"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Lugares"
   },
+  "sidebar.trash": {
+    "message": "Papelera"
+  },
   "sidebar.volume.eject": {
     "message": "Expulsar"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» no es válido para esta etiqueta."
   },
+  "tags.bad_name": {
+    "message": "El nombre de una etiqueta no puede estar vacío ni contener comas."
+  },
+  "tags.blue": {
+    "message": "Azul"
+  },
+  "tags.green": {
+    "message": "Verde"
+  },
+  "tags.grey": {
+    "message": "Gris"
+  },
+  "tags.orange": {
+    "message": "Naranja"
+  },
+  "tags.purple": {
+    "message": "Morado"
+  },
+  "tags.red": {
+    "message": "Rojo"
+  },
+  "tags.yellow": {
+    "message": "Amarillo"
+  },
+  "tags_dialog.add": {
+    "message": "Añadir"
+  },
+  "tags_dialog.new": {
+    "message": "Etiqueta nueva"
+  },
   "terminal.add": {
     "message": "Añadir al PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verificar: volver a leer cada copia y compararla"
+  },
+  "trash.bar": {
+    "message": "Archivos eliminados: restáuralos o elimínalos para siempre."
+  },
+  "trash.delete": {
+    "message": "Eliminar permanentemente"
+  },
+  "trash.empty": {
+    "message": "Vaciar papelera"
+  },
+  "trash.empty_failed": {
+    "message": "No se pudo vaciar la papelera: {err}"
+  },
+  "trash.empty_question": {
+    "message": "¿Eliminar para siempre todo lo que hay en la papelera? No se puede deshacer."
+  },
+  "trash.gone": {
+    "message": "«{name}» ya no está en la papelera."
+  },
+  "trash.original": {
+    "message": "Ubicación original"
+  },
+  "trash.read_only": {
+    "message": "Aquí no se puede poner nada en la papelera: elimina archivos para enviarlos allí."
+  },
+  "trash.restore": {
+    "message": "Restaurar"
+  },
+  "trash.restore_failed": {
+    "message": "No se pudo restaurar: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Ya hay algo en {path}: cámbiale el nombre o muévelo primero."
   },
   "update.download": {
     "message": "Descargar"

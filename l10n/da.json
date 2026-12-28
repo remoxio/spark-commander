@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Rediger"
   },
+  "context_menu.edit_tags": {
+    "message": "Rediger mærker…"
+  },
   "context_menu.empty_file": {
     "message": "Tom fil…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Omdøb"
   },
-  "context_menu.rename_failed": {
-    "message": "Kunne ikke omdøbe: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menuen: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Vis i filhåndtering"
+  },
+  "context_menu.tags": {
+    "message": "Mærker"
   },
   "context_menu.terminal_failed": {
     "message": "Kunne ikke åbne en terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "går til det skrevne navn; Escape afslutter"
   },
+  "panel.rename_taken": {
+    "message": "»{name}« er allerede i brug her. Vil du omdøbe til »{free}«?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Omdøb til »{free}«"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synkroniseret navigering (klik for at stoppe)"
+  },
+  "panel.tip.version": {
+    "message": "Version"
   },
   "panel.type.ext": {
     "message": "{ext}-fil"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Tekstens regulære udtryk: {err}"
   },
+  "search.error.typed": {
+    "message": "Dette filter forstås ikke: {text}"
+  },
   "search.feed": {
     "message": "Vis i panelet"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Søg i fundne filer"
   },
   "search.locate": {
-    "message": "Fra locate-indekset"
+    "message": "Fra indekset (hurtigt)"
   },
-  "search.locate.ntfs": {
-    "message": "Fra NTFS-indekset (administrator)"
+  "search.locate.tip": {
+    "message": "Navnene kommer fra Spark Commanders eget indeks over computerens diske. Det oprettes første gang (det kan tage et minut), gemmes i cachemappen og læses igen i baggrunden, når det er 15 minutter gammelt. Filer, der er oprettet siden, kan mangle indtil da."
+  },
+  "search.names.help": {
+    "message": "Ord: navne, der indeholder dem, de bedste match først, og lignende (rprt finder report).\nMasker: *.txt *.md | backup* (navnene efter | udelades).\nFiltre: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Søg efter:"
@@ -3963,7 +3981,7 @@
     "message": "Find filer, der IKKE indeholder teksten"
   },
   "search.text.office": {
-    "message": "Office-filer (docx, xlsx, pptx, odt…)"
+    "message": "Office- og PDF-filer (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Tekst, der skal findes"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Steder"
   },
+  "sidebar.trash": {
+    "message": "Papirkurv"
+  },
   "sidebar.volume.eject": {
     "message": "Skub ud"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: »{value}« passer ikke til dette tag."
   },
+  "tags.bad_name": {
+    "message": "Et mærkes navn må ikke være tomt eller indeholde et komma."
+  },
+  "tags.blue": {
+    "message": "Blå"
+  },
+  "tags.green": {
+    "message": "Grøn"
+  },
+  "tags.grey": {
+    "message": "Grå"
+  },
+  "tags.orange": {
+    "message": "Orange"
+  },
+  "tags.purple": {
+    "message": "Lilla"
+  },
+  "tags.red": {
+    "message": "Rød"
+  },
+  "tags.yellow": {
+    "message": "Gul"
+  },
+  "tags_dialog.add": {
+    "message": "Tilføj"
+  },
+  "tags_dialog.new": {
+    "message": "Nyt mærke"
+  },
   "terminal.add": {
     "message": "Føj til PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Kontrollér: læs hver kopi igen og sammenlign den"
+  },
+  "trash.bar": {
+    "message": "Slettede filer: læg dem tilbage, eller slet dem for altid."
+  },
+  "trash.delete": {
+    "message": "Slet permanent"
+  },
+  "trash.empty": {
+    "message": "Tøm papirkurven"
+  },
+  "trash.empty_failed": {
+    "message": "Kunne ikke tømme papirkurven: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Vil du slette alt i papirkurven for altid? Det kan ikke fortrydes."
+  },
+  "trash.gone": {
+    "message": "»{name}« er ikke længere i papirkurven."
+  },
+  "trash.original": {
+    "message": "Oprindelig placering"
+  },
+  "trash.read_only": {
+    "message": "Her kan intet lægges i papirkurven: slet filer for at lægge dem der."
+  },
+  "trash.restore": {
+    "message": "Gendan"
+  },
+  "trash.restore_failed": {
+    "message": "Kunne ikke gendanne: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Der ligger allerede noget på {path}: omdøb eller flyt det først."
   },
   "update.download": {
     "message": "Hent"

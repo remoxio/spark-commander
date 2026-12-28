@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Muokkaa"
   },
+  "context_menu.edit_tags": {
+    "message": "Muokkaa tunnisteita…"
+  },
   "context_menu.empty_file": {
     "message": "Tyhjä tiedosto…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Nimeä uudelleen"
   },
-  "context_menu.rename_failed": {
-    "message": "Ei voitu nimetä uudelleen: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Valikko: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Näytä tiedostonhallinnassa"
+  },
+  "context_menu.tags": {
+    "message": "Tunnisteet"
   },
   "context_menu.terminal_failed": {
     "message": "Päätettä ei voitu avata: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "siirtyy kirjoitettuun nimeen; Escape lopettaa"
   },
+  "panel.rename_taken": {
+    "message": "”{name}” on jo käytössä täällä. Nimetäänkö uudelleen nimellä ”{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Nimeä uudelleen: ”{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synkronoitu selaus (lopeta napsauttamalla)"
+  },
+  "panel.tip.version": {
+    "message": "Versio"
   },
   "panel.type.ext": {
     "message": "{ext}-tiedosto"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Tekstin säännöllinen lauseke: {err}"
   },
+  "search.error.typed": {
+    "message": "Suodatinta ei ymmärretty: {text}"
+  },
   "search.feed": {
     "message": "Syötä luetteloon"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Etsi löydetyistä tiedostoista"
   },
   "search.locate": {
-    "message": "locate-indeksistä"
+    "message": "Indeksistä (nopea)"
   },
-  "search.locate.ntfs": {
-    "message": "NTFS-indeksistä (järjestelmänvalvoja)"
+  "search.locate.tip": {
+    "message": "Nimet tulevat Spark Commanderin omasta tämän tietokoneen levyjen indeksistä. Se luodaan ensimmäisellä kerralla (tämä voi kestää minuutin), säilytetään välimuistikansiossa ja luetaan uudelleen taustalla, kun se on 15 minuuttia vanha. Sitä ennen myöhemmin luodut tiedostot voivat puuttua."
+  },
+  "search.names.help": {
+    "message": "Sanat: nimet, joissa ne ovat, parhaat osumat ensin, ja samankaltaiset (rprt löytää report).\nMaskit: *.txt *.md | backup* (|-merkin jälkeiset nimet jätetään pois).\nSuodattimet: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Etsi:"
@@ -3963,7 +3981,7 @@
     "message": "Etsi tiedostot, jotka EIVÄT sisällä tekstiä"
   },
   "search.text.office": {
-    "message": "Office-tiedostot (docx, xlsx, pptx, odt…)"
+    "message": "Office- ja PDF-tiedostot (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Etsittävä teksti"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Sijainnit"
   },
+  "sidebar.trash": {
+    "message": "Roskakori"
+  },
   "sidebar.volume.eject": {
     "message": "Poista asemasta"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: ”{value}” ei sovi tähän tunnisteeseen."
   },
+  "tags.bad_name": {
+    "message": "Tunnisteen nimi ei voi olla tyhjä eikä sisältää pilkkua."
+  },
+  "tags.blue": {
+    "message": "Sininen"
+  },
+  "tags.green": {
+    "message": "Vihreä"
+  },
+  "tags.grey": {
+    "message": "Harmaa"
+  },
+  "tags.orange": {
+    "message": "Oranssi"
+  },
+  "tags.purple": {
+    "message": "Violetti"
+  },
+  "tags.red": {
+    "message": "Punainen"
+  },
+  "tags.yellow": {
+    "message": "Keltainen"
+  },
+  "tags_dialog.add": {
+    "message": "Lisää"
+  },
+  "tags_dialog.new": {
+    "message": "Uusi tunniste"
+  },
   "terminal.add": {
     "message": "Lisää PATHiin"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Tarkista: lue jokainen kopio uudelleen ja vertaa"
+  },
+  "trash.bar": {
+    "message": "Poistetut tiedostot: palauta ne tai poista ne pysyvästi."
+  },
+  "trash.delete": {
+    "message": "Poista pysyvästi"
+  },
+  "trash.empty": {
+    "message": "Tyhjennä roskakori"
+  },
+  "trash.empty_failed": {
+    "message": "Roskakorin tyhjentäminen epäonnistui: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Poistetaanko kaikki roskakorissa oleva pysyvästi? Tätä ei voi kumota."
+  },
+  "trash.gone": {
+    "message": "”{name}” ei ole enää roskakorissa."
+  },
+  "trash.original": {
+    "message": "Alkuperäinen sijainti"
+  },
+  "trash.read_only": {
+    "message": "Tänne ei voi laittaa mitään roskakoriin: poista tiedostoja, niin ne siirtyvät sinne."
+  },
+  "trash.restore": {
+    "message": "Palauta"
+  },
+  "trash.restore_failed": {
+    "message": "Palauttaminen epäonnistui: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Kohteessa {path} on jo jotain: nimeä se uudelleen tai siirrä se ensin."
   },
   "update.download": {
     "message": "Lataa"

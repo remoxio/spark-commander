@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Bearbeiten"
   },
+  "context_menu.edit_tags": {
+    "message": "Tags bearbeiten…"
+  },
   "context_menu.empty_file": {
     "message": "Leere Datei…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Umbenennen"
   },
-  "context_menu.rename_failed": {
-    "message": "Umbenennen fehlgeschlagen: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Das Menü: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Im Dateimanager anzeigen"
+  },
+  "context_menu.tags": {
+    "message": "Tags"
   },
   "context_menu.terminal_failed": {
     "message": "Es konnte kein Terminal geöffnet werden: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "springt zum getippten Namen; Escape beendet"
   },
+  "panel.rename_taken": {
+    "message": "„{name}“ ist hier bereits vergeben. In „{free}“ umbenennen?"
+  },
+  "panel.rename_taken.use": {
+    "message": "In „{free}“ umbenennen"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synchrones Navigieren (zum Beenden klicken)"
+  },
+  "panel.tip.version": {
+    "message": "Version"
   },
   "panel.type.ext": {
     "message": "{ext}-Datei"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Der reguläre Ausdruck des Texts: {err}"
   },
+  "search.error.typed": {
+    "message": "Dieser Filter wird nicht verstanden: {text}"
+  },
   "search.feed": {
     "message": "In Panel übernehmen"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 In gefundenen Dateien suchen"
   },
   "search.locate": {
-    "message": "Aus dem locate-Index"
+    "message": "Aus dem Index (schnell)"
   },
-  "search.locate.ntfs": {
-    "message": "Aus dem NTFS-Index (Administrator)"
+  "search.locate.tip": {
+    "message": "Die Namen stammen aus dem eigenen Index von Spark Commander über die Laufwerke dieses Computers. Er wird beim ersten Mal erstellt (das kann eine Minute dauern), im Cache-Ordner gespeichert und im Hintergrund neu eingelesen, wenn er 15 Minuten alt ist. Bis dahin können seither angelegte Dateien fehlen."
+  },
+  "search.names.help": {
+    "message": "Wörter: Namen, die sie enthalten, die besten Treffer zuerst, und ähnliche (rprt findet report).\nMasken: *.txt *.md | backup* (Namen nach | werden ausgeschlossen).\nFilter: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Suchen nach:"
@@ -3963,7 +3981,7 @@
     "message": "Dateien suchen, die den Text NICHT enthalten"
   },
   "search.text.office": {
-    "message": "Office-Dateien (docx, xlsx, pptx, odt…)"
+    "message": "Office- und PDF-Dateien (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Zu suchender Text"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Orte"
   },
+  "sidebar.trash": {
+    "message": "Papierkorb"
+  },
   "sidebar.volume.eject": {
     "message": "Auswerfen"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ passt nicht zu diesem Tag."
   },
+  "tags.bad_name": {
+    "message": "Der Name eines Tags darf nicht leer sein und kein Komma enthalten."
+  },
+  "tags.blue": {
+    "message": "Blau"
+  },
+  "tags.green": {
+    "message": "Grün"
+  },
+  "tags.grey": {
+    "message": "Grau"
+  },
+  "tags.orange": {
+    "message": "Orange"
+  },
+  "tags.purple": {
+    "message": "Lila"
+  },
+  "tags.red": {
+    "message": "Rot"
+  },
+  "tags.yellow": {
+    "message": "Gelb"
+  },
+  "tags_dialog.add": {
+    "message": "Hinzufügen"
+  },
+  "tags_dialog.new": {
+    "message": "Neuer Tag"
+  },
   "terminal.add": {
     "message": "Zum PATH hinzufügen"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Überprüfen: jede Kopie erneut lesen und vergleichen"
+  },
+  "trash.bar": {
+    "message": "Gelöschte Dateien: wiederherstellen oder endgültig löschen."
+  },
+  "trash.delete": {
+    "message": "Endgültig löschen"
+  },
+  "trash.empty": {
+    "message": "Papierkorb leeren"
+  },
+  "trash.empty_failed": {
+    "message": "Papierkorb konnte nicht geleert werden: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Alles im Papierkorb endgültig löschen? Das kann nicht rückgängig gemacht werden."
+  },
+  "trash.gone": {
+    "message": "„{name}“ ist nicht mehr im Papierkorb."
+  },
+  "trash.original": {
+    "message": "Ursprünglicher Ort"
+  },
+  "trash.read_only": {
+    "message": "Hier kann nichts in den Papierkorb gelegt werden: Lösche Dateien, um sie dorthin zu verschieben."
+  },
+  "trash.restore": {
+    "message": "Wiederherstellen"
+  },
+  "trash.restore_failed": {
+    "message": "Wiederherstellen fehlgeschlagen: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Unter {path} liegt bereits etwas: Benenne es zuerst um oder verschiebe es."
   },
   "update.download": {
     "message": "Herunterladen"

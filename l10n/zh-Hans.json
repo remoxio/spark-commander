@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "编辑"
   },
+  "context_menu.edit_tags": {
+    "message": "编辑标签…"
+  },
   "context_menu.empty_file": {
     "message": "空文件…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "重命名"
   },
-  "context_menu.rename_failed": {
-    "message": "无法重命名：{err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "菜单：{err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "在文件管理器中显示"
+  },
+  "context_menu.tags": {
+    "message": "标签"
   },
   "context_menu.terminal_failed": {
     "message": "无法打开终端：{err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "跳到输入的名称；按 Escape 结束"
   },
+  "panel.rename_taken": {
+    "message": "此处已有名为“{name}”的项目。要重命名为“{free}”吗？"
+  },
+  "panel.rename_taken.use": {
+    "message": "重命名为“{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同步浏览（点击停止）"
+  },
+  "panel.tip.version": {
+    "message": "版本"
   },
   "panel.type.ext": {
     "message": "{ext} 文件"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "文本的正则表达式：{err}"
   },
+  "search.error.typed": {
+    "message": "无法识别此筛选条件：{text}"
+  },
   "search.feed": {
     "message": "输出到列表框"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 在结果中搜索"
   },
   "search.locate": {
-    "message": "使用 locate 索引"
+    "message": "使用索引（快速）"
   },
-  "search.locate.ntfs": {
-    "message": "使用 NTFS 索引（管理员）"
+  "search.locate.tip": {
+    "message": "名称来自 Spark Commander 为本机磁盘建立的索引。索引在首次使用时创建（可能需要一分钟），保存在缓存文件夹中，并在满 15 分钟后于后台重新读取。在此之前，新建的文件可能不会出现。"
+  },
+  "search.names.help": {
+    "message": "词语：包含这些词的名称，最匹配的排在前面，也包括相似的名称（rprt 可找到 report）。\n掩码：*.txt *.md | backup*（| 之后的名称将被排除）。\n筛选：ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "查找："
@@ -3963,7 +3981,7 @@
     "message": "查找“不”包含该文本的文件"
   },
   "search.text.office": {
-    "message": "Office 文件（docx、xlsx、pptx、odt…）"
+    "message": "Office 和 PDF 文件（docx、xlsx、pdf、odt…）"
   },
   "search.text.placeholder": {
     "message": "要查找的文本"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "位置"
   },
+  "sidebar.trash": {
+    "message": "回收站"
+  },
   "sidebar.volume.eject": {
     "message": "推出"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}：“{value}”不符合此标签的格式。"
   },
+  "tags.bad_name": {
+    "message": "标签名称不能为空，也不能包含逗号。"
+  },
+  "tags.blue": {
+    "message": "蓝色"
+  },
+  "tags.green": {
+    "message": "绿色"
+  },
+  "tags.grey": {
+    "message": "灰色"
+  },
+  "tags.orange": {
+    "message": "橙色"
+  },
+  "tags.purple": {
+    "message": "紫色"
+  },
+  "tags.red": {
+    "message": "红色"
+  },
+  "tags.yellow": {
+    "message": "黄色"
+  },
+  "tags_dialog.add": {
+    "message": "添加"
+  },
+  "tags_dialog.new": {
+    "message": "新标签"
+  },
   "terminal.add": {
     "message": "添加到 PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "校验：回读每个副本并进行比较"
+  },
+  "trash.bar": {
+    "message": "已删除的文件：可将其还原或永久删除。"
+  },
+  "trash.delete": {
+    "message": "永久删除"
+  },
+  "trash.empty": {
+    "message": "清空回收站"
+  },
+  "trash.empty_failed": {
+    "message": "无法清空回收站：{err}"
+  },
+  "trash.empty_question": {
+    "message": "要永久删除回收站中的所有内容吗？此操作无法撤销。"
+  },
+  "trash.gone": {
+    "message": "“{name}”已不在回收站中。"
+  },
+  "trash.original": {
+    "message": "原位置"
+  },
+  "trash.read_only": {
+    "message": "无法在此处向回收站放入内容：删除文件即可将其移入回收站。"
+  },
+  "trash.restore": {
+    "message": "还原"
+  },
+  "trash.restore_failed": {
+    "message": "无法还原：{err}"
+  },
+  "trash.restore_taken": {
+    "message": "{path} 处已有项目：请先将其重命名或移走。"
   },
   "update.download": {
     "message": "下载"

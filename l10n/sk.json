@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Upraviť"
   },
+  "context_menu.edit_tags": {
+    "message": "Upraviť značky…"
+  },
   "context_menu.empty_file": {
     "message": "Prázdny súbor…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Premenovať"
   },
-  "context_menu.rename_failed": {
-    "message": "Nepodarilo sa premenovať: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Ponuka: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Zobraziť v správcovi súborov"
+  },
+  "context_menu.tags": {
+    "message": "Značky"
   },
   "context_menu.terminal_failed": {
     "message": "Terminál sa nepodarilo otvoriť: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "prejde na napísaný názov; Escape ukončí"
   },
+  "panel.rename_taken": {
+    "message": "Názov „{name}“ je tu už použitý. Premenovať na „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Premenovať na „{free}“"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synchronizované prehliadanie (kliknutím zastavíte)"
+  },
+  "panel.tip.version": {
+    "message": "Verzia"
   },
   "panel.type.ext": {
     "message": "Súbor {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Regulárny výraz textu: {err}"
   },
+  "search.error.typed": {
+    "message": "Tento filter nie je zrozumiteľný: {text}"
+  },
   "search.feed": {
     "message": "Výsledky do panela"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Hľadať v nájdených súboroch"
   },
   "search.locate": {
-    "message": "Z indexu locate"
+    "message": "Z indexu (rýchlo)"
   },
-  "search.locate.ntfs": {
-    "message": "Z indexu NTFS (správca)"
+  "search.locate.tip": {
+    "message": "Názvy pochádzajú z vlastného indexu diskov tohto počítača, ktorý vytvára Spark Commander. Vytvorí sa pri prvom použití (môže to trvať minútu), uchováva sa v priečinku vyrovnávacej pamäte a na pozadí sa znova načíta, keď je starý 15 minút. Súbory vytvorené medzitým môžu dovtedy chýbať."
+  },
+  "search.names.help": {
+    "message": "Slová: názvy, ktoré ich obsahujú, najlepšie zhody najprv, a podobné (rprt nájde report).\nMasky: *.txt *.md | backup* (za | vynechané názvy).\nFiltre: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Hľadať:"
@@ -3963,7 +3981,7 @@
     "message": "Hľadať súbory, ktoré text NEOBSAHUJÚ"
   },
   "search.text.office": {
-    "message": "Súbory Office (docx, xlsx, pptx, odt…)"
+    "message": "Súbory Office a PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Hľadaný text"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Miesta"
   },
+  "sidebar.trash": {
+    "message": "Kôš"
+  },
   "sidebar.volume.eject": {
     "message": "Vysunúť"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ nezodpovedá tejto značke."
   },
+  "tags.bad_name": {
+    "message": "Názov značky nemôže byť prázdny ani obsahovať čiarku."
+  },
+  "tags.blue": {
+    "message": "Modrá"
+  },
+  "tags.green": {
+    "message": "Zelená"
+  },
+  "tags.grey": {
+    "message": "Sivá"
+  },
+  "tags.orange": {
+    "message": "Oranžová"
+  },
+  "tags.purple": {
+    "message": "Fialová"
+  },
+  "tags.red": {
+    "message": "Červená"
+  },
+  "tags.yellow": {
+    "message": "Žltá"
+  },
+  "tags_dialog.add": {
+    "message": "Pridať"
+  },
+  "tags_dialog.new": {
+    "message": "Nová značka"
+  },
   "terminal.add": {
     "message": "Pridať do PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Overiť: každú kópiu znova prečítať a porovnať"
+  },
+  "trash.bar": {
+    "message": "Odstránené súbory: obnovte ich alebo ich odstráňte natrvalo."
+  },
+  "trash.delete": {
+    "message": "Odstrániť natrvalo"
+  },
+  "trash.empty": {
+    "message": "Vyprázdniť kôš"
+  },
+  "trash.empty_failed": {
+    "message": "Kôš sa nepodarilo vyprázdniť: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Natrvalo odstrániť všetko v koši? Túto akciu nie je možné vrátiť späť."
+  },
+  "trash.gone": {
+    "message": "„{name}“ už nie je v koši."
+  },
+  "trash.original": {
+    "message": "Pôvodné umiestnenie"
+  },
+  "trash.read_only": {
+    "message": "Tu sa do koša nedá nič vložiť: súbory sa do koša dostanú odstránením."
+  },
+  "trash.restore": {
+    "message": "Obnoviť"
+  },
+  "trash.restore_failed": {
+    "message": "Nepodarilo sa obnoviť: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "V umiestnení {path} už niečo je: najprv to premenujte alebo presuňte."
   },
   "update.download": {
     "message": "Stiahnuť"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Editați"
   },
+  "context_menu.edit_tags": {
+    "message": "Editați etichetele…"
+  },
   "context_menu.empty_file": {
     "message": "Fișier gol…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Redenumiți"
   },
-  "context_menu.rename_failed": {
-    "message": "Nu s-a putut redenumi: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Meniul: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Afișați în managerul de fișiere"
+  },
+  "context_menu.tags": {
+    "message": "Etichete"
   },
   "context_menu.terminal_failed": {
     "message": "Nu s-a putut deschide un terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "merge la numele tastat; Escape încheie"
   },
+  "panel.rename_taken": {
+    "message": "„{name}” este deja folosit aici. Redenumiți în „{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Redenumiți în „{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navigare sincronizată (clic pentru oprire)"
+  },
+  "panel.tip.version": {
+    "message": "Versiune"
   },
   "panel.type.ext": {
     "message": "Fișier {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Expresia regulată a textului: {err}"
   },
+  "search.error.typed": {
+    "message": "Acest filtru nu este înțeles: {text}"
+  },
   "search.feed": {
     "message": "Afișați în panou"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Căutați în fișierele găsite"
   },
   "search.locate": {
-    "message": "Din indexul locate"
+    "message": "Din index (rapid)"
   },
-  "search.locate.ntfs": {
-    "message": "Din indexul NTFS (administrator)"
+  "search.locate.tip": {
+    "message": "Numele provin din indexul propriu al Spark Commander pentru discurile acestui computer. Este creat prima dată (poate dura un minut), păstrat în folderul cache și recitit în fundal când are 15 minute. Fișierele create între timp pot lipsi până atunci."
+  },
+  "search.names.help": {
+    "message": "Cuvinte: numele care le conțin, cele mai potrivite întâi, și cele asemănătoare (rprt găsește report).\nMăști: *.txt *.md | backup* (după |, numele excluse).\nFiltre: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Căutați:"
@@ -3963,7 +3981,7 @@
     "message": "Căutați fișierele care NU conțin textul"
   },
   "search.text.office": {
-    "message": "Fișiere Office (docx, xlsx, pptx, odt…)"
+    "message": "Fișiere Office și PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Textul căutat"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Locuri"
   },
+  "sidebar.trash": {
+    "message": "Coș de gunoi"
+  },
   "sidebar.volume.eject": {
     "message": "Scoate"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nu se potrivește acestei etichete."
   },
+  "tags.bad_name": {
+    "message": "Numele unei etichete nu poate fi gol și nu poate conține virgulă."
+  },
+  "tags.blue": {
+    "message": "Albastru"
+  },
+  "tags.green": {
+    "message": "Verde"
+  },
+  "tags.grey": {
+    "message": "Gri"
+  },
+  "tags.orange": {
+    "message": "Portocaliu"
+  },
+  "tags.purple": {
+    "message": "Mov"
+  },
+  "tags.red": {
+    "message": "Roșu"
+  },
+  "tags.yellow": {
+    "message": "Galben"
+  },
+  "tags_dialog.add": {
+    "message": "Adăugați"
+  },
+  "tags_dialog.new": {
+    "message": "Etichetă nouă"
+  },
   "terminal.add": {
     "message": "Adaugă în PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verificare: fiecare copie este citită din nou și comparată"
+  },
+  "trash.bar": {
+    "message": "Fișiere șterse: restaurați-le sau ștergeți-le definitiv."
+  },
+  "trash.delete": {
+    "message": "Ștergeți definitiv"
+  },
+  "trash.empty": {
+    "message": "Goliți coșul de gunoi"
+  },
+  "trash.empty_failed": {
+    "message": "Coșul de gunoi nu a putut fi golit: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Ștergeți definitiv tot conținutul coșului de gunoi? Acțiunea nu poate fi anulată."
+  },
+  "trash.gone": {
+    "message": "„{name}” nu mai este în coșul de gunoi."
+  },
+  "trash.original": {
+    "message": "Locația inițială"
+  },
+  "trash.read_only": {
+    "message": "Aici nu se poate pune nimic în coșul de gunoi: ștergeți fișierele pentru a le trimite acolo."
+  },
+  "trash.restore": {
+    "message": "Restaurați"
+  },
+  "trash.restore_failed": {
+    "message": "Restaurarea nu a reușit: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Există deja ceva la {path}: redenumiți-l sau mutați-l mai întâi."
   },
   "update.download": {
     "message": "Descarcă"

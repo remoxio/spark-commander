@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Redaguoti"
   },
+  "context_menu.edit_tags": {
+    "message": "Redaguoti žymas…"
+  },
   "context_menu.empty_file": {
     "message": "Tuščias failas…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Pervardyti"
   },
-  "context_menu.rename_failed": {
-    "message": "Nepavyko pervardyti: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Meniu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Rodyti failų tvarkyklėje"
+  },
+  "context_menu.tags": {
+    "message": "Žymos"
   },
   "context_menu.terminal_failed": {
     "message": "Nepavyko atidaryti terminalo: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "pereina prie įvesto pavadinimo; Escape baigia"
   },
+  "panel.rename_taken": {
+    "message": "Pavadinimas „{name}“ čia jau užimtas. Pervardyti į „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Pervardyti į „{free}“"
+  },
   "panel.size.app": {
     "message": "<PROG>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Sinchroninis naršymas (spustelėkite, kad sustabdytumėte)"
+  },
+  "panel.tip.version": {
+    "message": "Versija"
   },
   "panel.type.ext": {
     "message": "{ext} failas"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Teksto reguliarioji išraiška: {err}"
   },
+  "search.error.typed": {
+    "message": "Šis filtras nesuprantamas: {text}"
+  },
   "search.feed": {
     "message": "Perkelti į skydelį"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Ieškoti rastuose failuose"
   },
   "search.locate": {
-    "message": "Iš locate indekso"
+    "message": "Iš indekso (greitai)"
   },
-  "search.locate.ntfs": {
-    "message": "Iš NTFS indekso (administratorius)"
+  "search.locate.tip": {
+    "message": "Pavadinimai imami iš paties Spark Commander sudaryto šio kompiuterio diskų indekso. Jis sudaromas pirmą kartą (tai gali užtrukti minutę), laikomas podėlio aplanke ir fone nuskaitomas iš naujo, kai jam sueina 15 minučių. Iki tol vėliau sukurtų failų jame gali nebūti."
+  },
+  "search.names.help": {
+    "message": "Žodžiai: pavadinimai, kuriuose jie yra, geriausiai atitinkantys pirmiau, ir panašūs (rprt randa report).\nKaukės: *.txt *.md | backup* (pavadinimai po | praleidžiami).\nFiltrai: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Ieškoti:"
@@ -3963,7 +3981,7 @@
     "message": "Rasti failus, kuriuose NĖRA šio teksto"
   },
   "search.text.office": {
-    "message": "Biuro failai (docx, xlsx, pptx, odt…)"
+    "message": "Biuro ir PDF failai (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Ieškomas tekstas"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Vietos"
   },
+  "sidebar.trash": {
+    "message": "Šiukšlinė"
+  },
   "sidebar.volume.eject": {
     "message": "Išstumti"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ netinka šiai žymai."
   },
+  "tags.bad_name": {
+    "message": "Žymos pavadinimas negali būti tuščias ar turėti kablelio."
+  },
+  "tags.blue": {
+    "message": "Mėlyna"
+  },
+  "tags.green": {
+    "message": "Žalia"
+  },
+  "tags.grey": {
+    "message": "Pilka"
+  },
+  "tags.orange": {
+    "message": "Oranžinė"
+  },
+  "tags.purple": {
+    "message": "Violetinė"
+  },
+  "tags.red": {
+    "message": "Raudona"
+  },
+  "tags.yellow": {
+    "message": "Geltona"
+  },
+  "tags_dialog.add": {
+    "message": "Pridėti"
+  },
+  "tags_dialog.new": {
+    "message": "Nauja žyma"
+  },
   "terminal.add": {
     "message": "Įtraukti į PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Tikrinti: iš naujo nuskaityti kiekvieną kopiją ir palyginti"
+  },
+  "trash.bar": {
+    "message": "Ištrinti failai: juos galima atkurti arba ištrinti negrįžtamai."
+  },
+  "trash.delete": {
+    "message": "Ištrinti negrįžtamai"
+  },
+  "trash.empty": {
+    "message": "Išvalyti šiukšlinę"
+  },
+  "trash.empty_failed": {
+    "message": "Nepavyko išvalyti šiukšlinės: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Negrįžtamai ištrinti viską, kas yra šiukšlinėje? To negalima atšaukti."
+  },
+  "trash.gone": {
+    "message": "„{name}“ nebėra šiukšlinėje."
+  },
+  "trash.original": {
+    "message": "Pradinė vieta"
+  },
+  "trash.read_only": {
+    "message": "Čia nieko negalima įdėti į šiukšlinę: failai į ją patenka juos ištrynus."
+  },
+  "trash.restore": {
+    "message": "Atkurti"
+  },
+  "trash.restore_failed": {
+    "message": "Nepavyko atkurti: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Vietoje {path} jau kažkas yra: pirmiau tai pervardykite arba perkelkite."
   },
   "update.download": {
     "message": "Atsisiųsti"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Edit"
   },
+  "context_menu.edit_tags": {
+    "message": "Ubah tag…"
+  },
   "context_menu.empty_file": {
     "message": "Berkas kosong…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Ganti nama"
   },
-  "context_menu.rename_failed": {
-    "message": "Tidak dapat mengganti nama: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Tampilkan di pengelola berkas"
+  },
+  "context_menu.tags": {
+    "message": "Tag"
   },
   "context_menu.terminal_failed": {
     "message": "Tidak dapat membuka terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "menuju nama yang diketik; Escape mengakhiri"
   },
+  "panel.rename_taken": {
+    "message": "“{name}” sudah dipakai di sini. Ganti namanya menjadi “{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Ganti nama menjadi “{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Penelusuran tersinkron (klik untuk menghentikan)"
+  },
+  "panel.tip.version": {
+    "message": "Versi"
   },
   "panel.type.ext": {
     "message": "Berkas {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Ekspresi reguler teks: {err}"
   },
+  "search.error.typed": {
+    "message": "Filter ini tidak dikenali: {text}"
+  },
   "search.feed": {
     "message": "Tampilkan di panel"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Cari di berkas yang ditemukan"
   },
   "search.locate": {
-    "message": "Dari indeks locate"
+    "message": "Dari indeks (cepat)"
   },
-  "search.locate.ntfs": {
-    "message": "Dari indeks NTFS (administrator)"
+  "search.locate.tip": {
+    "message": "Nama diambil dari indeks milik Spark Commander sendiri atas disk komputer ini. Indeks dibuat pertama kali (bisa memakan waktu semenit), disimpan di folder cache, dan dibaca ulang di latar belakang saat sudah berumur 15 menit. Berkas yang dibuat sesudahnya mungkin belum ada sampai saat itu."
+  },
+  "search.names.help": {
+    "message": "Kata: nama yang memuatnya, yang paling cocok lebih dulu, juga yang mirip (rprt menemukan report).\nMask: *.txt *.md | backup* (nama setelah | dikecualikan).\nFilter: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Cari:"
@@ -3963,7 +3981,7 @@
     "message": "Cari berkas yang TIDAK berisi teks tersebut"
   },
   "search.text.office": {
-    "message": "Berkas Office (docx, xlsx, pptx, odt…)"
+    "message": "Berkas Office dan PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Teks yang dicari"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Tempat"
   },
+  "sidebar.trash": {
+    "message": "Tong Sampah"
+  },
   "sidebar.volume.eject": {
     "message": "Keluarkan"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” tidak sesuai untuk tag ini."
   },
+  "tags.bad_name": {
+    "message": "Nama tag tidak boleh kosong atau berisi koma."
+  },
+  "tags.blue": {
+    "message": "Biru"
+  },
+  "tags.green": {
+    "message": "Hijau"
+  },
+  "tags.grey": {
+    "message": "Abu-Abu"
+  },
+  "tags.orange": {
+    "message": "Oranye"
+  },
+  "tags.purple": {
+    "message": "Ungu"
+  },
+  "tags.red": {
+    "message": "Merah"
+  },
+  "tags.yellow": {
+    "message": "Kuning"
+  },
+  "tags_dialog.add": {
+    "message": "Tambah"
+  },
+  "tags_dialog.new": {
+    "message": "Tag baru"
+  },
   "terminal.add": {
     "message": "Tambahkan ke PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Verifikasi: baca ulang setiap salinan dan bandingkan"
+  },
+  "trash.bar": {
+    "message": "Berkas yang dihapus: pulihkan atau hapus secara permanen."
+  },
+  "trash.delete": {
+    "message": "Hapus permanen"
+  },
+  "trash.empty": {
+    "message": "Kosongkan Tong Sampah"
+  },
+  "trash.empty_failed": {
+    "message": "Tidak dapat mengosongkan Tong Sampah: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Hapus permanen semua isi Tong Sampah? Tindakan ini tidak dapat dibatalkan."
+  },
+  "trash.gone": {
+    "message": "“{name}” sudah tidak ada di Tong Sampah."
+  },
+  "trash.original": {
+    "message": "Lokasi asli"
+  },
+  "trash.read_only": {
+    "message": "Tidak ada yang bisa dimasukkan ke Tong Sampah di sini: hapus berkas untuk memasukkannya ke sana."
+  },
+  "trash.restore": {
+    "message": "Pulihkan"
+  },
+  "trash.restore_failed": {
+    "message": "Tidak dapat memulihkan: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Sudah ada sesuatu di {path}: ganti nama atau pindahkan dulu."
   },
   "update.download": {
     "message": "Unduh"

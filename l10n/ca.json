@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Edita"
   },
+  "context_menu.edit_tags": {
+    "message": "Edita les etiquetes…"
+  },
   "context_menu.empty_file": {
     "message": "Fitxer buit…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Canvia el nom"
   },
-  "context_menu.rename_failed": {
-    "message": "No s’ha pogut canviar el nom: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "El menú: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Mostra al gestor de fitxers"
+  },
+  "context_menu.tags": {
+    "message": "Etiquetes"
   },
   "context_menu.terminal_failed": {
     "message": "No s’ha pogut obrir un terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "va al nom escrit; Escape acaba"
   },
+  "panel.rename_taken": {
+    "message": "«{name}» ja existeix aquí. Vols canviar-li el nom a «{free}»?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Canvia el nom a «{free}»"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Navegació sincronitzada (fes clic per aturar-la)"
+  },
+  "panel.tip.version": {
+    "message": "Versió"
   },
   "panel.type.ext": {
     "message": "Fitxer {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "L’expressió regular del text: {err}"
   },
+  "search.error.typed": {
+    "message": "No s’entén aquest filtre: {text}"
+  },
   "search.feed": {
     "message": "Passa al plafó"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Cerca als fitxers trobats"
   },
   "search.locate": {
-    "message": "De l’índex de locate"
+    "message": "De l’índex (ràpid)"
   },
-  "search.locate.ntfs": {
-    "message": "De l’índex NTFS (administrador)"
+  "search.locate.tip": {
+    "message": "Els noms surten de l’índex propi de Spark Commander dels discos d’aquest ordinador. Es crea la primera vegada (pot trigar un minut), es desa a la carpeta de memòria cau i es torna a llegir en segon pla quan té 15 minuts. Fins aleshores hi poden faltar els fitxers creats després."
+  },
+  "search.names.help": {
+    "message": "Paraules: noms que les contenen, primer els més adequats, i de semblants (rprt troba report).\nMàscares: *.txt *.md | backup* (els noms després de | s’exclouen).\nFiltres: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Cerca:"
@@ -3963,7 +3981,7 @@
     "message": "Cerca fitxers que NO continguin el text"
   },
   "search.text.office": {
-    "message": "Fitxers d’ofimàtica (docx, xlsx, pptx, odt…)"
+    "message": "Fitxers d’Office i PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Text que vols cercar"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Llocs"
   },
+  "sidebar.trash": {
+    "message": "Paperera"
+  },
   "sidebar.volume.eject": {
     "message": "Expulsa"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: «{value}» no és vàlid per a aquesta etiqueta."
   },
+  "tags.bad_name": {
+    "message": "El nom d’una etiqueta no pot ser buit ni contenir cap coma."
+  },
+  "tags.blue": {
+    "message": "Blau"
+  },
+  "tags.green": {
+    "message": "Verd"
+  },
+  "tags.grey": {
+    "message": "Gris"
+  },
+  "tags.orange": {
+    "message": "Taronja"
+  },
+  "tags.purple": {
+    "message": "Porpra"
+  },
+  "tags.red": {
+    "message": "Vermell"
+  },
+  "tags.yellow": {
+    "message": "Groc"
+  },
+  "tags_dialog.add": {
+    "message": "Afegeix"
+  },
+  "tags_dialog.new": {
+    "message": "Etiqueta nova"
+  },
   "terminal.add": {
     "message": "Afegeix al PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Comprova: rellegeix cada còpia i compara-la"
+  },
+  "trash.bar": {
+    "message": "Fitxers suprimits: restaura’ls o suprimeix-los per sempre."
+  },
+  "trash.delete": {
+    "message": "Suprimeix permanentment"
+  },
+  "trash.empty": {
+    "message": "Buida la paperera"
+  },
+  "trash.empty_failed": {
+    "message": "No s’ha pogut buidar la paperera: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Vols suprimir per sempre tot el que hi ha a la paperera? No es pot desfer."
+  },
+  "trash.gone": {
+    "message": "«{name}» ja no és a la paperera."
+  },
+  "trash.original": {
+    "message": "Ubicació original"
+  },
+  "trash.read_only": {
+    "message": "Aquí no es pot posar res a la paperera: suprimeix fitxers per enviar-los-hi."
+  },
+  "trash.restore": {
+    "message": "Restaura"
+  },
+  "trash.restore_failed": {
+    "message": "No s’ha pogut restaurar: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Ja hi ha alguna cosa a {path}: primer canvia-li el nom o mou-la."
   },
   "update.download": {
     "message": "Baixa"

@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "編輯"
   },
+  "context_menu.edit_tags": {
+    "message": "編輯標籤…"
+  },
   "context_menu.empty_file": {
     "message": "空白檔案…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "重新命名"
   },
-  "context_menu.rename_failed": {
-    "message": "無法重新命名：{err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "選單：{err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "在檔案管理員中顯示"
+  },
+  "context_menu.tags": {
+    "message": "標籤"
   },
   "context_menu.terminal_failed": {
     "message": "無法開啟終端機：{err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "跳到輸入的名稱；按 Escape 結束"
   },
+  "panel.rename_taken": {
+    "message": "此處已有名為「{name}」的項目。要重新命名為「{free}」嗎？"
+  },
+  "panel.rename_taken.use": {
+    "message": "重新命名為「{free}」"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "同步瀏覽（按一下即可停止）"
+  },
+  "panel.tip.version": {
+    "message": "版本"
   },
   "panel.type.ext": {
     "message": "{ext} 檔案"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "文字的規則運算式：{err}"
   },
+  "search.error.typed": {
+    "message": "無法辨識此篩選條件：{text}"
+  },
   "search.feed": {
     "message": "送到面板"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 在找到的檔案中搜尋"
   },
   "search.locate": {
-    "message": "使用 locate 索引"
+    "message": "使用索引（快速）"
   },
-  "search.locate.ntfs": {
-    "message": "使用 NTFS 索引（系統管理員）"
+  "search.locate.tip": {
+    "message": "名稱來自 Spark Commander 為這台電腦的磁碟建立的索引。索引會在第一次使用時建立（可能需要一分鐘），儲存在快取資料夾中，並在滿 15 分鐘後於背景重新讀取。在此之前，新建立的檔案可能不會出現。"
+  },
+  "search.names.help": {
+    "message": "字詞：包含這些字詞的名稱，最符合的排在前面，也包括相似的名稱（rprt 可找到 report）。\n遮罩：*.txt *.md | backup*（| 之後的名稱會被排除）。\n篩選：ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "搜尋檔名："
@@ -3963,7 +3981,7 @@
     "message": "尋找「不」包含此文字的檔案"
   },
   "search.text.office": {
-    "message": "Office 檔案 (docx、xlsx、pptx、odt…)"
+    "message": "Office 與 PDF 檔案 (docx、xlsx、pdf、odt…)"
   },
   "search.text.placeholder": {
     "message": "要尋找的文字"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "位置"
   },
+  "sidebar.trash": {
+    "message": "資源回收筒"
+  },
   "sidebar.volume.eject": {
     "message": "退出"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}：「{value}」不符合此標籤的格式。"
   },
+  "tags.bad_name": {
+    "message": "標籤名稱不能空白，也不能包含逗號。"
+  },
+  "tags.blue": {
+    "message": "藍色"
+  },
+  "tags.green": {
+    "message": "綠色"
+  },
+  "tags.grey": {
+    "message": "灰色"
+  },
+  "tags.orange": {
+    "message": "橙色"
+  },
+  "tags.purple": {
+    "message": "紫色"
+  },
+  "tags.red": {
+    "message": "紅色"
+  },
+  "tags.yellow": {
+    "message": "黃色"
+  },
+  "tags_dialog.add": {
+    "message": "新增"
+  },
+  "tags_dialog.new": {
+    "message": "新標籤"
+  },
   "terminal.add": {
     "message": "加入 PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "驗證：回讀每個副本並加以比較"
+  },
+  "trash.bar": {
+    "message": "已刪除的檔案：可將其還原或永久刪除。"
+  },
+  "trash.delete": {
+    "message": "永久刪除"
+  },
+  "trash.empty": {
+    "message": "清理資源回收筒"
+  },
+  "trash.empty_failed": {
+    "message": "無法清理資源回收筒：{err}"
+  },
+  "trash.empty_question": {
+    "message": "要永久刪除資源回收筒中的所有內容嗎？此動作無法復原。"
+  },
+  "trash.gone": {
+    "message": "「{name}」已不在資源回收筒中。"
+  },
+  "trash.original": {
+    "message": "原始位置"
+  },
+  "trash.read_only": {
+    "message": "無法在此處將項目放入資源回收筒：刪除檔案即可將其移入資源回收筒。"
+  },
+  "trash.restore": {
+    "message": "還原"
+  },
+  "trash.restore_failed": {
+    "message": "無法還原：{err}"
+  },
+  "trash.restore_taken": {
+    "message": "{path} 已有項目：請先將其重新命名或移走。"
   },
   "update.download": {
     "message": "下載"

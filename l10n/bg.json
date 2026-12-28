@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Редактиране"
   },
+  "context_menu.edit_tags": {
+    "message": "Редактиране на етикетите…"
+  },
   "context_menu.empty_file": {
     "message": "Празен файл…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Преименуване"
   },
-  "context_menu.rename_failed": {
-    "message": "Не можа да се преименува: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Менюто: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Показване във файловия мениджър"
+  },
+  "context_menu.tags": {
+    "message": "Етикети"
   },
   "context_menu.terminal_failed": {
     "message": "Не можа да се отвори терминал: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "отива на въведеното име; Escape приключва"
   },
+  "panel.rename_taken": {
+    "message": "„{name}“ вече е заето тук. Да се преименува ли на „{free}“?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Преименуване на „{free}“"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Синхронизирано разглеждане (щракнете, за да спрете)"
+  },
+  "panel.tip.version": {
+    "message": "Версия"
   },
   "panel.type.ext": {
     "message": "Файл {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Регулярният израз на текста: {err}"
   },
+  "search.error.typed": {
+    "message": "Този филтър не е разпознат: {text}"
+  },
   "search.feed": {
     "message": "Към панела"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Търсене в намерените файлове"
   },
   "search.locate": {
-    "message": "От индекса на locate"
+    "message": "От индекса (бързо)"
   },
-  "search.locate.ntfs": {
-    "message": "От индекса на NTFS (администратор)"
+  "search.locate.tip": {
+    "message": "Имената идват от собствения индекс на Spark Commander за дисковете на този компютър. Той се създава първия път (това може да отнеме минута), пази се в папката с кеша и се прочита наново във фонов режим, когато стане на 15 минути. Дотогава файловете, създадени междувременно, може да липсват."
+  },
+  "search.names.help": {
+    "message": "Думи: имена, които ги съдържат, първо най-добрите съвпадения, и подобни (rprt намира report).\nМаски: *.txt *.md | backup* (имената след | се изключват).\nФилтри: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Търсене на:"
@@ -3963,7 +3981,7 @@
     "message": "Файлове, които НЕ съдържат текста"
   },
   "search.text.office": {
-    "message": "Офис файлове (docx, xlsx, pptx, odt…)"
+    "message": "Офис и PDF файлове (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Текст за търсене"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Места"
   },
+  "sidebar.trash": {
+    "message": "Кошче"
+  },
   "sidebar.volume.eject": {
     "message": "Изваждане"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}“ не е подходяща стойност за този таг."
   },
+  "tags.bad_name": {
+    "message": "Името на етикета не може да е празно или да съдържа запетая."
+  },
+  "tags.blue": {
+    "message": "Синьо"
+  },
+  "tags.green": {
+    "message": "Зелено"
+  },
+  "tags.grey": {
+    "message": "Сиво"
+  },
+  "tags.orange": {
+    "message": "Оранжево"
+  },
+  "tags.purple": {
+    "message": "Лилаво"
+  },
+  "tags.red": {
+    "message": "Червено"
+  },
+  "tags.yellow": {
+    "message": "Жълто"
+  },
+  "tags_dialog.add": {
+    "message": "Добавяне"
+  },
+  "tags_dialog.new": {
+    "message": "Нов етикет"
+  },
   "terminal.add": {
     "message": "Добавяне към PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Проверка: всяко копие се прочита отново и се сравнява"
+  },
+  "trash.bar": {
+    "message": "Изтрити файлове: върнете ги или ги изтрийте окончателно."
+  },
+  "trash.delete": {
+    "message": "Окончателно изтриване"
+  },
+  "trash.empty": {
+    "message": "Изпразване на кошчето"
+  },
+  "trash.empty_failed": {
+    "message": "Кошчето не може да бъде изпразнено: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Да се изтрие ли окончателно всичко в кошчето? Това не може да бъде отменено."
+  },
+  "trash.gone": {
+    "message": "„{name}“ вече не е в кошчето."
+  },
+  "trash.original": {
+    "message": "Първоначално местоположение"
+  },
+  "trash.read_only": {
+    "message": "Тук нищо не може да се постави в кошчето: изтрийте файлове, за да ги преместите там."
+  },
+  "trash.restore": {
+    "message": "Възстановяване"
+  },
+  "trash.restore_failed": {
+    "message": "Не може да се възстанови: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "На {path} вече има нещо: първо го преименувайте или преместете."
   },
   "update.download": {
     "message": "Изтегляне"

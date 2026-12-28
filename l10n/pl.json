@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Edytuj"
   },
+  "context_menu.edit_tags": {
+    "message": "Edytuj tagi…"
+  },
   "context_menu.empty_file": {
     "message": "Pusty plik…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Zmień nazwę"
   },
-  "context_menu.rename_failed": {
-    "message": "Nie udało się zmienić nazwy: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Pokaż w menedżerze plików"
+  },
+  "context_menu.tags": {
+    "message": "Tagi"
   },
   "context_menu.terminal_failed": {
     "message": "Nie udało się otworzyć terminala: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "przechodzi do wpisanej nazwy; Escape kończy"
   },
+  "panel.rename_taken": {
+    "message": "Nazwa „{name}” jest tu już zajęta. Zmienić nazwę na „{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Zmień na „{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Synchroniczne przeglądanie (kliknij, aby zatrzymać)"
+  },
+  "panel.tip.version": {
+    "message": "Wersja"
   },
   "panel.type.ext": {
     "message": "Plik {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Wyrażenie regularne tekstu: {err}"
   },
+  "search.error.typed": {
+    "message": "Nie rozpoznano tego filtra: {text}"
+  },
   "search.feed": {
     "message": "Do panelu"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Szukaj w znalezionych plikach"
   },
   "search.locate": {
-    "message": "Z indeksu locate"
+    "message": "Z indeksu (szybko)"
   },
-  "search.locate.ntfs": {
-    "message": "Z indeksu NTFS (administrator)"
+  "search.locate.tip": {
+    "message": "Nazwy pochodzą z własnego indeksu dysków tego komputera, prowadzonego przez Spark Commander. Indeks jest tworzony za pierwszym razem (może to potrwać minutę), przechowywany w folderze pamięci podręcznej i odczytywany ponownie w tle, gdy ma 15 minut. Plików utworzonych w międzyczasie może do tego czasu brakować."
+  },
+  "search.names.help": {
+    "message": "Słowa: nazwy, które je zawierają, najlepiej pasujące najpierw, oraz podobne (rprt znajdzie report).\nMaski: *.txt *.md | backup* (po | nazwy wykluczone).\nFiltry: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Szukaj:"
@@ -3963,7 +3981,7 @@
     "message": "Znajdź pliki, które NIE zawierają tekstu"
   },
   "search.text.office": {
-    "message": "Pliki biurowe (docx, xlsx, pptx, odt…)"
+    "message": "Pliki biurowe i PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Szukany tekst"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Miejsca"
   },
+  "sidebar.trash": {
+    "message": "Kosz"
+  },
   "sidebar.volume.eject": {
     "message": "Wysuń"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: „{value}” nie pasuje do tego tagu."
   },
+  "tags.bad_name": {
+    "message": "Nazwa tagu nie może być pusta ani zawierać przecinka."
+  },
+  "tags.blue": {
+    "message": "Niebieski"
+  },
+  "tags.green": {
+    "message": "Zielony"
+  },
+  "tags.grey": {
+    "message": "Szary"
+  },
+  "tags.orange": {
+    "message": "Pomarańczowy"
+  },
+  "tags.purple": {
+    "message": "Fioletowy"
+  },
+  "tags.red": {
+    "message": "Czerwony"
+  },
+  "tags.yellow": {
+    "message": "Żółty"
+  },
+  "tags_dialog.add": {
+    "message": "Dodaj"
+  },
+  "tags_dialog.new": {
+    "message": "Nowy tag"
+  },
   "terminal.add": {
     "message": "Dodaj do PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Weryfikuj: ponownie odczytaj każdą kopię i porównaj ją"
+  },
+  "trash.bar": {
+    "message": "Usunięte pliki: przywróć je lub usuń trwale."
+  },
+  "trash.delete": {
+    "message": "Usuń trwale"
+  },
+  "trash.empty": {
+    "message": "Opróżnij kosz"
+  },
+  "trash.empty_failed": {
+    "message": "Nie udało się opróżnić kosza: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Trwale usunąć całą zawartość kosza? Tej operacji nie można cofnąć."
+  },
+  "trash.gone": {
+    "message": "„{name}” nie ma już w koszu."
+  },
+  "trash.original": {
+    "message": "Oryginalna lokalizacja"
+  },
+  "trash.read_only": {
+    "message": "Tutaj nie można niczego umieścić w koszu: aby przenieść pliki do kosza, usuń je."
+  },
+  "trash.restore": {
+    "message": "Przywróć"
+  },
+  "trash.restore_failed": {
+    "message": "Nie udało się przywrócić: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "W miejscu {path} już coś jest: najpierw zmień nazwę lub przenieś."
   },
   "update.download": {
     "message": "Pobierz"

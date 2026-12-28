@@ -1262,6 +1262,9 @@
   "context_menu.edit": {
     "message": "Sửa"
   },
+  "context_menu.edit_tags": {
+    "message": "Sửa thẻ…"
+  },
   "context_menu.empty_file": {
     "message": "Tệp trống…"
   },
@@ -1319,9 +1322,6 @@
   "context_menu.rename_dialog.title": {
     "message": "Đổi tên"
   },
-  "context_menu.rename_failed": {
-    "message": "Không đổi tên được: {err}"
-  },
   "context_menu.shell_menu_failed": {
     "message": "Menu: {err}"
   },
@@ -1330,6 +1330,9 @@
   },
   "context_menu.show_in_file_manager": {
     "message": "Hiển thị trong trình quản lý tệp"
+  },
+  "context_menu.tags": {
+    "message": "Thẻ"
   },
   "context_menu.terminal_failed": {
     "message": "Không mở được terminal: {err}"
@@ -2843,6 +2846,12 @@
   "panel.quick_search.hint": {
     "message": "đi đến tên đã gõ; Escape để kết thúc"
   },
+  "panel.rename_taken": {
+    "message": "Tên “{name}” đã có ở đây. Đổi tên thành “{free}”?"
+  },
+  "panel.rename_taken.use": {
+    "message": "Đổi tên thành “{free}”"
+  },
   "panel.size.app": {
     "message": "<APP>"
   },
@@ -2902,6 +2911,9 @@
   },
   "panel.sync_browsing.stop": {
     "message": "Duyệt đồng bộ (nhấp để dừng)"
+  },
+  "panel.tip.version": {
+    "message": "Phiên bản"
   },
   "panel.type.ext": {
     "message": "Tệp {ext}"
@@ -3848,6 +3860,9 @@
   "search.error.text_regex": {
     "message": "Biểu thức chính quy của văn bản: {err}"
   },
+  "search.error.typed": {
+    "message": "Không hiểu bộ lọc này: {text}"
+  },
   "search.feed": {
     "message": "Đưa vào khung"
   },
@@ -3858,10 +3873,13 @@
     "message": "F2 Tìm trong các tệp đã tìm thấy"
   },
   "search.locate": {
-    "message": "Từ chỉ mục locate"
+    "message": "Từ chỉ mục (nhanh)"
   },
-  "search.locate.ntfs": {
-    "message": "Từ chỉ mục NTFS (quản trị viên)"
+  "search.locate.tip": {
+    "message": "Tên được lấy từ chỉ mục riêng của Spark Commander về các ổ đĩa của máy tính này. Chỉ mục được tạo trong lần đầu (có thể mất một phút), lưu trong thư mục bộ nhớ đệm và được đọc lại ở chế độ nền khi đã cũ 15 phút. Các tệp tạo sau đó có thể chưa có cho đến lúc ấy."
+  },
+  "search.names.help": {
+    "message": "Từ: tên có chứa các từ đó, khớp nhất xếp trước, kèm các tên tương tự (rprt tìm ra report).\nMặt nạ: *.txt *.md | backup* (các tên sau | bị loại trừ).\nBộ lọc: ext:pdf,docx  type:image (video, audio, document, archive, code)\nsize:>10mb  size:<1k  dm:7d (h, d, w, m, y)  dm:2026-11  dm:today  file:  folder:  tag:work"
   },
   "search.names.label": {
     "message": "Tìm:"
@@ -3963,7 +3981,7 @@
     "message": "Tìm tệp KHÔNG chứa văn bản"
   },
   "search.text.office": {
-    "message": "Tệp Office (docx, xlsx, pptx, odt…)"
+    "message": "Tệp Office và PDF (docx, xlsx, pdf, odt…)"
   },
   "search.text.placeholder": {
     "message": "Văn bản cần tìm"
@@ -4481,6 +4499,9 @@
   "sidebar.section.places": {
     "message": "Vị trí"
   },
+  "sidebar.trash": {
+    "message": "Thùng rác"
+  },
   "sidebar.volume.eject": {
     "message": "Đẩy ra"
   },
@@ -4853,6 +4874,36 @@
   "tag_editor.bad_value": {
     "message": "{tag}: “{value}” không phù hợp với thẻ này."
   },
+  "tags.bad_name": {
+    "message": "Tên thẻ không được để trống hoặc chứa dấu phẩy."
+  },
+  "tags.blue": {
+    "message": "Lam"
+  },
+  "tags.green": {
+    "message": "Lục"
+  },
+  "tags.grey": {
+    "message": "Xám"
+  },
+  "tags.orange": {
+    "message": "Cam"
+  },
+  "tags.purple": {
+    "message": "Tía"
+  },
+  "tags.red": {
+    "message": "Đỏ"
+  },
+  "tags.yellow": {
+    "message": "Vàng"
+  },
+  "tags_dialog.add": {
+    "message": "Thêm"
+  },
+  "tags_dialog.new": {
+    "message": "Thẻ mới"
+  },
   "terminal.add": {
     "message": "Thêm vào PATH"
   },
@@ -5116,6 +5167,39 @@
   },
   "transfer.verify": {
     "message": "Xác minh: đọc lại từng bản sao và so sánh"
+  },
+  "trash.bar": {
+    "message": "Tệp đã xóa: khôi phục hoặc xóa vĩnh viễn."
+  },
+  "trash.delete": {
+    "message": "Xóa vĩnh viễn"
+  },
+  "trash.empty": {
+    "message": "Dọn sạch Thùng rác"
+  },
+  "trash.empty_failed": {
+    "message": "Không dọn sạch được Thùng rác: {err}"
+  },
+  "trash.empty_question": {
+    "message": "Xóa vĩnh viễn mọi thứ trong Thùng rác? Không thể hoàn tác thao tác này."
+  },
+  "trash.gone": {
+    "message": "“{name}” không còn trong Thùng rác."
+  },
+  "trash.original": {
+    "message": "Vị trí ban đầu"
+  },
+  "trash.read_only": {
+    "message": "Không thể đưa gì vào Thùng rác ở đây: hãy xóa tệp để chuyển chúng vào đó."
+  },
+  "trash.restore": {
+    "message": "Khôi phục"
+  },
+  "trash.restore_failed": {
+    "message": "Không khôi phục được: {err}"
+  },
+  "trash.restore_taken": {
+    "message": "Đã có một mục tại {path}: hãy đổi tên hoặc di chuyển mục đó trước."
   },
   "update.download": {
     "message": "Tải xuống"
