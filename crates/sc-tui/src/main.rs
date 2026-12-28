@@ -265,8 +265,6 @@ const DOUBLE_CLICK: Duration = Duration::from_millis(400);
 const TICK: Duration = Duration::from_millis(100);
 
 fn main() -> io::Result<()> {
-    #[cfg(windows)]
-    sc_core::system::elevate::hand_volume();
     let args = sc_core::profile::take_flag(std::env::args_os().skip(1));
     if let Err(err) = sc_core::profile::open() {
         eprintln!("{err}");

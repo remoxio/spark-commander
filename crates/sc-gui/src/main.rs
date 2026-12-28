@@ -270,8 +270,6 @@ fn main() {
             .on_before_uninstall_fast_callback(move |_| on_path(false))
             .run();
     }
-    #[cfg(windows)]
-    sc_core::system::elevate::hand_volume();
     use futures::StreamExt as _;
     use sc_core::system::instance::{self, Show};
     let (asking, mut asked) = futures::channel::mpsc::unbounded::<Vec<Show>>();

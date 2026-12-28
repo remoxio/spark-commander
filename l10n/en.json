@@ -5148,12 +5148,12 @@
     "message": "F2 Search in found files"
   },
   "search.locate": {
-    "description": "Find Files window (Alt+F7), General page: checkbox: take the names from the system's locate database instead of reading the disk. locate is a program's name; keep it.",
-    "message": "From the locate index"
+    "description": "Find Files window (Alt+F7), General page: checkbox: take the names from the app's own index of the whole computer instead of reading the folders: much faster. Keep it short.",
+    "message": "From the index (fast)"
   },
-  "search.locate.ntfs": {
-    "description": "Find Files window (Alt+F7), General page, on Windows: checkbox: take the names from the drive's NTFS index (its master file table) instead of reading the folders, as fast as Everything; it works only when the app runs as administrator. NTFS is a name; keep it.",
-    "message": "From the NTFS index (administrator)"
+  "search.locate.tip": {
+    "description": "Find Files window (Alt+F7): tooltip of the From the index checkbox, saying how the index works.",
+    "message": "The names come from Spark Commander's own index of this computer's disks. It is made the first time (this can take a minute), kept in the cache folder, and read again in the background when it is 15 minutes old. Files made since may be missing until then."
   },
   "search.names.help": {
     "description": "Find Files window (Alt+F7): tooltip of the ? button beside the Search for field, explaining what can be typed there. Keep the examples, masks and filter words (ext:, type:, size:, dm:, file:, folder:, and image, video, audio, document, archive, code, today) exactly as they are; translate only the explanations. Keep the line breaks.",

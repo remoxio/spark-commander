@@ -145,7 +145,6 @@ struct FindFiles {
     /// The panel's marked files and folders, for "Only search in selected".
     chosen: Vec<PathBuf>,
     only_chosen: bool,
-    has_locate: bool,
     saved: Saved,
     saved_at: Option<usize>,
     save_name: Entity<InputState>,
@@ -260,7 +259,6 @@ impl FindFiles {
             duplicates: Duplicates { name: true, size: true, content: false },
             only_chosen: false,
             chosen,
-            has_locate: search::has_locate(),
             saved,
             saved_at: None,
             save_name: input(&t!("search.saved.name_placeholder"), window, cx),
@@ -856,10 +854,7 @@ impl FindFiles {
                         .disabled(self.chosen.is_empty()),
                     )
                     .child(self.check("archives", t!("search.archives"), self.query.archives, |this, on| this.query.archives = on, cx))
-                    .when(self.has_locate, |row| {
-                        let label = if cfg!(windows) { t!("search.locate.ntfs") } else { t!("search.locate") };
-                        row.child(self.check("locate", label, self.query.locate, |this, on| this.query.locate = on, cx))
-                    }),
+                    .child(self.check("locate", t!("search.locate"), self.query.locate, |this, on| this.query.locate = on, cx).tooltip(t!("search.locate.tip"))),
             )
             .child(
                 h_flex()

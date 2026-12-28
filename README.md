@@ -32,10 +32,13 @@ GPL.
   Cinnamon, its icon in Ubuntu's dock (and Dash to Dock, Dash to Panel or
   Plank on GNOME), and its Dock icon on macOS; GNOME without such a dock,
   Xfce, MATE, Budgie, LXQt and COSMIC have no place for it.
-- Find Files (also in its own window): by name, text, size, date and
-  attributes, or duplicates by name, size or content, the folders walked on
-  every core; the results sort by any column and go to a panel. On Windows,
-  names can come from the drive's NTFS index.
+- Find Files (also in its own window): by name as you type, similar names
+  too (`rprt` finds report), the best fits first; by text (also in Office
+  files and PDFs), size, date and attributes, or typed filters (`ext:pdf
+  size:>10mb dm:7d`); or duplicates by name, size or content. The folders are
+  walked on every core, or names come from the app's own index of the whole
+  computer, made without administrator rights and kept fresh in the
+  background; the results sort by any column and go to a panel.
 - Multi-Rename Tool, Synchronize Directories, Compare By Content, checksums
   (CRC32, MD5, SHA-1, SHA-256, SHA-512) made and verified, split and combine,
   attributes, links, occupied space.
