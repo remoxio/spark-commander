@@ -2970,10 +2970,11 @@ impl Commander {
         let entry = &panel.entries()[row];
         let cursor = row == panel.cursor() && ix == self.active && !self.quick_keys;
         let marked = panel.is_marked(entry);
-        let (labels, payloads) = (cx.entity(), cx.entity());
+        let (labels, payloads, tipper) = (cx.entity(), cx.entity(), cx.entity().downgrade());
         let target = cx.theme().accent.opacity(0.35);
         div()
             .id(("row", row))
+            .when(!entry.is_parent(), |el| el.tooltip(move |window, cx| panel::row_tip::row_tip(tipper.clone(), ix, row, window, cx)))
             // A middle click opens a folder in a new tab, as a browser's link.
             .when(entry.is_dir && !entry.is_parent(), |el| {
                 el.on_mouse_down(

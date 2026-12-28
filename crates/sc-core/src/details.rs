@@ -45,6 +45,8 @@ pub struct Details {
     pub kind: String,
     pub dimensions: Option<(u32, u32)>,
     pub length: Option<Duration>,
+    /// Windows: a program's or library's file version.
+    pub version: Option<String>,
 }
 
 impl Details {
@@ -75,7 +77,37 @@ pub fn read(path: &Path, is_dir: bool) -> Details {
         kind: type_name(path, is_dir, &extension),
         dimensions: (!is_dir).then(|| imagesize::size(path).ok()).flatten().map(|size| (size.width as u32, size.height as u32)),
         length: (!is_dir).then(|| length(path, &extension)).flatten(),
+        version: (!is_dir && matches!(extension.as_str(), "exe" | "dll" | "sys" | "ocx" | "cpl" | "scr")).then(|| version(path)).flatten(),
     }
+}
+
+/// The version Explorer's Details page shows.
+#[cfg(windows)]
+fn version(path: &Path) -> Option<String> {
+    use windows::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VS_FIXEDFILEINFO, VerQueryValueW};
+    let name = windows::core::HSTRING::from(path.as_os_str());
+    // SAFETY: the buffer has the size asked; the fixed part is checked for its length before it is read.
+    unsafe {
+        let size = GetFileVersionInfoSizeW(&name, None);
+        if size == 0 {
+            return None;
+        }
+        let mut data = vec![0u8; size as usize];
+        GetFileVersionInfoW(&name, None, size, data.as_mut_ptr().cast()).ok()?;
+        let (mut fixed, mut len) = (std::ptr::null_mut(), 0u32);
+        let found = VerQueryValueW(data.as_ptr().cast(), windows::core::w!("\\"), &mut fixed, &mut len).as_bool();
+        if !found || fixed.is_null() || (len as usize) < std::mem::size_of::<VS_FIXEDFILEINFO>() {
+            return None;
+        }
+        let fixed = &*(fixed as *const VS_FIXEDFILEINFO);
+        let (high, low) = (fixed.dwFileVersionMS, fixed.dwFileVersionLS);
+        Some(format!("{}.{}.{}.{}", high >> 16, high & 0xffff, low >> 16, low & 0xffff))
+    }
+}
+
+#[cfg(not(windows))]
+fn version(_: &Path) -> Option<String> {
+    None
 }
 
 /// The system's name for the type ("PNG image"), in the app's language where it has one.

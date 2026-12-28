@@ -55,7 +55,7 @@ pub struct Entry {
     pub system: bool,
     /// As the Attr column shows them: `rwxr-xr-x`, or `rahs` on Windows.
     pub attributes: String,
-    /// macOS: its Finder tags' colours.
+    /// Its tags' colours (Finder's on macOS).
     pub tags: Vec<u8>,
     /// A cloud file that is only online: reading it downloads it.
     pub online: bool,
