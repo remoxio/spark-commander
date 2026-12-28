@@ -1674,8 +1674,8 @@ impl Commander {
             self.connect(ix, address, window, cx);
             return true;
         }
-        if typed.trim() == sc_core::system::trash::URL && sc_core::system::trash::offered() {
-            self.open_trash(ix, window, cx);
+        if let Some(path) = sc_core::system::trash::place(typed) {
+            self.open_trash(ix, path, window, cx);
             return true;
         }
         if mounts::is_url(typed) {

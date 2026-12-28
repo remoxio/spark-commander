@@ -17,6 +17,16 @@ pub fn offered() -> bool {
     cfg!(any(windows, all(unix, not(target_os = "macos"))))
 }
 
+/// Where `trash:` or `trash:/folder` leads in it; not the desktop's own trash:/ (KDE's, by kio-fuse).
+pub fn place(text: &str) -> Option<PathBuf> {
+    let rest = text.trim().strip_prefix(URL).filter(|_| offered())?;
+    match rest {
+        "" => Some(PathBuf::from("/")),
+        rest if rest.starts_with('/') => Some(PathBuf::from(rest)),
+        _ => None,
+    }
+}
+
 /// The panels' trash place: one, its items as last listed.
 pub fn open() -> Arc<dyn Remote> {
     Arc::new(Bin)
@@ -249,6 +259,11 @@ mod tests {
         let names = ["a.txt", "b", "a.txt", "a.txt"].map(OsString::from);
         assert_eq!(named(names.iter().map(OsString::as_os_str)), ["a.txt", "b", "a (2).txt", "a (3).txt"].map(OsString::from));
         assert_eq!(split(Path::new("/")), None);
+        if offered() {
+            assert_eq!(place(" trash: "), Some(PathBuf::from("/")));
+            assert_eq!(place("trash:/Temp2"), Some(PathBuf::from("/Temp2")));
+            assert_eq!(place("trashcan:/x"), None);
+        }
         assert_eq!(split(Path::new("/x")), Some((OsStr::new("x"), PathBuf::new())));
         assert_eq!(split(Path::new("/x/y/z")), Some((OsStr::new("x"), PathBuf::from("y/z"))));
     }

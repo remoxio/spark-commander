@@ -49,7 +49,7 @@ pub struct Palette {
 fn location(query: &str) -> Option<String> {
     let query = query.trim();
     let drive = cfg!(windows) && query.len() >= 2 && query.as_bytes()[1] == b':' && query.as_bytes()[0].is_ascii_alphabetic();
-    (query.starts_with(['/', '~', '\\']) || query.contains("://") || query == trash::URL || drive).then(|| query.to_owned())
+    (query.starts_with(['/', '~', '\\']) || query.contains("://") || trash::place(query).is_some() || drive).then(|| query.to_owned())
 }
 
 impl Palette {
@@ -191,9 +191,7 @@ impl App {
             }
             Pick::Command(command) => self.command(command),
             // The trash, listed: its files viewed, copied out, or deleted for good.
-            Pick::Location(text) if text.trim() == trash::URL && trash::offered() => {
-                self.navigate_on(self.active, |panel| panel.go_remote(trash::open(), "/".into()))
-            }
+            Pick::Location(text) if let Some(path) = trash::place(&text) => self.navigate_on(self.active, move |panel| panel.go_remote(trash::open(), path)),
             Pick::Location(text) if text.contains("://") => match Address::parse(&text) {
                 Some(address) => self.connect(address),
                 None => self.say(t!("scmd.server.bad", address = text), true),

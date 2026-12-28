@@ -472,7 +472,7 @@ impl Commander {
                 return cx.notify();
             }
             Spot::Server(_, address) => self.connect(self.active, address, window, cx),
-            Spot::Trash => self.open_trash(self.active, window, cx),
+            Spot::Trash => self.open_trash(self.active, "/".into(), window, cx),
             Spot::Job(_) => return,
         }
         window.focus(&self.focus, cx);
@@ -1502,7 +1502,7 @@ impl Commander {
                     .child(Icon::new(Lucide::Trash).small().text_color(secondary(selected, cx)))
                     .child(div().flex_1().min_w_0().truncate().child(t!("sidebar.trash")))
                     .map(|el| self.sidebar_cursor(el, Spot::Trash, true, cx))
-                    .on_click(cx.listener(|this, _, window, cx| this.open_trash(this.active, window, cx))),
+                    .on_click(cx.listener(|this, _, window, cx| this.open_trash(this.active, "/".into(), window, cx))),
             );
         }
         // The deepest volume the active panel is in.

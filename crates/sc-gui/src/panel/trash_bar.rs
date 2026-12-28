@@ -15,9 +15,9 @@ impl Commander {
         self.panels[ix].tabs.current().remote().is_some_and(|remote| remote.url() == trash::URL)
     }
 
-    /// The trash in panel `ix`, listed in the background.
-    pub(crate) fn open_trash(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
-        self.navigate_on(ix, true, |panel| panel.go_remote(trash::open(), "/".into()), window, cx);
+    /// The trash in panel `ix` at `path` (`/`, or a trashed folder), listed in the background.
+    pub(crate) fn open_trash(&mut self, ix: usize, path: std::path::PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+        self.navigate_on(ix, true, move |panel| panel.go_remote(trash::open(), path), window, cx);
     }
 
     pub(crate) fn render_trash_bar(&self, ix: usize, cx: &mut Context<Self>) -> Option<Div> {
