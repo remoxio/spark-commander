@@ -10,6 +10,7 @@ use sc_core::menu::Command;
 use sc_core::remote::Address;
 use sc_core::remote::connections::{self, Connections};
 use sc_core::system::devices::{self, Volume, VolumeKind};
+use sc_core::system::trash;
 use sc_core::{command, t};
 use unicode_width::UnicodeWidthStr;
 
@@ -48,7 +49,7 @@ pub struct Palette {
 fn location(query: &str) -> Option<String> {
     let query = query.trim();
     let drive = cfg!(windows) && query.len() >= 2 && query.as_bytes()[1] == b':' && query.as_bytes()[0].is_ascii_alphabetic();
-    (query.starts_with(['/', '~', '\\']) || query.contains("://") || drive).then(|| query.to_owned())
+    (query.starts_with(['/', '~', '\\']) || query.contains("://") || query == trash::URL || drive).then(|| query.to_owned())
 }
 
 impl Palette {
@@ -108,13 +109,16 @@ impl App {
         let mut rows: Vec<(String, String, String, Pick)> = Vec::new();
         let group = t!("quick_open.group.bookmarks");
         rows.extend(self.settings.bookmarks.iter().map(|path| (group.clone(), format!("{}   {}", self.settings.bookmark_name(path), tilde(&path.to_string_lossy())), String::new(), Pick::Folder(path.clone()))));
+        if trash::offered() {
+            rows.push((group.clone(), format!("{}   {}", t!("sidebar.trash"), trash::URL), String::new(), Pick::Location(trash::URL.to_owned())));
+        }
         // Every tab's places, the newest first.
         let group = t!("quick_open.group.recent_folders");
         let mut recent: Vec<String> = Vec::new();
         for side in &self.sides {
             for panel in side.tabs.panels() {
                 for place in panel.history.places.iter().rev() {
-                    if !recent.contains(place) && !place.contains("://") {
+                    if !recent.contains(place) && !place.contains("://") && !place.starts_with(trash::URL) {
                         recent.push(place.clone());
                     }
                 }
@@ -186,6 +190,10 @@ impl App {
                 self.save_session();
             }
             Pick::Command(command) => self.command(command),
+            // The trash, listed: its files viewed, copied out, or deleted for good.
+            Pick::Location(text) if text.trim() == trash::URL && trash::offered() => {
+                self.navigate_on(self.active, |panel| panel.go_remote(trash::open(), "/".into()))
+            }
             Pick::Location(text) if text.contains("://") => match Address::parse(&text) {
                 Some(address) => self.connect(address),
                 None => self.say(t!("scmd.server.bad", address = text), true),
