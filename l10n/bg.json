@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Синхронизирано разглеждане (щракнете, за да спрете)"
   },
-  "panel.tip.version": {
-    "message": "Версия"
-  },
   "panel.type.ext": {
     "message": "Файл {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ вече не е в кошчето."
-  },
-  "trash.original": {
-    "message": "Първоначално местоположение"
   },
   "trash.read_only": {
     "message": "Тук нищо не може да се постави в кошчето: изтрийте файлове, за да ги преместите там."

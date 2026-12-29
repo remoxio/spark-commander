@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Sinkronizirano pregledavanje (kliknite za zaustavljanje)"
   },
-  "panel.tip.version": {
-    "message": "Verzija"
-  },
   "panel.type.ext": {
     "message": "Datoteka {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ više nije u smeću."
-  },
-  "trash.original": {
-    "message": "Izvorna lokacija"
   },
   "trash.read_only": {
     "message": "Ovdje se ništa ne može staviti u smeće: datoteke dospijevaju u smeće brisanjem."

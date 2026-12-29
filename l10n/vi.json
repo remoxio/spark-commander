@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Duyệt đồng bộ (nhấp để dừng)"
   },
-  "panel.tip.version": {
-    "message": "Phiên bản"
-  },
   "panel.type.ext": {
     "message": "Tệp {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” không còn trong Thùng rác."
-  },
-  "trash.original": {
-    "message": "Vị trí ban đầu"
   },
   "trash.read_only": {
     "message": "Không thể đưa gì vào Thùng rác ở đây: hãy xóa tệp để chuyển chúng vào đó."

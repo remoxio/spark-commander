@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synchroniczne przeglądanie (kliknij, aby zatrzymać)"
   },
-  "panel.tip.version": {
-    "message": "Wersja"
-  },
   "panel.type.ext": {
     "message": "Plik {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}” nie ma już w koszu."
-  },
-  "trash.original": {
-    "message": "Oryginalna lokalizacja"
   },
   "trash.read_only": {
     "message": "Tutaj nie można niczego umieścić w koszu: aby przenieść pliki do kosza, usuń je."

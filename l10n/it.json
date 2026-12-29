@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navigazione sincronizzata (clic per interrompere)"
   },
-  "panel.tip.version": {
-    "message": "Versione"
-  },
   "panel.type.ext": {
     "message": "File {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "«{name}» non è più nel cestino."
-  },
-  "trash.original": {
-    "message": "Posizione originale"
   },
   "trash.read_only": {
     "message": "Qui non si può mettere nulla nel cestino: i file finiscono nel cestino quando vengono eliminati."

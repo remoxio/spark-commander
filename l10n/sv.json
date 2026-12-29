@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synkroniserad bläddring (klicka för att stoppa)"
   },
-  "panel.tip.version": {
-    "message": "Version"
-  },
   "panel.type.ext": {
     "message": "{ext}-fil"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "”{name}” finns inte längre i papperskorgen."
-  },
-  "trash.original": {
-    "message": "Ursprunglig plats"
   },
   "trash.read_only": {
     "message": "Här kan inget läggas i papperskorgen: ta bort filer för att lägga dem där."

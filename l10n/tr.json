@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Eşzamanlı gezinme (durdurmak için tıklayın)"
   },
-  "panel.tip.version": {
-    "message": "Sürüm"
-  },
   "panel.type.ext": {
     "message": "{ext} dosyası"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” artık çöp kutusunda değil."
-  },
-  "trash.original": {
-    "message": "Özgün konum"
   },
   "trash.read_only": {
     "message": "Buradan çöp kutusuna bir şey konamaz: dosyaları oraya göndermek için silin."

@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synchrones Navigieren (zum Beenden klicken)"
   },
-  "panel.tip.version": {
-    "message": "Version"
-  },
   "panel.type.ext": {
     "message": "{ext}-Datei"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ ist nicht mehr im Papierkorb."
-  },
-  "trash.original": {
-    "message": "Ursprünglicher Ort"
   },
   "trash.read_only": {
     "message": "Hier kann nichts in den Papierkorb gelegt werden: Lösche Dateien, um sie dorthin zu verschieben."

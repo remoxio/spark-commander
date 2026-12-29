@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "同步浏览（点击停止）"
   },
-  "panel.tip.version": {
-    "message": "版本"
-  },
   "panel.type.ext": {
     "message": "{ext} 文件"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}”已不在回收站中。"
-  },
-  "trash.original": {
-    "message": "原位置"
   },
   "trash.read_only": {
     "message": "无法在此处向回收站放入内容：删除文件即可将其移入回收站。"

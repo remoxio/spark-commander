@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navegació sincronitzada (fes clic per aturar-la)"
   },
-  "panel.tip.version": {
-    "message": "Versió"
-  },
   "panel.type.ext": {
     "message": "Fitxer {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "«{name}» ja no és a la paperera."
-  },
-  "trash.original": {
-    "message": "Ubicació original"
   },
   "trash.read_only": {
     "message": "Aquí no es pot posar res a la paperera: suprimeix fitxers per enviar-los-hi."

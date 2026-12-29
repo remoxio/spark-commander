@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "सिंक्रोनाइज़्ड ब्राउज़िंग (रोकने के लिए क्लिक करें)"
   },
-  "panel.tip.version": {
-    "message": "वर्शन"
-  },
   "panel.type.ext": {
     "message": "{ext} फ़ाइल"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” अब ट्रैश में नहीं है।"
-  },
-  "trash.original": {
-    "message": "मूल स्थान"
   },
   "trash.read_only": {
     "message": "यहां ट्रैश में कुछ नहीं डाला जा सकता: फ़ाइलें ट्रैश में डालने के लिए उन्हें डिलीट करें।"

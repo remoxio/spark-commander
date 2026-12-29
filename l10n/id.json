@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Penelusuran tersinkron (klik untuk menghentikan)"
   },
-  "panel.tip.version": {
-    "message": "Versi"
-  },
   "panel.type.ext": {
     "message": "Berkas {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” sudah tidak ada di Tong Sampah."
-  },
-  "trash.original": {
-    "message": "Lokasi asli"
   },
   "trash.read_only": {
     "message": "Tidak ada yang bisa dimasukkan ke Tong Sampah di sini: hapus berkas untuk memasukkannya ke sana."

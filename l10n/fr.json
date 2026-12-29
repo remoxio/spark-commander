@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navigation synchronisée (cliquer pour arrêter)"
   },
-  "panel.tip.version": {
-    "message": "Version"
-  },
   "panel.type.ext": {
     "message": "Fichier {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "« {name} » n’est plus dans la corbeille."
-  },
-  "trash.original": {
-    "message": "Emplacement d’origine"
   },
   "trash.read_only": {
     "message": "Rien ne peut être placé dans la corbeille ici : supprimez des fichiers pour les y mettre."

@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navigare sincronizată (clic pentru oprire)"
   },
-  "panel.tip.version": {
-    "message": "Versiune"
-  },
   "panel.type.ext": {
     "message": "Fișier {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}” nu mai este în coșul de gunoi."
-  },
-  "trash.original": {
-    "message": "Locația inițială"
   },
   "trash.read_only": {
     "message": "Aici nu se poate pune nimic în coșul de gunoi: ștergeți fișierele pentru a le trimite acolo."

@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synkronoitu selaus (lopeta napsauttamalla)"
   },
-  "panel.tip.version": {
-    "message": "Versio"
-  },
   "panel.type.ext": {
     "message": "{ext}-tiedosto"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "”{name}” ei ole enää roskakorissa."
-  },
-  "trash.original": {
-    "message": "Alkuperäinen sijainti"
   },
   "trash.read_only": {
     "message": "Tänne ei voi laittaa mitään roskakoriin: poista tiedostoja, niin ne siirtyvät sinne."

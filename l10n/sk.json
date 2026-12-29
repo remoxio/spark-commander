@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synchronizované prehliadanie (kliknutím zastavíte)"
   },
-  "panel.tip.version": {
-    "message": "Verzia"
-  },
   "panel.type.ext": {
     "message": "Súbor {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ už nie je v koši."
-  },
-  "trash.original": {
-    "message": "Pôvodné umiestnenie"
   },
   "trash.read_only": {
     "message": "Tu sa do koša nedá nič vložiť: súbory sa do koša dostanú odstránením."

@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Sinhronizirano brskanje (kliknite za ustavitev)"
   },
-  "panel.tip.version": {
-    "message": "Različica"
-  },
   "panel.type.ext": {
     "message": "Datoteka {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ ni več v košu."
-  },
-  "trash.original": {
-    "message": "Izvirna lokacija"
   },
   "trash.read_only": {
     "message": "Tukaj ni mogoče ničesar dati v koš: datoteke pridejo vanj, ko jih izbrišete."

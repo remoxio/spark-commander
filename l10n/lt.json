@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Sinchroninis naršymas (spustelėkite, kad sustabdytumėte)"
   },
-  "panel.tip.version": {
-    "message": "Versija"
-  },
   "panel.type.ext": {
     "message": "{ext} failas"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ nebėra šiukšlinėje."
-  },
-  "trash.original": {
-    "message": "Pradinė vieta"
   },
   "trash.read_only": {
     "message": "Čia nieko negalima įdėti į šiukšlinę: failai į ją patenka juos ištrynus."

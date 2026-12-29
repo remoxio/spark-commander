@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navegação sincronizada (clique para parar)"
   },
-  "panel.tip.version": {
-    "message": "Versão"
-  },
   "panel.type.ext": {
     "message": "Arquivo {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” não está mais na Lixeira."
-  },
-  "trash.original": {
-    "message": "Local original"
   },
   "trash.read_only": {
     "message": "Nada pode ser colocado na Lixeira aqui: exclua os arquivos para enviá-los para lá."

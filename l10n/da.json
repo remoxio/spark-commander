@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Synkroniseret navigering (klik for at stoppe)"
   },
-  "panel.tip.version": {
-    "message": "Version"
-  },
   "panel.type.ext": {
     "message": "{ext}-fil"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "»{name}« er ikke længere i papirkurven."
-  },
-  "trash.original": {
-    "message": "Oprindelig placering"
   },
   "trash.read_only": {
     "message": "Her kan intet lægges i papirkurven: slet filer for at lægge dem der."

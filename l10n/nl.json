@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Gesynchroniseerd bladeren (klik om te stoppen)"
   },
-  "panel.tip.version": {
-    "message": "Versie"
-  },
   "panel.type.ext": {
     "message": "{ext}-bestand"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” staat niet meer in de prullenbak."
-  },
-  "trash.original": {
-    "message": "Oorspronkelijke locatie"
   },
   "trash.read_only": {
     "message": "Hier kan niets in de prullenbak worden gezet: verwijder bestanden om ze daarheen te verplaatsen."

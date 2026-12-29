@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navegação sincronizada (clique para parar)"
   },
-  "panel.tip.version": {
-    "message": "Versão"
-  },
   "panel.type.ext": {
     "message": "Ficheiro {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "«{name}» já não está na Reciclagem."
-  },
-  "trash.original": {
-    "message": "Localização original"
   },
   "trash.read_only": {
     "message": "Não é possível colocar nada na Reciclagem aqui: elimine os ficheiros para os enviar para lá."

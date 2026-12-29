@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "เรียกดูแบบซิงค์ (คลิกเพื่อหยุด)"
   },
-  "panel.tip.version": {
-    "message": "เวอร์ชัน"
-  },
   "panel.type.ext": {
     "message": "ไฟล์ {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "“{name}” ไม่อยู่ในถังขยะแล้ว"
-  },
-  "trash.original": {
-    "message": "ตำแหน่งเดิม"
   },
   "trash.read_only": {
     "message": "ใส่สิ่งใดลงในถังขยะจากที่นี่ไม่ได้: ลบไฟล์เพื่อย้ายไฟล์ไปไว้ในถังขยะ"

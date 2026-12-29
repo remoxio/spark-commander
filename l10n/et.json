@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Sünkroonitud sirvimine (klõpsa peatamiseks)"
   },
-  "panel.tip.version": {
-    "message": "Versioon"
-  },
   "panel.type.ext": {
     "message": "{ext}-fail"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}“ pole enam prügikastis."
-  },
-  "trash.original": {
-    "message": "Algne asukoht"
   },
   "trash.read_only": {
     "message": "Siin ei saa midagi prügikasti panna: kustuta failid, et need sinna viia."

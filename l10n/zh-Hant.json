@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "同步瀏覽（按一下即可停止）"
   },
-  "panel.tip.version": {
-    "message": "版本"
-  },
   "panel.type.ext": {
     "message": "{ext} 檔案"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "「{name}」已不在資源回收筒中。"
-  },
-  "trash.original": {
-    "message": "原始位置"
   },
   "trash.read_only": {
     "message": "無法在此處將項目放入資源回收筒：刪除檔案即可將其移入資源回收筒。"

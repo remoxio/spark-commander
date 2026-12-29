@@ -3883,10 +3883,6 @@
     "description": "Tooltip of the link button in the path bar while Synchronized Browsing is on (both panels move together). \"Synchronized Browsing\" is the command's name in the Commands menu.",
     "message": "Synchronized Browsing (click to stop)"
   },
-  "panel.tip.version": {
-    "description": "Windows: in the bubble a file's row shows when the pointer rests on it, the label of a program's or library's file version, e.g. 10.0.19041.1. Keep it short, as Explorer's Details page names it.",
-    "message": "Version"
-  },
   "panel.type.ext": {
     "description": "The Type column where the system names none: a file by its extension; ext = the extension in capitals, e.g. PNG.",
     "message": "{ext} file"
@@ -6914,10 +6910,6 @@
   "trash.gone": {
     "description": "Error when a file shown in the trash panel is no longer in the trash (emptied or restored meanwhile); name = its name.",
     "message": "“{name}” is no longer in the trash."
-  },
-  "trash.original": {
-    "description": "In the bubble a row of the trash panel shows when the pointer rests on it: label of the folder the file was deleted from, as the system's file manager names that column. Keep it short.",
-    "message": "Original location"
   },
   "trash.read_only": {
     "description": "Error when something is copied, moved, renamed or made in the trash panel, which only lists the trash.",

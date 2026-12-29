@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Синхронна навігація (клацніть, щоб зупинити)"
   },
-  "panel.tip.version": {
-    "message": "Версія"
-  },
   "panel.type.ext": {
     "message": "Файл {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "«{name}» уже немає в смітнику."
-  },
-  "trash.original": {
-    "message": "Початкове розташування"
   },
   "trash.read_only": {
     "message": "Тут нічого не можна додати до смітника: щоб перемістити файли туди, видаліть їх."

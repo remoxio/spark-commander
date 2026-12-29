@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "동기화 탐색(클릭하면 중지)"
   },
-  "panel.tip.version": {
-    "message": "버전"
-  },
   "panel.type.ext": {
     "message": "{ext} 파일"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "‘{name}’이(가) 더 이상 휴지통에 없습니다."
-  },
-  "trash.original": {
-    "message": "원래 위치"
   },
   "trash.read_only": {
     "message": "여기서는 휴지통에 아무것도 넣을 수 없습니다. 파일을 휴지통에 넣으려면 삭제하세요."

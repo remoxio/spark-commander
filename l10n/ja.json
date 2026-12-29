@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "同期ブラウズ（クリックで停止）"
   },
-  "panel.tip.version": {
-    "message": "バージョン"
-  },
   "panel.type.ext": {
     "message": "{ext} ファイル"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "「{name}」はもうごみ箱にありません。"
-  },
-  "trash.original": {
-    "message": "元の場所"
   },
   "trash.read_only": {
     "message": "ここではごみ箱に何も入れられません。ごみ箱に入れるにはファイルを削除してください。"

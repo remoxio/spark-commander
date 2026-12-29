@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Navegación sincronizada (haz clic para detenerla)"
   },
-  "panel.tip.version": {
-    "message": "Versión"
-  },
   "panel.type.ext": {
     "message": "Archivo {ext}"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "«{name}» ya no está en la papelera."
-  },
-  "trash.original": {
-    "message": "Ubicación original"
   },
   "trash.read_only": {
     "message": "Aquí no se puede poner nada en la papelera: elimina archivos para enviarlos allí."

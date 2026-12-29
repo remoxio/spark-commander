@@ -2912,9 +2912,6 @@
   "panel.sync_browsing.stop": {
     "message": "Szinkronizált böngészés (kattints a leállításhoz)"
   },
-  "panel.tip.version": {
-    "message": "Verzió"
-  },
   "panel.type.ext": {
     "message": "{ext}-fájl"
   },
@@ -5185,9 +5182,6 @@
   },
   "trash.gone": {
     "message": "„{name}” már nincs a Kukában."
-  },
-  "trash.original": {
-    "message": "Eredeti hely"
   },
   "trash.read_only": {
     "message": "Itt semmit nem lehet a Kukába tenni: a fájlok törléssel kerülnek oda."
