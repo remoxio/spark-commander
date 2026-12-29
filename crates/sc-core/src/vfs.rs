@@ -47,6 +47,10 @@ pub trait Fs: Send + Sync {
     /// A file, a link, or an empty folder.
     fn remove(&self, path: &Path, is_dir: bool) -> io::Result<()>;
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()>;
+    /// Nothing can be written, renamed or made in it (the trash).
+    fn read_only(&self) -> bool {
+        false
+    }
     /// Copies a link as a link, where the file system can.
     fn copy_link(&self, _from: &Path, _to: &Path) -> io::Result<()> {
         Err(io::ErrorKind::Unsupported.into())

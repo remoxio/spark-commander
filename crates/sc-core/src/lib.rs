@@ -1235,6 +1235,24 @@ impl Panel {
         deleted
     }
 
+    /// Files can be made, renamed and removed here: not in the trash, nor in an archive 7-Zip cannot change.
+    pub fn writable(&self) -> bool {
+        !self.remote.as_ref().is_some_and(|remote| remote.read_only()) && (self.archive.is_none() || self.archive_place().is_ok())
+    }
+
+    /// A function key's command does something here, `other` the other panel; else its button is dimmed.
+    pub fn allows(&self, command: menu::Command, other: &Panel) -> bool {
+        use menu::Command::*;
+        match command {
+            RenameInPlace | Edit | NewFolder => self.writable(),
+            Move => self.writable() && other.writable(),
+            Copy => other.writable(),
+            // The trash deletes for good; an archive 7-Zip cannot change, not at all.
+            Delete => self.archive.is_none() || self.archive_place().is_ok(),
+            _ => true,
+        }
+    }
+
     /// The archive shown and its inner folder, where 7-Zip can change it (local 7z, zip, tar).
     pub fn archive_place(&self) -> io::Result<(PathBuf, PathBuf)> {
         let Some(archive) = &self.archive else {
@@ -2635,6 +2653,9 @@ mod tests {
         fn remove(&self, path: &Path, is_dir: bool) -> io::Result<()> {
             Local.remove(path, is_dir)
         }
+        fn read_only(&self) -> bool {
+            self.0 == "trash:"
+        }
         fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
             Local.rename(from, to)
         }
@@ -2650,6 +2671,21 @@ mod tests {
         fn entries(&self, dir: &Path) -> io::Result<Vec<Entry>> {
             read_dir(dir)
         }
+    }
+
+    #[test]
+    fn dims_the_keys_that_cannot_change_a_read_only_place() {
+        use menu::Command::*;
+        let root = std::env::temp_dir().join(format!("sc-read-only-keys-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let local = Panel::new(&root, Filter::default()).unwrap();
+        let mut bin = Panel::new(&root, Filter::default()).unwrap();
+        bin.go_remote(Arc::new(Here("trash:".into())), root.clone()).unwrap();
+        let allowed = |here: &Panel, there: &Panel| [RenameInPlace, Edit, Copy, Move, NewFolder, Delete, View].map(|command| here.allows(command, there));
+        assert_eq!(allowed(&bin, &local), [false, false, true, false, false, true, true], "out of the trash: copied, deleted for good, viewed");
+        assert_eq!(allowed(&local, &bin), [true, true, false, false, true, true, true], "nothing goes into it");
+        assert_eq!(allowed(&local, &local), [true; 7]);
+        fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

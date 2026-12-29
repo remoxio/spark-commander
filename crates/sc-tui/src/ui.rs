@@ -19,15 +19,19 @@ fn keys(app: &App) -> [String; 10] {
         let [help, edit, new, delete, menu, quit] = ["help", "edit", "new", "delete", "menu", "quit"].map(|key| sc_core::l10n::tr(&format!("scmd.key_bar.{key}")));
         return [help, none(), none(), edit, none(), none(), new, delete, menu, quit];
     }
+    use sc_core::menu::Command::*;
+    let (here, there) = (app.sides[app.active].tabs.current(), app.sides[1 - app.active].tabs.current());
+    // What does nothing here is left blank, as the Connections' keys.
+    let shown = |command, label: String| if here.allows(command, there) { label } else { String::new() };
     [
         t!("scmd.key_bar.help"),
-        sc_core::menu::button_label(sc_core::menu::Command::RenameInPlace),
+        shown(RenameInPlace, sc_core::menu::button_label(RenameInPlace)),
         t!("scmd.key_bar.view"),
-        t!("scmd.key_bar.edit"),
-        t!("scmd.key_bar.copy"),
-        t!("scmd.key_bar.move"),
-        t!("scmd.key_bar.mkdir"),
-        t!("scmd.key_bar.delete"),
+        shown(Edit, t!("scmd.key_bar.edit")),
+        shown(Copy, t!("scmd.key_bar.copy")),
+        shown(Move, t!("scmd.key_bar.move")),
+        shown(NewFolder, t!("scmd.key_bar.mkdir")),
+        shown(Delete, t!("scmd.key_bar.delete")),
         t!("scmd.key_bar.menu"),
         t!("scmd.key_bar.quit"),
     ]

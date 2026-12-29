@@ -1899,7 +1899,7 @@ impl Commander {
             _ => None,
         });
         let divider = self.colors.header_border;
-        // The command line's colour, the path's beside it.
+        let (here, there) = (self.panels[self.active].tabs.current(), self.panels[1 - self.active].tabs.current());
         h_flex()
             .items_center()
             .children(buttons.enumerate().flat_map(|(ix, (label, keys, command))| {
@@ -1911,6 +1911,7 @@ impl Commander {
                     .small()
                     .flex_1()
                     .label(format!("{key} {label}"))
+                    .disabled(!here.allows(command, there))
                     .on_click(cx.listener(move |this, _, window, cx| {
                         window.focus(&this.focus, cx);
                         window.dispatch_action(Box::new(Run(command)), cx);

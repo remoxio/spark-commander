@@ -215,6 +215,10 @@ impl Fs for Bin {
     fn rename(&self, _: &Path, _: &Path) -> io::Result<()> {
         Err(read_only())
     }
+
+    fn read_only(&self) -> bool {
+        true
+    }
 }
 
 impl Remote for Bin {
